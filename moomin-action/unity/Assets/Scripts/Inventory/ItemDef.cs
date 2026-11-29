@@ -72,6 +72,8 @@ namespace MoominAction
                 description = "맨두의 파란 야구방망이에서 떨어져 나온 조각. 가볍고 단단해서 광선검의 자루로 쓰기 좋다. 레이저 블레이더 제작 재료." });
             Add(new ItemDef { id = "peanut_bread", name = "땅콩빵", type = ItemType.Material, icon = IconKind.Peanut, color = new Color(0.86f, 0.66f, 0.38f), maxStack = 10, value = 60,
                 description = "땅콩빵 조각 9개를 꾹꾹 뭉쳐 구운 동그란 땅콩빵. 고소한 냄새가 솔솔." });
+            Add(new ItemDef { id = "bear_honey", name = "곰꿀", type = ItemType.Consumable, grade = "A", icon = IconKind.Potion, color = new Color(1f, 0.6f, 0.15f), heal = 80, maxStack = 10, value = 120,
+                description = "곰곰이를 쓰다듬으면 기분이 좋아져서 슬쩍 내어 주는 진한 곰꿀. 곰곰이가 겨울잠 동안 아껴 먹는 비상식량이다. 먹으면 체력이 많이 회복된다." });
             Add(new ItemDef { id = "honey", name = "꿀", type = ItemType.Material, grade = "S", icon = IconKind.Potion, color = new Color(1f, 0.75f, 0.2f), maxStack = 10, value = 40,
                 description = "금빛으로 반짝이는 끈적한 꿀. 구래성 노역장 바위 틈에서 가끔 흘러나온다(6%). 땅콩빵과 합치면 꿀바른 땅콩빵." });
             Add(new ItemDef { id = "honey_peanut_bread", name = "꿀바른 땅콩빵", type = ItemType.Key, icon = IconKind.Peanut, color = new Color(1f, 0.78f, 0.3f), maxStack = 1, value = 0,

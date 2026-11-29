@@ -52,7 +52,9 @@ namespace MoominAction
             if (w + pendingSeal.Count < wild) { pendingSeal.Add(Time.time + respawnSeconds); }
         }
 
-        void LoadPoints()
+        void LoadPoints() => ReadPoints(peaks, nature);
+        /// <summary>SpawnPoints.json(peaks/nature, Blender 좌표) → 게임 좌표. OreNodeSpawner 도 씀.</summary>
+        public static void ReadPoints(List<Vector3> peaks, List<Vector3> nature)
         {
             var ta = Resources.Load<TextAsset>("World/SpawnPoints"); if (ta == null) { Debug.LogWarning("[자연] Resources/World/SpawnPoints.json 없음 — blender/build_spawn_points.py"); return; }
             // JsonUtility 는 중첩 배열을 못 읽어서 직접 파싱: {"peaks": [[x,y,z],...], "nature": [[x,y,z],...]}
@@ -72,7 +74,7 @@ namespace MoominAction
         }
 
         /// <summary>걸을 수 있는 가장 가까운 곳(산꼭대기가 너무 가파르면 가장 높은 걸을 수 있는 곳 근처).</summary>
-        static bool Walkable(Vector3 p, out Vector3 at)
+        public static bool Walkable(Vector3 p, out Vector3 at)
         {
             at = p; foreach (float r in new[] { 3f, 8f, 20f }) if (NavMesh.SamplePosition(p, out var h, r, NavMesh.AllAreas)) { at = h.position; return true; }
             return false;

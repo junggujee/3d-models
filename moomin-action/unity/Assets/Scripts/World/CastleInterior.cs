@@ -215,6 +215,13 @@ namespace MoominAction
             Quests.AnnounceNow("석방!", "출구 쇠창살이 올라간다 — 계단으로 알현실에"); return true;
         }
 
+        /// <summary>채석장 숨은 포탈(탈옥 루트)로 빠져나감 — 수감 끝(곡괭이는 몰래 챙김). BearCave 의 EscapePortal 이 부름.</summary>
+        public void Escape()
+        {
+            if (!Imprisoned) return; Imprisoned = false;
+            Quests.AnnounceNow("탈옥!", "채석장 숨은 틈으로 빠져나왔다 — 여기는 곰곰이의 동굴?!");
+        }
+
         void Update()
         {
             if (UIState.Paused) return;

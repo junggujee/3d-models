@@ -176,3 +176,10 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 알현실에 맨두 문장·곰곰이 문장 깃발 하나씩(사용자 요청). **다른 왕국 천상국**(구름 위 섬) 계획·참고 그림 = docs/SKY_KINGDOM.md(하프물범 성을 먼저 마무리한 뒤)
 - 여왕 하프리나 = 조랭하프 ×1.8 + 왕관·망토·지팡이(`build_joraeng.py --queen`) · 금박 메달 초상화 `tools/queen_portrait.py` · 대화 `Story/QueenStory.cs`(퀘스트 「여왕의 등불」 곰기름 2 → 장비 축복 `Inventory.BlessEquipped`) · 고래 말 → 지하감옥 + 광산 노역장(`build_castle_dungeon.py` · `World/MineRock.cs` · 간수 `Story/JailerStory.cs` · 규칙 `Crafting/MineMath.cs`: 돌덩이 12개 할당량 · 구리56/철20/은16/꿀6/돌고래스톤2%) · 노을빛 쇠창살 천장 · 돌고래 죄수 20(`World/DolphinPrisoner.cs` 통통통 · `Story/DolphinStory.cs` · 소품 `build_dolphin_prisoner.py`)
 - 왕국 이름 **하프프** · 성 이름 **구래성**(사용자 지정). 여왕 망토 무늬 = 사용자 사진 → `tools/queen_pattern.py` → Resources/Npc/QueenPattern.png
+
+## 곰곰이의 동굴 · 탈옥 루트 · 산·숲 광석 (상세: docs/BEAR_CAVE.md)
+- 모델 `blender/build_bear_cave.py`(BearCaveMouth.fbx 로컬 숲 입구 · BearCave.fbx 맵 좌표 하늘 z 520m — **지형 레이 400m 보다 위에 둘 것** · OreRock.fbx). 구역 경계 막음벽(SEAMS)은 보이는 바위 + 충돌을 같이
+- `World/BearCave.cs`(GameManager: CastleInterior 다음 · NavMesh 전) — 숲 입구 SeaGate · 노역장 숨은 포탈(`EscapePortal`, `CastleInterior.Escape`) → 동굴 채석장 · 광석 바위(MineRock prison 끔) · 가시 함정 · 웨이브 멈춤
+- 곰곰이 = 기존 `ConfigureBearBoss` + `World/BearSleeper.cs`(잠 → "곰을 흔들어 깨운다" 전투 · "곰곰이를 쓰다듬기" 곰꿀 · 쓰러진 뒤 지친 곰 · 10분마다 새로) · 대화 `Story/BearStory.cs` · 초상화 gomgomi_normal
+- 산·숲 광석 바위 `World/OreNodeSpawner.cs`(드물게 · 최대 6). `MineRock` 은 prison/oreRolls/hitsNeeded/oneShot/OnBroken 으로 노역장 · 동굴 · 들판 공용
+- 끼룩 전쟁 설정(고래족 ↔ 하프물범, 고래가 하프프에 대량으로 붙잡힘) — 여왕·돌고래 대사
