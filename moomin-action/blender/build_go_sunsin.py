@@ -1,15 +1,15 @@
-"""거북선 격투장 보스 — 수군 대장 이순신(실존 조선 장수를 역사 자료로 새로 디자인한 오리지널 3D 모델).
+"""거북선 격투장 보스 — 고래바다왕국 수군 대장 「고순신」(사용자 지정: 이름 고순신 · 얼굴 = 파란 고래 인형). 몸·장비는 조선 수군 장수를 역사 자료로 새로 디자인.
 ※ 다른 게임 캐릭터를 재현한 것이 아님: 두정갑·투구(상모·드림)·호심경·광다회·환도(실물 이순신 장검 약 197cm 비례)·각궁·동개는 조선 역사 장비.
    사용자 지정: 무기색 = 파랑(칼집·손잡이·술·활 줌통).
 비율: 키 2.25m · 7.5등신(머리 0.30m). 앞 = -Y(Unity +Z), 왼쪽 = +X.
-물체(모두 YiSunsinRig 에 뼈마다 100% 결합 — 조각마다 뼈 하나):
-  YiSunsin_Body(얼굴·상투·망건·두정갑·견갑·호심경·광다회·갑옷 자락 4쪽·토시·목화) · YiSunsin_Helmet(투구: 검은 옻칠 · 금 테 · 차양 · 삼지창 · 붉은 상모 · 드림 — 빼면 상투 머리)
-  YiSunsin_Sword(장검, 오른손) · YiSunsin_Scabbard(파란 칼집 + 멜빵, 등) · YiSunsin_Quiver(오른쪽 허리 시복 + 화살 7) · YiSunsin_BowCase(왼쪽 허리 궁대 + 꽂힌 각궁)
-  YiSunsin_Gakgung(왼손 각궁 — 기본은 Unity 에서 숨기고 Shoot 때만 보임)
+물체(모두 GoSunsinRig 에 뼈마다 100% 결합 — 조각마다 뼈 하나):
+  GoSunsin_Body(얼굴·상투·망건·두정갑·견갑·호심경·광다회·갑옷 자락 4쪽·토시·목화) · GoSunsin_Helmet(투구: 검은 옻칠 · 금 테 · 차양 · 삼지창 · 붉은 상모 · 드림 — 빼면 상투 머리)
+  GoSunsin_Sword(장검, 오른손) · GoSunsin_Scabbard(파란 칼집 + 멜빵, 등) · GoSunsin_Quiver(오른쪽 허리 시복 + 화살 7) · GoSunsin_BowCase(왼쪽 허리 궁대 + 꽂힌 각궁)
+  GoSunsin_Gakgung(왼손 각궁 — 기본은 Unity 에서 숨기고 Shoot 때만 보임)
 클립(30fps, 곰·인간형 적과 같은 타격 프레임): Idle 61 · Walk 31 · Run 21 · Windup 20 · Attack1 24(대각 베기, 11) · Attack2 24(가로 베기, 11) · Attack3 30(두 손 내려찍기, 14)
   · Guard 12 · Dodge 14 · Hit 18 · Death 40 · Shoot 30(각궁, 놓는 프레임 20)
 실행: <bpy 파이썬> blender/build_yi_sunsin.py [--preview] [--portrait]
-출력: exports/YiSunsin.{fbx,glb,blend} → unity/Assets/Models/YiSunsin.fbx · previews/yi_sunsin_*.png · Resources/UI/Portraits/yisunsin_normal.png"""
+출력: exports/GoSunsin.{fbx,glb,blend} → unity/Assets/Models/GoSunsin.fbx · previews/go_sunsin_*.png · Resources/UI/Portraits/gosunsin_normal.png"""
 import sys, os, math, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
@@ -21,7 +21,7 @@ OUT = os.path.join(ROOT, "exports"); UNITY = os.path.join(ROOT, "unity", "Assets
 reset_scene()
 def M_(n, c, rough=0.8, metal=0.0, sheen=0.0): m = mat(n, c, rough=rough, metal=metal, sheen=sheen); m.diffuse_color = (*c, 1); return m
 SKIN = M_("Yi_Skin", (0.6, 0.4, 0.28), 0.6); HAIR = M_("Yi_Hair", (0.03, 0.03, 0.035), 0.55); EYEW = M_("Yi_EyeWhite", (0.92, 0.9, 0.86), 0.4); IRIS = M_("Yi_Iris", (0.09, 0.06, 0.04), 0.3)
-LIP = M_("Yi_Lip", (0.45, 0.25, 0.2), 0.6)
+LIP = M_("Yi_Lip", (0.45, 0.25, 0.2), 0.6); WBLUE = M_("Yi_WhaleBlue", (0.04, 0.25, 0.72), 0.9); WWHITE = M_("Yi_WhaleWhite", (0.95, 0.94, 0.9), 0.9); WPINK = M_("Yi_WhalePink", (0.95, 0.45, 0.5), 0.8)
 NAVY = M_("Yi_Navy", (0.035, 0.06, 0.17), 0.7); NAVY2 = M_("Yi_NavyDeep", (0.02, 0.035, 0.1), 0.7); CREAM = M_("Yi_Trim", (0.74, 0.69, 0.58), 0.85)
 BRASS = M_("Yi_Brass", (0.72, 0.53, 0.22), 0.38, 0.85); INNER = M_("Yi_Inner", (0.5, 0.56, 0.64), 0.85); BELT = M_("Yi_Belt", (0.82, 0.6, 0.18), 0.7)
 LACQ = M_("Yi_Lacquer", (0.03, 0.03, 0.04), 0.28, 0.2); PLUME = M_("Yi_Plume", (0.66, 0.06, 0.06), 0.9); BOOT = M_("Yi_Boot", (0.05, 0.045, 0.045), 0.55)
@@ -29,7 +29,7 @@ LEATH = M_("Yi_Leather", (0.22, 0.13, 0.07), 0.7)
 BLUE = M_("Yi_WeaponBlue", (0.06, 0.22, 0.62), 0.3, 0.1); BLUE2 = M_("Yi_WeaponBlueDark", (0.03, 0.1, 0.32), 0.4); STEEL = M_("Yi_Steel", (0.78, 0.8, 0.84), 0.18, 1.0)
 WHITE = M_("Yi_Cord", (0.92, 0.92, 0.9), 0.7); BWOOD = M_("Yi_BowWood", (0.42, 0.24, 0.11), 0.5); HORN = M_("Yi_Horn", (0.09, 0.07, 0.06), 0.35); BARK = M_("Yi_Bark", (0.6, 0.34, 0.16), 0.8)
 BONE = M_("Yi_BowTip", (0.85, 0.8, 0.68), 0.5); FLETCH = M_("Yi_Fletch", (0.85, 0.85, 0.82), 0.9); SHAFT = M_("Yi_Shaft", (0.62, 0.48, 0.3), 0.7)
-MATS = [SKIN, HAIR, EYEW, IRIS, LIP, NAVY, NAVY2, CREAM, BRASS, INNER, BELT, LACQ, PLUME, BOOT, LEATH, BLUE, BLUE2, STEEL, WHITE, BWOOD, HORN, BARK, BONE, FLETCH, SHAFT]
+MATS = [SKIN, HAIR, EYEW, IRIS, LIP, WBLUE, WWHITE, WPINK, NAVY, NAVY2, CREAM, BRASS, INNER, BELT, LACQ, PLUME, BOOT, LEATH, BLUE, BLUE2, STEEL, WHITE, BWOOD, HORN, BARK, BONE, FLETCH, SHAFT]
 F = Frame(Vector((0, 0, 0)), (1, 0, 0), (0, 1, 0)); X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 # ── 뼈대(앞 = -Y, 왼쪽 = +X)
@@ -42,7 +42,7 @@ BONES = [("root", None, Vector((0, 0, 0)), Vector((0, 0, 0.25))), ("hips", "root
 for s, sd in ((1, "L"), (-1, "R")):
     BONES += [(f"upper_arm.{sd}", "chest", L(SH, s), L(EL, s)), (f"forearm.{sd}", f"upper_arm.{sd}", L(EL, s), L(WR, s)), (f"hand.{sd}", f"forearm.{sd}", L(WR, s), L((0.345, -0.04, 1.0), s)),
               (f"thigh.{sd}", "hips", L(HIP, s), L(KN, s)), (f"shin.{sd}", f"thigh.{sd}", L(KN, s), L(AN, s)), (f"foot.{sd}", f"shin.{sd}", L(AN, s), L((0.12, -0.15, 0.03), s))]
-arm = make_armature("YiSunsinRig", BONES)
+arm = make_armature("GoSunsinRig", BONES)
 
 # ── 조각 모으기: (물체, 뼈) → Builder
 PARTS = {}
@@ -161,9 +161,9 @@ for s, sd in ((1, "L"), (-1, "R")):
     fa.torus(tuple(L(WR, s)), 0.045, 0.012, "Yi_Trim", axis=tuple((L(WR, s) - L(EL, s)).normalized()), seg=18, sides=6)
     h = B("Body", f"hand.{sd}")
     if sd == "L":
-        h.sphere((0.345, -0.035, 1.065), (0.034, 0.046, 0.06), "Yi_Skin", seg=16, rings=10); h.sphere((0.34, -0.065, 1.03), (0.012, 0.012, 0.03), "Yi_Skin", seg=8, rings=6)
+        h.sphere((0.345, -0.035, 1.065), (0.034, 0.046, 0.06), "Yi_WhaleBlue", seg=16, rings=10); h.sphere((0.34, -0.065, 1.03), (0.012, 0.012, 0.03), "Yi_WhaleBlue", seg=8, rings=6)
     else:
-        h.sphere((-0.345, -0.055, 1.07), (0.042, 0.05, 0.055), "Yi_Skin", seg=16, rings=10)
+        h.sphere((-0.345, -0.055, 1.07), (0.042, 0.05, 0.055), "Yi_WhaleBlue", seg=16, rings=10)
 # 다리: 바지(안감색) · 목화(검은 가죽 장화)
 for s, sd in ((1, "L"), (-1, "R")):
     B("Body", f"thigh.{sd}").tube([tuple(L(HIP, s)), tuple(L(KN, s))], 0.085, "Yi_Inner", sides=14, taper=0.22)
@@ -174,40 +174,36 @@ for s, sd in ((1, "L"), (-1, "R")):
     ft = B("Body", f"foot.{sd}"); ft.sphere(tuple(L((0.12, -0.055, 0.045), s)), (0.058, 0.125, 0.048), "Yi_Boot", seg=18, rings=10)
     ft.box(L((0.12, -0.04, 0.008), s).x, -0.04, 0.008, 0.11, 0.25, 0.016, "Yi_Leather")
 
-# ══ 머리 · 얼굴 ═══════════════════════════════════════
-h = B("Body", "head"); HC = (0, -0.005, 2.085)
-h.sphere(HC, (0.1, 0.115, 0.13), "Yi_Skin", seg=28, rings=18)
-h.sphere((0, -0.035, 2.0), (0.08, 0.085, 0.07), "Yi_Skin", seg=22, rings=14)
-h.sphere((0, -0.122, 2.065), (0.018, 0.03, 0.035), "Yi_Skin", seg=12, rings=8); h.sphere((0, -0.135, 2.045), (0.021, 0.02, 0.018), "Yi_Skin", seg=12, rings=8)
+# ══ 머리 = 파란 고래 인형 얼굴(사용자 사진 · 거북선 뱃머리와 같은 얼굴) ══════
+h = B("Body", "head"); HC = (0, -0.01, 2.07)
+h.sphere(HC, (0.15, 0.17, 0.15), "Yi_WhaleBlue", seg=30, rings=20)
+h.sphere((0, -0.08, 1.975), (0.13, 0.14, 0.07), "Yi_WhaleWhite", seg=26, rings=14)                                 # 하얀 턱
+h.sphere((0, -0.155, 2.035), (0.105, 0.085, 0.085), "Yi_WhaleBlue", seg=24, rings=14)                               # 툭 튀어나온 주둥이
+h.sphere((0, -0.165, 1.982), (0.088, 0.07, 0.042), "Yi_WhaleWhite", seg=22, rings=12)
+SNC, SNR = Vector((0, -0.155, 2.035)), (0.105, 0.085, 0.085)
+def snf(x, z, off=0.004):
+    k = 1 - (x / SNR[0]) ** 2 - ((z - SNC.z) / SNR[2]) ** 2; return (x, SNC.y - SNR[1] * math.sqrt(max(0.02, k)) - off, z)
+h.tube([snf(0.07 * math.cos(math.radians(d)), SNC.z + 0.012 + 0.05 * math.sin(math.radians(d))) for d in range(195, 346, 15)], 0.0045, "Yi_Iris", sides=5)   # 초승달 웃는 입
+h.sphere(snf(0.015, SNC.z - 0.02, -0.002), (0.032, 0.008, 0.016), "Yi_WhalePink", seg=12, rings=6)                  # 분홍 혀
 for s in (-1, 1):
-    ex = s * 0.04; h.sphere((ex, -0.103, 2.102), (0.022, 0.009, 0.0105), "Yi_EyeWhite", seg=14, rings=8)
-    h.sphere((ex, -0.109, 2.102), (0.0105, 0.006, 0.0105), "Yi_Iris", seg=12, rings=8)
-    h.box(ex, -0.108, 2.112, 0.048, 0.008, 0.006, "Yi_Hair", rot=0.0, tilt=Matrix.Rotation(s * 0.12, 3, "Y"))           # 윗눈꺼풀 선
-    h.tube([(s * 0.016, -0.114, 2.124), (s * 0.04, -0.113, 2.133), (s * 0.072, -0.1, 2.138)], 0.0085, "Yi_Hair", sides=6)   # 짙은 눈썹(미간 쪽이 낮음 — 엄격)
-    h.sphere((s * 0.1, 0.0, 2.08), (0.018, 0.028, 0.04), "Yi_Skin", seg=10, rings=8)                                  # 귀
-    h.tube([(s * 0.006, -0.135, 2.032), (s * 0.032, -0.127, 2.025), (s * 0.056, -0.11, 2.0)], 0.009, "Yi_Hair", sides=6, taper=0.6)   # 콧수염
-    h.box(s * 0.094, -0.03, 2.1, 0.012, 0.05, 0.09, "Yi_Hair")                                                       # 구레나룻
-h.box(0, -0.113, 2.012, 0.042, 0.006, 0.005, "Yi_Lip")
-h.tube([(0, -0.1, 1.975), (0, -0.108, 1.93), (0, -0.098, 1.87), (0, -0.085, 1.83)], 0.024, "Yi_Hair", sides=10, taper=0.75)   # 턱수염
-h.sphere((0, -0.085, 1.96), (0.05, 0.04, 0.03), "Yi_Hair", seg=14, rings=8)
-h.sphere((0, 0.03, 2.13), (0.104, 0.11, 0.11), "Yi_Hair", seg=24, rings=14)                                          # 머리(투구 아래)
-h.torus((0, 0.0, 2.158), 0.108, 0.01, "Yi_Hair", seg=28, sides=6)                                                    # 망건
-h.sphere((0, 0.02, 2.262), (0.035, 0.035, 0.045), "Yi_Hair", seg=14, rings=8)                                        # 상투
-B("Body", "neck").cyl((0, 0.0, 1.85), (0, -0.005, 1.97), 0.05, "Yi_Skin", seg=16)
+    h.sphere((s * 0.1, -0.128, 2.1), (0.016, 0.008, 0.019), "Yi_Iris", seg=12, rings=8, rot=Matrix.Rotation(s * 0.6, 3, "Z"))   # 검은 눈
+    h.sphere((s * 0.152, -0.03, 1.97), (0.03, 0.065, 0.02), "Yi_WhaleBlue", seg=12, rings=8, rot=Matrix.Rotation(s * 0.5, 3, "Y"))   # 볼 지느러미
+    h.sphere((s * 0.075, 0.06, 2.205), (0.035, 0.045, 0.03), "Yi_WhaleBlue", seg=12, rings=8)                          # 머리 위 작은 지느러미(투구를 벗으면 보임)
+B("Body", "neck").cyl((0, 0.0, 1.85), (0, -0.005, 1.97), 0.06, "Yi_WhaleWhite", seg=16)
 
 # ══ 투구(따로) ═══════════════════════════════════════
-t = B("Helmet", "head"); TC = (0, 0.005, 2.135)
-dome(t, TC, (0.128, 0.138, 0.14), "Yi_Lacquer", seg=32, rings=10)
+t = B("Helmet", "head"); TC = (0, 0.0, 2.165)
+dome(t, TC, (0.158, 0.176, 0.13), "Yi_Lacquer", seg=32, rings=10)
 for a in (45, 135, 225, 315, 90, 270):
     pts = []
     for j in range(11):
-        ph = (math.pi / 2) * j / 10 * 0.92; pts.append((0.131 * math.cos(ph) * math.cos(math.radians(a)), TC[1] + 0.141 * math.cos(ph) * math.sin(math.radians(a)), TC[2] + 0.143 * math.sin(ph)))
+        ph = (math.pi / 2) * j / 10 * 0.92; pts.append((0.161 * math.cos(ph) * math.cos(math.radians(a)), TC[1] + 0.179 * math.cos(ph) * math.sin(math.radians(a)), TC[2] + 0.133 * math.sin(ph)))
     t.tube(pts, 0.007, "Yi_Brass", sides=6)
-t.tube(ring_path(0, TC[1], TC[2] + 0.004, 0.132, 0.142), 0.012, "Yi_Brass", sides=8)
+t.tube(ring_path(0, TC[1], TC[2] + 0.004, 0.162, 0.18), 0.013, "Yi_Brass", sides=8)
 for k in range(9):                                                                                         # 차양
-    a = math.radians(225 + 90 * k / 8); r_ = 0.155
+    a = math.radians(225 + 90 * k / 8); r_ = 0.19
     t.box(r_ * math.cos(a) * 1.0, TC[1] + r_ * 1.06 * math.sin(a), TC[2] - 0.004, 0.045, 0.05, 0.008, "Yi_Lacquer", rot=a - math.pi / 2, tilt=Matrix.Rotation(-0.25, 3, "X"))
-t.tube([(0.175 * math.cos(math.radians(a)), TC[1] + 0.183 * math.sin(math.radians(a)), TC[2] - 0.016) for a in range(225, 316, 6)], 0.005, "Yi_Brass", sides=5)
+t.tube([(0.212 * math.cos(math.radians(a)), TC[1] + 0.222 * math.sin(math.radians(a)), TC[2] - 0.016) for a in range(225, 316, 6)], 0.005, "Yi_Brass", sides=5)
 t.cyl((0, TC[1], TC[2] + 0.13), (0, TC[1], TC[2] + 0.185), 0.024, "Yi_Brass", r1=0.016, seg=14)                       # 정자
 t.torus((0, TC[1], TC[2] + 0.19), 0.03, 0.008, "Yi_Brass", seg=18, sides=6)
 t.cyl((0, TC[1], TC[2] + 0.19), (0, TC[1], TC[2] + 0.3), 0.008, "Yi_Brass", r1=0.002, seg=8)                          # 삼지창
@@ -218,13 +214,13 @@ for k in range(28):                                                             
     t.tube([tuple(st), tuple(st + d * 0.035 + Vector((0, 0, up_))), tuple(st + d * ln * 0.6 + Vector((0, 0, up_ * 0.5))), tuple(st + d * ln + Vector((0, 0, -0.1)))], 0.015, "Yi_Plume", sides=6, taper=0.75)
 t.sphere((0, TC[1], TC[2] + 0.235), (0.045, 0.045, 0.04), "Yi_Plume", seg=14, rings=8)
 for k in range(15):                                                                                        # 드림(옆·뒤 목 가리개 — 얼굴은 가리지 않음, 징 박음)
-    a_deg = -12 + 204 * k / 14; a = math.radians(a_deg); r_ = 0.152
+    a_deg = -12 + 204 * k / 14; a = math.radians(a_deg); r_ = 0.182
     cx, cy = r_ * math.cos(a), TC[1] + r_ * 1.05 * math.sin(a)
     tilt = Matrix.Rotation(0.32, 3, "X")
-    t.box(cx, cy, 2.045, 0.07, 0.012, 0.17, "Yi_Navy", rot=a - math.pi / 2, tilt=tilt)
-    t.box(cx * 1.16, TC[1] + (cy - TC[1]) * 1.16, 1.965, 0.072, 0.014, 0.02, "Yi_Trim", rot=a - math.pi / 2, tilt=tilt)
+    t.box(cx, cy, 2.075, 0.08, 0.012, 0.17, "Yi_Navy", rot=a - math.pi / 2, tilt=tilt)
+    t.box(cx * 1.15, TC[1] + (cy - TC[1]) * 1.15, 1.995, 0.082, 0.014, 0.02, "Yi_Trim", rot=a - math.pi / 2, tilt=tilt)
     if k % 2 == 0:
-        for zz, sc_r in ((2.09, 1.03), (2.02, 1.12)): stud(t, Vector((cx * sc_r, TC[1] + (cy - TC[1]) * sc_r, zz)) + Vector((cx, cy - TC[1], 0)).normalized() * 0.012, 0.007)
+        for zz, sc_r in ((2.12, 1.03), (2.05, 1.12)): stud(t, Vector((cx * sc_r, TC[1] + (cy - TC[1]) * sc_r, zz)) + Vector((cx, cy - TC[1], 0)).normalized() * 0.012, 0.007)
 
 # ══ 장검(오른손, 파란 칼집 · 파란 손잡이 · 파란 술) ════════
 G = Vector((-0.345, -0.055, 1.07)); D = Vector((0.03, -0.72, -0.66)).normalized()
@@ -309,7 +305,7 @@ for (oname, bone), bld in PARTS.items():
     o = bld.done(f"{oname}_{bone}"); vg = o.vertex_groups.new(name=bone); vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE"); objs.setdefault(oname, []).append(o)
 FINAL = []
 for oname, lst in objs.items():
-    o = join(lst, "YiSunsin_" + oname) if len(lst) > 1 else lst[0]; o.name = "YiSunsin_" + oname; bind(o, arm); FINAL.append(o)
+    o = join(lst, "GoSunsin_" + oname) if len(lst) > 1 else lst[0]; o.name = "GoSunsin_" + oname; bind(o, arm); FINAL.append(o)
 byname = {o.name: o for o in FINAL}
 
 # ══ 애니메이션 ═══════════════════════════════════════
@@ -373,8 +369,8 @@ A["Idle"] = anim("Idle", 61, idle); A["Walk"] = anim("Walk", 31, walk(1.0)); A["
 A["Attack1"] = anim("Attack1", 24, attack1); A["Attack2"] = anim("Attack2", 24, attack2); A["Attack3"] = anim("Attack3", 30, attack3); A["Guard"] = anim("Guard", 12, guard)
 A["Dodge"] = anim("Dodge", 14, dodge); A["Hit"] = anim("Hit", 18, hit); A["Death"] = anim("Death", 40, death); A["Shoot"] = anim("Shoot", 30, shoot)
 
-glb, fbx = export_all("YiSunsin", OUT, [arm] + FINAL)
-os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "YiSunsin.fbx"))
+glb, fbx = export_all("GoSunsin", OUT, [arm] + FINAL)
+os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "GoSunsin.fbx"))
 print("EXPORTED", fbx, "verts", sum(len(o.data.vertices) for o in FINAL), [o.name for o in FINAL])
 
 # ══ 미리보기: 3면도 · 상세 · 동작 ══════════════════════════
@@ -385,7 +381,7 @@ if "--preview" in sys.argv:
         Lt = bpy.data.objects.new("L", bpy.data.lights.new("L", "AREA")); Lt.data.energy = e; Lt.data.size = sz; Lt.location = loc; sc_.collection.objects.link(Lt)
         Lt.rotation_euler = (Vector((0, 0, 1.2)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     flo = bpy.data.objects.new("Floor", bpy.data.meshes.new("Floor")); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=6); bm.to_mesh(flo.data); flo.data.materials.append(M_("FloorM", (0.12, 0.12, 0.13), 0.9)); sc_.collection.objects.link(flo)
-    byname["YiSunsin_Gakgung"].hide_render = True
+    byname["GoSunsin_Gakgung"].hide_render = True
     cam = bpy.data.objects.new("C", bpy.data.cameras.new("C")); sc_.collection.objects.link(cam); sc_.camera = cam
     def shot(n, loc, tgt, lens=50, w_=640, h_=960, act=None, fr=1):
         if act is not None: arm.animation_data_create(); arm.animation_data.action = act; sc_.frame_set(fr)
@@ -393,8 +389,8 @@ if "--preview" in sys.argv:
             if arm.animation_data: arm.animation_data.action = None
             for pb in arm.pose.bones: pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
         sc_.render.resolution_x, sc_.render.resolution_y = w_, h_; cam.location = loc; cam.data.lens = lens
-        cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); sc_.render.filepath = os.path.join(PRE, "_yi", n); bpy.ops.render.render(write_still=True)
-    os.makedirs(os.path.join(PRE, "_yi"), exist_ok=True); C = (0, 0, 1.12)
+        cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); sc_.render.filepath = os.path.join(PRE, "_go", n); bpy.ops.render.render(write_still=True)
+    os.makedirs(os.path.join(PRE, "_go"), exist_ok=True); C = (0, 0, 1.12)
     shot("front.png", (0, -7.2, 1.25), C, 55); shot("side.png", (7.2, -0.3, 1.25), C, 55); shot("back.png", (0, 7.2, 1.25), C, 55); shot("tq.png", (4.6, -5.6, 1.7), C, 55)
     shot("face.png", (0.12, -0.95, 2.1), (0, 0, 2.07), 85, 640, 640); shot("chest.png", (0.35, -1.35, 1.6), (0, 0, 1.55), 70, 640, 640)
     shot("waist.png", (0.55, -1.9, 1.05), (0, 0, 0.95), 55, 640, 640); shot("sword.png", (-1.7, -1.35, 1.0), (-0.25, -0.65, 0.6), 50, 640, 640)
@@ -402,29 +398,29 @@ if "--preview" in sys.argv:
     shot("helmet.png", (0.6, -0.8, 2.35), (0, 0, 2.2), 70, 640, 640)
     shot("atk1.png", (3.2, -4.2, 1.5), C, 50, 640, 640, A["Attack1"], 11); shot("atk3.png", (3.2, -4.2, 1.5), C, 50, 640, 640, A["Attack3"], 14)
     shot("guard.png", (3.2, -4.2, 1.5), C, 50, 640, 640, A["Guard"], 8)
-    byname["YiSunsin_Gakgung"].hide_render = False; shot("shoot.png", (3.6, -3.6, 1.6), C, 50, 640, 640, A["Shoot"], 18)
+    byname["GoSunsin_Gakgung"].hide_render = False; shot("shoot.png", (3.6, -3.6, 1.6), C, 50, 640, 640, A["Shoot"], 18)
     from PIL import Image, ImageDraw, ImageFont
     fp = "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf"; font = ImageFont.truetype(fp, 28) if os.path.exists(fp) else ImageFont.load_default()
     def sheet(name, items, cols, cw, ch):
         rows = (len(items) + cols - 1) // cols; S = Image.new("RGB", (cols * cw, rows * (ch + 44)), (20, 20, 24)); d = ImageDraw.Draw(S)
         for i, (fn, cap) in enumerate(items):
-            im = Image.open(os.path.join(PRE, "_yi", fn)).convert("RGB").resize((cw, ch)); x, y = (i % cols) * cw, (i // cols) * (ch + 44); S.paste(im, (x, y + 44)); d.text((x + 12, y + 6), cap, fill=(240, 210, 150), font=font)
+            im = Image.open(os.path.join(PRE, "_go", fn)).convert("RGB").resize((cw, ch)); x, y = (i % cols) * cw, (i // cols) * (ch + 44); S.paste(im, (x, y + 44)); d.text((x + 12, y + 6), cap, fill=(240, 210, 150), font=font)
         S.save(os.path.join(PRE, name))
-    sheet("yi_sunsin_turnaround.png", [("front.png", "앞"), ("side.png", "옆(왼쪽)"), ("back.png", "뒤"), ("tq.png", "3/4")], 4, 480, 720)
-    sheet("yi_sunsin_details.png", [("face.png", "얼굴 · 수염 · 망건"), ("helmet.png", "투구 · 상모 · 드림"), ("chest.png", "두정갑 · 호심경 · 견갑"), ("waist.png", "광다회 · 갑옷 자락"),
+    sheet("go_sunsin_turnaround.png", [("front.png", "앞"), ("side.png", "옆(왼쪽)"), ("back.png", "뒤"), ("tq.png", "3/4")], 4, 480, 720)
+    sheet("go_sunsin_details.png", [("face.png", "고래 얼굴"), ("helmet.png", "투구 · 상모 · 드림"), ("chest.png", "두정갑 · 호심경 · 견갑"), ("waist.png", "광다회 · 갑옷 자락"),
                                      ("sword.png", "장검(파란 손잡이 · 술)"), ("quiver.png", "시복 · 화살"), ("bowcase.png", "궁대 · 각궁"), ("atk1.png", "Attack1 대각 베기"),
                                      ("atk3.png", "Attack3 내려찍기"), ("guard.png", "Guard"), ("shoot.png", "Shoot 각궁")], 4, 400, 400)
-    shutil.rmtree(os.path.join(PRE, "_yi"), ignore_errors=True)
+    shutil.rmtree(os.path.join(PRE, "_go"), ignore_errors=True)
 
-if "--portrait" in sys.argv:   # 대화 초상화(실제 모델 · 외곽선) → Resources/UI/Portraits/yisunsin_normal.png
+if "--portrait" in sys.argv:   # 대화 초상화(실제 모델 · 외곽선) → Resources/UI/Portraits/gosunsin_normal.png
     sc_ = bpy.context.scene
     for o in list(sc_.objects):
         if o.type in ("CAMERA", "LIGHT") or o.name in ("Floor",): bpy.data.objects.remove(o)
     if arm.animation_data: arm.animation_data.action = None
     for pb in arm.pose.bones: pb.rotation_euler = (0, 0, 0); pb.location = (0, 0, 0)
-    byname["YiSunsin_Gakgung"].hide_render = True
+    byname["GoSunsin_Gakgung"].hide_render = True
     wld = bpy.data.worlds.new("PW"); wld.use_nodes = True; wld.node_tree.nodes["Background"].inputs[1].default_value = 0.6; sc_.world = wld
-    tgt = Vector((0, 0, 1.96))
+    tgt = Vector((0, 0, 1.98))
     for loc, e in ((Vector((-1.2, -2.0, 2.6)), 160), (Vector((1.5, -0.6, 2.2)), 60), (Vector((0.3, 1.8, 2.6)), 90)):
         Lt = bpy.data.objects.new("L", bpy.data.lights.new("L", "AREA")); Lt.data.energy = e; Lt.data.size = 1.4; Lt.location = loc; sc_.collection.objects.link(Lt)
         Lt.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
@@ -436,4 +432,4 @@ if "--portrait" in sys.argv:   # 대화 초상화(실제 모델 · 외곽선) �
     fs = bpy.context.view_layer.freestyle_settings; ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("L")
     ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
     ls.linestyle = ls.linestyle or bpy.data.linestyles.new("Ink"); ls.linestyle.color = (0.08, 0.06, 0.05); ls.linestyle.thickness = 2.0
-    P = os.path.join(ROOT, "unity", "Assets", "Resources", "UI", "Portraits", "yisunsin_normal.png"); sc_.render.filepath = P; bpy.ops.render.render(write_still=True); print("✔ portrait", P)
+    P = os.path.join(ROOT, "unity", "Assets", "Resources", "UI", "Portraits", "gosunsin_normal.png"); sc_.render.filepath = P; bpy.ops.render.render(write_still=True); print("✔ portrait", P)

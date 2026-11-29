@@ -107,8 +107,27 @@ namespace MoominAction
             var sh = Shader.Find("Universal Render Pipeline/Lit"); if (sh == null) sh = Shader.Find("Standard");
             var m = new Material(sh) { color = c }; if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c); return m;
         }
+        static Material arrowShaft, arrowHead, arrowFletch;
         void BuildVisual(bool heads)
         {
+            if (skill.projectileKind == ProjectileKind.Arrow)
+            {   // 화살(각궁 · 고순신): 나무 화살대 + 쇠 촉 + 흰 깃 3장, 앞(+Z)을 보고 날아감 · 앞면이면 파란 잔상
+                if (arrowShaft == null) { arrowShaft = LitMat(new Color(0.62f, 0.46f, 0.28f)); arrowHead = LitMat(new Color(0.75f, 0.78f, 0.82f)); arrowFletch = LitMat(new Color(0.92f, 0.92f, 0.9f)); }
+                var a = new GameObject("Arrow"); a.transform.SetParent(transform, false); spin = null;
+                var sh = GameObject.CreatePrimitive(PrimitiveType.Cylinder); Destroy(sh.GetComponent<Collider>()); sh.transform.SetParent(a.transform, false);
+                sh.transform.localRotation = Quaternion.Euler(90f, 0f, 0f); sh.transform.localScale = new Vector3(0.035f, 0.45f, 0.035f); sh.GetComponent<Renderer>().sharedMaterial = arrowShaft;
+                var hd = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(hd.GetComponent<Collider>()); hd.transform.SetParent(a.transform, false);
+                hd.transform.localPosition = new Vector3(0f, 0f, 0.48f); hd.transform.localRotation = Quaternion.Euler(0f, 45f, 45f); hd.transform.localScale = new Vector3(0.07f, 0.07f, 0.07f); hd.GetComponent<Renderer>().sharedMaterial = arrowHead;
+                for (int k = 0; k < 3; k++)
+                {
+                    var f = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(f.GetComponent<Collider>()); f.transform.SetParent(a.transform, false);
+                    f.transform.localRotation = Quaternion.Euler(0f, 0f, k * 120f); f.transform.localPosition = f.transform.localRotation * new Vector3(0f, 0.045f, -0.38f);
+                    f.transform.localScale = new Vector3(0.008f, 0.07f, 0.16f); f.GetComponent<Renderer>().sharedMaterial = arrowFletch;
+                }
+                var trA = gameObject.AddComponent<TrailRenderer>(); trA.time = 0.12f; trA.startWidth = 0.05f; trA.endWidth = 0f; trA.material = Trail();
+                trA.startColor = heads ? new Color(0.45f, 0.7f, 1f, 0.7f) : new Color(1f, 1f, 1f, 0.35f); trA.endColor = new Color(1, 1, 1, 0);
+                return;
+            }
             if (skill.projectileKind == ProjectileKind.Orb)
             {   // 회전 탄막: 빛나는 분홍보라 구슬 + 짧은 꼬리(점광원 없음 — 한 번에 수십 발)
                 var o = GameObject.CreatePrimitive(PrimitiveType.Sphere); Destroy(o.GetComponent<Collider>()); o.transform.SetParent(transform, false); o.transform.localScale = Vector3.one * skill.projectileRadius * 2f;
@@ -178,7 +197,9 @@ namespace MoominAction
             {
                 if (attack.cancelled) { if (lobTele) lobTele.Hide(); Break(transform.position, Vector3.up); return; }
                 lobT += dt; float u = Mathf.Clamp01(lobT / Mathf.Max(0.2f, skill.lobTime));
+                Vector3 prevP = transform.position;
                 transform.position = Vector3.Lerp(lobFrom, lobTo, u) + Vector3.up * ProjectilePattern.LobHeight(u, lobDist);
+                if (skill.projectileKind == ProjectileKind.Arrow) { Vector3 dv = transform.position - prevP; if (dv.sqrMagnitude > 1e-6f) transform.rotation = Quaternion.LookRotation(dv.normalized, Vector3.up); }   // 화살비: 포물선을 따라 머리를 숙임
                 if (spin) spin.Rotate(Vector3.right, 540f * dt, Space.Self);
                 if (u >= 1f) Explode();
                 return;

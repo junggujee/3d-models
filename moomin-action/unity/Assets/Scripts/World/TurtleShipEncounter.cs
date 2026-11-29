@@ -28,6 +28,7 @@ namespace MoominAction
         Transform shellL, shellR; Quaternion rotL, rotR; Vector3 axis; float signL = 1f, signR = 1f;
         readonly List<Light> torches = new();
         Vector3 camFar, camLook;
+        GoSunsinBoss boss; UnityEngine.AI.NavMeshDataInstance deckNav; bool bossDown;
 
         public static void Ensure(GameManager gm)
         {
@@ -50,8 +51,7 @@ namespace MoominAction
                 case Phase.Charge: Charge(dt); break;
                 case Phase.Impact: if (t > 1.3f) BeginOpen(); Bob(); break;
                 case Phase.Open: Open(); Bob(); break;
-                case Phase.Arena:
-                    Bob();
+                case Phase.Arena:   // 격투장: 배는 멈춤(갑판 NavMesh 와 맞게)
                     if (ship == null || Vector3.Distance(player.position, ship.transform.position) > 150f) Leave();   // 되살아남 등으로 배를 떠났으면 정리(웨이브 멈춤이 남지 않게)
                     break;
             }
@@ -168,9 +168,33 @@ namespace MoominAction
                 BuildReturnGate();
                 Quests.AnnounceNow("거북선 격투장", "고래바다왕국 전투 함선 — 갑판 한가운데");
                 Toast.Show("횃불이 일렁이는 원형 격투장… 어디선가 끼룩끼룩, 장수의 발소리가 다가온다");
+                BakeDeck(); SpawnBoss();
                 ArenaReady?.Invoke(this);
             });
         }
+        /// <summary>갑판 NavMesh(배가 실행 중에 생겨서 따로 굽기) — 보스가 걸어 다닐 길.</summary>
+        void BakeDeck()
+        {
+            if (deckNav.valid) deckNav.Remove();
+            Bounds b = new Bounds(ship.transform.position, Vector3.zero); bool any = false;
+            foreach (var c in ship.GetComponentsInChildren<Collider>()) { if (!any) { b = c.bounds; any = true; } else b.Encapsulate(c.bounds); }
+            if (!any) return; b.Expand(new Vector3(2f, 6f, 2f)); Physics.SyncTransforms(); deckNav = NavMeshBaker.BakeArea(b);
+        }
+        /// <summary>격투장 보스 고순신(GameManager.enemyPrefabs 의 GoSunsin) — Mark_BossSpawn 에서 플레이어를 바라봄.</summary>
+        void SpawnBoss()
+        {
+            bossDown = false; var gm = GameManager.Instance; GameObject pf = null;
+            if (gm != null) foreach (var e in gm.enemyPrefabs) if (e != null && e.name == "GoSunsin") { pf = e; break; }
+            if (pf == null) { Debug.Log("[거북선] GoSunsin 프리팹이 GameManager.enemyPrefabs 에 없음 — blender/build_go_sunsin.py + Moomin 메뉴"); bossDown = true; return; }
+            Vector3 at = Mark("Mark_BossSpawn", ship.transform.position + Vector3.up * 3.2f); if (UnityEngine.AI.NavMesh.SamplePosition(at, out var h, 3f, UnityEngine.AI.NavMesh.AllAreas)) at = h.position;
+            Vector3 look = player.position - at; look.y = 0;
+            var go = Instantiate(pf, at, Quaternion.LookRotation(look.sqrMagnitude > 0.01f ? look.normalized : ship.transform.forward)); go.name = "GoSunsin";
+            marks.TryGetValue("Mark_BossSpawn", out var homeT);
+            boss = go.AddComponent<GoSunsinBoss>(); boss.Setup(this, homeT != null ? homeT : go.transform);
+        }
+        /// <summary>고순신이 쓰러짐 → 돌아가는 문이 열림.</summary>
+        public void BossDefeated() { bossDown = true; Toast.Show("고래바다왕국 수군이 물러간다… 뒤쪽 갑판의 작은 배로 돌아갈 수 있다"); }
+
         void BuildReturnGate()
         {
             Vector3 c = Mark("Mark_ArenaCenter", ship.transform.position), stern = Mark("Mark_Stern", c - ship.transform.forward * 20f);
@@ -180,11 +204,13 @@ namespace MoominAction
             g.Configure(front, dock, dockLook, "F   작은 배를 타고 선착장으로 돌아가기", "돌아가는 길", false);
             g.arriveText = "남쪽 선착장 — 거북선의 북소리가 멀어진다…";
             g.onArrive = Leave;
+            g.canUse = () => bossDown || boss == null || !boss.Fighting; g.blockedText = "고순신과 싸우는 중에는 돌아갈 수 없다! 끼룩!";
         }
         /// <summary>격투장을 떠남: 거북선 사라짐 · 통통배는 선착장으로 · Cooldown 뒤 다시 나올 수 있음.</summary>
         public void Leave()
         {
             if (Boat.Current != null) Boat.Current.ReturnHome();
+            if (deckNav.valid) deckNav.Remove(); if (boss != null) Destroy(boss.gameObject); boss = null;
             if (ship != null) Destroy(ship); ship = null; shellL = shellR = null; torches.Clear();
             phase = Phase.None; readyAt = Time.time + Cooldown; InputAdapter.Locked = false; ThirdPersonCamera.EndCinematic();
         }

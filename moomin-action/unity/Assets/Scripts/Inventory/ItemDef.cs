@@ -112,6 +112,16 @@ namespace MoominAction
             Add(new ItemDef { id = "headband_blue", name = "파란 머리띠", type = ItemType.Armor, slot = EquipSlot.Head, grade = "B", icon = IconKind.Headband, color = new Color(0.62f, 0.82f, 0.95f), maxStack = 1, value = 80,
                               stats = new EquipStats { finalPower = 1 }, model = "Equipment/Headband_Blue", attachBone = "head",
                               description = "보송보송한 하늘색 머리띠. 쓰고 있으면 마음이 차분해져 코인을 한 번 더 힘껏 던진다." });
+            // ── 거북선 보스 고순신 보상(blender/build_go_rewards.py — 3D 모양·아이콘)
+            Add(new ItemDef { id = "yi_armor", name = "이순신의 갑옷", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "S", icon = IconKind.Artifact, color = new Color(0.12f, 0.2f, 0.5f), maxStack = 1, value = 900,
+                              stats = new EquipStats { health = 60, damageReduction = 0.15f, guard = 0.1f }, model = "Equipment/YiArmor_Body@hips|Equipment/YiArmor_PadL@arm.L|Equipment/YiArmor_PadR@arm.R",
+                              description = "고순신이 \"원래 주인께 물려받은 것이다 끼룩\" 하며 아끼던 남색 두정갑. 놋쇠 징이 촘촘하고 가슴에 호심경이 빛난다. 입으면 몸이 든든해지고 막기가 단단해진다." });
+            Add(new ItemDef { id = "go_badge", name = "고순신 뱃지", type = ItemType.Artifact, grade = "A", icon = IconKind.Artifact, color = new Color(0.1f, 0.35f, 0.85f), maxStack = 1, value = 300,
+                              stats = new EquipStats { finalPower = 1, attack = 2f }, model = "Equipment/GoBadge@hips",
+                              description = "옷 왼쪽 가슴에 콕 붙이는 금테 뱃지. 웃는 파란 고래 얼굴이 새겨져 있다. 고래바다왕국 수군이 용맹한 상대에게 건네는 표식. 코인 위력 +1." });
+            Add(new ItemDef { id = "whale_mapae", name = "고래 마패", type = ItemType.Artifact, grade = "S", icon = IconKind.Artifact, color = new Color(0.6f, 0.4f, 0.18f), maxStack = 1, value = 600,
+                              stats = new EquipStats { evadePower = 2, moveSpeed = 0.1f, health = 20 }, model = "Equipment/WhaleMapae@hips",
+                              description = "고래 무늬가 돋을새김된 둥근 놋쇠 마패. 고래바다왕국 어느 바다에서든 이것만 보이면 길을 비켜 준다고 한다. 허리에 매달면 발걸음이 가벼워진다." });
             // ── 집에서 찾은 장비(blender/build_home_gear.py — 3D 모양·아이콘)
             Add(new ItemDef { id = "robe_blanket", name = "이불 로브", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "A", icon = IconKind.Artifact, color = new Color(0.66f, 0.6f, 0.85f), maxStack = 1, value = 150,
                               stats = new EquipStats { health = 25, damageReduction = 0.08f }, model = "Equipment/Robe_Body@hips|Equipment/Robe_Hood@head",

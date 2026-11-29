@@ -197,6 +197,43 @@ namespace MoominAction
             foreach (var id in new[] { "KING_RAM", "KING_ORBIT", "KING_STRAWBERRY", "KING_BUBBLE", "KING_RAINBOW" }) if (map.TryGetValue(id, out var kk)) kk.subject = IllustrationSubject.Whale;
             St("KING_RAM", StatusType.Tremor, 3, 1, 1, 1); St("KING_ORBIT", StatusType.PowerDown, 1, 1); St("KING_STRAWBERRY", StatusType.Burn, 2, 2, 1, 1); St("KING_RAINBOW", StatusType.Sinking, 3, 2, 1, 1);
             Look("SKILL_004", SkillAttribute.Yellow, SkillMotif.Smash);
+            // ── 고순신(고래바다왕국 수군 대장 · 거북선 격투장 보스, World/GoSunsinBoss) — 속성 파랑 · 장검(출혈) + 각궁(화살) + 바다(침잠)
+            //    클립 타격 프레임(build_go_sunsin.py): Attack1/2 11(0.37초) · Attack3 14(0.47) · Shoot 놓기 20(0.67)
+            Add(S("GOSUN_CRANE", "학익 베기", 12, 5, 3, 1.0f, 6f, 0, 0.55f, 0.37f, 0.5f, new[] { "Attack1", "Attack2", "Attack1" }, 3.8f, 150, 6f, windup: 0.45f, lunge: 3f,
+                  desc: "학이 날개를 펴듯 장검을 좌우로 세 번 휘두른다. 긴 칼이라 생각보다 멀리 닿는다. 합 가능. \"끼룩! 물러서라!\""));
+            Add(S("GOSUN_SWEEP", "일휘소탕", 16, 6, 2, 1.1f, 10f, 0, 0.6f, 0.37f, 0.7f, new[] { "Attack2", "Attack2" }, 4.8f, 360, 9f, windup: 0.6f,
+                  desc: "한 번 휘둘러 쓸어버린다 — 몸을 크게 돌리며 둘레 전체를 두 번 벤다. 합 불가 광역, 원 밖으로 피할 것."));
+            Add(S("GOSUN_CLEAVE", "삼척서천", 26, 10, 1, 1.4f, 14f, 0, 0.8f, 0.47f, 1.0f, new[] { "Attack3" }, 4.2f, 90, 16f, windup: 0.95f, unblockable: true,
+                  desc: "석 자 칼로 하늘에 맹세하며 두 손으로 내려찍는다. 갑판이 쩍 갈라진다. 막을 수 없다 — 옆으로 구르자."));
+            Add(S("GOSUN_RUSH", "돌격 앞으로", 14, 5, 2, 1.0f, 8f, 0, 0.6f, 0.37f, 0.6f, new[] { "Attack1", "Attack2" }, 3.6f, 120, 10f, windup: 0.55f, lunge: 14f,
+                  desc: "\"돌격 앞으로 끼룩!\" 격투장을 단숨에 가로질러 베며 들어온다. 합 가능."));
+            Add(S("GOSUN_ARROW", "편전 세 발", 9, 4, 3, 0.9f, 7f, 0, 0.5f, 0.67f, 0.5f, new[] { "Shoot" }, 18f, 30, 3f, windup: 0.4f,
+                  desc: "각궁을 꺼내 짧고 빠른 화살을 세 갈래로 세 번 쏜다. 살짝 따라오니 옆으로 비껴 달리자. 화살끼리는 공중에서 합."));
+            Add(S("GOSUN_RAIN", "화살비", 10, 4, 2, 0.9f, 11f, 0, 0.7f, 0.67f, 0.8f, new[] { "Shoot" }, 16f, 360, 3f, windup: 0.7f,
+                  desc: "하늘 높이 화살을 쏘아 올려 비처럼 쏟아지게 한다. 떨어질 자리에 원이 생기니 원 밖으로! 합 불가 광역."));
+            Add(S("GOSUN_WING", "학익진", 8, 3, 3, 0.8f, 12f, 0, 0.6f, 0.67f, 0.8f, new[] { "Shoot" }, 14f, 360, 3f, windup: 0.9f,
+                  desc: "2단계 — 학의 날개처럼 둘레 사방으로 화살 고리를 세 번 쏜다. 고리마다 엇갈리니 틈으로 빠져나갈 것. 합 불가 광역."));
+            Add(S("GOSUN_WHIRL", "울돌목 소용돌이", 9, 3, 4, 0.8f, 13f, 0, 0.35f, 0.37f, 0.9f, new[] { "Attack2" }, 6f, 360, 4f, windup: 0.8f,
+                  desc: "2단계 — 장검을 빙글빙글 돌려 바닷물을 끌어올린다. 둘레 6m 에 소용돌이 물기둥이 네 번 솟고, 맞으면 몸이 무거워진다(침잠). 합 불가 광역."));
+            Add(S("GOSUN_RESOLVE", "필사즉생", 34, 12, 1, 1.6f, 40f, 0, 1f, 0.47f, 1.6f, new[] { "Attack3" }, 5f, 360, 20f, windup: 1.2f, lunge: 16f, unblockable: true,
+                  desc: "필살기 — 체력이 25% 아래로 떨어지면 한 번. \"반드시 죽고자 하면 살 것이다 끼룩!!\" 몸을 던져 날아들며 내려찍어 둘레 5m 를 부순다. 막을 수 없다, 회피로 피할 수 있다."));
+            if (map.TryGetValue("GOSUN_SWEEP", out var gs)) { gs.isAreaAttack = true; gs.areaRadius = 4.8f; gs.canBeClashed = false; gs.vfx = SkillVfx.Shockwave; gs.vfxLastCoinOnly = true; }
+            if (map.TryGetValue("GOSUN_CLEAVE", out var gc)) { gc.vfx = SkillVfx.Shockwave; gc.canBeClashed = false; }
+            if (map.TryGetValue("GOSUN_RUSH", out var gr)) { gr.lungeTime = 0.4f; gr.lungeDelay = 0.05f; }
+            if (map.TryGetValue("GOSUN_ARROW", out var ga)) { ga.isProjectile = true; ga.projectileKind = ProjectileKind.Arrow; ga.projectileSpeed = 20f; ga.projectileRadius = 0.3f; ga.projectileHoming = 12f; ga.projectileCount = 3; ga.projectileSpread = 18f; }
+            if (map.TryGetValue("GOSUN_RAIN", out var gn)) { gn.isProjectile = true; gn.canBeClashed = false; gn.projectileKind = ProjectileKind.Arrow; gn.projectileRadius = 0.3f; gn.projectileLob = true; gn.projectileCount = 6; gn.lobTime = 1.1f; gn.lobScatter = 4f; gn.areaRadius = 1.8f; }
+            if (map.TryGetValue("GOSUN_WING", out var gw)) { gw.isProjectile = true; gw.canBeClashed = false; gw.projectileKind = ProjectileKind.Arrow; gw.projectileSpeed = 9f; gw.projectileRadius = 0.3f; gw.projectileHoming = 0f; gw.projectileCount = 16; gw.projectileSpread = 360f; gw.projectileSpin = 11.25f; }
+            if (map.TryGetValue("GOSUN_WHIRL", out var gh)) { gh.isAreaAttack = true; gh.areaRadius = 6f; gh.canBeClashed = false; gh.vfx = SkillVfx.WaterSpout; }
+            if (map.TryGetValue("GOSUN_RESOLVE", out var gv)) { gv.isAreaAttack = true; gv.areaRadius = 5f; gv.canBeClashed = false; gv.vfx = SkillVfx.Shockwave; gv.canBeEvaded = true; gv.lungeDelay = 0.1f; gv.lungeTime = 0.35f; }
+            foreach (var id in new[] { "GOSUN_CRANE", "GOSUN_SWEEP", "GOSUN_CLEAVE", "GOSUN_RUSH", "GOSUN_ARROW", "GOSUN_RAIN", "GOSUN_WING", "GOSUN_WHIRL", "GOSUN_RESOLVE" })
+                if (map.TryGetValue(id, out var gk)) gk.subject = IllustrationSubject.Humanoid;
+            Look("GOSUN_CRANE", SkillAttribute.Blue, SkillMotif.Flurry); Look("GOSUN_SWEEP", SkillAttribute.Blue, SkillMotif.Slash); Look("GOSUN_CLEAVE", SkillAttribute.Purple, SkillMotif.Smash);
+            Look("GOSUN_RUSH", SkillAttribute.Blue, SkillMotif.Rush); Look("GOSUN_ARROW", SkillAttribute.Green, SkillMotif.Throw); Look("GOSUN_RAIN", SkillAttribute.Green, SkillMotif.Barrage);
+            Look("GOSUN_WING", SkillAttribute.Purple, SkillMotif.Barrage); Look("GOSUN_WHIRL", SkillAttribute.Blue, SkillMotif.Spout); Look("GOSUN_RESOLVE", SkillAttribute.Purple, SkillMotif.Leap);
+            St("GOSUN_CRANE", StatusType.Bleed, 2, 1, 1, 1); St("GOSUN_SWEEP", StatusType.Bleed, 2, 2, 1, 1); St("GOSUN_CLEAVE", StatusType.Tremor, 5, 2, 3, 1);
+            St("GOSUN_RUSH", StatusType.Bleed, 1, 2); St("GOSUN_ARROW", StatusType.Bleed, 1, 2); St("GOSUN_RAIN", StatusType.Bleed, 2, 1);
+            St("GOSUN_WING", StatusType.PowerDown, 1, 1); St("GOSUN_WHIRL", StatusType.Sinking, 2, 2, 1, 1); St("GOSUN_RESOLVE", StatusType.Tremor, 8, 3, 5, 2);
+            Energy("GOSUN_CLEAVE", 0, 6, true); Energy("GOSUN_RESOLVE", 0, 10, true);
             // 일반 몬스터: 핑크큐브(빨강, 말랑이 실루엣) · 그린볼런(초록, 블럭 실루엣)
             foreach (var id in new[] { "CUBE_BOUNCE", "CUBE_STRETCH", "CUBE_TRIPLE" }) if (map.TryGetValue(id, out var cs)) cs.subject = IllustrationSubject.Slime;
             foreach (var id in new[] { "BLOCK_RAM", "BLOCK_GEAR" }) if (map.TryGetValue(id, out var bs)) bs.subject = IllustrationSubject.Block;

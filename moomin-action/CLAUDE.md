@@ -195,7 +195,8 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 몸통·갑판·등딱지는 bmesh 로 직접 만들고 면 방향을 `oriented()` 로 맞춤(열린 메시에 recalc 를 쓰지 않음 — Unity 뒷면 컬링)
 - 등장 연출 `World/TurtleShipEncounter.cs`: 섬에서 islandRadius+280m → 등장·돌진(24m/s) → 쾅(입력 잠금 `InputAdapter.Locked`) → 먼 카메라(`ThirdPersonCamera.Cinematic`)로 등딱지 열림 → 격투장(Mark_PlayerArrive) · `ArenaReady` 사건(보스 자리) · 돌아가기 문. 스토리보드 `render_turtle_encounter.py`
 
-## 거북선 보스 — 수군 대장 이순신 (상세: docs/YI_SUNSIN.md)
-- 다른 게임 캐릭터(림버스 「임경업」)는 재현하지 않음 → 실존 장수 이순신을 역사 장비로 새로 디자인(무기색 파랑 — 사용자 지정)
-- `blender/build_yi_sunsin.py` → Models/YiSunsin.fbx(뼈 22 · 물체 7: Body/Helmet/Sword/Scabbard/Quiver/BowCase/Gakgung · 클립 12, 타격 프레임은 인간형 적과 같음) · `--portrait` → yisunsin_normal
-- YiSunsin_Gakgung(왼손 각궁)은 Unity 에서 기본 숨김, Shoot 때만 보이게
+## 거북선 보스 — 고래바다왕국 수군 대장 고순신 (상세: docs/GO_SUNSIN.md)
+- 다른 게임 캐릭터(림버스 「임경업」)는 재현하지 않음 → 조선 수군 장수 역사 장비 + 사용자 지정(이름 고순신 · 얼굴 = 파란 고래 인형 · 무기 파랑)
+- 모델 `blender/build_go_sunsin.py` → Models/GoSunsin.fbx(뼈 22 · 물체 7 · 클립 12) · `--portrait` → gosunsin_normal · 문장 BossEmblem_GoSunsin(tools/boss_bar_art.py)
+- 보스 `World/GoSunsinBoss.cs`(TurtleShipEncounter 가 격투장 도착 때 갑판 NavMesh 를 `NavMeshBaker.BakeArea` 로 굽고 생성 · 등장 대화 → 전투 · 50% 2단계 · 25% 필사즉생 · 각궁 기술 때 GoSunsin_Gakgung 보임) · 대사 `Story/GoSunsinStory.cs` · 기술 GOSUN_* 9개 · 화살 `ProjectileKind.Arrow`
+- 보상 `blender/build_go_rewards.py`: 이순신의 갑옷(yi_armor 가슴) · 고순신 뱃지(go_badge) · 고래 마패(whale_mapae) — 처음 이기면 셋 다(Quests.Log "gosunsin_defeated")
