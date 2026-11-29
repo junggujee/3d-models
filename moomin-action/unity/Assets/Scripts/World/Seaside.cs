@@ -111,6 +111,7 @@ namespace MoominAction
             }
             var gm = GameManager.Instance;
             if (gm != null && gm.npcPrefab != null) SpawnFisher(gm.npcPrefab);
+            FishingSpot.Build(this);   // 다리 낚시터 4곳(World/Fishing)
         }
 
         void SpawnFisher(GameObject npcPrefab)

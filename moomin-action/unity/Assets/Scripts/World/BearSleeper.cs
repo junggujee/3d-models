@@ -5,9 +5,9 @@ namespace MoominAction
 {
     /// <summary>
     /// 곰곰이의 동굴 마지막 방의 곰곰이(SleepyBear + EnemyCombatController.ConfigureBearBoss — 중간 보스).
-    ///  · 잠: 짚더미 위에 옆으로 누워 쿨쿨(몸이 천천히 오르내림 · 머리 위 Z z z) · 플레이어 편(맞지 않음) · 보스바 끔 · F 대화(Story/BearStory)
+    ///  · 잠: 큰 침대에서 이불 덮고 베개 베고 쿨쿨(몸이 천천히 오르내림 · 베개 위 Z z z) · 플레이어 편(맞지 않음) · 보스바 끔 · F 대화(Story/BearStory)
     ///  · "겨울잠을 방해하지 마라 곰 자야한다 곰" → 다시 잠듦 → 선택지 "곰을 흔들어 깨운다" → 대화가 닫히면 전투(보스바 · 문장 Bear)
-    ///  · "곰곰이를 쓰다듬기"(싸우기 전 잠든 곰 · 싸운 뒤 지친 곰 각각 한 번) → 곰꿀(bear_honey)
+    ///  · "곰곰이를 쓰다듬기"(싸우기 전 잠든 곰 · 싸운 뒤 지친 곰 각각 한 번) → 곰꿀(bear_honey) + 꿀(honey — 광석에서 나오는 그 꿀)
     ///  · 플레이어가 동굴을 나가거나 40m 넘게 멀어지면 체력을 채우고 다시 잠듦. 쓰러지면 기존 곰 드롭 → 지친 곰곰이(tired) → 10분 뒤 새로(BearCave.RespawnSeconds).
     /// </summary>
     [RequireComponent(typeof(EnemyCombatController))]
@@ -37,7 +37,7 @@ namespace MoominAction
             if (tired) { foreach (var col in GetComponents<Collider>()) col.enabled = false; if (agent != null) agent.enabled = false; }
         }
 
-        /// <summary>잠: 편 · 보스바 · 생각 끔, 체력 채움, 짚더미 자리로, 옆으로 누움.</summary>
+        /// <summary>잠: 편 · 보스바 · 생각 끔, 체력 채움, 침대 앞 자리로, 침대에 누워 이불 덮음.</summary>
         void Sleep(bool warp)
         {
             fighting = false; pendingFight = false; sleeping = true; stats.team = Team.Player; ec.showBossBar = false; stats.ResetStats();
@@ -45,18 +45,26 @@ namespace MoominAction
             if (warp) { if (agent != null && agent.enabled && agent.isOnNavMesh) agent.Warp(bed); else transform.position = bed; transform.rotation = bedRot; }
             LieDown(true);
         }
+        /// <summary>잠: 큰 침대 위에 등을 대고 누움(얼굴은 천장 · 머리는 베개 — Mark_BearBed/Mark_BearPillow) + 이불 덮음. 깨면 침대 앞 바닥에 서고 이불은 걷어참.</summary>
         void LieDown(bool on)
         {
+            cave?.SetBlanket(on);
             var v = ec.visual; if (v == null || v == transform) return;
             if (anim != null) anim.speed = on ? 0.35f : 1f;
             if (zzz != null) zzz.gameObject.SetActive(on);
             v.localRotation = visRot; v.localPosition = visPos; v.localScale = visScale;
             if (!on) return;
-            v.localRotation = Quaternion.AngleAxis(84f, Vector3.forward) * visRot;                     // 옆으로 눕기
+            Vector3 bedP = cave != null ? cave.Mark("Mark_BearBed", transform.position) : transform.position, pil = cave != null ? cave.Mark("Mark_BearPillow", bedP + transform.forward) : bedP + transform.forward;
+            Vector3 hd = pil - bedP; hd.y = 0; hd = hd.sqrMagnitude > 0.01f ? hd.normalized : transform.forward;
+            v.rotation = Quaternion.LookRotation(Vector3.up, hd);
             var rs = v.GetComponentsInChildren<Renderer>(); if (rs.Length == 0) return;
             Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
-            v.position += Vector3.up * (transform.position.y - b.min.y - 0.05f);                        // 바닥에 닿게
+            Vector3 shift = new Vector3(bedP.x - b.center.x, bedP.y + 0.08f - b.min.y, bedP.z - b.center.z);
+            float ext = Mathf.Abs(hd.x) * b.extents.x + Mathf.Abs(hd.z) * b.extents.z, pd = Vector3.Dot(pil - bedP, hd);
+            shift += hd * (pd - ext); v.position += shift;
+            zzzBase = pil + Vector3.up * 1.3f;
         }
+        Vector3 zzzBase;
         void MakeZzz()
         {
             zzz = new GameObject("Zzz").transform; zzz.SetParent(transform, false);
@@ -72,11 +80,11 @@ namespace MoominAction
         void AnimZzz()
         {
             if (zzz == null || !zzz.gameObject.activeSelf) return;
-            var cam = Camera.main; float s = transform.lossyScale.y;
+            var cam = Camera.main;
             for (int i = 0; i < zs.Length; i++)
             {
                 float k = (Time.time * 0.45f + i / 3f) % 1f;
-                zs[i].transform.position = transform.position + Vector3.up * (1.0f * s + k * 1.6f) + transform.right * (0.6f + Mathf.Sin(k * 6f + i) * 0.3f);
+                zs[i].transform.position = zzzBase + Vector3.up * (k * 1.6f) + Vector3.right * (Mathf.Sin(k * 6f + i) * 0.35f);
                 if (cam != null) zs[i].transform.rotation = Quaternion.LookRotation(zs[i].transform.position - cam.transform.position);
                 var c = zs[i].color; c.a = Mathf.Sin(k * Mathf.PI); zs[i].color = c;
             }
@@ -89,8 +97,8 @@ namespace MoominAction
         {
             if (petted) return false; petted = true;
             var gm = GameManager.Instance; if (gm == null || gm.player == null || !gm.player.TryGetComponent<Inventory>(out var inv)) return false;
-            int left = inv.Add("bear_honey", 1, silent: true); if (left > 0) ItemPickup.Spawn("bear_honey", left, transform.position + Vector3.up);
-            Quests.AnnounceNow("곰꿀을 얻었다!", "곰곰이가 기분 좋게 그르릉거린다");
+            foreach (var id in new[] { "bear_honey", "honey" }) { int left = inv.Add(id, 1, silent: true); if (left > 0) ItemPickup.Spawn(id, left, transform.position + Vector3.up); }   // 곰꿀 + 광석에서 나오는 그 꿀
+            Quests.AnnounceNow("곰꿀 · 꿀을 얻었다!", "곰곰이가 기분 좋게 그르릉거린다");
             SparkBurst.Spawn(transform.position + Vector3.up * 1.2f, Vector3.up, 24, 3f, new Color(1f, 0.7f, 0.25f));
             return true;
         }
@@ -105,7 +113,7 @@ namespace MoominAction
         }
         void OnDefeated()
         {
-            defeated = true; if (zzz != null) zzz.gameObject.SetActive(false); cave?.BearDefeated();
+            defeated = true; if (zzz != null) zzz.gameObject.SetActive(false); cave?.SetBlanket(false); cave?.BearDefeated();
             Toast.Show("곰곰이: 곰… 졌다 곰… 이제 진짜 겨울잠 잔다 곰… 쿠울…");
         }
 

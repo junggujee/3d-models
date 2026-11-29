@@ -180,6 +180,11 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 ## 곰곰이의 동굴 · 탈옥 루트 · 산·숲 광석 (상세: docs/BEAR_CAVE.md)
 - 모델 `blender/build_bear_cave.py`(BearCaveMouth.fbx 로컬 숲 입구 · BearCave.fbx 맵 좌표 하늘 z 520m — **지형 레이 400m 보다 위에 둘 것** · OreRock.fbx). 구역 경계 막음벽(SEAMS)은 보이는 바위 + 충돌을 같이
 - `World/BearCave.cs`(GameManager: CastleInterior 다음 · NavMesh 전) — 숲 입구 SeaGate · 노역장 숨은 포탈(`EscapePortal`, `CastleInterior.Escape`) → 동굴 채석장 · 광석 바위(MineRock prison 끔) · 가시 함정 · 웨이브 멈춤
-- 곰곰이 = 기존 `ConfigureBearBoss` + `World/BearSleeper.cs`(잠 → "곰을 흔들어 깨운다" 전투 · "곰곰이를 쓰다듬기" 곰꿀 · 쓰러진 뒤 지친 곰 · 10분마다 새로) · 대화 `Story/BearStory.cs` · 초상화 gomgomi_normal
+- 곰곰이 = 기존 `ConfigureBearBoss` + `World/BearSleeper.cs`(큰 침대에서 이불 덮고 잠 → "곰을 흔들어 깨운다" 전투 · "곰곰이를 쓰다듬기" 곰꿀 + 꿀 · 쓰러진 뒤 지친 곰 · 10분마다 새로) · 대화 `Story/BearStory.cs` · 초상화 gomgomi_normal
 - 산·숲 광석 바위 `World/OreNodeSpawner.cs`(드물게 · 최대 6). `MineRock` 은 prison/oreRolls/hitsNeeded/oneShot/OnBroken 으로 노역장 · 동굴 · 들판 공용
 - 끼룩 전쟁 설정(고래족 ↔ 하프물범, 고래가 하프프에 대량으로 붙잡힘) — 여왕·돌고래 대사
+
+## 선착장 낚시 (상세: docs/FISHING.md)
+- 규칙 `Crafting/FishMath.cs`(순수 C#, status_tests): 멸치28 · 고등어22 · 넙치16 · 도미12 · 연어8 · 오징어(SS, 최고) 4 · 고래 10%(실수로 걸림 → 바다로) · 입질 3~9초 · 느낌표 0.7초 · 연타 게이지 6초
+- `World/Fishing.cs`: FishingSpot(Seaside.Start 가 다리에 4곳) · Fishing(던지기 → 기다리기 → ! 클릭 → 연타, 화면 UI 코드 생성, 낚싯대·찌·줄은 기본 도형) · WhaleSplash. `Fishing.Active` 동안 PlayerController · CombatManager 멈춤
+- 낚싯대·퀘스트 「철썩이의 넙치 요리」 = `HarborStory.FishTalk`

@@ -258,6 +258,19 @@ static class Tests
         Eq(MineMath.QuotaMet(11), false, "11개는 모자람"); Eq(MineMath.QuotaMet(12), true, "12개면 할당량"); Eq(MineMath.Progress(20), "돌덩이 12 / 12", "넘쳐도 12 로 표시");
         Eq(MineMath.Grade("dolphin_stone"), "SS", "돌고래스톤 SS"); Eq(MineMath.Grade("honey"), "S", "꿀 S"); Eq(MineMath.Grade("ore_copper"), "C", "구리 C"); Eq(MineMath.Grade("x"), "", "모르는 건 빈 글자");
 
+        // ── 선착장 낚시
+        float sumFish = 0; foreach (var f in FishMath.Table) sumFish += f.chance; Eq(sumFish, 1f, "낚시 확률 합 100%", 1e-4f);
+        Eq(FishMath.Roll(0f), "fish_anchovy", "가장 낮은 난수 = 멸치"); Eq(FishMath.Roll(0.29f), "fish_mackerel", "고등어"); Eq(FishMath.Roll(0.51f), "fish_flounder", "넙치");
+        Eq(FishMath.Roll(0.67f), "fish_snapper", "도미"); Eq(FishMath.Roll(0.79f), "fish_salmon", "연어"); Eq(FishMath.Roll(0.87f), "squid", "오징어"); Eq(FishMath.Roll(0.95f), "whale", "고래 10%");
+        Eq(FishMath.Roll(0.9999f), "whale", "끝 = 고래");
+        Eq(FishMath.Table[5].chance, 0.04f, "가장 좋은 등급(오징어) 4%", 1e-6f); Eq(FishMath.Grade(FishMath.Best), "SS", "오징어 = SS"); Eq(FishMath.Table[6].chance, 0.10f, "고래 10%", 1e-6f);
+        for (int k = 1; k < 6; k++) Eq(FishMath.Table[k].chance <= FishMath.Table[k - 1].chance, true, "좋은 물고기일수록 드묾 " + k);
+        for (int k = 1; k < 6; k++) Eq(FishMath.Table[k].clicks > FishMath.Table[k - 1].clicks, true, "좋은 물고기일수록 연타 더 " + k);
+        Eq(FishMath.Hooked(0.3f), true, "느낌표 안에 챔질"); Eq(FishMath.Hooked(0.9f), false, "늦으면 놓침"); Eq(FishMath.Hooked(-0.1f), false, "입질 전에 누르면 헛챔질");
+        float gg = 0; for (int k = 0; k < 8; k++) gg = FishMath.Reel(gg, 1, 0f, "fish_anchovy"); Eq(FishMath.Caught(gg), true, "멸치 8번 연타면 잡힘");
+        Eq(FishMath.Reel(0.5f, 0, 10f, "squid"), 0f, "손 놓으면 게이지가 빠짐(0 아래 없음)"); Eq(FishMath.Reel(0.95f, 3, 0f, "fish_anchovy"), 1f, "1 위로 안 넘침");
+        Eq(FishMath.Wait(0f), FishMath.WaitMin, "입질 최소"); Eq(FishMath.Wait(1f), FishMath.WaitMax, "입질 최대");
+
         Console.WriteLine(fail == 0 ? $"✔ 전투 로직 테스트 {pass}개 통과" : $"✘ {fail}개 실패 / {pass}개 통과");
         return fail == 0 ? 0 : 1;
     }

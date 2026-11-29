@@ -37,6 +37,42 @@ namespace MoominAction
                     break;
             }
         }
+        /// <summary>낚시: 낚싯대 빌려주기(fishing_rod) · 하는 법 · 퀘스트 「철썩이의 넙치 요리」(넙치 3).</summary>
+        static void FishTalk(Dialogue d)
+        {
+            var gm = GameManager.Instance; Inventory inv = null; if (gm != null && gm.player != null) gm.player.TryGetComponent(out inv);
+            bool hasRod = inv != null && inv.Count(FishMath.Rod) > 0;
+            if (!hasRod)
+            {
+                d.Say("happy", "Laugh", "낚시? 좋지! 마침 남는 대나무 낚싯대가 있어. 빌려줄게!").Label("fish")
+                 .OnShow(() => { var g = GameManager.Instance; if (g != null && g.player != null && g.player.TryGetComponent<Inventory>(out var iv) && iv.Count(FishMath.Rod) <= 0) { iv.Add(FishMath.Rod, 1, silent: true); Quests.AnnounceNow("낚싯대를 빌렸다", "철썩이의 낚싯대"); } });
+            }
+            else d.Say("happy", "Yes", "낚싯대는 잘 쓰고 있지? 헤헤.").Label("fish");
+            d.Say("normal", "Talk", "다리 왼쪽 난간이랑 다리 끝 넓은 판에 '낚시터' 팻말이 있어. 거기서 F 를 누르면 휙 던지지.");
+            d.Say("surprised", "Surprised", "찌가 가만히 떠 있다가 쏙 들어가면서 느낌표가 번쩍! 아주 잠깐이니까 그때 재빨리 클릭해서 챔질해!");
+            d.Say("troubled", "No", "걸리면 그다음부턴 클릭을 마구마구 연타! 손을 쉬면 줄이 풀려서 도망가 버려. 큰 놈일수록 힘이 세지.");
+            d.Say("happy", "Laugh", "멸치, 고등어, 넙치, 도미, 연어… 제일 귀한 건 오징어야! 나도 평생 몇 번 못 봤어. 고등어·도미·연어는 먹으면 기운이 나지.");
+            d.Say("surprised", "Surprised", "아, 그리고… 가끔 고래가 실수로 걸려. 그럴 땐 얼른 바다로 돌려보내 줘. 여기선 고래 얘기 크게 하면 안 되는 거 알지? 쉿.");
+            var q = Quests.Get(Quests.FisherFlounder); if (q == null) { d.Say("happy", "Yes", "그럼 월척 기원할게!").Then("menu"); return; }
+            switch (Quests.Log.State(q.id))
+            {
+                case QuestState.NotStarted:
+                    d.Say("normal", "Talk", "그런데 부탁이 하나 있어. 오랜만에 넙치 요리를 하고 싶은데, 넙치 세 마리만 낚아다 줄래?")
+                     .Choose(new DialogueChoice { text = "수락", next = "fq_yes", primary = true, act = () => Quests.Accept(q) }, new DialogueChoice { text = "나중에", next = "menu" });
+                    d.Say("happy", "QuestAccept", $"고마워! 넙치는 납작하고 두 눈이 한쪽에 몰려 있어. 금방 알아볼 거야.\n<color=#8A5A1E>퀘스트 — {q.title}</color>").Label("fq_yes").Then("menu");
+                    break;
+                case QuestState.Active:
+                    if (!Quests.CanTurnIn(q)) { d.Say("normal", "Talk", $"넙치는 아직이야? 세 마리면 돼! ({q.itemName} {q.itemCount}마리)").Then("menu"); break; }
+                    d.Say("surprised", "Surprised", "오오, 넙치 냄새! 세 마리 다 낚았구나?")
+                     .Choose(new DialogueChoice { text = "넙치 건네기", next = "fq_done", primary = true, act = () => Quests.TurnIn(q), failNext = "menu" }, new DialogueChoice { text = "나중에", next = "menu" });
+                    d.Say("happy", "QuestComplete", $"오늘 저녁은 넙치 조림이다! 이건 고마움의 선물이야. 덤으로 내가 아끼던 연어도!\n<color=#8A5A1E>보상 — {q.RewardLine}</color>").Label("fq_done").Then("menu");
+                    break;
+                default:
+                    d.Say("happy", "Laugh", "넙치 조림 정말 맛있었어! 오징어 낚으면 꼭 자랑하러 와!").Then("menu");
+                    break;
+            }
+        }
+
         public static Dialogue Fisher(Npc npc)
         {
             var d = new Dialogue { title = "남쪽 선착장", speaker = npc.npcName, portrait = npc.portrait, npc = npc };
@@ -52,6 +88,7 @@ namespace MoominAction
                      new DialogueChoice { text = "헤엄 · 잠수하는 법", next = "swim" },
                      new DialogueChoice { text = "바다 이야기", next = "story" },
                      new DialogueChoice { text = "용궁 이야기", next = "palace" },
+                     new DialogueChoice { text = "낚시하고 싶어요", next = "fish" },
                      new DialogueChoice { text = "괜찮아요", next = "bye" });
             d.Say("happy", "Yes", "다리 끝 오른쪽에 내 통통배를 매어 뒀어. 가까이 가서 F 를 누르면 탈 수 있지.").Label("boat");
             d.Say("normal", "Talk", "W 는 앞으로, S 는 뒤로, A·D 로 방향을 틀어. Shift 를 누르면 굴뚝이 통통통 신나게 연기를 뿜지!");
@@ -63,6 +100,7 @@ namespace MoominAction
             d.Say("surprised", "Surprised", "가끔 산 너머에서 고래고래가 끼룩대는 소리가 들리는데… 설마 바다까지 오는 건 아니겠지?");
             d.Say("happy", "Laugh", "땅콩빵 부스러기를 바다에 뿌리면 물고기들이 줄을 선다니까. 하하!").Then("menu");
             d.Say("happy", "Laugh", Quests.Log.IsDone(Quests.GrumpyKing) ? "요즘 고래고래 임금님이 가끔 선착장까지 와서 땅콩빵을 얻어먹고 가. 생일 케이크도 다시 구웠대!" : "바다 밑 용궁은 노란 왕관 부표 바로 아래야. 커다란 공기방울 안은 숨을 쉴 수 있지!").Label("palace").Then("menu");
+            FishTalk(d);
             d.Say("happy", "Wave", "바닷바람 조심하고! 언제든 또 놀러 와.").Label("bye").End();
             return d;
         }

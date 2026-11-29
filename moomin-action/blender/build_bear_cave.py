@@ -27,9 +27,10 @@ LANT = mat("Cave_LanternGlow", (1.0, 0.72, 0.36), emit=(1.0, 0.68, 0.3), emit_st
 WATER = mat("Cave_WaterGlow", (0.25, 0.85, 0.85), emit=(0.2, 0.75, 0.8), emit_strength=1.8); SKYG = mat("Cave_SkyGlow", (0.85, 0.95, 0.75), emit=(0.9, 1.0, 0.8), emit_strength=4.0)
 ORE_CU = M_("Cave_OreCopper", (0.85, 0.45, 0.2), 0.4, 0.6); ORE_AG = M_("Cave_OreSilver", (0.85, 0.87, 0.92), 0.25, 0.9); HONEY = M_("Cave_Honey", (1.0, 0.65, 0.1), 0.15)
 DSTONE = mat("Cave_DolphinGlow", (0.3, 0.6, 1.0), emit=(0.3, 0.6, 1.0), emit_strength=1.5); CARVE = M_("Cave_Carve", (0.62, 0.52, 0.4), 0.85)
+QUILT1 = M_("Cave_Quilt1", (0.82, 0.32, 0.28), 1.0); QUILT2 = M_("Cave_Quilt2", (0.96, 0.86, 0.62), 1.0); MATT = M_("Cave_Mattress", (0.95, 0.92, 0.85), 1.0); PILLOW = M_("Cave_Pillow", (1.0, 0.97, 0.9), 1.0)
 STONE_M = M_("CaveMouth_Stone", (0.58, 0.52, 0.45), 0.95); STONE_P = M_("CaveMouth_Patch", (0.47, 0.43, 0.4), 0.95); DARK = M_("CaveMouth_Dark", (0.08, 0.08, 0.08), 1.0)
 BUSH = M_("CaveMouth_Bush", (0.3, 0.58, 0.22), 1.0); BUSHD = M_("CaveMouth_BushDark", (0.2, 0.42, 0.15), 1.0)
-MATS = [ROCK, ROCKD, DIRT, WOOD, WOODD, IRON, MOSS, GRASS, STRAW, LANT, FIRE, WATER, SKYG, ORE_CU, ORE_AG, HONEY, DSTONE, CARVE, STONE_M, STONE_P, DARK, BUSH, BUSHD]
+MATS = [QUILT1, QUILT2, MATT, PILLOW, ROCK, ROCKD, DIRT, WOOD, WOODD, IRON, MOSS, GRASS, STRAW, LANT, FIRE, WATER, SKYG, ORE_CU, ORE_AG, HONEY, DSTONE, CARVE, STONE_M, STONE_P, DARK, BUSH, BUSHD]
 def blob(b_, c, r, mi, seed=0, sub=2, amp=0.25, flat=0.0):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
     for v in bm.verts:
@@ -185,7 +186,41 @@ for s in (-1, 1):
     blob(b, (GX - 1.4, s * 1.1, BZ + 10.9), (0.3, 0.3, 0.3), "Cave_RockDark", seed=36 + s, sub=1, amp=0.05)
     blob(b, (GX - 1.0, s * 3.6, BZ + 3.0), (1.2, 1.1, 2.4), "Cave_Carve", seed=38 + s, amp=0.1)
 blob(b, (GX - 1.6, 0, BZ + 9.6), (0.7, 1.2, 0.7), "Cave_RockDark", seed=40, amp=0.05)
-for k in range(9): blob(b, (BX + 6.5 + random.uniform(-1.6, 1.6), random.uniform(-2.2, 2.2), BZ + 0.15), (1.2, 1.0, 0.3), "Cave_Straw", seed=k + 800, sub=1, amp=0.25)   # 짚더미
+# 곰곰이의 큰 침대(사용자 요청: 짚더미 대신 큰 침대 + 이불) — 길이 6m(x) · 폭 4.4m · 매트리스 윗면 BZ+0.9 · 베개 = 벽(+x) 쪽
+BED0, BED1, BEDW, BEDTOP = BX + 4.9, BX + 11.0, 2.2, BZ + 0.9
+for (lx, ly) in ((BED0 + 0.2, -BEDW + 0.2), (BED0 + 0.2, BEDW - 0.2), (BED1 - 0.2, -BEDW + 0.2), (BED1 - 0.2, BEDW - 0.2)): b.box(lx, ly, BZ + 0.25, 0.35, 0.35, 0.5, "Cave_WoodDark")
+b.box((BED0 + BED1) / 2, 0, BZ + 0.45, BED1 - BED0, 2 * BEDW, 0.3, "Cave_Wood")                                  # 침대 틀
+blob(b, ((BED0 + BED1) / 2, 0, BZ + 0.72), ((BED1 - BED0) / 2 - 0.05, BEDW - 0.08, 0.22), "Cave_Mattress", seed=801, amp=0.04)   # 매트리스
+b.box(BED1 + 0.15, 0, BZ + 1.3, 0.3, 2 * BEDW + 0.3, 2.6, "Cave_Wood"); b.box(BED1 + 0.15, 0, BZ + 2.65, 0.4, 2 * BEDW + 0.5, 0.18, "Cave_WoodDark")   # 머리판
+for s_ in (-1, 1): b.cyl((BED1 + 0.15, s_ * 1.5, BZ + 2.7), (BED1 + 0.15, s_ * 1.5, BZ + 2.71), 0.01, "Cave_Wood"); blob(b, (BED1 + 0.15, s_ * 1.45, BZ + 3.05), (0.22, 0.62, 0.62), "Cave_Wood", seed=802 + s_, amp=0.02)   # 곰 귀 모양 장식
+blob(b, (BED1 + 0.15, 0, BZ + 2.2), (0.24, 0.9, 0.75), "Cave_WoodDark", seed=805, amp=0.02); blob(b, (BED1 - 0.02, 0, BZ + 2.0), (0.12, 0.35, 0.25), "Cave_Mattress", seed=806, amp=0.02)   # 머리판의 곰 얼굴 부조
+b.box(BED0 - 0.12, 0, BZ + 0.9, 0.25, 2 * BEDW + 0.2, 1.2, "Cave_Wood")                                             # 발판
+blob(b, (BED1 - 0.75, 0, BEDTOP + 0.2), (0.6, 1.4, 0.24), "Cave_Pillow", seed=807, amp=0.06)                        # 큰 베개
+# 이불(덮음 = 몸 모양으로 불룩 · 걷어참 = 발치에 둘둘) — Unity 가 잘 때 / 깼을 때 바꿔 보여 줌
+BUMPX = BED1 - 2.75
+def quilt(name, on):
+    bm = bmesh.new(); NX, NY = 22, 18; x0, x1 = BED0 - 0.1, BED1 - 2.0
+    rows = []
+    for i in range(NX + 1):
+        r_ = []
+        for j in range(NY + 1):
+            x = x0 + (x1 - x0) * i / NX; y = -(BEDW + 0.35) + 2 * (BEDW + 0.35) * j / NY
+            z = BEDTOP + 0.28 + (0.85 * math.exp(-((x - BUMPX) / 1.25) ** 2 - (y / 0.95) ** 2) + 0.06 * math.sin(x * 3 + y * 2) if on else 0.0)
+            if abs(y) > BEDW - 0.1: z = BEDTOP + 0.28 - (abs(y) - (BEDW - 0.1)) * 1.6
+            if not on: z = BEDTOP + 0.05 if abs(y) <= BEDW - 0.1 else z
+            r_.append(bm.verts.new(F.P(x, y, z)))
+        rows.append(r_)
+    for i in range(NX):
+        for j in range(NY):
+            f_ = bm.faces.new((rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1])); f_.material_index = MATS.index(QUILT1 if (i // 3 + j // 3) % 2 else QUILT2)
+    if not on:                                                                                         # 걷어차서 발치에 둘둘 말린 이불
+        bm.free(); tmp = Builder(MATS, F)
+        tmp.cyl((BED0 + 0.9, -BEDW + 0.05, BEDTOP + 0.35), (BED0 + 0.9, BEDW - 0.05, BEDTOP + 0.35), 0.42, "Cave_Quilt1", seg=14)
+        for y in (-1.2, 0.0, 1.2): tmp.torus((BED0 + 0.9, y, BEDTOP + 0.35), 0.43, 0.06, "Cave_Quilt2", axis=(0, 1, 0), seg=16, sides=5)
+        o = tmp.done(name); return o
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    for m in MATS: me.materials.append(m)
+    return o
 for k in range(20):
     x = random.uniform(128, 158); y = random.uniform(-12, 12)
     if math.hypot(x - BX, y) > 14: continue
@@ -193,11 +228,13 @@ for k in range(20):
 # 광석 바위 자리 · 함정 · 표시
 ROCKS = [(26, -4), (28, 3), (38, -6), (40, 7), (45, -3), (47, 9), (51, -7), (52, 5), (83, -6), (92, -6.5), (99, -2.5), (104, -6.5), (110, -1.5), (132, -10), (155, 9)]
 cave = b.done("BearCave")
+blanket_on = quilt("BearCave_BlanketOn", True); blanket_off = quilt("BearCave_BlanketOff", False)
 c = Builder(MATS, F)
 for x in [x * 2.0 for x in range(0, 82)]:
     w_, h_, z = hw(x), HEIGHT(x), zf(x)
     for s in (-1, 1): c.box(x, s * (w_ + 0.9), z + h_ / 2, 2.2, 1.0, h_ + 4, "Cave_Rock")
     c.box(x, 0, z + h_ + 0.5, 2.2, w_ * 2 + 3, 1.0, "Cave_Rock")
+c.box((BED0 + BED1) / 2 + 0.1, 0, BZ + 0.9, BED1 - BED0 + 0.6, 2 * BEDW + 0.2, 1.8, "Cave_Rock")   # 침대(못 지나감)
 c.box(-0.8, 0, 3.5, 1.0, 14, 9, "Cave_Rock"); c.box(162.8, 0, -45, 1.0, 36, 16, "Cave_Rock")
 for (x0, x1, zt) in ((82, 90, -31.0), (90, 100, -35.4), (100, 111, -39.6)): c.box((x0 + x1) / 2, 1.0, zt, x1 - x0, 0.6, 1.2, "Cave_Rock")
 for x in SEAMS:
@@ -206,7 +243,7 @@ cave_col = c.done("BearCave_Collision")
 marks = []
 def mark(n, p): e = bpy.data.objects.new(n, None); e.location = p; bpy.context.collection.objects.link(e); marks.append(e)
 mark("Mark_CaveArrive", F.P(3.0, 0, 0.06)); mark("Mark_CaveArriveLook", F.P(12, 0, 0.06)); mark("Mark_CaveExit", F.P(1.4, 0, 0.06)); mark("Mark_Sky", F.P(5.0, 0, 6.5))
-mark("Mark_BearBoss", F.P(BX + 6.5, 0, BZ + 0.3)); mark("Mark_BearLook", F.P(BX - 10, 0, BZ + 0.1))
+mark("Mark_BearBoss", F.P(BED0 - 1.9, 0, BZ + 0.1)); mark("Mark_BearBed", F.P(BUMPX, 0, BEDTOP)); mark("Mark_BearPillow", F.P(BED1 - 0.8, 0, BEDTOP)); mark("Mark_BearLook", F.P(BX - 10, 0, BZ + 0.1))
 for i, x in enumerate((7, 40, 67, 96, 143)): mark(f"Mark_CaveCenter_{i + 1}", F.P(x, 0, zf(x) + 0.06))
 for i, (rx, ry) in enumerate(ROCKS): mark(f"Mark_CaveRock_{i + 1}", F.P(rx, ry, zf(rx) + 0.02))
 for i, (tx, ty) in enumerate(TRAPS): mark(f"Mark_Trap_{i + 1}", F.P(tx, ty, zf(tx) + 0.05))
@@ -218,7 +255,7 @@ def export(objs, name):
     for o in objs: o.select_set(True)
     p = os.path.join(OUT, name + ".fbx"); bpy.ops.export_scene.fbx(filepath=p, use_selection=True, object_types={"MESH", "EMPTY"}, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", mesh_smooth_type="FACE")
     print("EXPORTED", name, f"{os.path.getsize(p) / 1e6:.2f} MB")
-export([orerock], "OreRock"); export([mouth, mouth_col, mouth_mark], "BearCaveMouth"); export([cave, floor, cave_col] + marks, "BearCave")
+export([orerock], "OreRock"); export([mouth, mouth_col, mouth_mark], "BearCaveMouth"); export([cave, floor, cave_col, blanket_on, blanket_off] + marks, "BearCave")
 print("faces", len(cave.data.polygons))
 if "--preview" in sys.argv:
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = 28; sc.cycles.device = "CPU"; sc.cycles.use_denoising = True; sc.view_settings.view_transform = "AgX"
@@ -226,13 +263,13 @@ if "--preview" in sys.argv:
     cam = bpy.data.objects.new("C", bpy.data.cameras.new("C")); sc.collection.objects.link(cam); sc.camera = cam
     def shot(n, loc, tgt, lens=22): cam.location = loc; cam.data.lens = lens; cam.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler(); sc.render.filepath = os.path.join(PRE, n); bpy.ops.render.render(write_still=True)
     # 입구(따로 — 낮 하늘)
-    for o in (cave, floor, cave_col, orerock, mouth_col) + tuple(marks): o.hide_render = True
+    for o in (cave, floor, cave_col, orerock, mouth_col, blanket_on, blanket_off) + tuple(marks): o.hide_render = True
     w = bpy.data.worlds.new("W"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.75, 0.85, 0.95, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0; sc.world = w
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN")); sun.data.energy = 3.0; sun.rotation_euler = (0.8, 0.2, 0.5); sc.collection.objects.link(sun)
     gp = bpy.data.objects.new("G", bpy.data.meshes.new("G")); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=30); bm.to_mesh(gp.data); gp.data.materials.append(GRASS); sc.collection.objects.link(gp)
     shot("bear_cave_mouth.png", Vector((5, -15, 4.5)), Vector((0, 0, 2.5)), 35)
     gp.hide_render = True; mouth.hide_render = True; sun.hide_render = True
-    cave.hide_render = False; floor.hide_render = False
+    cave.hide_render = False; floor.hide_render = False; blanket_on.hide_render = False
     w.node_tree.nodes["Background"].inputs[1].default_value = 0.03
     def pl(p, e, cc): L = bpy.data.objects.new("L", bpy.data.lights.new("L", "POINT")); L.data.energy = e; L.data.color = cc; L.location = p; sc.collection.objects.link(L)
     for (lx, ly, lz) in LAMPS: pl(F.P(lx, ly - 0.5, lz), 500, (1, 0.7, 0.38))
@@ -245,8 +282,9 @@ if "--preview" in sys.argv:
     for o in dst.objects:
         if o is None: continue
         sc.collection.objects.link(o)
-        if o.type == "ARMATURE": o.location = F.P(BX + 6.0, 0.0, BZ + 0.75); o.rotation_euler = (0, math.radians(84), math.radians(90)); o.scale = (2.4, 2.4, 2.4)
+        if o.type == "ARMATURE": o.location = F.P(BED1 - 0.8 - 2.2, 0.0, BEDTOP + 0.5); o.rotation_euler = (math.radians(-90), 0, math.radians(-90)); o.scale = (1.7, 1.7, 1.7)
     pl(F.P(BX + 3.5, -2.5, BZ + 4.0), 600, (1, 0.8, 0.55)); pl(F.P(36, 0, -4.0), 2500, (1, 0.75, 0.45))
     shot("bear_cave_quarry.png", F.P(30.5, -2.5, -5.0), F.P(46, 3, -14.5))
     shot("bear_cave_pools.png", F.P(82, -6.5, -28.0), F.P(104, 4, -38.0))
     shot("bear_cave_boss.png", F.P(132, -3.5, -46.0), F.P(149, 0.5, -49.0))
+    shot("bear_cave_bed.png", F.P(BED0 - 1.0, -4.5, BZ + 3.6), F.P(BED1 - 2.0, 0, BEDTOP + 0.3), 28)

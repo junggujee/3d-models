@@ -29,6 +29,8 @@ namespace MoominAction
         public const string GrumpyKing = "grumpy_king";
         /// <summary>하프물범 여왕의 첫 부탁 — 알현실 샹들리에 등불을 다시 밝힐 곰기름. 끝내면 「장비에 축복」이 열림.</summary>
         public const string QueenLamps = "queen_lamps";
+        /// <summary>어부 철썩이의 부탁 — 선착장에서 낚은 넙치 3마리(넙치 요리).</summary>
+        public const string FisherFlounder = "fisher_flounder";
         /// <summary>여왕과 처음 인사를 나눴는가(퀘스트와 별개 기록).</summary>
         public const string QueenMet = "queen_met";
         public static readonly QuestLog Log = new QuestLog();
@@ -56,6 +58,12 @@ namespace MoominAction
                 id = QueenLamps, title = "여왕의 등불", giver = "하프물범 여왕",
                 summary = "구래성 알현실의 큰 샹들리에가 하나둘 꺼져 간다. 등불을 밝히는 데는 곰곰이가 겨울잠용으로 모아 둔 진한 곰기름이 제일이라고. 보스 웨이브의 곰곰이를 쓰러뜨려 곰기름 두 병을 여왕에게 바치자.",
                 itemId = "bear_oil", itemName = "곰기름", itemCount = 2, rewardExp = 1800, rewardGold = 800, rewardItems = new[] { ("potion_red", 3), ("shard_star", 4) },
+            });
+            Add(new QuestDef
+            {
+                id = FisherFlounder, title = "철썩이의 넙치 요리", giver = "철썩이",
+                summary = "어부 철썩이가 오랜만에 넙치 요리를 하고 싶어 한다. 선착장 다리의 낚시터에서 넙치 세 마리를 낚아 가져다주자. 느낌표가 뜨면 재빨리 클릭, 그다음엔 연타!",
+                itemId = "fish_flounder", itemName = "넙치", itemCount = 3, rewardExp = 600, rewardGold = 300, rewardItems = new[] { ("potion_red", 2), ("fish_salmon", 1) },
             });
             Log.Changed += (_, __) => Updated?.Invoke();
         }

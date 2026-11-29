@@ -10,7 +10,7 @@ namespace MoominAction
     ///  · Resources/World/BearCave.fbx(맵 좌표 하늘 z 470~535m 닫힌 실내): ① 입구 방 → ② 채석장(광석 바위 많음) → ③ 좁고 긴 하강 통로 → ④ 종간 구역(종유석 · 청록 물웅덩이 · 나무 다리 · 가시 함정) → ⑤ 보스의 방(곰곰이)
     /// GameManager 가 NavMesh 굽기 전에 Ensure(). 동굴 안에서는 웨이브가 멈춤(Inside).
     /// 광석 바위(OreRock) = MineRock(prison 끔 · 맨손 · 광석 2번 굴림 · 40초 뒤 다시). 곰곰이 = 기존 중간 보스(ConfigureBearBoss) + World/BearSleeper(잠 ↔ 전투).
-    /// 쓰러뜨리면 기존 곰 드롭(사골곰뼈 2 · 곰기름 1~2) → 지친 곰곰이가 짚더미에 뻗어 있음(쓰다듬기만) → RespawnSeconds(10분)마다 새로 잠든 곰곰이.
+    /// 쓰러뜨리면 기존 곰 드롭(사골곰뼈 2 · 곰기름 1~2) → 지친 곰곰이가 침대에 뻗어 있음(쓰다듬기만) → RespawnSeconds(10분)마다 새로 잠든 곰곰이.
     /// 탈옥 루트: 구래성 지하 광산 노역장 구석(Mark_Rock_16 옆)의 숨은 포탈(EscapePortal — 가까이 가야 보임) → 동굴 채석장(한 방향).
     /// </summary>
     public class BearCave : MonoBehaviour
@@ -51,6 +51,8 @@ namespace MoominAction
                 else if (r != null) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; if (first) { inside = r.bounds; first = false; } else inside.Encapsulate(r.bounds); }
             }
             inside.Expand(new Vector3(4f, 10f, 4f));
+            foreach (var t in GetComponentsInChildren<Transform>(true)) { if (t.name.StartsWith("BearCave_BlanketOn")) blanketOn = t.gameObject; else if (t.name.StartsWith("BearCave_BlanketOff")) blanketOff = t.gameObject; }
+            SetBlanket(false);
             Seaside.GlowLamps(gameObject);
             Physics.SyncTransforms();
             NavMeshBaker.Extra.Add(new Bounds(inside.center, inside.size + new Vector3(0f, 4f, 0f)));
@@ -153,8 +155,11 @@ namespace MoominAction
         /// <summary>곰곰이 다시 나오는 간격(초) — 10분.</summary>
         public const float RespawnSeconds = 600f;
         float tiredAt = -1f; GameObject current;
+        GameObject blanketOn, blanketOff;
+        /// <summary>침대 이불: 덮음(잘 때) ↔ 발치에 둘둘(깼을 때 · 비었을 때).</summary>
+        public void SetBlanket(bool covered) { if (blanketOn) blanketOn.SetActive(covered); if (blanketOff) blanketOff.SetActive(!covered); }
         public void BearDefeated() { respawnAt = Time.time + RespawnSeconds; tiredAt = Time.time + 4.5f; }
-        /// <summary>쓰러진 뒤: 지친 곰곰이(싸우지 않음 · 쓰다듬기만)가 짚더미에 뻗어 있음 — 다음 곰곰이가 나올 때까지.</summary>
+        /// <summary>쓰러진 뒤: 지친 곰곰이(싸우지 않음 · 쓰다듬기만)가 침대에 뻗어 있음 — 다음 곰곰이가 나올 때까지.</summary>
         void SpawnTired()
         {
             if (bearPrefab == null) return;

@@ -32,7 +32,8 @@ namespace MoominAction
         void Update()
         {
             if (UIState.Paused) return;
-            if (swim != null && swim.Active) { if (Rolling) EndRoll(); return; }   // 헤엄·잠수·배 타기는 PlayerSwim / Boat 가 움직임
+            if (swim != null && swim.Active) { if (Rolling) EndRoll(); return; }
+            if (Fishing.Active) { if (Rolling) EndRoll(); return; }   // 낚시 중(World/Fishing)   // 헤엄·잠수·배 타기는 PlayerSwim / Boat 가 움직임
             Vector2 mv = Locked ? Vector2.zero : InputAdapter.Move(); lastInput = mv; Vector3 dir = InputDir(mv);
             if (Rolling) { UpdateRoll(); return; }
             if (!Locked && InputAdapter.DodgePressed() && (cm == null || cm.CanDodge) && Time.time >= nextRoll && stamina.Spend(rollCost)) { StartRoll(dir); return; }

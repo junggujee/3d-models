@@ -72,6 +72,21 @@ namespace MoominAction
                 description = "맨두의 파란 야구방망이에서 떨어져 나온 조각. 가볍고 단단해서 광선검의 자루로 쓰기 좋다. 레이저 블레이더 제작 재료." });
             Add(new ItemDef { id = "peanut_bread", name = "땅콩빵", type = ItemType.Material, icon = IconKind.Peanut, color = new Color(0.86f, 0.66f, 0.38f), maxStack = 10, value = 60,
                 description = "땅콩빵 조각 9개를 꾹꾹 뭉쳐 구운 동그란 땅콩빵. 고소한 냄새가 솔솔." });
+            // ── 선착장 낚시(Crafting/FishMath · World/Fishing) ──
+            Add(new ItemDef { id = "fishing_rod", name = "철썩이의 낚싯대", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.6f, 0.4f, 0.2f), maxStack = 1, value = 0,
+                description = "어부 철썩이가 빌려준 대나무 낚싯대. 선착장 다리의 낚시터에서 F 로 던진다. 찌가 쏙 들어가며 느낌표가 뜨면 재빨리 클릭, 그다음엔 마구 연타!" });
+            Add(new ItemDef { id = "fish_anchovy", name = "멸치", type = ItemType.Material, grade = "C", icon = IconKind.Shard, color = new Color(0.7f, 0.78f, 0.85f), maxStack = 50, value = 5,
+                description = "은빛으로 반짝이는 작은 멸치. 한 마리로는 배가 안 차지만 국물 맛을 내는 데는 최고다(재료)." });
+            Add(new ItemDef { id = "fish_mackerel", name = "고등어", type = ItemType.Consumable, grade = "B", icon = IconKind.Bread, color = new Color(0.35f, 0.55f, 0.75f), heal = 35, maxStack = 20, value = 18,
+                description = "등이 푸른 고등어. 구워 먹으면 고소하다. 먹으면 체력이 조금 회복된다." });
+            Add(new ItemDef { id = "fish_flounder", name = "넙치", type = ItemType.Material, grade = "B", icon = IconKind.Shard, color = new Color(0.62f, 0.52f, 0.4f), maxStack = 20, value = 25,
+                description = "납작한 넙치. 두 눈이 한쪽에 몰려 있다. 어부 철썩이가 넙치 요리를 하고 싶어 한다(퀘스트 재료)." });
+            Add(new ItemDef { id = "fish_snapper", name = "도미", type = ItemType.Consumable, grade = "A", icon = IconKind.Bread, color = new Color(0.95f, 0.45f, 0.45f), heal = 70, maxStack = 20, value = 45,
+                description = "분홍빛 도미. 잔칫상에 오르는 귀한 생선이다. 먹으면 체력이 많이 회복된다." });
+            Add(new ItemDef { id = "fish_salmon", name = "연어", type = ItemType.Consumable, grade = "S", icon = IconKind.Bread, color = new Color(1f, 0.55f, 0.35f), heal = 120, maxStack = 10, value = 90,
+                description = "통통하게 살 오른 연어. 곰곰이가 잠꼬대로 찾던 바로 그것. 먹으면 체력이 아주 많이 회복된다." });
+            Add(new ItemDef { id = "squid", name = "오징어", type = ItemType.Material, grade = "SS", icon = IconKind.Artifact, color = new Color(0.95f, 0.8f, 0.85f), maxStack = 10, value = 300,
+                description = "선착장 낚시의 최고 등급(4%). 열 개의 다리를 꿈틀대는 커다란 오징어. 먹물이 반짝인다 — 귀한 재료." });
             Add(new ItemDef { id = "bear_honey", name = "곰꿀", type = ItemType.Consumable, grade = "A", icon = IconKind.Potion, color = new Color(1f, 0.6f, 0.15f), heal = 80, maxStack = 10, value = 120,
                 description = "곰곰이를 쓰다듬으면 기분이 좋아져서 슬쩍 내어 주는 진한 곰꿀. 곰곰이가 겨울잠 동안 아껴 먹는 비상식량이다. 먹으면 체력이 많이 회복된다." });
             Add(new ItemDef { id = "honey", name = "꿀", type = ItemType.Material, grade = "S", icon = IconKind.Potion, color = new Color(1f, 0.75f, 0.2f), maxStack = 10, value = 40,

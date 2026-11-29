@@ -171,6 +171,34 @@ sph((0, -0.42, 0.38), (0.2, 0.12, 0.15), BEARW); sph((0, -0.53, 0.44), (0.06, 0.
 for x in (-0.18, 0.18): sph((x, -0.43, 0.58), (0.045, 0.03, 0.045), INK)
 cyl((0, 0, 0.9), (0, 0, 1.02), 0.3, 0.3, HONEY); sph((0, 0, 1.02), (0.3, 0.3, 0.1), HONEY)
 for x in (-0.22, 0.15, 0.3): sph((x, -0.3, 0.86 - abs(x) * 0.5), (0.06, 0.06, 0.16), HONEY)
+# ── 선착장 낚시 ──
+EYEW = M("FishEyeW", (1, 1, 1), rough=0.3); EYEB = M("FishEyeB", (0.03, 0.03, 0.05), rough=0.2)
+def fish(back, belly, L=1.5, H=0.5, fin=None):
+    fin = fin or back; Z0 = 0.6
+    sph((0, 0, Z0), (L / 2, 0.22, H / 2), back); sph((0.02, -0.02, Z0 - H * 0.12), (L / 2 * 0.93, 0.2, H / 2 * 0.7), belly)
+    tx = -L / 2 + 0.02
+    for sgn in (-1, 1): box((tx - 0.13, 0, Z0 + sgn * 0.13), (0.32, 0.05, 0.16), fin, rot=(0, sgn * 0.65, 0), bevel=0.03)
+    box((-0.05, 0, Z0 + H / 2 - 0.02), (0.5, 0.04, 0.16), fin, bevel=0.03)
+    ex = L / 2 * 0.62; ey = -0.22 * math.sqrt(max(0.05, 1 - (ex / (L / 2)) ** 2)) - 0.01
+    sph((ex, ey, Z0 + H * 0.12), 0.07, EYEW); sph((ex + 0.01, ey - 0.05, Z0 + H * 0.12), 0.037, EYEB)
+start("fish_anchovy"); fish(M("Anch", (0.5, 0.6, 0.72), rough=0.25, metal=0.6), M("AnchB", (0.88, 0.9, 0.95), rough=0.25, metal=0.4), L=1.5, H=0.32)
+start("fish_mackerel"); MK = M("Mack", (0.15, 0.38, 0.55), rough=0.3, metal=0.3); fish(MK, M("MackB", (0.9, 0.92, 0.95), rough=0.3), L=1.6, H=0.48)
+for k in range(5): box((-0.35 + 0.17 * k, -0.2, 0.72), (0.04, 0.03, 0.14), M("MackS", (0.05, 0.12, 0.2)), rot=(0, 0.4, 0))
+start("fish_flounder"); FL = M("Flou", (0.55, 0.45, 0.32), rough=0.7)
+sph((0, 0, 0.5), (0.75, 0.55, 0.12), FL, rot=(math.pi / 2 - 0.35, 0, 0)); box((-0.75, 0, 0.42), (0.3, 0.04, 0.35), FL, rot=(math.pi / 2 - 0.35, 0, 0), bevel=0.04)
+for k in range(6): sph((-0.4 + 0.18 * k, -0.17 + 0.03 * (k % 2), 0.52 + 0.12 * (k % 3) - 0.1), 0.05, M("FlouDot", (0.35, 0.27, 0.18)))
+for x in (0.25, 0.42): sph((x, -0.2, 0.78), 0.07, EYEW); sph((x, -0.25, 0.78), 0.035, EYEB)
+start("fish_snapper"); fish(M("Snap", (0.95, 0.4, 0.42), rough=0.3), M("SnapB", (1.0, 0.82, 0.8), rough=0.3), L=1.4, H=0.72, fin=M("SnapF", (0.9, 0.3, 0.3), rough=0.4))
+start("fish_salmon"); fish(M("Salm", (0.45, 0.5, 0.55), rough=0.35, metal=0.3), M("SalmB", (1.0, 0.55, 0.38), rough=0.4), L=1.7, H=0.55)
+start("squid"); SQ = M("Squid", (0.98, 0.78, 0.82), rough=0.35, coat=0.6); SQD = M("SquidD", (0.9, 0.55, 0.62), rough=0.4)
+sph((0, 0, 1.05), (0.32, 0.3, 0.55), SQ); star((0, 0, 1.55), 0.42, 0.1, 0.1, SQ, pts=2, rot=(math.pi / 2, 0, 0))
+for k in range(8):
+    a_ = -0.9 + k * 0.26; cyl((0.1 * math.sin(a_), 0, 0.55), (0.55 * math.sin(a_), -0.05 * (k % 2), 0.05 + 0.08 * (k % 3)), 0.07, 0.03, SQD)
+for x in (-0.12, 0.12): sph((x, -0.27, 0.88), 0.07, EYEW); sph((x, -0.33, 0.88), 0.035, EYEB)
+start("fishing_rod"); cyl((-0.6, 0, 0.1), (0.7, 0, 1.6), 0.05, 0.02, M("Bamboo", (0.75, 0.62, 0.3), rough=0.5)); cyl((-0.6, 0, 0.1), (-0.35, 0, 0.39), 0.07, 0.07, LEATHER)
+for k in range(4): torus((-0.2 + 0.3 * k, 0, 0.27 + 0.34 * k), 0.055, 0.015, WOOD, rot=(0, -0.85, 0))
+torus((-0.28, -0.1, 0.32), 0.12, 0.04, STEEL, rot=(math.pi / 2, 0, 0)); cyl((0.7, 0, 1.6), (0.75, 0, 0.55), 0.006, 0.006, PAPER)
+sph((0.75, 0, 0.55), 0.09, STRING); sph((0.75, 0, 0.46), 0.08, PAPER)
 start("honey_peanut_bread")
 sph((-0.32, 0, 0.32), (0.42, 0.38, 0.32), CRUMB); sph((0.32, 0, 0.32), (0.42, 0.38, 0.32), CRUMB); sph((0, 0, 0.3), (0.3, 0.3, 0.26), CRUMB)
 sph((-0.3, 0, 0.56), (0.36, 0.32, 0.12), HONEY); sph((0.3, 0, 0.56), (0.36, 0.32, 0.12), HONEY); sph((0.0, 0, 0.5), (0.24, 0.24, 0.1), HONEY)
