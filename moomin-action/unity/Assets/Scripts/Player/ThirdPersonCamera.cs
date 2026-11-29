@@ -24,10 +24,23 @@ namespace MoominAction
             if (savedTarget == null) { savedTarget = target; savedDistance = distance; savedHeight = height; }
             target = t; distance = dist; height = h;
         }
+        static bool cine; static Vector3 cinePos, cineLook; static float cineSpeed = 2.5f;
+        /// <summary>연출 카메라(거북선 등장 등): 정한 자리로 부드럽게 옮겨 가 한 점을 바라봄. EndCinematic 으로 끝.</summary>
+        public static void Cinematic(Vector3 pos, Vector3 look, float speed = 2.5f) { cine = true; cinePos = pos; cineLook = look; cineSpeed = speed; }
+        public static void EndCinematic() { cine = false; }
+        public static bool InCinematic => cine;
         public void Restore() { if (savedTarget != null) { target = savedTarget; distance = savedDistance; height = savedHeight; savedTarget = null; } }
 
         void LateUpdate()
         {
+            if (cine)
+            {
+                float ck = 1f - Mathf.Exp(-cineSpeed * Time.unscaledDeltaTime);
+                transform.position = Vector3.Lerp(transform.position, cinePos, ck);
+                Vector3 lf = cineLook - transform.position; if (lf.sqrMagnitude > 0.01f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lf), Mathf.Min(1f, ck * 1.6f));
+                if (shakeT > 0f && GameSettings.CameraShake) { shakeT -= Time.unscaledDeltaTime; transform.position += UnityEngine.Random.insideUnitSphere * shakeAmp * Mathf.Clamp01(shakeT / Mathf.Max(0.01f, shakeDur)); }
+                return;
+            }
             if (!target) return;
             if (!UIState.Paused)
             {

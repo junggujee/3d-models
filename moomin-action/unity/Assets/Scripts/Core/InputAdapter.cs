@@ -11,7 +11,7 @@ namespace MoominAction
 #if ENABLE_INPUT_SYSTEM
         static bool K(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
         static bool KH(Key k) => Keyboard.current != null && Keyboard.current[k].isPressed;
-        public static Vector2 Move()
+        static Vector2 Move_Raw()
         {
             Vector2 v = Vector2.zero;
             v.x += (KH(Key.D) || KH(Key.RightArrow) ? 1 : 0) - (KH(Key.A) || KH(Key.LeftArrow) ? 1 : 0);
@@ -19,23 +19,23 @@ namespace MoominAction
             if (Gamepad.current != null) v += Gamepad.current.leftStick.ReadValue();
             return Vector2.ClampMagnitude(v, 1f);
         }
-        public static Vector2 Look() { var m = Mouse.current; Vector2 d = m != null ? m.delta.ReadValue() * 0.08f : Vector2.zero; if (Gamepad.current != null) d += Gamepad.current.rightStick.ReadValue() * 3f; return d; }
-        public static bool AttackPressed() => (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) || K(Key.J) || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
-        public static bool SprintHeld() => KH(Key.LeftShift) || (Gamepad.current != null && Gamepad.current.leftStickButton.isPressed);
+        static Vector2 Look_Raw() { var m = Mouse.current; Vector2 d = m != null ? m.delta.ReadValue() * 0.08f : Vector2.zero; if (Gamepad.current != null) d += Gamepad.current.rightStick.ReadValue() * 3f; return d; }
+        static bool AttackPressed_Raw() => (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) || K(Key.J) || (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
+        static bool SprintHeld_Raw() => KH(Key.LeftShift) || (Gamepad.current != null && Gamepad.current.leftStickButton.isPressed);
         // 전투(설계서 2-1): Space 회피, 우클릭 방어, Q/E/R 스킬, Tab 타깃 고정
-        public static bool DodgePressed() => K(Key.Space) || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
-        public static bool GuardHeld() => (Mouse.current != null && Mouse.current.rightButton.isPressed) || (Gamepad.current != null && Gamepad.current.leftShoulder.isPressed);
-        public static int SkillPressed() { if (K(Key.Q) || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame)) return 0; if (K(Key.E) || (Gamepad.current != null && Gamepad.current.rightShoulder.wasPressedThisFrame)) return 1; if (K(Key.R) || (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame)) return 2; return -1; }
-        public static bool LockOnPressed() => K(Key.Tab) || (Gamepad.current != null && Gamepad.current.rightStickButton.wasPressedThisFrame);
+        static bool DodgePressed_Raw() => K(Key.Space) || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+        static bool GuardHeld_Raw() => (Mouse.current != null && Mouse.current.rightButton.isPressed) || (Gamepad.current != null && Gamepad.current.leftShoulder.isPressed);
+        static int SkillPressed_Raw() { if (K(Key.Q) || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame)) return 0; if (K(Key.E) || (Gamepad.current != null && Gamepad.current.rightShoulder.wasPressedThisFrame)) return 1; if (K(Key.R) || (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame)) return 2; return -1; }
+        static bool LockOnPressed_Raw() => K(Key.Tab) || (Gamepad.current != null && Gamepad.current.rightStickButton.wasPressedThisFrame);
         public static bool RestartPressed() => K(Key.R);
         public static bool PausePressed() => K(Key.Escape) || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
         public static bool InventoryPressed() => K(Key.I);
         public static bool EquipPressed() => K(Key.C);
-        public static bool InteractPressed() => K(Key.F) || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
-        public static bool PetCommandPressed() => K(Key.G);
+        static bool InteractPressed_Raw() => K(Key.F) || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+        static bool PetCommandPressed_Raw() => K(Key.G);
         public static bool MapPressed() => K(Key.M);
         public static bool CodexPressed() => K(Key.K);
-        public static int QuickPressed() { Key[] ks = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
+        static int QuickPressed_Raw() { Key[] ks = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
         // ── 메뉴 조작
         public static Vector2Int NavPressed() => new Vector2Int((K(Key.D) || K(Key.RightArrow) ? 1 : 0) - (K(Key.A) || K(Key.LeftArrow) ? 1 : 0), (K(Key.W) || K(Key.UpArrow) ? 1 : 0) - (K(Key.S) || K(Key.DownArrow) ? 1 : 0));
         public static bool ConfirmPressed() => K(Key.Enter) || K(Key.E) || K(Key.Space);
@@ -44,38 +44,54 @@ namespace MoominAction
         public static bool SortPressed() => K(Key.R);
         public static bool TabNext() => K(Key.PageDown) || K(Key.RightBracket); public static bool TabPrev() => K(Key.PageUp) || K(Key.LeftBracket);
         /// <summary>잠수 켜고 끄기(Z · 패드 A).</summary>
-        public static bool DiveTogglePressed() => K(Key.Z) || (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
+        static bool DiveTogglePressed_Raw() => K(Key.Z) || (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
         /// <summary>물속에서 위로(Space · 패드 십자 위) / 아래로(왼쪽 Ctrl · 패드 십자 아래).</summary>
-        public static bool SwimUpHeld() => KH(Key.Space) || (Gamepad.current != null && Gamepad.current.dpad.up.isPressed);
-        public static bool SwimDownHeld() => KH(Key.LeftCtrl) || (Gamepad.current != null && Gamepad.current.dpad.down.isPressed);
+        static bool SwimUpHeld_Raw() => KH(Key.Space) || (Gamepad.current != null && Gamepad.current.dpad.up.isPressed);
+        static bool SwimDownHeld_Raw() => KH(Key.LeftCtrl) || (Gamepad.current != null && Gamepad.current.dpad.down.isPressed);
 #else
         static bool K(KeyCode k) => Input.GetKeyDown(k);
-        public static Vector2 Move() => Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
-        public static Vector2 Look() => new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * 3f;
-        public static bool AttackPressed() => Input.GetMouseButtonDown(0) || K(KeyCode.J);
-        public static bool SprintHeld() => Input.GetKey(KeyCode.LeftShift);
-        public static bool DodgePressed() => K(KeyCode.Space);
-        public static bool GuardHeld() => Input.GetMouseButton(1);
-        public static int SkillPressed() => K(KeyCode.Q) ? 0 : K(KeyCode.E) ? 1 : K(KeyCode.R) ? 2 : -1;
-        public static bool LockOnPressed() => K(KeyCode.Tab);
+        static Vector2 Move_Raw() => Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+        static Vector2 Look_Raw() => new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * 3f;
+        static bool AttackPressed_Raw() => Input.GetMouseButtonDown(0) || K(KeyCode.J);
+        static bool SprintHeld_Raw() => Input.GetKey(KeyCode.LeftShift);
+        static bool DodgePressed_Raw() => K(KeyCode.Space);
+        static bool GuardHeld_Raw() => Input.GetMouseButton(1);
+        static int SkillPressed_Raw() => K(KeyCode.Q) ? 0 : K(KeyCode.E) ? 1 : K(KeyCode.R) ? 2 : -1;
+        static bool LockOnPressed_Raw() => K(KeyCode.Tab);
         public static bool RestartPressed() => K(KeyCode.R);
         public static bool PausePressed() => K(KeyCode.Escape);
         public static bool InventoryPressed() => K(KeyCode.I);
         public static bool EquipPressed() => K(KeyCode.C);
-        public static bool InteractPressed() => K(KeyCode.F);
-        public static bool PetCommandPressed() => K(KeyCode.G);
+        static bool InteractPressed_Raw() => K(KeyCode.F);
+        static bool PetCommandPressed_Raw() => K(KeyCode.G);
         public static bool MapPressed() => K(KeyCode.M);
         public static bool CodexPressed() => K(KeyCode.K);
-        public static int QuickPressed() { KeyCode[] ks = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
+        static int QuickPressed_Raw() { KeyCode[] ks = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
         public static Vector2Int NavPressed() => new Vector2Int((K(KeyCode.D) || K(KeyCode.RightArrow) ? 1 : 0) - (K(KeyCode.A) || K(KeyCode.LeftArrow) ? 1 : 0), (K(KeyCode.W) || K(KeyCode.UpArrow) ? 1 : 0) - (K(KeyCode.S) || K(KeyCode.DownArrow) ? 1 : 0));
         public static bool ConfirmPressed() => K(KeyCode.Return) || K(KeyCode.E) || K(KeyCode.Space);
         public static bool CancelPressed() => K(KeyCode.Escape) || K(KeyCode.Backspace);
         public static bool DropPressed() => K(KeyCode.X);
         public static bool SortPressed() => K(KeyCode.R);
         public static bool TabNext() => K(KeyCode.PageDown) || K(KeyCode.RightBracket); public static bool TabPrev() => K(KeyCode.PageUp) || K(KeyCode.LeftBracket);
-        public static bool DiveTogglePressed() => K(KeyCode.Z);
-        public static bool SwimUpHeld() => Input.GetKey(KeyCode.Space);
-        public static bool SwimDownHeld() => Input.GetKey(KeyCode.LeftControl);
+        static bool DiveTogglePressed_Raw() => K(KeyCode.Z);
+        static bool SwimUpHeld_Raw() => Input.GetKey(KeyCode.Space);
+        static bool SwimDownHeld_Raw() => Input.GetKey(KeyCode.LeftControl);
 #endif
+        /// <summary>연출 중(거북선 등장 등) 게임플레이 입력 잠금 — 이동·시점·공격·회피·스킬·상호작용·헤엄이 모두 멈춤(메뉴 입력은 그대로).</summary>
+        public static bool Locked;
+        public static Vector2 Move() => Locked ? Vector2.zero : Move_Raw();
+        public static Vector2 Look() => Locked ? Vector2.zero : Look_Raw();
+        public static bool AttackPressed() => Locked ? false : AttackPressed_Raw();
+        public static bool SprintHeld() => Locked ? false : SprintHeld_Raw();
+        public static bool DodgePressed() => Locked ? false : DodgePressed_Raw();
+        public static bool GuardHeld() => Locked ? false : GuardHeld_Raw();
+        public static int SkillPressed() => Locked ? -1 : SkillPressed_Raw();
+        public static bool InteractPressed() => Locked ? false : InteractPressed_Raw();
+        public static bool DiveTogglePressed() => Locked ? false : DiveTogglePressed_Raw();
+        public static bool SwimUpHeld() => Locked ? false : SwimUpHeld_Raw();
+        public static bool SwimDownHeld() => Locked ? false : SwimDownHeld_Raw();
+        public static bool LockOnPressed() => Locked ? false : LockOnPressed_Raw();
+        public static int QuickPressed() => Locked ? -1 : QuickPressed_Raw();
+        public static bool PetCommandPressed() => Locked ? false : PetCommandPressed_Raw();
     }
 }

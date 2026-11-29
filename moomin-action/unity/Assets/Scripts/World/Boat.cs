@@ -19,7 +19,7 @@ namespace MoominAction
         public bool Driving { get; private set; }
 
         Transform seat, smoke, wake, bow, prop, flag; Quaternion propBase, flagBase; float speed, yaw, bob, puffT, foamT, spray, propAngle, heightV;
-        Transform player; PlayerSwim swim; CharacterController cc; Animator anim; Vector3 home; float stuckMsg;
+        Transform player; PlayerSwim swim; CharacterController cc; Animator anim; Vector3 home; float stuckMsg, homeYaw;
 
         void Awake() { Current = this; }
         void OnDestroy() { if (Current == this) Current = null; }
@@ -39,7 +39,7 @@ namespace MoominAction
             var bc = gameObject.GetComponent<BoxCollider>(); if (bc == null) bc = gameObject.AddComponent<BoxCollider>();   // 헤엄칠 때 부딪히는 몸통
             bc.center = new Vector3(0, 0.3f, 0); bc.size = new Vector3(1.7f, 1.2f, 4.4f);
             Seaside.GlowLamps(gameObject);
-            yaw = transform.eulerAngles.y; home = transform.position;
+            yaw = homeYaw = transform.eulerAngles.y; home = transform.position;
             var p = GameObject.FindGameObjectWithTag("Player"); if (p != null) { player = p.transform; swim = p.GetComponent<PlayerSwim>(); cc = p.GetComponent<CharacterController>(); anim = p.GetComponentInChildren<Animator>(); }
         }
 
@@ -118,6 +118,11 @@ namespace MoominAction
             }
         }
 
+        /// <summary>처음 매어 둔 자리(선착장)로 되돌림 — 먼바다에서 거북선 연출 뒤 선착장으로 돌아올 때.</summary>
+        public void ReturnHome() { if (Driving) Leave(); speed = 0f; transform.position = home; yaw = homeYaw; }
+        /// <summary>바깥에서 세게 밀기(거북선 박치기).</summary>
+        public void Knock(Vector3 push, float spin) { transform.position += new Vector3(push.x, 0f, push.z); yaw += spin; speed = 0f; }
+
         // ── 타고 내리기 ─────────────────────────
         void Board()
         {
@@ -129,7 +134,7 @@ namespace MoominAction
             var cam = Camera.main; if (cam != null && cam.TryGetComponent<ThirdPersonCamera>(out var tpc)) tpc.Follow(transform, 9.5f, 2.4f);
             Driving = true; Toast.Show("통통배 출발! 통… 통… 통…");
         }
-        void Leave()
+        public void Leave()
         {
             if (!Driving || player == null) return;
             Driving = false; var sea = Seaside.Instance; Vector3 dock = sea != null ? sea.Dock : transform.position;

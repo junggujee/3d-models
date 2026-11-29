@@ -46,6 +46,7 @@ namespace MoominAction
             RunStats.Hook(); StunFx.Hook(); Hunts.Hook(); SaveSystem.ApplyPending(this);
             Seaside.Ensure();   // 남쪽 바다·선착장(충돌·바다·선착장 NavMesh 자리) — NavMesh 굽기 전에
             Palace.Ensure();    // 바다 밑 용궁(공기방울 돔 · 결투장 · 고래고래 임금님)
+            TurtleShipEncounter.Ensure(this);   // 먼바다 경계 — 고래바다왕국 거북선 등장 연출
             Smithy.Ensure();    // 마을 대장간(화덕 불빛 · 굴뚝 연기 · 풍선고래 대장장이)
             CastleInterior.Ensure();   // 하프물범 여왕의 성 안(알현실) — 성 팔각 성벽 앞 문으로 오감
             BearCave.Ensure(this);     // 숲속 곰곰이의 동굴(입구 · 채석장 · 하강 · 종간 · 보스의 방) — 곰곰이는 NavMesh 뒤(Start)
@@ -83,7 +84,7 @@ namespace MoominAction
             }
             if (!waveActive && Time.time >= nextWave && enemyPrefab && player)
             {
-                if (Seaside.InHarbor(player.transform.position) || CastleInterior.Inside(player.transform.position) || BearCave.Inside(player.transform.position)) nextWave = Time.time + 2f;   // 선착장에서는 쉬어 감(웨이브 멈춤)
+                if (Seaside.InHarbor(player.transform.position) || CastleInterior.Inside(player.transform.position) || BearCave.Inside(player.transform.position) || TurtleShipEncounter.Busy) nextWave = Time.time + 2f;   // 선착장에서는 쉬어 감(웨이브 멈춤)
                 else SpawnWave();
             }
         }

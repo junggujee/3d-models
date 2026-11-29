@@ -193,3 +193,4 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 계획: 바다로 맵 밖까지 나가려는 플레이어를 막는 강력한 보스. 먼저 함선 모델 `blender/build_turtle_ship.py` → Resources/World/TurtleShip.fbx(로컬, 앞 = -Y)
 - 뱃머리 = 파란 고래 인형 머리(사용자 사진) · 고물 = 고래 꼬리 · 등딱지 ShellL/R 은 **원점 = 경첩**(배 앞뒤 축으로 ∓115° 돌리면 열림) · 갑판 가운데 격투장(Mark_ArenaCenter/BossSpawn/PlayerArrive)
 - 몸통·갑판·등딱지는 bmesh 로 직접 만들고 면 방향을 `oriented()` 로 맞춤(열린 메시에 recalc 를 쓰지 않음 — Unity 뒷면 컬링)
+- 등장 연출 `World/TurtleShipEncounter.cs`: 섬에서 islandRadius+280m → 등장·돌진(24m/s) → 쾅(입력 잠금 `InputAdapter.Locked`) → 먼 카메라(`ThirdPersonCamera.Cinematic`)로 등딱지 열림 → 격투장(Mark_PlayerArrive) · `ArenaReady` 사건(보스 자리) · 돌아가기 문. 스토리보드 `render_turtle_encounter.py`

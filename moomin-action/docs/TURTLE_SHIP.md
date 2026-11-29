@@ -22,5 +22,17 @@
 
 미리보기: `previews/turtle_ship_side|bow|open|arena.png`.
 
-## 다음 단계(예정)
-- 먼바다 경계 감지 → 거북선 등장 → 플레이어를 갑판 격투장으로 → 등딱지 열림 연출 → 보스전. 보스·기술은 사용자와 정한 뒤.
+## 등장 연출 — `World/TurtleShipEncounter.cs` (GameManager: Palace 다음 Ensure)
+스토리보드: `blender/render_turtle_encounter.py` → `previews/turtle_encounter_storyboard.png`(같은 모델로 4단계).
+1. **감지**(0.5초마다): 헤엄 중이거나 통통배를 모는 중 · 용궁 돔 밖 · 섬 중심(Ocean.islandCenter)에서 `islandRadius + FarMargin(280m)` 넘음 · 쿨타임(90초) 지남. (용궁은 약 751m라 걸리지 않음, 통통배 한계는 HarborSea 에서 900m)
+2. **등장·돌진**: 플레이어 기준 바깥쪽 ±55° 방향 95m 에 생성 → 경고 알림("고래바다왕국 영해 — 전투 북소리") → 초당 45°로 방향을 틀며 시속 24m/s(통통배 최고 12)로 쫓아옴 · 뱃머리 물보라 · 잔흔들림. 이때는 아직 조작 가능(도망쳐도 더 빠름).
+3. **쾅!**: 뱃머리(Mark_Bow)가 6.5m 안(또는 14초) → 입력 잠금(`InputAdapter.Locked`) · 통통배 밀려나며 돎(`Boat.Knock`) · 큰 물보라 · 강한 흔들림 · 전투 알림 · 카메라는 부딪힌 자리 옆(`ThirdPersonCamera.Cinematic`).
+4. **등딱지 열림**: 1.3초 뒤 카메라가 배 옆 62m · 위 34m 로 멀리 빠짐 → 1.1초 뒤 2.8초 동안 ShellL/R 이 경첩(원점)을 축으로 배 앞뒤 축 기준 115° 바깥으로 열림(열리는 방향 부호는 렌더러 위치로 자동 판정) · 먼지 · 덜컹 흔들림 · 갑판 횃불 점광원이 켜짐.
+5. **격투장으로**: 화면 어두워짐 → 통통배에서 내림 · 헤엄 끝 · Mark_PlayerArrive 에서 격투장 가운데를 보고 섬 → 카메라 복귀 · 입력 풀림 · 알림 「거북선 격투장」 · `TurtleShipEncounter.ArenaReady` 사건(**보스는 여기에 붙일 예정**).
+6. 격투장 고물 쪽 갑판의 문 "작은 배를 타고 선착장으로 돌아가기"(SeaGate) → 선착장 + 통통배도 선착장으로(`Boat.ReturnHome`) · 거북선 사라짐 · 쿨타임. 배에서 150m 넘게 떨어지면(되살아남 등) 자동 정리.
+- 연출·격투장 동안 웨이브 멈춤(`TurtleShipEncounter.Busy`). 배는 파도에 맞춰 살짝 흔들림(Bob).
+- `InputAdapter.Locked`: 이동·시점·공격·회피·방어·스킬·상호작용·헤엄·퀵슬롯 입력이 모두 0(메뉴 입력은 그대로) — 다른 연출에도 재사용.
+
+## 남은 것
+- 격투장 보스(누구 · 기술) — 사용자와 정한 뒤 `ArenaReady` 에 붙임. 갑판에는 NavMesh 가 없음(배가 실행 중에 생김) → 보스가 NavMeshAgent 를 쓰면 런타임 굽기 필요.
+- 북소리 등 소리는 아직 없음(게임에 오디오 체계 없음 — 알림 글로 대신).
