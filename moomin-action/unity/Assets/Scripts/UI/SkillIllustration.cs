@@ -37,8 +37,9 @@ namespace MoominAction.UI
                 float x = (i + .5f) / W * ASP, y = (j + .5f) / H, dx = x - fx - .35f, dy = y - .5f;
                 lum[j * W + i] += 0.22f * Mathf.Exp(-(dx * dx / .25f + dy * dy / .35f)) * (0.6f + 0.8f * SkillPanelArt.Noise(x * 6, y * 6 + 3));
             }
-            WhalePose? wp = null; CubePose? cp = null;
-            if (s.subject == IllustrationSubject.Whale) { wp = WhaleScene(s.motif, fx); pose = null; }
+            WhalePose? wp = null; CubePose? cp = null; int genProp = -1;
+            if (s.subject == IllustrationSubject.General) pose = GeneralScene(s.skillId, fx, out genProp);
+            else if (s.subject == IllustrationSubject.Whale) { wp = WhaleScene(s.motif, fx); pose = null; }
             else if (s.subject == IllustrationSubject.Slime || s.subject == IllustrationSubject.Block || s.subject == IllustrationSubject.Seal) { var cc = CubeScene(s.motif, fx, s.subject == IllustrationSubject.Block); cc.seal = s.subject == IllustrationSubject.Seal; cp = cc; pose = null; }
             else switch (s.motif)
             {
@@ -77,7 +78,9 @@ namespace MoominAction.UI
                 lum[idx] = v;
             }
             bool laser = s.skillId.StartsWith("LASER"); neon = new float[W * H];
-            if (wp.HasValue) WhaleFigure(wp.Value); else if (cp.HasValue) CubeFigure(cp.Value); else Figure(pose, fx, s.skillId.StartsWith("SHIELD") ? 1 : s.skillId.StartsWith("DUAL") ? 2 : laser ? 3 : 0);
+            if (wp.HasValue) WhaleFigure(wp.Value); else if (cp.HasValue) CubeFigure(cp.Value);
+            else if (genProp >= 0) Figure(pose, fx, genProp, true);
+            else Figure(pose, fx, s.skillId.StartsWith("SHIELD") ? 1 : s.skillId.StartsWith("DUAL") ? 2 : laser ? 3 : 0);
             // 색 입히기
             var c = SkillAttributes.ColorOf(s.attribute); var px = new Color[W * H];
             for (int k = 0; k < px.Length; k++)
@@ -373,6 +376,72 @@ namespace MoominAction.UI
             }
         }
 
+        /// <summary>고정 난수(스킬 id 마다 같은 그림 — tools/illustration_preview.py 의 hr 과 같음).</summary>
+        static float Hr(int i) { float v = Mathf.Sin(i * 12.9898f) * 43758.5453f; return v - Mathf.Floor(v); }
+        /// <summary>
+        /// 고순신(고래 머리 수군 장수) 기술 장면 — 스킬 id 마다 연출 획을 그리고 자세 · 소품(4 장검 · 5 각궁)을 돌려줌. Python 쌍둥이: illustration_preview.gen_scene.
+        /// </summary>
+        static float[] GeneralScene(string id, float fx, out int prop)
+        {
+            prop = 4;
+            switch (id)
+            {
+                case "GOSUN_CRANE":   // 학익 베기: 학 날개처럼 펼쳐지는 세 겹 호 + 깃털 같은 짧은 획
+                    for (int k = 0; k < 3; k++) Arc(fx + .35f + k * .08f, .45f - k * .04f, .85f - k * .12f, .5f - k * .07f, 205f - k * 12f, 55f + k * 10f, .035f - k * .008f, 1f, k == 0 ? .3f : 0f, 26);
+                    for (int k = 0; k < 18; k++) { float a = (60f + 140f * k / 17f) * Mathf.Deg2Rad, r = .82f; float x0 = fx + .35f + Mathf.Cos(a) * r, y0 = .45f + Mathf.Sin(a) * .5f; Stroke(x0, y0, x0 + Mathf.Cos(a) * .09f, y0 + Mathf.Sin(a) * .07f - .02f, .006f, .8f, Hr(k) > .6f ? 1f : 0f, true); }
+                    return new[] { 10f, 60f, 200f, -60f, -120f, 40f };
+                case "GOSUN_SWEEP":   // 일휘소탕: 몸을 둘러 한 바퀴 도는 큰 가로 고리 + 흙먼지
+                    Arc(fx, .42f, .95f, .2f, 0f, 360f, .03f, 1f, .3f, 40); Arc(fx, .4f, .78f, .15f, 20f, 340f, .012f, .85f, 0f, 36);
+                    for (int k = 0; k < 24; k++) { float a = k * 15f * Mathf.Deg2Rad; float x0 = fx + Mathf.Cos(a) * .95f, y0 = .42f + Mathf.Sin(a) * .2f; Stroke(x0, y0, x0 - Mathf.Sin(a) * .12f, y0 + Mathf.Cos(a) * .03f, .005f, .75f, 0f, true); }
+                    for (int k = 0; k < 16; k++) { float x0 = fx - .8f + 1.6f * Hr(k + 40); Stroke(x0, .04f, x0 + .05f, .04f + .08f * Hr(k + 70), .008f, .6f, 0f, true); }
+                    return new[] { 0f, 0f, 180f, -70f, -110f, 0f };
+                case "GOSUN_CLEAVE":  // 삼척서천: 하늘에서 땅까지 내리그은 굵은 빛줄기 + 땅이 갈라지는 가시
+                    Stroke(fx + .42f, 1.05f, fx + .42f, .03f, .045f, 1f, .3f, false); Stroke(fx + .42f, 1.05f, fx + .42f, .03f, .015f, 1f, 0f, false);
+                    for (int k = 0; k < 24; k++) { float a = (15f + 150f * Hr(k + 3)) * Mathf.Deg2Rad, l = .2f + .5f * Hr(k + 9); Stroke(fx + .42f, .04f, fx + .42f + Mathf.Cos(a) * l * 1.4f, .04f + Mathf.Sin(a) * l * .6f, .008f + .02f * Hr(k + 5), .9f, Hr(k) > .6f ? 1f : 0f, true); }
+                    for (int k = 0; k < 3; k++) Arc(fx + .42f, .04f, .3f + k * .2f, .04f + k * .02f, 0f, 180f, .009f, .75f, .3f, 22);
+                    return new[] { 12f, -40f, -60f, -65f, -115f, -75f };
+                case "GOSUN_RUSH":    // 돌격 앞으로: 뒤로 흐르는 속도선 + 앞으로 찌르는 빛
+                    for (int k = 0; k < 34; k++) { float y = .06f + .88f * Hr(k + 11), x0 = fx * Hr(k + 50); Stroke(x0, y, x0 - .3f - .5f * Hr(k + 90), y, .002f + .01f * Hr(k + 30), .3f + .6f * Hr(k + 60), Hr(k) > .75f ? 1f : 0f, true); }
+                    Stroke(fx + .3f, .5f, ASP + .1f, .53f, .03f, 1f, .2f, true);
+                    return new[] { 45f, -5f, 160f, -20f, -170f, 2f };
+                case "GOSUN_ARROW":   // 편전 세 발: 활에서 앞으로 뻗는 세 갈래 화살 줄기
+                    prop = 5;
+                    for (int k = -1; k <= 1; k++)
+                    {
+                        float y0 = .6f, y1 = .6f + k * .2f; Stroke(fx + .28f, y0, ASP + .05f, y1, .012f, 1f, k == 0 ? .4f : 0f, false);
+                        float hx = fx + .28f + (ASP - fx - .23f) * .7f, hy = y0 + (y1 - y0) * .7f; Stroke(hx - .05f, hy + .03f, hx + .02f, hy + (y1 - y0) * .03f, .007f, 1f, 0f, false); Stroke(hx - .05f, hy - .03f, hx + .02f, hy + (y1 - y0) * .03f, .007f, 1f, 0f, false);
+                        for (int j = 0; j < 6; j++) { float t = .1f + .12f * j; Stroke(fx + .28f + (ASP - fx - .23f) * t, y0 + (y1 - y0) * t + .02f * (Hr(j + k * 7 + 20) - .5f), fx + .2f + (ASP - fx - .23f) * t, y0 + (y1 - y0) * t, .003f, .6f, 0f, true); }
+                    }
+                    return new[] { 5f, 0f, 180f, -60f, -120f, 0f };
+                case "GOSUN_RAIN":    // 화살비: 하늘로 솟은 화살 궤적 + 오른쪽에 비처럼 쏟아지는 화살 + 땅의 예고 원
+                    prop = 5;
+                    for (int k = 0; k < 4; k++) { float px = fx + .22f, py = .7f; for (int j = 1; j <= 12; j++) { float u = j / 12f, nx = fx + .22f + (.9f + .1f * k) * u, ny = .7f + Mathf.Sin(u * Mathf.PI) * .28f - .15f * u; Stroke(px, py, nx, ny, .004f, .7f, 0f, false); px = nx; py = ny; } }
+                    for (int k = 0; k < 30; k++) { float x0 = fx + .6f + .9f * Hr(k + 100), y0 = .25f + .7f * Hr(k + 140); Stroke(x0, y0, x0 + .05f, y0 - .16f, .006f, .9f, Hr(k) > .7f ? 1f : 0f, true); }
+                    Arc(fx + 1.05f, .07f, .42f, .05f, 0f, 360f, .01f, .8f, .4f, 30);
+                    return new[] { -5f, 55f, 215f, -60f, -120f, 55f };
+                case "GOSUN_WING":    // 학익진: 몸 둘레 사방으로 뻗는 화살 고리 + 양 날개 호
+                    prop = 5;
+                    for (int k = 0; k < 16; k++) { float a = k * 22.5f * Mathf.Deg2Rad; float x0 = fx + .1f + Mathf.Cos(a) * .3f, y0 = .5f + Mathf.Sin(a) * .22f; Stroke(x0, y0, fx + .1f + Mathf.Cos(a) * .62f, .5f + Mathf.Sin(a) * .45f, .007f, 1f, k % 4 == 0 ? .5f : 0f, false); }
+                    Arc(fx + .1f, .5f, .8f, .55f, 100f, 15f, .02f, .8f, .3f, 22); Arc(fx + .1f, .5f, .8f, .55f, 165f, 260f, .02f, .8f, .3f, 22);
+                    return new[] { 0f, 40f, 220f, -60f, -120f, 40f };
+                case "GOSUN_WHIRL":   // 울돌목 소용돌이: 발밑의 소용돌이 + 둘레에 솟는 물기둥
+                    for (int k = 0; k < 6; k++) Arc(fx + .1f, .12f, .25f + k * .14f, .04f + k * .025f, k * 40f, k * 40f + 300f, .012f, .85f, .4f, 26);
+                    for (int k = 0; k < 5; k++) { float x0 = fx - .55f + k * .3f + (k >= 2 ? .3f : 0f); for (int j = 0; j < 4; j++) Stroke(x0 + .02f * (j - 1.5f), .1f, x0 + .03f * (j - 1.5f), .55f + .3f * Hr(k * 4 + j), .01f + .01f * Hr(k + j + 200), .85f, j == 1 ? 1f : 0f, false); }
+                    return new[] { 0f, 30f, 150f, -70f, -110f, 20f };
+                case "GOSUN_COUNTER": // 거북선 반격: 앞을 막은 거북 등딱지(육각 무늬 호) + 그 틈으로 뻗는 찌르기
+                    for (int k = 0; k < 3; k++) Arc(fx + .2f, .5f, .32f + k * .05f, .38f + k * .05f, -70f, 70f, .014f - k * .003f, .9f, k == 0 ? .4f : 0f, 20);
+                    for (int k = 0; k < 6; k++) { float a = (-55f + 22f * k) * Mathf.Deg2Rad; float x0 = fx + .2f + Mathf.Cos(a) * .32f, y0 = .5f + Mathf.Sin(a) * .38f; Stroke(x0, y0, x0 + .06f, y0 + .02f, .006f, .8f, 0f, true); }
+                    Stroke(fx + .3f, .52f, ASP + .1f, .55f, .028f, 1f, .2f, true);
+                    for (int k = 0; k < 14; k++) { float a = (-60f + 120f * Hr(k + 500)) * Mathf.Deg2Rad; Stroke(fx + .55f, .53f, fx + .55f + Mathf.Cos(a) * (.1f + .2f * Hr(k + 520)), .53f + Mathf.Sin(a) * (.1f + .2f * Hr(k + 540)), .006f, .85f, Hr(k) > .6f ? 1f : 0f, true); }
+                    return new[] { 30f, 5f, 190f, -30f, -150f, 2f };
+                default:              // GOSUN_RESOLVE 필사즉생: 하늘에서 몸을 던져 내려찍음 + 큰 폭발 + 겹 충격파
+                    for (int k = 0; k < 14; k++) { float x0 = fx - .2f + .7f * Hr(k + 300); Stroke(x0, 1.05f, x0 + .12f, .62f + .1f * Hr(k + 330), .003f + .005f * Hr(k + 360), .7f, 0f, true); }
+                    for (int k = 0; k < 28; k++) { float a = (10f + 160f * Hr(k + 400)) * Mathf.Deg2Rad, l = .25f + .6f * Hr(k + 430); Stroke(fx + .45f, .04f, fx + .45f + Mathf.Cos(a) * l * 1.5f, .04f + Mathf.Sin(a) * l * .8f, .01f + .025f * Hr(k + 460), 1f, Hr(k) > .55f ? 1f : 0f, true); }
+                    for (int k = 0; k < 4; k++) Arc(fx + .45f, .04f, .35f + k * .2f, .05f + k * .025f, 0f, 180f, .01f, .8f, .4f, 24);
+                    return new[] { 40f, 100f, 70f, -30f, -150f, -60f };
+            }
+        }
+
         /// <summary>레이저 블레이더 스킬 무늬(난수 없음 — tools/illustration_preview.py 의 laser_scene 과 같음).</summary>
         static void LaserScene(string id, float fx)
         {
@@ -394,6 +463,18 @@ namespace MoominAction.UI
 
         /// <summary>인물 실루엣(캡슐 SDF): 검은 몸 + 빛 쪽 가장자리 하이라이트 + 밝은 칼날. pose = 몸 기울기, 앞팔, 뒷팔, 앞다리, 뒷다리, 무기 각도(도).</summary>
         /// <summary>무기 모양(밝은 실루엣)까지의 거리: 0 검(앞손에서 무기 각도로 뻗은 날) · 1 베개 방패(앞손의 땅콩 모양) · 2 회전 쌍검(양손 끝 바람개비 두 날).</summary>
+        /// <summary>고순신 머리 SDF: 둥근 고래 머리 + 앞으로 튀어나온 주둥이 + 투구(반타원) + 차양 + 상모 다발. bright = 금테 · 눈(밝게).</summary>
+        static float GeneralHead(float x, float y, Vector2 c, out bool bright)
+        {
+            float d = Ell(x, y, c, .085f, .068f, 0f);                                                        // 둥근 고래 머리
+            d = Mathf.Min(d, Ell(x, y, c + new Vector2(.075f, -.02f), .052f, .034f, 0f));                   // 툭 튀어나온 주둥이
+            float dome = Mathf.Max(Ell(x, y, c + new Vector2(0f, .035f), .09f, .07f, 0f), (c.y + .034f) - y); d = Mathf.Min(d, dome);   // 투구
+            d = Mathf.Min(d, Seg(x, y, c.x - .1f, c.y + .034f, c.x + .125f, c.y + .028f, out _) - .006f);   // 차양
+            for (int k = -3; k <= 3; k++) d = Mathf.Min(d, Seg(x, y, c.x, c.y + .1f, c.x - .03f + k * .03f, c.y + .16f - Mathf.Abs(k) * .022f, out _) - .009f);   // 상모
+            float eye = Mathf.Sqrt((x - c.x - .045f) * (x - c.x - .045f) + (y - c.y - .008f) * (y - c.y - .008f)) - .009f;
+            bool rib = dome < -.004f && (Mathf.Abs(x - c.x) < .0045f || Mathf.Abs(x - c.x - .045f) < .004f || Mathf.Abs(x - c.x + .045f) < .004f);   // 투구 금살
+            bright = eye < 0f || rib; return d;
+        }
         static float PropDist(float x, float y, int prop, Vector2 front, Vector2 back, float wa)
         {
             var dir = new Vector2(Mathf.Cos(wa), Mathf.Sin(wa));
@@ -425,10 +506,26 @@ namespace MoominAction.UI
                 float d = Seg(x, y, b.x, b.y, a.x, a.y, out _) - .009f; float rr = Mathf.Sqrt((x - front.x) * (x - front.x) + (y - front.y) * (y - front.y));
                 return Mathf.Min(d, Mathf.Abs(rr - .03f) - .007f);
             }
+            if (prop == 4)   // 고순신 장검: 긴 날 + 코등이 + 손잡이
+            {
+                var tp = front + dir * .5f; var n = new Vector2(-dir.y, dir.x); var g = front + dir * .03f;
+                float d = Seg(x, y, front.x, front.y, tp.x, tp.y, out _) - .009f;
+                d = Mathf.Min(d, Seg(x, y, g.x - n.x * .025f, g.y - n.y * .025f, g.x + n.x * .025f, g.y + n.y * .025f, out _) - .006f);
+                var pm = front - dir * .07f; return Mathf.Min(d, Seg(x, y, front.x, front.y, pm.x, pm.y, out _) - .007f);
+            }
+            if (prop == 5)   // 고순신 각궁: 손에서 위아래로 휜 활대(끝이 젖혀짐) + 뒷손까지 당긴 시위 + 메긴 화살
+            {
+                var n = new Vector2(-dir.y, dir.x); float d = 9f; Vector2 prev = front;
+                Vector2 Bow(float k) => front + n * (.19f * k) - dir * (.05f * k * k) + (Mathf.Abs(k) > .85f ? (n * Mathf.Sign(k) * .0f + dir * (.06f * (Mathf.Abs(k) - .85f) / .15f)) : Vector2.zero);
+                for (int sg = -1; sg <= 1; sg += 2) { prev = front; for (int j = 1; j <= 8; j++) { var q = Bow(sg * j / 8f); d = Mathf.Min(d, Seg(x, y, prev.x, prev.y, q.x, q.y, out _) - .007f); prev = q; } }
+                var t0 = Bow(-1f); var t1 = Bow(1f);
+                d = Mathf.Min(d, Seg(x, y, t0.x, t0.y, back.x, back.y, out _) - .0025f); d = Mathf.Min(d, Seg(x, y, back.x, back.y, t1.x, t1.y, out _) - .0025f);
+                var ah = front + dir * .12f; return Mathf.Min(d, Seg(x, y, back.x, back.y, ah.x, ah.y, out _) - .0035f);
+            }
             var tip = front + dir * .34f; return Seg(x, y, front.x, front.y, tip.x, tip.y, out _) - .008f;
         }
 
-        static void Figure(float[] pose, float ox, int prop = 0)
+        static void Figure(float[] pose, float ox, int prop = 0, bool general = false)
         {
             float lean = pose[0] * Mathf.Deg2Rad, fa = pose[1] * Mathf.Deg2Rad, ba = pose[2] * Mathf.Deg2Rad, fl = pose[3] * Mathf.Deg2Rad, bl = pose[4] * Mathf.Deg2Rad, wa = pose[5] * Mathf.Deg2Rad;
             var hip = new Vector2(ox, 0.35f); var up = new Vector2(Mathf.Sin(lean), Mathf.Cos(lean)); var chest = hip + up * 0.22f; var head = chest + up * 0.09f;
@@ -436,12 +533,16 @@ namespace MoominAction.UI
             var f = Limb(chest, fa, .12f, .11f, -.3f); var b = Limb(chest, ba, .11f, .1f, .4f); var fk = Limb(hip, fl, .15f, .15f, -.5f); var bk = Limb(hip, bl, .15f, .15f, .6f);
             var cape = chest + new Vector2(-.18f, -.12f); var tip = f[1] + new Vector2(Mathf.Cos(wa), Mathf.Sin(wa)) * .34f;
             var caps = new (Vector2 a, Vector2 b, float r)[] { (hip, chest, .05f), (chest, f[0], .022f), (f[0], f[1], .02f), (chest, b[0], .022f), (b[0], b[1], .02f), (hip, fk[0], .03f), (fk[0], fk[1], .026f), (hip, bk[0], .03f), (bk[0], bk[1], .026f), (chest, cape, .045f) };
-            ForBox(ox - .6f, 0f, ox + .7f, 1f, (idx, x, y) =>
+            if (general) head = chest + up * .12f;   // 고순신: 크고 둥근 고래 머리
+            Vector2 hc = head; bool bright = false;
+            ForBox(ox - .6f, 0f, ox + .7f, 1.05f, (idx, x, y) =>
             {
                 float d = Mathf.Sqrt((x - head.x) * (x - head.x) + (y - head.y) * (y - head.y)) - .05f;
+                if (general) d = GeneralHead(x, y, hc, out bright);
                 foreach (var c in caps) d = Mathf.Min(d, Seg(x, y, c.a.x, c.a.y, c.b.x, c.b.y, out _) - c.r);
                 float rim = Mathf.Clamp01(1 - Mathf.Abs(d) * H * 0.35f) * Mathf.Clamp01(glow[idx]);
                 if (d < 0) lum[idx] = 0.02f + 0.15f * rim; lum[idx] = Mathf.Max(lum[idx], rim * 0.8f);
+                if (general && bright) lum[idx] = 0.8f;   // 투구 금테 · 고래 눈
                 float pd = PropDist(x, y, prop, f[1], b[1], wa); if (pd < 0) lum[idx] = prop == 1 ? 0.82f : prop == 3 ? 1f : 0.9f;
                 if (prop == 3) neon[idx] = Mathf.Max(neon[idx], Mathf.Exp(-Mathf.Max(pd, 0f) * 38f));   // 광선 칼날 번짐
             });

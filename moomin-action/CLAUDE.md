@@ -199,4 +199,6 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 다른 게임 캐릭터(림버스 「임경업」)는 재현하지 않음 → 조선 수군 장수 역사 장비 + 사용자 지정(이름 고순신 · 얼굴 = 파란 고래 인형 · 무기 파랑)
 - 모델 `blender/build_go_sunsin.py` → Models/GoSunsin.fbx(뼈 22 · 물체 7 · 클립 12) · `--portrait` → gosunsin_normal · 문장 BossEmblem_GoSunsin(tools/boss_bar_art.py)
 - 보스 `World/GoSunsinBoss.cs`(TurtleShipEncounter 가 격투장 도착 때 갑판 NavMesh 를 `NavMeshBaker.BakeArea` 로 굽고 생성 · 등장 대화 → 전투 · 50% 2단계 · 25% 필사즉생 · 각궁 기술 때 GoSunsin_Gakgung 보임) · 대사 `Story/GoSunsinStory.cs` · 기술 GOSUN_* 9개 · 화살 `ProjectileKind.Arrow`
+- 전투 규칙 `Crafting/GoSunsinMath.cs`(순수 C#, status_tests): 수군 북소리 0~5(2개마다 최종 위력 +1 · 5 = 총공격 코인 +1 · 경직 깨지면 0) · 학익 베기 합 승리 코인 +2 · 거북진 → 거북선 반격 · 9m 밖이면 각궁 · 필사즉생 +2×북소리
+- 기술 일러스트 `IllustrationSubject.General` + `SkillIllustration.GeneralScene`(기술 id 별 장면) ↔ Python `illustration_preview.gen_scene` — 두 곳을 같이. 패널 미리보기 `skill_panel_mock.gosunsin_panels`
 - 보상 `blender/build_go_rewards.py`: 이순신의 갑옷(yi_armor 가슴) · 고순신 뱃지(go_badge) · 고래 마패(whale_mapae) — 처음 이기면 셋 다(Quests.Log "gosunsin_defeated")

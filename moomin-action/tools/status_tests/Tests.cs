@@ -271,6 +271,16 @@ static class Tests
         Eq(FishMath.Reel(0.5f, 0, 10f, "squid"), 0f, "손 놓으면 게이지가 빠짐(0 아래 없음)"); Eq(FishMath.Reel(0.95f, 3, 0f, "fish_anchovy"), 1f, "1 위로 안 넘침");
         Eq(FishMath.Wait(0f), FishMath.WaitMin, "입질 최소"); Eq(FishMath.Wait(1f), FishMath.WaitMax, "입질 최대");
 
+        // ── 고순신 수군 북소리
+        Eq(GoSunsinMath.Drum(0, DrumEvent.ClashWin, false), 1, "합 승리 +1"); Eq(GoSunsinMath.Drum(3, DrumEvent.Counter, false), 5, "반격 +2");
+        Eq(GoSunsinMath.Drum(5, DrumEvent.Hit, false), 5, "최대 5"); Eq(GoSunsinMath.Drum(0, DrumEvent.ClashLose, false), 0, "0 아래 없음");
+        Eq(GoSunsinMath.Drum(2, DrumEvent.ClashLose, true), 2, "2단계는 2 아래로 안 떨어짐"); Eq(GoSunsinMath.Drum(4, DrumEvent.Staggered, true), 0, "경직이 깨지면 2단계라도 0");
+        Eq(GoSunsinMath.FinalPowerBonus(0), 0, "북소리 0 → +0"); Eq(GoSunsinMath.FinalPowerBonus(3), 1, "북소리 3 → +1"); Eq(GoSunsinMath.FinalPowerBonus(5), 2, "북소리 5 → +2");
+        Eq(GoSunsinMath.Volley(5), true, "5 = 총공격"); Eq(GoSunsinMath.Volley(4), false, "4 는 아직");
+        Eq(GoSunsinMath.ResolveBonus(4), 8, "필사즉생 +2×북소리"); Eq(GoSunsinMath.Gauge(2), "●●○○○", "게이지 글자");
+        Eq(GoSunsinMath.MinPower(12, 1), 13, "뒷면 위력 = 기본 + 보너스"); Eq(GoSunsinMath.MaxPower(12, 5, 1), 18, "앞면 위력 = 기본 + 코인 + 보너스");
+        Eq(GoSunsinMath.PreferBow(12f, true), true, "멀면 활"); Eq(GoSunsinMath.PreferBow(5f, true), false, "가까우면 칼"); Eq(GoSunsinMath.PreferBow(12f, false), false, "활이 쿨타임이면 칼");
+
         Console.WriteLine(fail == 0 ? $"✔ 전투 로직 테스트 {pass}개 통과" : $"✘ {fail}개 실패 / {pass}개 통과");
         return fail == 0 ? 0 : 1;
     }

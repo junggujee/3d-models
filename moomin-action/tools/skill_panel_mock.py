@@ -114,7 +114,7 @@ def glow(size, color, a=.45):
 def icon(name, size): return Image.open(os.path.join(ICONS, name + ".png")).resize((size, size), Image.LANCZOS)
 def hexc(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
-ATTR = {"Red": (.86, .16, .2), "Blue": (.2, .45, .95), "Yellow": (.95, .78, .15), "Purple": (.6, .3, .9), "Orange": (.98, .5, .12)}
+ATTR = {"Red": (.86, .16, .2), "Blue": (.2, .45, .95), "Yellow": (.95, .78, .15), "Purple": (.6, .3, .9), "Orange": (.98, .5, .12), "Green": (.3, .75, .3)}
 STATUS_HEX = {"Bleed": "#DB333D", "Burn": "#FF8C26", "Sinking": "#4A63D9", "Tremor": "#FFB029", "PowerUp": "#FFD66B", "PowerDown": "#9EA8C7", "Paralysis": "#D1E64D"}
 CREAM = (.94, .89, .78)
 
@@ -143,7 +143,7 @@ def panel(skill, state, scale):
     fa = np.clip(.86 + (noise(*np.meshgrid(np.arange(460 * S) * .02, np.arange(300 * S) * .02)) - .5) * .05, 0, 1)
     fill = tinted(fa.astype(np.float32), (.05, .04, .03, 1)); P.alpha_composite(fill, at(120, -150))
     P.alpha_composite(nine(FRAME, (*light, 1), (460 + 12) * S, (300 + 12) * S, 34 * S), at(114, -144))
-    art = render_illustration(skill["motif"], skill["seed"], tuple(int(v * 255) for v in c), skill.get("subject", "human")).convert("RGBA").resize(((416 - 16) * S, (158 - 16) * S), Image.LANCZOS)
+    art = render_illustration(skill["motif"], skill["seed"], tuple(int(v * 255) for v in c), skill.get("subject", "human"), scene=skill.get("scene")).convert("RGBA").resize(((416 - 16) * S, (158 - 16) * S), Image.LANCZOS)
     P.alpha_composite(art, at(120 + 22 + 8, -150 - 16 - 8)); P.alpha_composite(nine(FRAME, (*light, 1), 416 * S, 158 * S, 34 * S), at(142, -166))
     P.alpha_composite(glow((230 * S, 230 * S), c, .4), at(88 - 115, -138 + 115))
     P.alpha_composite(tinted(BANNER, (.07, .06, .05, .92), (470 * S, 74 * S)), at(128, -78)); P.alpha_composite(tinted(INK, (*light, 1), (470 * S, 74 * S)), at(128, -78))
@@ -211,5 +211,29 @@ def whale_panels():
         img, (ox, oy) = panel(sk, st, .9); bg.alpha_composite(img, (int(x - ox + 20), int(420 - img.height + (560 - 80 - 460) * .9)))
     out = os.path.join(ROOT, "previews", "whale_skill_panels.png"); bg.convert("RGB").save(out); print("✔", out)
 
+def gosunsin_panels():
+    """고순신 기술 10개 패널(고래 머리 장수 일러스트 · 기본 위력 · +코인 위력 · 코인 수 · 상태이상 · 예시 코인 결과) → previews/gosunsin_skill_panels.png
+    수치는 SkillLibrary GOSUN_* 와 같게(바꾸면 같이)."""
+    B, G, P = "Blue", "Green", "Purple"
+    L = lambda a, extra: {"Blue": "파랑 속성 · 초록에 약함", "Green": "초록 속성 · 노랑에 약함", "Purple": "보라 속성 · 파랑에 약함"}[a] + extra
+    SK = [("GOSUN_CRANE", "학익 베기", B, 12, 5, 3, " · 합 승리 시 코인 +2", [("출혈", "Bleed"), (" 앞 2/1 · 뒤 1/1", CREAM)]),
+          ("GOSUN_SWEEP", "일휘소탕", B, 16, 6, 2, " · 광역 4.8m", [("출혈", "Bleed"), (" 앞 2/2 · 뒤 1/1", CREAM)]),
+          ("GOSUN_CLEAVE", "삼척서천", P, 26, 10, 1, " · 막기 불가", [("진동", "Tremor"), (" 앞 5/2 · 뒤 3/1", CREAM)]),
+          ("GOSUN_RUSH", "돌격 앞으로", B, 14, 5, 2, " · 돌진", [("출혈", "Bleed"), (" 앞 1/2", CREAM)]),
+          ("GOSUN_ARROW", "편전 세 발", G, 9, 4, 3, " · 원거리 3갈래", [("출혈", "Bleed"), (" 앞 1/2", CREAM)]),
+          ("GOSUN_RAIN", "화살비", G, 10, 4, 2, " · 포물선 6발", [("출혈", "Bleed"), (" 앞 2/1", CREAM)]),
+          ("GOSUN_WING", "학익진", P, 8, 3, 3, " · 2단계 · 화살 고리", [("위력 감소", "PowerDown"), (" 앞 1/1", CREAM)]),
+          ("GOSUN_WHIRL", "울돌목 소용돌이", B, 9, 3, 4, " · 2단계 · 광역 6m", [("침잠", "Sinking"), (" 앞 2/2 · 뒤 1/1", CREAM)]),
+          ("GOSUN_RESOLVE", "필사즉생", P, 34, 12, 1, " · 필살 · +2×북소리", [("진동", "Tremor"), (" 앞 8/3 · 뒤 5/2", CREAM)]),
+          ("GOSUN_COUNTER", "거북선 반격", B, 15, 6, 1, " · 거북진 반격", [("위력 감소", "PowerDown"), (" 앞 1/1", CREAM)])]
+    sc = .52; pw, ph = int(800 * sc), int(560 * sc); cols = 5
+    bg = Image.new("RGBA", (cols * pw + 20, 2 * ph + 20), (22, 20, 24, 255))
+    for i, (sid, nm, at, b, c, n, extra, st) in enumerate(SK):
+        res = [((1 if k % 2 == 0 else 2), b + (c if k % 2 == 0 else 0), None) for k in range(n)]
+        sk = dict(name=nm, attr=at, motif="Slash", subject="general", scene=sid, seed=81 + i, base=b, coinPower=c, coins=n, attrLine=L(at, extra), status=st)
+        img, _ = panel(sk, dict(mods=[("PowerUp", "0", False), ("PowerDown", "0", False), ("Paralysis", "0", False)], results=res, label="예시 위력"), sc)
+        bg.alpha_composite(img, (10 + (i % cols) * pw, 10 + (i // cols) * ph))
+    out = os.path.join(ROOT, "previews", "gosunsin_skill_panels.png"); bg.convert("RGB").save(out); print("✔", out)
+
 if __name__ == "__main__":
-    main(); whale_panels()
+    main(); whale_panels(); gosunsin_panels()

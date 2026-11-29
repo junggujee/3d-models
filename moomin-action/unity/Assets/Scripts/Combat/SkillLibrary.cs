@@ -216,7 +216,9 @@ namespace MoominAction
             Add(S("GOSUN_WHIRL", "울돌목 소용돌이", 9, 3, 4, 0.8f, 13f, 0, 0.35f, 0.37f, 0.9f, new[] { "Attack2" }, 6f, 360, 4f, windup: 0.8f,
                   desc: "2단계 — 장검을 빙글빙글 돌려 바닷물을 끌어올린다. 둘레 6m 에 소용돌이 물기둥이 네 번 솟고, 맞으면 몸이 무거워진다(침잠). 합 불가 광역."));
             Add(S("GOSUN_RESOLVE", "필사즉생", 34, 12, 1, 1.6f, 40f, 0, 1f, 0.47f, 1.6f, new[] { "Attack3" }, 5f, 360, 20f, windup: 1.2f, lunge: 16f, unblockable: true,
-                  desc: "필살기 — 체력이 25% 아래로 떨어지면 한 번. \"반드시 죽고자 하면 살 것이다 끼룩!!\" 몸을 던져 날아들며 내려찍어 둘레 5m 를 부순다. 막을 수 없다, 회피로 피할 수 있다."));
+                  desc: "필살기 — 체력이 25% 아래로 떨어지면 한 번. \"반드시 죽고자 하면 살 것이다 끼룩!!\" 쌓인 북소리를 모두 써서(최종 위력 +2×북소리) 몸을 던져 날아들며 내려찍어 둘레 5m 를 부순다. 막을 수 없다, 회피로 피할 수 있다."));
+            Add(S("GOSUN_COUNTER", "거북선 반격", 15, 6, 1, 1.1f, 1f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1" }, 3.4f, 120, 10f, windup: 0.1f, lunge: 6f,
+                  desc: "거북진(막기)으로 민미의 공격을 완벽히 받아내면 곧바로 되받아 찌른다. 막아 낸 순간 북소리 +2. 합 가능."));
             if (map.TryGetValue("GOSUN_SWEEP", out var gs)) { gs.isAreaAttack = true; gs.areaRadius = 4.8f; gs.canBeClashed = false; gs.vfx = SkillVfx.Shockwave; gs.vfxLastCoinOnly = true; }
             if (map.TryGetValue("GOSUN_CLEAVE", out var gc)) { gc.vfx = SkillVfx.Shockwave; gc.canBeClashed = false; }
             if (map.TryGetValue("GOSUN_RUSH", out var gr)) { gr.lungeTime = 0.4f; gr.lungeDelay = 0.05f; }
@@ -224,12 +226,14 @@ namespace MoominAction
             if (map.TryGetValue("GOSUN_RAIN", out var gn)) { gn.isProjectile = true; gn.canBeClashed = false; gn.projectileKind = ProjectileKind.Arrow; gn.projectileRadius = 0.3f; gn.projectileLob = true; gn.projectileCount = 6; gn.lobTime = 1.1f; gn.lobScatter = 4f; gn.areaRadius = 1.8f; }
             if (map.TryGetValue("GOSUN_WING", out var gw)) { gw.isProjectile = true; gw.canBeClashed = false; gw.projectileKind = ProjectileKind.Arrow; gw.projectileSpeed = 9f; gw.projectileRadius = 0.3f; gw.projectileHoming = 0f; gw.projectileCount = 16; gw.projectileSpread = 360f; gw.projectileSpin = 11.25f; }
             if (map.TryGetValue("GOSUN_WHIRL", out var gh)) { gh.isAreaAttack = true; gh.areaRadius = 6f; gh.canBeClashed = false; gh.vfx = SkillVfx.WaterSpout; }
+            if (map.TryGetValue("GOSUN_CRANE", out var gcr)) gcr.description += " 합에서 이기면 학익진을 펼쳐 코인 +2.";
             if (map.TryGetValue("GOSUN_RESOLVE", out var gv)) { gv.isAreaAttack = true; gv.areaRadius = 5f; gv.canBeClashed = false; gv.vfx = SkillVfx.Shockwave; gv.canBeEvaded = true; gv.lungeDelay = 0.1f; gv.lungeTime = 0.35f; }
-            foreach (var id in new[] { "GOSUN_CRANE", "GOSUN_SWEEP", "GOSUN_CLEAVE", "GOSUN_RUSH", "GOSUN_ARROW", "GOSUN_RAIN", "GOSUN_WING", "GOSUN_WHIRL", "GOSUN_RESOLVE" })
-                if (map.TryGetValue(id, out var gk)) gk.subject = IllustrationSubject.Humanoid;
+            foreach (var id in new[] { "GOSUN_CRANE", "GOSUN_SWEEP", "GOSUN_CLEAVE", "GOSUN_RUSH", "GOSUN_ARROW", "GOSUN_RAIN", "GOSUN_WING", "GOSUN_WHIRL", "GOSUN_RESOLVE", "GOSUN_COUNTER" })
+                if (map.TryGetValue(id, out var gk)) gk.subject = IllustrationSubject.General;   // 일러스트 = 고래 머리 수군 장수(SkillIllustration.GeneralScene)
             Look("GOSUN_CRANE", SkillAttribute.Blue, SkillMotif.Flurry); Look("GOSUN_SWEEP", SkillAttribute.Blue, SkillMotif.Slash); Look("GOSUN_CLEAVE", SkillAttribute.Purple, SkillMotif.Smash);
             Look("GOSUN_RUSH", SkillAttribute.Blue, SkillMotif.Rush); Look("GOSUN_ARROW", SkillAttribute.Green, SkillMotif.Throw); Look("GOSUN_RAIN", SkillAttribute.Green, SkillMotif.Barrage);
             Look("GOSUN_WING", SkillAttribute.Purple, SkillMotif.Barrage); Look("GOSUN_WHIRL", SkillAttribute.Blue, SkillMotif.Spout); Look("GOSUN_RESOLVE", SkillAttribute.Purple, SkillMotif.Leap);
+            Look("GOSUN_COUNTER", SkillAttribute.Blue, SkillMotif.Thrust); St("GOSUN_COUNTER", StatusType.PowerDown, 1, 1);
             St("GOSUN_CRANE", StatusType.Bleed, 2, 1, 1, 1); St("GOSUN_SWEEP", StatusType.Bleed, 2, 2, 1, 1); St("GOSUN_CLEAVE", StatusType.Tremor, 5, 2, 3, 1);
             St("GOSUN_RUSH", StatusType.Bleed, 1, 2); St("GOSUN_ARROW", StatusType.Bleed, 1, 2); St("GOSUN_RAIN", StatusType.Bleed, 2, 1);
             St("GOSUN_WING", StatusType.PowerDown, 1, 1); St("GOSUN_WHIRL", StatusType.Sinking, 2, 2, 1, 1); St("GOSUN_RESOLVE", StatusType.Tremor, 8, 3, 5, 2);

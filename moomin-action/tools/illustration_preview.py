@@ -38,9 +38,103 @@ def prop_dist(X, Y, prop, fw, bw, wa, s):
     if prop == 3:   # 레이저 블레이더: 고리 + 양쪽 긴 광선
         a = (fw[0] + dx * .5 * s, fw[1] + dy * .5 * s); b = (fw[0] - dx * .38 * s, fw[1] - dy * .38 * s)
         return np.minimum(capsule(X, Y, b, a, .009 * s), np.abs(np.hypot(X - fw[0], Y - fw[1]) - .03 * s) - .007 * s)
+    if prop == 4:   # 고순신 장검: 긴 날 + 코등이 + 손잡이
+        tp = (fw[0] + dx * .5 * s, fw[1] + dy * .5 * s); g = (fw[0] + dx * .03 * s, fw[1] + dy * .03 * s)
+        d = capsule(X, Y, fw, tp, .009 * s); d = np.minimum(d, capsule(X, Y, (g[0] - nx * .025 * s, g[1] - ny * .025 * s), (g[0] + nx * .025 * s, g[1] + ny * .025 * s), .006 * s))
+        return np.minimum(d, capsule(X, Y, fw, (fw[0] - dx * .07 * s, fw[1] - dy * .07 * s), .007 * s))
+    if prop == 5:   # 고순신 각궁: 휜 활대(끝 젖힘) + 뒷손까지 당긴 시위 + 메긴 화살
+        def bow(k):
+            e = .06 * (abs(k) - .85) / .15 if abs(k) > .85 else 0.0
+            return (fw[0] + nx * .19 * k * s - dx * .05 * k * k * s + dx * e * s, fw[1] + ny * .19 * k * s - dy * .05 * k * k * s + dy * e * s)
+        d = np.full_like(X, 9.0)
+        for sg in (-1, 1):
+            prev = fw
+            for j in range(1, 9): q = bow(sg * j / 8); d = np.minimum(d, capsule(X, Y, prev, q, .007 * s)); prev = q
+        t0, t1 = bow(-1), bow(1); d = np.minimum(d, capsule(X, Y, t0, bw, .0025 * s)); d = np.minimum(d, capsule(X, Y, bw, t1, .0025 * s))
+        return np.minimum(d, capsule(X, Y, bw, (fw[0] + dx * .12 * s, fw[1] + dy * .12 * s), .0035 * s))
     wt = (fw[0] + dx * 0.34 * s, fw[1] + dy * 0.34 * s); return capsule(X, Y, fw, wt, 0.008 * s)
 
-def figure(X, Y, pose, ox, s, prop=0):
+def general_head(X, Y, c):
+    """고순신 머리 SDF(C# SkillIllustration.GeneralHead 와 같음): 둥근 고래 머리 · 주둥이 · 투구 · 차양 · 상모. 돌려줌: (거리, 밝은 곳 = 고래 눈 · 투구 금살)."""
+    d = ell(X, Y, c, .085, .068); d = np.minimum(d, ell(X, Y, (c[0] + .075, c[1] - .02), .052, .034))
+    dome = np.maximum(ell(X, Y, (c[0], c[1] + .035), .09, .07), (c[1] + .034) - Y); d = np.minimum(d, dome)
+    d = np.minimum(d, capsule(X, Y, (c[0] - .1, c[1] + .034), (c[0] + .125, c[1] + .028), .006))
+    for k in range(-3, 4): d = np.minimum(d, capsule(X, Y, (c[0], c[1] + .1), (c[0] - .03 + k * .03, c[1] + .16 - abs(k) * .022), .009))
+    eye = np.hypot(X - c[0] - .045, Y - c[1] - .008) - .009
+    rib = (dome < -.004) & ((np.abs(X - c[0]) < .0045) | (np.abs(X - c[0] - .045) < .004) | (np.abs(X - c[0] + .045) < .004))
+    return d, (eye < 0) | rib
+
+def hr(i):
+    """고정 난수(C# SkillIllustration.Hr 와 같은 식)."""
+    v = math.sin(i * 12.9898) * 43758.5453; return v - math.floor(v)
+
+def gen_scene(sid, fx, stroke, arc, ASP):
+    """고순신 기술 장면(C# SkillIllustration.GeneralScene 과 같음) → (자세, 소품 4 장검 · 5 각궁)."""
+    D = math.radians
+    if sid == "GOSUN_CRANE":
+        for k in range(3): arc((fx + .35 + k * .08, .45 - k * .04), .85 - k * .12, .5 - k * .07, 205 - k * 12, 55 + k * 10, .035 - k * .008, 1, .3 if k == 0 else 0, n=26)
+        for k in range(18):
+            a = D(60 + 140 * k / 17); x0, y0 = fx + .35 + math.cos(a) * .82, .45 + math.sin(a) * .5; stroke((x0, y0), (x0 + math.cos(a) * .09, y0 + math.sin(a) * .07 - .02), .006, .8, 1 if hr(k) > .6 else 0)
+        return (10, 60, 200, -60, -120, 40), 4
+    if sid == "GOSUN_SWEEP":
+        arc((fx, .42), .95, .2, 0, 360, .03, 1, .3, n=40); arc((fx, .4), .78, .15, 20, 340, .012, .85, 0, n=36)
+        for k in range(24):
+            a = D(k * 15); x0, y0 = fx + math.cos(a) * .95, .42 + math.sin(a) * .2; stroke((x0, y0), (x0 - math.sin(a) * .12, y0 + math.cos(a) * .03), .005, .75)
+        for k in range(16): x0 = fx - .8 + 1.6 * hr(k + 40); stroke((x0, .04), (x0 + .05, .04 + .08 * hr(k + 70)), .008, .6)
+        return (0, 0, 180, -70, -110, 0), 4
+    if sid == "GOSUN_CLEAVE":
+        stroke((fx + .42, 1.05), (fx + .42, .03), .045, 1, .3, taper=False); stroke((fx + .42, 1.05), (fx + .42, .03), .015, 1, 0, taper=False)
+        for k in range(24):
+            a = D(15 + 150 * hr(k + 3)); l = .2 + .5 * hr(k + 9); stroke((fx + .42, .04), (fx + .42 + math.cos(a) * l * 1.4, .04 + math.sin(a) * l * .6), .008 + .02 * hr(k + 5), .9, 1 if hr(k) > .6 else 0)
+        for k in range(3): arc((fx + .42, .04), .3 + k * .2, .04 + k * .02, 0, 180, .009, .75, .3, n=22)
+        return (12, -40, -60, -65, -115, -75), 4
+    if sid == "GOSUN_RUSH":
+        for k in range(34):
+            y = .06 + .88 * hr(k + 11); x0 = fx * hr(k + 50); stroke((x0, y), (x0 - .3 - .5 * hr(k + 90), y), .002 + .01 * hr(k + 30), .3 + .6 * hr(k + 60), 1 if hr(k) > .75 else 0)
+        stroke((fx + .3, .5), (ASP + .1, .53), .03, 1, .2)
+        return (45, -5, 160, -20, -170, 2), 4
+    if sid == "GOSUN_ARROW":
+        for k in (-1, 0, 1):
+            y0, y1 = .6, .6 + k * .2; stroke((fx + .28, y0), (ASP + .05, y1), .012, 1, .4 if k == 0 else 0, taper=False)
+            hx, hy = fx + .28 + (ASP - fx - .23) * .7, y0 + (y1 - y0) * .7
+            stroke((hx - .05, hy + .03), (hx + .02, hy + (y1 - y0) * .03), .007, 1, 0, taper=False); stroke((hx - .05, hy - .03), (hx + .02, hy + (y1 - y0) * .03), .007, 1, 0, taper=False)
+            for j in range(6):
+                t = .1 + .12 * j; stroke((fx + .28 + (ASP - fx - .23) * t, y0 + (y1 - y0) * t + .02 * (hr(j + k * 7 + 20) - .5)), (fx + .2 + (ASP - fx - .23) * t, y0 + (y1 - y0) * t), .003, .6)
+        return (5, 0, 180, -60, -120, 0), 5
+    if sid == "GOSUN_RAIN":
+        for k in range(4):
+            px, py = fx + .22, .7
+            for j in range(1, 13):
+                u = j / 12; nx, ny = fx + .22 + (.9 + .1 * k) * u, .7 + math.sin(u * math.pi) * .28 - .15 * u; stroke((px, py), (nx, ny), .004, .7, 0, taper=False); px, py = nx, ny
+        for k in range(30): x0, y0 = fx + .6 + .9 * hr(k + 100), .25 + .7 * hr(k + 140); stroke((x0, y0), (x0 + .05, y0 - .16), .006, .9, 1 if hr(k) > .7 else 0)
+        arc((fx + 1.05, .07), .42, .05, 0, 360, .01, .8, .4, n=30)
+        return (-5, 55, 215, -60, -120, 55), 5
+    if sid == "GOSUN_WING":
+        for k in range(16):
+            a = D(k * 22.5); stroke((fx + .1 + math.cos(a) * .3, .5 + math.sin(a) * .22), (fx + .1 + math.cos(a) * .62, .5 + math.sin(a) * .45), .007, 1, .5 if k % 4 == 0 else 0, taper=False)
+        arc((fx + .1, .5), .8, .55, 100, 15, .02, .8, .3, n=22); arc((fx + .1, .5), .8, .55, 165, 260, .02, .8, .3, n=22)
+        return (0, 40, 220, -60, -120, 40), 5
+    if sid == "GOSUN_WHIRL":
+        for k in range(6): arc((fx + .1, .12), .25 + k * .14, .04 + k * .025, k * 40, k * 40 + 300, .012, .85, .4, n=26)
+        for k in range(5):
+            x0 = fx - .55 + k * .3 + (.3 if k >= 2 else 0)
+            for j in range(4): stroke((x0 + .02 * (j - 1.5), .1), (x0 + .03 * (j - 1.5), .55 + .3 * hr(k * 4 + j)), .01 + .01 * hr(k + j + 200), .85, 1 if j == 1 else 0, taper=False)
+        return (0, 30, 150, -70, -110, 20), 4
+    if sid == "GOSUN_COUNTER":
+        for k in range(3): arc((fx + .2, .5), .32 + k * .05, .38 + k * .05, -70, 70, .014 - k * .003, .9, .4 if k == 0 else 0, n=20)
+        for k in range(6):
+            a = D(-55 + 22 * k); x0, y0 = fx + .2 + math.cos(a) * .32, .5 + math.sin(a) * .38; stroke((x0, y0), (x0 + .06, y0 + .02), .006, .8)
+        stroke((fx + .3, .52), (ASP + .1, .55), .028, 1, .2)
+        for k in range(14):
+            a = D(-60 + 120 * hr(k + 500)); stroke((fx + .55, .53), (fx + .55 + math.cos(a) * (.1 + .2 * hr(k + 520)), .53 + math.sin(a) * (.1 + .2 * hr(k + 540))), .006, .85, 1 if hr(k) > .6 else 0)
+        return (30, 5, 190, -30, -150, 2), 4
+    for k in range(14): x0 = fx - .2 + .7 * hr(k + 300); stroke((x0, 1.05), (x0 + .12, .62 + .1 * hr(k + 330)), .003 + .005 * hr(k + 360), .7)
+    for k in range(28):
+        a = D(10 + 160 * hr(k + 400)); l = .25 + .6 * hr(k + 430); stroke((fx + .45, .04), (fx + .45 + math.cos(a) * l * 1.5, .04 + math.sin(a) * l * .8), .01 + .025 * hr(k + 460), 1, 1 if hr(k) > .55 else 0)
+    for k in range(4): arc((fx + .45, .04), .35 + k * .2, .05 + k * .025, 0, 180, .01, .8, .4, n=24)
+    return (40, 100, 70, -30, -150, -60), 4
+
+def figure(X, Y, pose, ox, s, prop=0, general=False):
     """실루엣 SDF. 좌표: x 0..ASP, y 0(아래)..1(위). pose = (몸 기울기, 앞팔 각도, 뒷팔 각도, 앞다리, 뒷다리, 무기 각도)"""
     lean, fa, ba, fl, bl, wa = [math.radians(v) for v in pose]
     hip = (ox, 0.30 * s + 0.05); up = (math.sin(lean), math.cos(lean))
@@ -50,6 +144,8 @@ def figure(X, Y, pose, ox, s, prop=0):
     fe, fw = limb(chest, fa, 0.12, 0.11, -0.3); be, bw = limb(chest, ba, 0.11, 0.1, 0.4)
     fk, ff = limb(hip, fl, 0.15, 0.15, -0.5); bk, bf = limb(hip, bl, 0.15, 0.15, 0.6)
     d = np.hypot(X - head[0], Y - head[1]) - 0.05 * s
+    if general:   # 고순신: 크고 둥근 고래 머리 + 투구
+        head = (chest[0] + up[0] * 0.12 * s, chest[1] + up[1] * 0.12 * s); d, figure.bright = general_head(X, Y, head)
     for a, b, r in ((hip, chest, 0.05), (chest, fe, 0.022), (fe, fw, 0.02), (chest, be, 0.022), (be, bw, 0.02), (hip, fk, 0.03), (fk, ff, 0.026), (hip, bk, 0.03), (bk, bf, 0.026)):
         d = np.minimum(d, capsule(X, Y, a, b, r * s))
     # 망토(뒤로 펄럭이는 삼각형 근사: 굵어지는 캡슐 2개)
@@ -126,7 +222,7 @@ def laser_patterns(sid, fx, stroke, arc):
         for k in range(16):
             a = k * math.pi * 2 / 16; stroke((fx + .05 + math.cos(a) * .3, .5 + math.sin(a) * .17), (fx + .05 + math.cos(a) * .55, .5 + math.sin(a) * .31), .008, .85, 0)
 
-def render(motif, seed, accent, subject="human", prop=0, laser_scene=None):
+def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene=None):
     rng = np.random.default_rng(seed); R = lambda a, b: a + rng.random() * (b - a)
     xs = (np.arange(W) + .5) / W * ASP; ys = (np.arange(H) + .5) / H; X, Y = np.meshgrid(xs, ys[::-1])
     # 바탕: 어두운 종이 + 먹 얼룩(낮은 주파수 노이즈) + 거친 입자
@@ -210,6 +306,8 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None):
             C_ = ((fx + .3, .4), 1.0, 1.25, .84, -8)
             for k in range(34): y = R(.1, .9); x0 = R(0, fx); stroke((x0, y), (x0 - R(.3, .8), y), R(.002, .012), R(.3, .9), R(0, 1) > .75)
         pose = None
+    elif subject == "general":   # 고순신: 스킬 id 마다 정해진 장면(C# GeneralScene)
+        pose, prop = gen_scene(scene, fx, stroke, arc, ASP)
     elif motif == "Slash":
         pose = (15, 70, 200, -60, -120, 30); arc((fx + 0.5, 0.2), 1.0, 0.75, 180, 75, 0.05, 1, 0.3)
         for k in range(8): arc((fx + 0.5 + R(-.1, .1), 0.2 + R(-.1, .1)), R(.85, 1.1), R(.6, .85), R(170, 190), R(70, 90), R(.002, .01), R(.5, .9), R(0, 1) > .6)
@@ -246,9 +344,10 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None):
     elif C_ is not None:
         d, P = cube(X, Y, C_[0], C_[1], C_[2], C_[3], C_[4], subject); wd = np.full_like(X, 1.0)
         if subject == "block" and G_ is None and subject != "seal": d = np.minimum(d, gear(X, Y, P(.24, 0), .085 * C_[1]))   # 옆에 붙은 톱니
-    else: d, wd, tip = figure(X, Y, pose, fx, 1.0, prop)
+    else: d, wd, tip = figure(X, Y, pose, fx, 1.0, prop, subject == "general")
     rim = np.clip(1 - np.abs(d) * H * 0.35, 0, 1) * np.clip(glow, 0, 1)
     lum = np.where(d < 0, 0.02 + 0.15 * rim, lum); lum = np.maximum(lum, rim * 0.8)
+    if subject == "general": lum = np.where(figure.bright, 0.8, lum)   # 투구 금테 · 고래 눈
     lum = np.where(wd < 0, 1.0 if prop == 3 else 0.9, lum)   # 무기(밝은 칼날)
     neon = np.exp(-np.maximum(wd, 0) * 38) if prop == 3 else None   # 레이저: 칼날 번짐
     if W_ is not None:   # 고래: 눈의 흰 점 + 숨구멍 물방울(밝게) — 실루엣이어도 고래고래로 알아보게
@@ -300,6 +399,12 @@ if __name__ == "__main__":
     out = Image.new("RGB", (W * 3 + 16, H * 2 + 12), (30, 30, 30))
     for i, (m, sub, ac) in enumerate(MON): out.paste(render(m, 41 + i, ac, sub), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
     out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "monster_skill_illustrations.png"))
+    # 거북선 보스 고순신 기술 9종(SkillLibrary GOSUN_* — 고래 머리 장수 실루엣 · 장검/각궁)
+    GS = [("GOSUN_CRANE", (51, 115, 242)), ("GOSUN_SWEEP", (51, 115, 242)), ("GOSUN_CLEAVE", (153, 77, 230)), ("GOSUN_RUSH", (51, 115, 242)), ("GOSUN_ARROW", (77, 191, 77)),
+          ("GOSUN_RAIN", (77, 191, 77)), ("GOSUN_WING", (153, 77, 230)), ("GOSUN_WHIRL", (51, 115, 242)), ("GOSUN_RESOLVE", (153, 77, 230)), ("GOSUN_COUNTER", (51, 115, 242))]
+    out = Image.new("RGB", (W * 3 + 16, H * 4 + 20), (30, 30, 30))
+    for i, (sid, ac) in enumerate(GS): out.paste(render("Slash", 81 + i, ac, "general", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
+    out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "gosunsin_skill_illustrations.png"))
     # 펫 하프물범 기술 2종(몽실 박치기 Rush · 물방울 뿜기 Throw)
     out = Image.new("RGB", (W * 2 + 12, H + 8), (30, 30, 30))
     for i, m in enumerate(["Rush", "Throw"]): out.paste(render(m, 61 + i, (51, 115, 242), "seal"), (4 + i * (W + 4), 4))
