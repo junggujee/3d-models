@@ -188,3 +188,8 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 규칙 `Crafting/FishMath.cs`(순수 C#, status_tests): 멸치28 · 고등어22 · 넙치16 · 도미12 · 연어8 · 오징어(SS, 최고) 4 · 고래 10%(실수로 걸림 → 바다로) · 입질 3~9초 · 느낌표 0.7초 · 연타 게이지 6초
 - `World/Fishing.cs`: FishingSpot(Seaside.Start 가 다리에 4곳) · Fishing(던지기 → 기다리기 → ! 클릭 → 연타, 화면 UI 코드 생성, 낚싯대·찌·줄은 기본 도형) · WhaleSplash. `Fishing.Active` 동안 PlayerController · CombatManager 멈춤
 - 낚싯대·퀘스트 「철썩이의 넙치 요리」 = `HarborStory.FishTalk`
+
+## 고래바다왕국 거북선 (상세: docs/TURTLE_SHIP.md)
+- 계획: 바다로 맵 밖까지 나가려는 플레이어를 막는 강력한 보스. 먼저 함선 모델 `blender/build_turtle_ship.py` → Resources/World/TurtleShip.fbx(로컬, 앞 = -Y)
+- 뱃머리 = 파란 고래 인형 머리(사용자 사진) · 고물 = 고래 꼬리 · 등딱지 ShellL/R 은 **원점 = 경첩**(배 앞뒤 축으로 ∓115° 돌리면 열림) · 갑판 가운데 격투장(Mark_ArenaCenter/BossSpawn/PlayerArrive)
+- 몸통·갑판·등딱지는 bmesh 로 직접 만들고 면 방향을 `oriented()` 로 맞춤(열린 메시에 recalc 를 쓰지 않음 — Unity 뒷면 컬링)
