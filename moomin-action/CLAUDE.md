@@ -173,7 +173,7 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 ## 하프물범 여왕의 성 · 성 안 (상세: docs/CASTLE.md)
 - 설계: 주인 하프물범 여왕 · 웅장한 왕궁풍(사용자 참고 그림) + 하프물범 얼굴·장식·조각상 · 여러 층 + 지하. **다른 방은 만들기 전에 사용자에게 확인**
 - 알현실 `blender/build_castle_hall.py` → Resources/World/CastleHall.fbx(성 위 하늘 z 260m 닫힌 실내 + 바깥 문 CastleDoor 는 성 팔각 성벽 앞) → `World/CastleInterior.cs`(문 = SeaGate 재사용, 맨두 통과해야 열림, 성 안 웨이브 멈춤)
-- 알현실에 맨두 문장·곰곰이 문장 깃발 하나씩(사용자 요청). **다른 왕국 천상국**(구름 위 섬) 계획·참고 그림 = docs/SKY_KINGDOM.md(하프물범 성을 먼저 마무리한 뒤)
+- 알현실에 맨두 문장·곰곰이 문장 깃발 하나씩(사용자 요청). **다른 왕국 천상국**(구름 위 섬) = docs/SKY_KINGDOM.md(아래 절)
 - 여왕 하프리나 = 조랭하프 ×1.8 + 왕관·망토·지팡이(`build_joraeng.py --queen`) · 금박 메달 초상화 `tools/queen_portrait.py` · 대화 `Story/QueenStory.cs`(퀘스트 「여왕의 등불」 곰기름 2 → 장비 축복 `Inventory.BlessEquipped`) · 고래 말 → 지하감옥 + 광산 노역장(`build_castle_dungeon.py` · `World/MineRock.cs` · 간수 `Story/JailerStory.cs` · 규칙 `Crafting/MineMath.cs`: 돌덩이 12개 할당량 · 구리56/철20/은16/꿀6/돌고래스톤2%) · 노을빛 쇠창살 천장 · 돌고래 죄수 20(`World/DolphinPrisoner.cs` 통통통 · `Story/DolphinStory.cs` · 소품 `build_dolphin_prisoner.py`)
 - 왕국 이름 **하프프** · 성 이름 **구래성**(사용자 지정). 여왕 망토 무늬 = 사용자 사진 → `tools/queen_pattern.py` → Resources/Npc/QueenPattern.png
 
@@ -202,3 +202,8 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 전투 규칙 `Crafting/GoSunsinMath.cs`(순수 C#, status_tests): 수군 북소리 0~5(2개마다 최종 위력 +1 · 5 = 총공격 코인 +1 · 경직 깨지면 0) · 학익 베기 합 승리 코인 +2 · 거북진 → 거북선 반격 · 9m 밖이면 각궁 · 필사즉생 +2×북소리
 - 기술 일러스트 `IllustrationSubject.General` + `SkillIllustration.GeneralScene`(기술 id 별 장면) ↔ Python `illustration_preview.gen_scene` — 두 곳을 같이. 패널 미리보기 `skill_panel_mock.gosunsin_panels`
 - 보상 `blender/build_go_rewards.py`: 이순신의 갑옷(yi_armor 가슴) · 고순신 뱃지(go_badge) · 고래 마패(whale_mapae) — 처음 이기면 셋 다(Quests.Log "gosunsin_defeated")
+
+## 천상국 · 콰르릉 대공 · 풍선고래 열기구 (상세: docs/SKY_KINGDOM.md)
+- 섬 + 성 외관 + 실내 4공간(메인홀 대계단 → 복도 → 분수 광장 → 영주의 거처) `blender/build_sky_kingdom.py` → SkyKingdom.fbx(섬 z 700 · 실내 z 900 따로, 대문 ↔ 정문 SeaGate) · 런타임 `World/SkyKingdom.cs`(NavMesh 전 Ensure · 웨이브 멈춤)
+- 영주 = 천둥번개 오리 **콰르릉 대공**(노란 오리 인형 모양 — 사용자 사진) `blender/build_thunder_duck.py` → Models/ThunderDuck.fbx · duck_normal · `World/ThunderDuckLord.cs` · `Story/ThunderDuckStory.cs`(말끝 "꽥") · GameManager.thunderDuckPrefab
+- 가는 법 = 풍선고래 열기구 `blender/build_whale_balloon.py` → WhaleBalloon.fbx · `World/WhaleBalloonRide.cs`(대장간 마당 ↔ 착륙장, 대장장이 대화 "천상국에 데려다줘" 또는 F · 떠오름/내려앉음 연출 · `InputAdapter.Locked`)

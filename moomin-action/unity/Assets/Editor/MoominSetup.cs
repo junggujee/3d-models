@@ -90,6 +90,14 @@ namespace MoominAction.EditorTools
                 foreach (var c in gclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 gsi.clipAnimations = gclips; gsi.SaveAndReimport();
             }
+            // 천상국 영주 콰르릉 대공(루프 = Idle·Walk·Talk)
+            if (AssetImporter.GetAtPath(Models + "ThunderDuck.fbx") is ModelImporter tdi)
+            {
+                tdi.animationType = ModelImporterAnimationType.Generic; tdi.importAnimation = true; tdi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+                var tclips = tdi.defaultClipAnimations;
+                foreach (var c in tclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Talk"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
+                tdi.clipAnimations = tclips; tdi.SaveAndReimport();
+            }
             // 풍선고래 대장장이(루프 = Idle·Talk·Hammer)
             if (AssetImporter.GetAtPath(Models + "BalloonWhale.fbx") is ModelImporter bwi)
             {
@@ -131,7 +139,7 @@ namespace MoominAction.EditorTools
                 if (AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) is TextureImporter ti)
                 { ti.mipmapEnabled = true; ti.maxTextureSize = 2048; ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.anisoLevel = 4; ti.wrapMode = TextureWrapMode.Repeat; ti.SaveAndReimport(); }
             // 바다·선착장·통통배·어부 모자(Resources): 바닥·충돌 메시는 런타임 MeshCollider 용으로 읽기 가능
-            foreach (var path in new[] { "Assets/Resources/World/Seaside.fbx", "Assets/Resources/World/Boat.fbx", "Assets/Resources/Npc/FisherHat.fbx", "Assets/Resources/World/Palace.fbx", "Assets/Resources/Boss/KingCrown.fbx", "Assets/Resources/Boss/KingCape.fbx", "Assets/Resources/World/Party.fbx", "Assets/Resources/World/CastleHall.fbx", "Assets/Resources/World/CastleDungeon.fbx", "Assets/Resources/World/BearCave.fbx", "Assets/Resources/World/BearCaveMouth.fbx", "Assets/Resources/World/OreRock.fbx", "Assets/Resources/World/TurtleShip.fbx" })
+            foreach (var path in new[] { "Assets/Resources/World/Seaside.fbx", "Assets/Resources/World/Boat.fbx", "Assets/Resources/Npc/FisherHat.fbx", "Assets/Resources/World/Palace.fbx", "Assets/Resources/Boss/KingCrown.fbx", "Assets/Resources/Boss/KingCape.fbx", "Assets/Resources/World/Party.fbx", "Assets/Resources/World/CastleHall.fbx", "Assets/Resources/World/CastleDungeon.fbx", "Assets/Resources/World/BearCave.fbx", "Assets/Resources/World/BearCaveMouth.fbx", "Assets/Resources/World/OreRock.fbx", "Assets/Resources/World/TurtleShip.fbx", "Assets/Resources/World/SkyKingdom.fbx", "Assets/Resources/World/WhaleBalloon.fbx" })
                 if (AssetImporter.GetAtPath(path) is ModelImporter seaImp)
                 {
                     seaImp.preserveHierarchy = true; seaImp.importAnimation = false; seaImp.importCameras = false; seaImp.importLights = false; seaImp.isReadable = true;
@@ -217,6 +225,8 @@ namespace MoominAction.EditorTools
                 MakeController("Mandu.fbx", Anims + "Mandu.controller",
                                new[] { "Windup", "TonCharge", "Attack1", "Attack2", "Attack3", "Bat1", "Bat2", "Bat3", "HomeRun", "Charge", "Chomp", "MillionTon", "Guard", "Dodge", "Hit", "Death", "Talk", "Yes", "No", "Salute", "Laugh" },
                                new[] { "Attack1", "Attack2", "Attack3", "Bat1", "Bat2", "Bat3", "HomeRun", "Charge", "Chomp", "MillionTon", "Dodge", "Hit", "Yes", "No", "Salute", "Laugh" });
+            if (AssetImporter.GetAtPath(Models + "ThunderDuck.fbx") != null)   // 천상국 영주: 대화 몸짓 + 번개
+                MakeController("ThunderDuck.fbx", Anims + "ThunderDuck.controller", new[] { "Talk", "Yes", "No", "Laugh", "Thunder" }, new[] { "Yes", "No", "Laugh", "Thunder" });
             if (AssetImporter.GetAtPath(Models + "GoSunsin.fbx") != null)   // 거북선 보스 고순신: 장검 · 각궁(Shoot)
                 MakeController("GoSunsin.fbx", Anims + "GoSunsin.controller", new[] { "Windup", "Attack1", "Attack2", "Attack3", "Shoot", "Guard", "Dodge", "Hit", "Death" },
                                new[] { "Attack1", "Attack2", "Attack3", "Shoot", "Dodge", "Hit" });
@@ -365,6 +375,17 @@ namespace MoominAction.EditorTools
                 var biron = new Material(Shader.Find("Standard")) { name = "BalloonWhale_Iron", color = new Color(0.2f, 0.2f, 0.23f) }; biron.SetFloat("_Metallic", 0.85f); biron.SetFloat("_Glossiness", 0.6f); ApplyMaterial(bg, "Balloon_Iron", SaveMat(biron, "BalloonWhale_Iron"));
                 System.IO.Directory.CreateDirectory("Assets/Resources/Npc");
                 PrefabUtility.SaveAsPrefabAsset(bg, "Assets/Resources/Npc/BalloonWhale.prefab"); Object.DestroyImmediate(bg);
+            }
+            // ── 천상국 영주 콰르릉 대공(천둥번개 오리) — World/ThunderDuckLord 가 붙음
+            var tdModel = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "ThunderDuck.fbx");
+            if (tdModel != null)
+            {
+                var tg = (GameObject)PrefabUtility.InstantiatePrefab(tdModel); tg.name = "ThunderDuck";
+                var ta = tg.GetComponentInChildren<Animator>(); if (ta == null) ta = tg.AddComponent<Animator>();
+                ta.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Anims + "ThunderDuck.controller"); ta.applyRootMotion = false;
+                var tcol = tg.AddComponent<CapsuleCollider>(); tcol.center = new Vector3(0, 1.0f, 0); tcol.radius = 0.65f; tcol.height = 2.0f;
+                System.IO.Directory.CreateDirectory("Assets/Resources/Npc");
+                PrefabUtility.SaveAsPrefabAsset(tg, "Assets/Resources/Npc/ThunderDuck.prefab"); Object.DestroyImmediate(tg);
             }
             // ── 구래성 노역장 돌고래 죄수: 고래고래 모델 × 0.4(길이 약 1.3m) + 애니메이터만(전투 컴포넌트 없음) — World/DolphinPrisoner 가 붙음
             var dolModel = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "Goraegorae.fbx");
@@ -579,6 +600,7 @@ namespace MoominAction.EditorTools
             gm.enemyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "ShadowBlob.prefab"); gm.player = player.GetComponent<CharacterStats>();
             gm.peanutPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "PeanutBread.prefab"); gm.sealPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Seal.prefab");   // 자연: 땅콩빵 · 야생 하프물범
             gm.balloonSmithPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/BalloonWhale.prefab");
+            gm.thunderDuckPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/ThunderDuck.prefab");   // 천상국 영주
             gm.dolphinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/DolphinPrisoner.prefab");   // 구래성 노역장 돌고래 죄수   // 마을 대장간의 풍선고래
             gm.npcPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Joraeng.prefab");   // 마을: 조랭이(퀘스트) · 몽글이 · 포실이
             foreach (var n in new[] { "ShadowBlob", "SleepyBear", "Goraegorae", "PinkCube", "GreenBlock", "Mandu", "GoSunsin" }) { var e = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + n + ".prefab"); if (e != null) gm.enemyPrefabs.Add(e); }

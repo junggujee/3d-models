@@ -23,6 +23,7 @@ namespace MoominAction
         [Header("자연")] [Tooltip("땅콩빵(자원) · 야생 하프물범(펫) — 비우면 생성 안 함")] public GameObject peanutPrefab, sealPrefab;
         [Header("마을")] [Tooltip("조랭하프족 NPC(조랭이·몽글이·포실이) — 비우면 생성 안 함")] public GameObject npcPrefab;
         [Tooltip("풍선고래 대장장이 — 비우면 Resources/Npc/BalloonWhale 에서 찾음")] public GameObject balloonSmithPrefab;
+        [Tooltip("천상국 영주 콰르릉 대공(천둥번개 오리) — MoominSetup")] public GameObject thunderDuckPrefab;
         [Tooltip("구래성 노역장 돌고래 죄수(고래고래 모델 × 0.4) — MoominSetup")] public GameObject dolphinPrefab;
         readonly List<GameObject> alive = new(); float nextWave = 2f; bool waveActive;
 
@@ -49,6 +50,7 @@ namespace MoominAction
             TurtleShipEncounter.Ensure(this);   // 먼바다 경계 — 고래바다왕국 거북선 등장 연출
             Smithy.Ensure();    // 마을 대장간(화덕 불빛 · 굴뚝 연기 · 풍선고래 대장장이)
             CastleInterior.Ensure();   // 하프물범 여왕의 성 안(알현실) — 성 팔각 성벽 앞 문으로 오감
+            SkyKingdom.Ensure();       // 구름 위 천상국(섬 · 성 · 실내) — 풍선고래 열기구로 오감
             BearCave.Ensure(this);     // 숲속 곰곰이의 동굴(입구 · 채석장 · 하강 · 종간 · 보스의 방) — 곰곰이는 NavMesh 뒤(Start)
             if (player && !player.TryGetComponent<PlayerSwim>(out _)) player.gameObject.AddComponent<PlayerSwim>();   // 헤엄·잠수(예전 프리팹에도)
             var baker = GetComponent<NavMeshBaker>(); if (baker == null) baker = gameObject.AddComponent<NavMeshBaker>(); baker.Build();
@@ -84,7 +86,7 @@ namespace MoominAction
             }
             if (!waveActive && Time.time >= nextWave && enemyPrefab && player)
             {
-                if (Seaside.InHarbor(player.transform.position) || CastleInterior.Inside(player.transform.position) || BearCave.Inside(player.transform.position) || TurtleShipEncounter.Busy) nextWave = Time.time + 2f;   // 선착장에서는 쉬어 감(웨이브 멈춤)
+                if (Seaside.InHarbor(player.transform.position) || CastleInterior.Inside(player.transform.position) || BearCave.Inside(player.transform.position) || TurtleShipEncounter.Busy || SkyKingdom.Inside(player.transform.position) || WhaleBalloonRide.Busy) nextWave = Time.time + 2f;   // 선착장에서는 쉬어 감(웨이브 멈춤)
                 else SpawnWave();
             }
         }
