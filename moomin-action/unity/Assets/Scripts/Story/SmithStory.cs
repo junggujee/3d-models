@@ -28,7 +28,8 @@ namespace MoominAction
             d.Say("happy", "Cheer", "그래도 걱정 마! 내 손에서 무기가 부서진 적은 한 번도 없어. 실패해도 무기는 멀쩡해.");
             d.Say("troubled", "Fail", "…다만 +4 부터는 실패하면 한 단계 내려가. 그건 내 탓이 아니라 쇠가 삐진 거야.").Then("menu");
             d.Say("happy", "Cheer", "천상국? 좋아~ 마당에 매어 둔 내 열기구를 타면 구름 위까지 둥실 올라가!").Label("sky");
-            d.Say("normal", "Talk", "거기 영주는 천둥번개 오리야. 목소리가 엄청 크니까 놀라지 마. 콰르릉! 하고 소리 지르거든.").OnShow(() => WhaleBalloonRide.Request(true)).End();
+            d.Say("troubled", "Think", "근데 조심해… 천상국은 하프프랑 사이가 엄청 나빠. 올라가는 길에 미니 오리 정찰대랑 날파리 고래 떼가 열기구를 막을 거야.");
+            d.Say("normal", "Talk", "중간 구름 쉼터에 잠깐 내려앉을 테니까 거기서 쫓아 줘! 영주는 천둥번개 오리야. 콰르릉! 하고 소리 지르니까 놀라지 마.").OnShow(() => WhaleBalloonRide.Request(true)).End();
             d.Say("happy", "Yes", "그래~ 화덕 식히지 않고 기다릴게. 재료 모아서 또 와!").Label("bye").End();
             d.Say("normal", "Hammer", "").Label("end").End();
             return d;

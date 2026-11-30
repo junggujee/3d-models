@@ -1,5 +1,5 @@
 """풍선고래 열기구(천상국 가는 길 — 사용자 지정: 풍선고래 대장장이가 태워 줌).
-살구색 고무 풍선 고래(대장장이와 같은 색 · 매직으로 그린 점 눈 · 길게 휘어 올라간 웃는 입 · 볼 선 · 등 분수 구멍 · 옆 지느러미 · 꼬리) + 노끈 8가닥 + 버들 바구니(테두리 가죽 · 모래주머니) + 버너(불꽃 빛남).
+하늘색 고무 풍선 고래(사용자 지정 — 하늘색 · 매직으로 그린 점 눈 · 길게 휘어 올라간 웃는 입 · 볼 선 · 등 분수 구멍 · 옆 지느러미 · 꼬리) + 노끈 8가닥 + 버들 바구니(테두리 가죽 · 모래주머니) + 버너(불꽃 빛남).
 로컬 좌표: 원점 = 바구니 바닥 가운데, 앞 = -Y. 키 약 11m.  표시: Mark_Basket(올라탄 자리) · Mark_Burner · Mark_Step(내리는 자리)
 출력: Resources/World/WhaleBalloon.fbx · previews/whale_balloon.png(--preview)"""
 import sys, os, math
@@ -12,10 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "unity", "Assets", "Resources", "World"); PRE = os.path.join(ROOT, "previews")
 reset_scene()
 def M_(n, c, rough=0.6, metal=0.0, sheen=0.0): m = mat(n, c, rough=rough, metal=metal, sheen=sheen); m.diffuse_color = (*c, 1); return m
-SKIN = M_("WB_Skin", (0.97, 0.63, 0.5), 0.5, sheen=0.3); INK = M_("WB_Ink", (0.26, 0.12, 0.09), 0.9); BLUSH = M_("WB_Blush", (0.98, 0.45, 0.45), 0.7)
+SKIN = M_("WB_Skin", (0.5, 0.78, 0.98), 0.5, sheen=0.3); INK = M_("WB_Ink", (0.26, 0.12, 0.09), 0.9); BLUSH = M_("WB_Blush", (0.98, 0.55, 0.65), 0.7)
 WICK = M_("WB_Wicker", (0.62, 0.45, 0.25), 0.9); WICK2 = M_("WB_WickerDark", (0.45, 0.3, 0.15), 0.9); LEATH = M_("WB_Leather", (0.35, 0.2, 0.1), 0.6)
 ROPE = M_("WB_Rope", (0.85, 0.78, 0.6), 0.9); IRON = M_("WB_Iron", (0.25, 0.25, 0.28), 0.4, 0.8); SAND = M_("WB_Sandbag", (0.8, 0.72, 0.55), 0.95)
-FLAME = mat("WB_FlameGlow", (1.0, 0.6, 0.2), emit=(1.0, 0.55, 0.15), emit_strength=8.0); STRIPE = M_("WB_Stripe", (0.98, 0.85, 0.75), 0.5, sheen=0.3)
+FLAME = mat("WB_FlameGlow", (1.0, 0.6, 0.2), emit=(1.0, 0.55, 0.15), emit_strength=8.0); STRIPE = M_("WB_Stripe", (0.85, 0.94, 1.0), 0.5, sheen=0.3)
 MATS = [SKIN, INK, BLUSH, WICK, WICK2, LEATH, ROPE, IRON, SAND, FLAME, STRIPE]
 F = Frame(Vector((0, 0, 0)), (1, 0, 0), (0, 1, 0)); b = Builder(MATS, F)
 EC, ER = Vector((0, 0, 7.6)), (3.0, 4.2, 3.1)                                                    # 풍선(고래 몸)

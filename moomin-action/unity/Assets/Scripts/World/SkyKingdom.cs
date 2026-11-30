@@ -10,6 +10,7 @@ namespace MoominAction
     ///  · 충돌(*_Collision) · 빛나는 재질(Glow) · 점광원(Mark_Light_chandelier/sky/fountain/fire) · 섬 · 실내 NavMesh(Extra)
     ///  · 성 대문(Mark_GateFront) ↔ 메인홀 정문(Mark_InArrive/InExit) = SeaGate
     ///  · Start: 영주(GameManager.thunderDuckPrefab → World/ThunderDuckLord)를 영주의 거처에, 풍선고래 열기구 두 대(마을 대장간 마당 · 섬 착륙장 — World/WhaleBalloonRide)
+    ///  · 구름 쉼터(SkyWaypoint — 열기구 길 중간): 날파리 고래 · 미니 오리 정찰대 습격 전투 자리(World/WhaleBalloonRide)
     ///  · 천상국 안 = 웨이브 멈춤(Inside)
     /// </summary>
     public class SkyKingdom : MonoBehaviour
@@ -17,9 +18,9 @@ namespace MoominAction
         public static SkyKingdom Instance { get; private set; }
         readonly Dictionary<string, Transform> marks = new();
         readonly List<(Light l, float baseI, float ph)> flicker = new();
-        Bounds islandB, innerB; bool inited, hasIsland, hasInner;
+        Bounds islandB, innerB, wayB; bool inited, hasIsland, hasInner, hasWay;
         public Vector3 Mark(string n, Vector3 fb) => marks.TryGetValue(n, out var t) && t != null ? t.position : fb;
-        public static bool Inside(Vector3 p) => Instance != null && Instance.inited && ((Instance.hasIsland && Instance.islandB.Contains(p)) || (Instance.hasInner && Instance.innerB.Contains(p)));
+        public static bool Inside(Vector3 p) => Instance != null && Instance.inited && ((Instance.hasIsland && Instance.islandB.Contains(p)) || (Instance.hasInner && Instance.innerB.Contains(p)) || (Instance.hasWay && Instance.wayB.Contains(p)));
         public static bool InCastle(Vector3 p) => Instance != null && Instance.hasInner && Instance.innerB.Contains(p);
 
         public static SkyKingdom Ensure()
@@ -45,11 +46,12 @@ namespace MoominAction
                 {
                     var mc = mf.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = mf.sharedMesh; if (r) r.enabled = false;
                     var b = r != null ? r.bounds : new Bounds(mf.transform.position, Vector3.one);
-                    if (mf.name.StartsWith("SkyIsland")) { islandB = b; hasIsland = true; } else { innerB = b; hasInner = true; }
+                    if (mf.name.StartsWith("SkyIsland")) { islandB = b; hasIsland = true; } else if (mf.name.StartsWith("SkyWaypoint")) { wayB = b; hasWay = true; } else { innerB = b; hasInner = true; }
                 }
                 else if (r != null && mf.name.StartsWith("SkyCastle")) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             if (hasIsland) { islandB.Expand(new Vector3(30f, 60f, 30f)); NavMeshBaker.Extra.Add(new Bounds(islandB.center, islandB.size)); }
+            if (hasWay) { wayB.Expand(new Vector3(10f, 30f, 10f)); NavMeshBaker.Extra.Add(new Bounds(wayB.center, wayB.size)); }
             if (hasInner) { innerB.Expand(new Vector3(4f, 8f, 4f)); NavMeshBaker.Extra.Add(new Bounds(innerB.center, innerB.size)); }
             Seaside.GlowLamps(gameObject); Physics.SyncTransforms();
             foreach (var kv in marks)

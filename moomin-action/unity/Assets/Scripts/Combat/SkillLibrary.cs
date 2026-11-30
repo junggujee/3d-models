@@ -238,6 +238,22 @@ namespace MoominAction
             St("GOSUN_RUSH", StatusType.Bleed, 1, 2); St("GOSUN_ARROW", StatusType.Bleed, 1, 2); St("GOSUN_RAIN", StatusType.Bleed, 2, 1);
             St("GOSUN_WING", StatusType.PowerDown, 1, 1); St("GOSUN_WHIRL", StatusType.Sinking, 2, 2, 1, 1); St("GOSUN_RESOLVE", StatusType.Tremor, 8, 3, 5, 2);
             Energy("GOSUN_CLEAVE", 0, 6, true); Energy("GOSUN_RESOLVE", 0, 10, true);
+            // ── 열기구 길 하늘 몬스터(천상국 정찰대): 날파리 고래(파랑) · 미니 오리(노랑) — 클립 Attack1/2 타격 11(0.37초)
+            Add(S("FLYWHALE_RAM", "윙윙 박치기", 8, 3, 2, 1.0f, 4f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 2.4f, 100, 6f, windup: 0.4f, lunge: 7f,
+                  desc: "잠자리 날개를 윙윙 떨며 머리부터 들이받는다. 두 번."));
+            Add(S("FLYWHALE_SPIT", "물방울 침", 7, 3, 2, 0.9f, 6f, 0, 0.6f, 0.37f, 0.5f, new[] { "Attack2", "Attack2" }, 12f, 30, 2f, windup: 0.45f,
+                  desc: "주둥이로 끈적한 물방울을 퉤퉤 뱉는다. 맞으면 몸이 무거워진다(침잠)."));
+            Add(S("MINIDUCK_PECK", "꽥 쪼기", 7, 3, 3, 0.9f, 4f, 0, 0.35f, 0.37f, 0.5f, new[] { "Attack1" }, 2.2f, 100, 4f, windup: 0.35f, lunge: 4f,
+                  desc: "\"하프프 놈이다꽥!\" 부리로 콕콕콕 세 번 쪼아 댄다."));
+            Add(S("MINIDUCK_FEATHER", "번개 깃털", 8, 3, 2, 0.9f, 6f, 0, 0.6f, 0.37f, 0.5f, new[] { "Attack2" }, 14f, 30, 2f, windup: 0.5f,
+                  desc: "날개를 털어 번개 깃털을 두 갈래로 날린다. 맞으면 찌릿(마비)."));
+            if (map.TryGetValue("FLYWHALE_RAM", out var fr)) { fr.lungeTime = 0.3f; }
+            if (map.TryGetValue("FLYWHALE_SPIT", out var fs)) { fs.isProjectile = true; fs.projectileKind = ProjectileKind.Bubble; fs.projectileSpeed = 9f; fs.projectileRadius = 0.3f; fs.projectileHoming = 15f; }
+            if (map.TryGetValue("MINIDUCK_FEATHER", out var mf)) { mf.isProjectile = true; mf.projectileKind = ProjectileKind.Arrow; mf.projectileSpeed = 15f; mf.projectileRadius = 0.28f; mf.projectileHoming = 10f; mf.projectileCount = 2; mf.projectileSpread = 22f; }
+            Look("FLYWHALE_RAM", SkillAttribute.Blue, SkillMotif.Rush); Look("FLYWHALE_SPIT", SkillAttribute.Blue, SkillMotif.Bubbles);
+            Look("MINIDUCK_PECK", SkillAttribute.Yellow, SkillMotif.Flurry); Look("MINIDUCK_FEATHER", SkillAttribute.Yellow, SkillMotif.Throw);
+            foreach (var id in new[] { "FLYWHALE_RAM", "FLYWHALE_SPIT" }) if (map.TryGetValue(id, out var fk)) fk.subject = IllustrationSubject.Whale;
+            St("FLYWHALE_RAM", StatusType.Tremor, 1, 1); St("FLYWHALE_SPIT", StatusType.Sinking, 1, 2); St("MINIDUCK_PECK", StatusType.Bleed, 1, 1); St("MINIDUCK_FEATHER", StatusType.Paralysis, 0, 1);
             // 일반 몬스터: 핑크큐브(빨강, 말랑이 실루엣) · 그린볼런(초록, 블럭 실루엣)
             foreach (var id in new[] { "CUBE_BOUNCE", "CUBE_STRETCH", "CUBE_TRIPLE" }) if (map.TryGetValue(id, out var cs)) cs.subject = IllustrationSubject.Slime;
             foreach (var id in new[] { "BLOCK_RAM", "BLOCK_GEAR" }) if (map.TryGetValue(id, out var bs)) bs.subject = IllustrationSubject.Block;

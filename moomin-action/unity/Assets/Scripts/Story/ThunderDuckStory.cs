@@ -1,6 +1,7 @@
 namespace MoominAction
 {
-    /// <summary>천상국 영주 콰르릉 대공(천둥번개 오리) — 말끝마다 "꽥", 기분이 좋거나 화나면 "콰르릉!". 초상화 duck_normal.</summary>
+    /// <summary>천상국 영주 콰르릉 대공(천둥번개 오리) — 말끝마다 "꽥", 화나면 "콰르릉!". 초상화 duck_normal.
+    /// 설정(사용자 지정): 천상국은 하프프(하프물범 왕국)와 적대국 — "구름 도둑 전쟁": 하프프가 천상국 구름을 퍼 가 솜이불·여왕 망토 안감을 만든다고 믿음. 하프프 사람은 들이지 않지만, 풍선고래 열기구를 타고 정찰대를 뚫고 온 민미는 "배짱 있는 손님"으로 인정.</summary>
     public static class ThunderDuckStory
     {
         static int met;
@@ -9,11 +10,12 @@ namespace MoominAction
             var d = new Dialogue { title = "천상국 · 영주의 거처", speaker = "콰르릉 대공", portrait = "duck", playAnim = lord.Play };
             if (met++ == 0)
             {
-                d.Say("normal", "Thunder", "콰르릉!! 놀랐냐꽥? 이 몸이 바로 천상국의 영주, 천둥번개 오리 콰르릉 대공이시다꽥!");
-                d.Say("normal", "Talk", "풍선고래 녀석의 열기구를 타고 왔다고? 흥, 그 녀석 겁도 없이 구름 위까지 잘도 올라온다꽥.");
-                d.Say("happy", "Laugh", "콰하하! 털복숭이, 손님은 오랜만이다꽥. 구경은 마음껏 해도 좋다. 다만 샹들리에는 건드리지 마라꽥, 내 번개로 켠 거니까.");
+                d.Say("troubled", "Thunder", "콰르릉!! 멈춰라꽥! 그 털… 그 냄새… 너, 하프프에서 왔구나꽥!");
+                d.Say("troubled", "No", "이 몸은 천상국의 영주, 천둥번개 오리 콰르릉 대공이시다꽥. 천상국과 하프프는 원수 사이다! 하프프 놈들은 천상국 구름을 몰래 퍼 가서 솜이불을 만든다꽥!");
+                d.Say("normal", "Talk", "…그런데 우리 미니 오리 정찰대랑 날파리 고래 떼를 뚫고 풍선고래 열기구로 여기까지 올라왔다고?");
+                d.Say("happy", "Laugh", "콰하하! 배짱 하나는 인정한다꽥. 오늘만큼은 손님으로 봐 주지. 단, 구름 한 조각이라도 가져가면 번개 맞을 줄 알아라꽥!");
             }
-            else d.Say("happy", "Talk", "또 왔냐꽥? 구름 위 공기는 맛있지? 콰르릉!");
+            else d.Say("normal", "Talk", "또 왔냐꽥, 하프프 털복숭이? …주머니에 구름 넣은 거 아니지? 콰르릉!");
             d.Say("normal", "Idle", "무엇이 궁금하냐꽥?").Label("menu").Choose(
                 new DialogueChoice { text = "천상국은 어떤 곳이에요?", next = "lore", primary = true },
                 new DialogueChoice { text = "아래 세상 이야기", next = "below" },
@@ -22,9 +24,10 @@ namespace MoominAction
             d.Say("normal", "Talk", "천상국은 구름 위에 뜬 섬나라다꽥. 바람이 섬을 떠받치고, 내 번개가 성의 불을 밝히지.").Label("lore");
             d.Say("happy", "Laugh", "메인홀의 대계단, 하늘빛 유리 천장 복도, 분수 광장… 전부 이 몸의 자랑이다꽥. 금박은 번개 맞은 구름을 녹여 만든 거다. 콰하하!");
             d.Say("normal", "Yes", "성문의 오리 기사 석상 둘은 천상국의 수호자들이다꽥. 낮잠을 자고 있지만… 깨우면 무섭다꽥.").Then("menu");
-            d.Say("troubled", "No", "아래 세상은 늘 시끄럽다꽥. 하프물범들과 고래들이 바다를 두고 '끼룩 전쟁'을 벌였지.").Label("below");
-            d.Say("normal", "Talk", "요즘은 고래바다왕국 거북선이 먼바다를 지킨다더군. 고순신이라는 고래 장수가 아주 깐깐하다꽥.");
-            d.Say("normal", "Idle", "천상국은 어느 편도 들지 않는다꽥. 구름 위에서 내려다볼 뿐… 그래도 번개가 필요하면 언제든 말해라. 콰르릉!").Then("menu");
+            d.Say("troubled", "No", "아래 세상의 하프프… 생각만 해도 깃털이 곤두선다꽥! 그 여왕 망토 안감, 그거 우리 천상국 구름이다꽥!").Label("below");
+            d.Say("normal", "Talk", "그 옛날 '구름 도둑 전쟁' 때 하프프 근위대가 사다리를 타고 올라와 구름을 퍼 갔지. 그 뒤로 천상국은 하프프 하늘 길을 막았다꽥. 미니 오리 정찰대가 밤낮으로 지킨다.");
+            d.Say("normal", "Idle", "하프물범들은 고래들하고도 '끼룩 전쟁'을 했다더군. 적의 적은… 흠, 고래바다왕국 고순신이라는 장수는 제법 마음에 든다꽥.");
+            d.Say("happy", "Laugh", "풍선고래? 그 녀석은 하프프 사람이 아니라 고래족이라 봐주는 거다꽥. 콰르릉!").Then("menu");
             d.Say("happy", "Thunder", "좋다꽥! 잘 봐라 — 콰과광!!!").Label("show");
             d.Say("happy", "Laugh", "콰하하하! 눈이 부시지? 이게 천상국 영주의 번개다꽥!").Then("menu");
             d.Say("normal", "Yes", "그래, 구름 조심해서 다녀라꽥. 섬 가장자리에서 떨어지면… 풍선고래가 주우러 가야 한다꽥.").Label("bye").End();

@@ -207,3 +207,4 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 섬 + 성 외관 + 실내 4공간(메인홀 대계단 → 복도 → 분수 광장 → 영주의 거처) `blender/build_sky_kingdom.py` → SkyKingdom.fbx(섬 z 700 · 실내 z 900 따로, 대문 ↔ 정문 SeaGate) · 런타임 `World/SkyKingdom.cs`(NavMesh 전 Ensure · 웨이브 멈춤)
 - 영주 = 천둥번개 오리 **콰르릉 대공**(노란 오리 인형 모양 — 사용자 사진) `blender/build_thunder_duck.py` → Models/ThunderDuck.fbx · duck_normal · `World/ThunderDuckLord.cs` · `Story/ThunderDuckStory.cs`(말끝 "꽥") · GameManager.thunderDuckPrefab
 - 가는 법 = 풍선고래 열기구 `blender/build_whale_balloon.py` → WhaleBalloon.fbx · `World/WhaleBalloonRide.cs`(대장간 마당 ↔ 착륙장, 대장장이 대화 "천상국에 데려다줘" 또는 F · 떠오름/내려앉음 연출 · `InputAdapter.Locked`)
+- 천상국은 하프프와 **적대국**(구름 도둑 전쟁). 열기구 이동 중 **습격 이벤트**: 구름 쉼터 SkyWaypoint(z 460)에 내려 날파리 고래 FlyWhale · 미니 오리 MiniDuck 웨이브(`blender/build_sky_flyers.py` · 스킬 FLYWHALE_* / MINIDUCK_* · 프리팹은 enemyPrefabs 이름으로 찾음, minWave 999 라 일반 웨이브엔 안 나옴) → `WhaleBalloonRide.Ambush`. 열기구는 하늘색

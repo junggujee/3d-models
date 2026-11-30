@@ -8,8 +8,19 @@
 |---|---|---|
 | `blender/build_sky_kingdom.py [--preview]` | Resources/World/SkyKingdom.fbx | 맵 좌표 하늘. 섬(OI = (-260, 260, 700)): 구름 받침 · 풀밭 · 대리석 길 · 촛대 가로등 · **열기구 착륙장** · 넓은 계단 · 성 외관(01: 흰 벽 + 금 띠 · 아르데코 탑 둘(3단 · 금 모서리 · 파란 띠) · 둥근 탑 둘 위 **오리 기사 석상** · 금빛 기하학 대문 + 번개 문장 · 파란 깃발 · 양 날개). 실내(ON = (700, 700, 900) — 바깥과 안 만남): A 메인홀(02·03: 격자 대리석 · 둥근 상감 메달 · 2층 회랑 + 금 난간 · **가운데 한 줄 → 층계참 → 양쪽으로 갈라져 회랑으로 오르는 대계단**(붉은 카펫) · 크리스털 샹들리에 3 · 오리 흉상 · 금 격자 천장 + 천창) → B 복도(05~07: 남색 무늬 카펫 · 하늘빛 유리 천장 · 거울 · 커튼 창 · 촛대 · 흰 소파 · 꽃) → C 성 안 광장(04: 격자 바닥 · 금 기둥 · **분수** · 초록 소파 응접 자리 · 큰 시계 · 나무 문) → D 영주의 거처(08·09: 살구빛 벽 + 금 액자 · 가죽 소파 · 붉은 융단 · **벽난로 + 둥근 거울** · 샹들리에 · 당구대 · 그림) |
 | `blender/build_thunder_duck.py [--preview] [--portrait]` | Models/ThunderDuck.fbx · 초상화 duck_normal | 영주 **콰르릉 대공**: 노란 오리 인형(사용자 사진 — 큰 둥근 머리 · 검은 점 눈 · 옆으로 튀어나온 주황 부리 · 통통한 몸 · 뾰족 꼬리 · 작은 날개) + 번개 볏(빛남) · 번개 가시 금관 · 어깨 망토(먹구름빛 + 노란 번개 · 금 테) · 번개 홀(먹구름 + 빛나는 번개). 키 약 2.1m. 클립 Idle · Walk · Talk · Yes · No · Laugh · Thunder |
-| `blender/build_whale_balloon.py [--preview]` | Resources/World/WhaleBalloon.fbx | 풍선고래 열기구: 대장장이와 같은 살구색 풍선 고래(점 눈 · 웃는 입 · 볼 · 지느러미 · 꼬리 · 분수) + 노끈 · 버들 바구니 · 모래주머니 · 버너 불꽃. Mark_Basket · Mark_Step |
-미리보기: `previews/sky_exterior|island|hall|corridor|plaza|lord_room.png` · `thunder_duck_*.png` · `whale_balloon.png`
+| `blender/build_sky_flyers.py [--preview]` | Models/FlyWhale.fbx · MiniDuck.fbx | 천상국 정찰대 — **날파리 고래**(파란 작은 고래 + 잠자리 날개 4장 · 더듬이 · 공중 1.3m) · **미니 오리 정찰병**(노란 인형 오리 + 금 투구 · 번개 장식 · 파란 목도리 · 공중 1.2m). 클립 Idle · Walk · Windup · Attack1 · Attack2 · Guard · Dodge · Hit · Death(추락) |
+| `blender/build_whale_balloon.py [--preview]` | Resources/World/WhaleBalloon.fbx | 풍선고래 열기구: **하늘색** 풍선 고래(사용자 요청)(점 눈 · 웃는 입 · 볼 · 지느러미 · 꼬리 · 분수) + 노끈 · 버들 바구니 · 모래주머니 · 버너 불꽃. Mark_Basket · Mark_Step |
+미리보기: `previews/sky_exterior|island|waypoint|hall|corridor|plaza|lord_room.png` · `sky_flyers.png` · `thunder_duck_*.png` · `whale_balloon.png`
+
+## 적대 관계 (사용자 지정)
+천상국은 하프프(하프물범 왕국)와 **적대국** — "구름 도둑 전쟁": 천상국은 하프프가 구름을 훔쳐 간다고 의심해 하늘 길에 정찰대를 띄운다. 대장장이는 출발 전 구름 쉼터의 정찰대를 경고하고, 여왕도 천상국과 사이가 나쁘다고 말한다. 대공은 정찰대를 뚫고 온 민미를 "용감한 손님"으로 맞는다.
+
+## 열기구 습격 (전투 웨이브 이벤트)
+- 구름 쉼터 `SkyWaypoint`(OW = (-150, 150, 460) · 반지름 17 구름 원판 · Mark_WPDock / WPCenter / WPArrive / WPSpawn_1..8).
+- 올라갈 때는 **항상**, 내려올 때는 **50%**: 떠오른 뒤 화면 어둡게 → 열기구가 쉼터에 내려앉고 민미가 내림(입력 풀림 · `Busy` 유지라 일반 웨이브는 계속 멈춤).
+- 웨이브(날파리 고래, 미니 오리): 올라갈 때 (3,0) → (2,2) → (2,3), 내려올 때 (2,1) → (1,3). 적은 쉼터 둘레 8곳에서 나타나고 레벨은 민미 레벨(마지막 웨이브 +1), 쉼터 중심 기준 leash 22.
+- 스킬: FLYWHALE_RAM "윙윙 박치기" · FLYWHALE_SPIT "물방울 침"(침수) · MINIDUCK_PECK "꽥 쪼기"(출혈) · MINIDUCK_FEATHER "번개 깃털"(화살 2발 · 마비).
+- 다 물리치면 "구름 쉼터 사수!" → 열기구 앞 F "다시 열기구에 타기" → 다시 떠올라 도착지로 내려앉음. 민미가 쓰러지면 열기구는 출발지로 돌아가고 이벤트 종료.
 
 ## 런타임
 - `World/SkyKingdom.cs`(GameManager: CastleInterior 다음 · NavMesh 전 Ensure): 충돌 · 빛 재질 · 점광원(샹들리에 · 천창 · 분수 · 벽난로) · 섬과 실내 NavMesh(Extra) · 성 대문 ↔ 메인홀 정문(SeaGate) · 영주 생성 · 열기구 두 대 · 천상국 안 웨이브 멈춤(`Inside`).

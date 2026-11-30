@@ -321,9 +321,22 @@ chandelier(bi, -124, 10, 6.2, 1.3, 2); light(FN, (-124, 10, 5.6), "chandelier")
 mark("Mark_Lord", FN, (-129.5, 10, 0.06)); mark("Mark_LordLook", FN, (-118, 10, 0.06))
 for i, (F_, p, kind) in enumerate(LIGHTS): mark(f"Mark_Light_{kind}_{i + 1}", F_, p)
 
+# ══ 구름 쉼터(열기구 길 중간 — 날파리 고래 · 미니 오리 정찰대가 막아서는 전투 자리) ══
+OW = Vector((-150.0, 150.0, 460.0)); FW = Frame(OW, (1, 0, 0), (0, 1, 0)); bw = Builder(MATS, FW); cw = Builder(MATS, FW)
+bw.cyl((0, 0, -1.6), (0, 0, 0.0), 17.0, "Sky_Cloud", seg=48); cw.cyl((0, 0, -1.6), (0, 0, 0.0), 17.0, "Sky_Cloud", seg=24)
+for k in range(30):
+    a = 2 * math.pi * k / 30; bw.sphere((math.cos(a) * 16.5, math.sin(a) * 16.5, -0.9), (3.6, 3.6, 2.2), "Sky_Cloud", seg=12, rings=8)
+for k in range(16): bw.sphere((random.uniform(-11, 11), random.uniform(-11, 11), -4.5 - random.uniform(0, 3)), (8, 8, 4), "Sky_Cloud", seg=12, rings=8)
+for k in range(10):                                                                                  # 발판 위 구름 둔덕(엄폐)
+    a = 2 * math.pi * k / 10 + 0.3; r_ = 9.5 + (k % 2) * 2.5; bw.sphere((math.cos(a) * r_, math.sin(a) * r_, 0.2), (1.4, 1.4, 0.9), "Sky_Cloud", seg=10, rings=6)
+bw.cyl((0, -11, 0), (0, -11, 3.0), 0.18, "Sky_Gold", seg=8); bw.torus((0, -11, 3.0), 0.35, 0.06, "Sky_Gold", axis=(1, 0, 0), seg=14, sides=4)   # 열기구 매는 기둥
+bw.box(0.9, -11, 2.6, 1.6, 0.06, 1.0, "Sky_Blue"); bw.box(0.9, -11.05, 2.6, 0.4, 0.04, 0.6, "Sky_BoltGlow")   # 천상국 경계 깃발
+mark("Mark_WPDock", FW, (0, -13.5, 0.05)); mark("Mark_WPCenter", FW, (0, 0, 0.05)); mark("Mark_WPArrive", FW, (0, -9.5, 0.05))
+for k in range(8): a = 2 * math.pi * k / 8; mark(f"Mark_WPSpawn_{k + 1}", FW, (math.cos(a) * 12.5, math.sin(a) * 12.5, 0.05))
 island = b.done("SkyIsland"); island_col = c.done("SkyIsland_Collision"); inner = bi.done("SkyCastle"); inner_col = ci.done("SkyCastle_Collision")
 os.makedirs(OUT, exist_ok=True)
-ALL = [island, island_col, inner, inner_col] + marks
+way = bw.done("SkyWaypoint"); way_col = cw.done("SkyWaypoint_Collision")
+ALL = [island, island_col, inner, inner_col, way, way_col] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in ALL: o.select_set(True)
 fbx = os.path.join(OUT, "SkyKingdom.fbx")
@@ -334,7 +347,7 @@ bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "exports", "SkyKingdom.b
 if "--preview" in sys.argv:
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = 28; sc.cycles.device = "CPU"; sc.cycles.use_denoising = True; sc.view_settings.view_transform = "Standard"
     sc.render.resolution_x, sc.render.resolution_y = 1100, 660
-    island_col.hide_render = inner_col.hide_render = True
+    island_col.hide_render = inner_col.hide_render = way_col.hide_render = True
     for m_ in marks: m_.hide_render = True
     w = bpy.data.worlds.new("W"); w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.75, 0.98, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.0; sc.world = w
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN")); sun.data.energy = 3.0; sun.rotation_euler = (0.75, 0.2, -0.5); sc.collection.objects.link(sun)
@@ -342,6 +355,7 @@ if "--preview" in sys.argv:
     def shot(n, F_, loc, tgt, lens=30): cam.location = F_.P(*loc); cam.data.lens = lens; cam.rotation_euler = (F_.P(*tgt) - F_.P(*loc)).to_track_quat("-Z", "Y").to_euler(); sc.render.filepath = os.path.join(PRE, n); bpy.ops.render.render(write_still=True)
     shot("sky_exterior.png", FI, (14, -70, 10), (0, -10, 16), 32)
     shot("sky_island.png", FI, (90, -110, 50), (0, 0, 5), 32)
+    shot("sky_waypoint.png", FW, (30, -38, 18), (0, 0, 0), 30)
     for (F_, p, kind) in LIGHTS:
         L_ = bpy.data.objects.new("L", bpy.data.lights.new("L", "POINT")); L_.data.energy = {"chandelier": 3400, "sky": 900, "fountain": 900, "fire": 500}[kind]
         L_.data.color = {"chandelier": (1, 0.88, 0.7), "sky": (0.75, 0.88, 1), "fountain": (0.6, 0.85, 1), "fire": (1, 0.55, 0.25)}[kind]; L_.location = F_.P(*p); sc.collection.objects.link(L_)
