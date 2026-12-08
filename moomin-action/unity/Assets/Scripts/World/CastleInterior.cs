@@ -128,8 +128,9 @@ namespace MoominAction
             var go = Instantiate(gm.npcPrefab, at, look.sqrMagnitude > 0.01f ? Quaternion.LookRotation(look) : Quaternion.identity, library.transform); go.name = "NPC_사서책갈피";
             if (go.TryGetComponent<UnityEngine.AI.NavMeshAgent>(out var ag)) ag.enabled = false;            // 책상 뒤에서 움직이지 않음
             if (!go.TryGetComponent<Npc>(out var npc)) npc = go.AddComponent<Npc>();
-            npc.npcName = "사서 책갈피"; npc.portrait = "joraeng"; npc.place = "구래성 · 왕궁 도서관"; npc.story = LibrarianStory.Build; npc.questId = Quests.LegendBooks;
+            npc.npcName = "사서 책갈피"; npc.portrait = "librarian"; npc.place = "구래성 · 왕궁 도서관"; npc.story = LibrarianStory.Build; npc.questId = Quests.LegendBooks;
             npc.wanderRadius = 0f; npc.interactRange = 3.4f; npc.scarfColor = new Color(0.16f, 0.45f, 0.27f); npc.ApplyLook();
+            NpcAccessory.Attach(go, "Npc/LibrarianSpecs", "head"); NpcAccessory.Attach(go, "Npc/LibrarianBook", "body");   // 둥근 금테 안경·베레모·깃펜 · 품에 안은 책(blender/build_joraeng.py --librarian)
             librarian = npc;
         }
         /// <summary>왕궁 도서관 안에 있는가(장소 이름 · 웨이브).</summary>

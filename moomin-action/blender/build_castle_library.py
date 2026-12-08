@@ -359,8 +359,12 @@ def librarian_desk(x, y):
     for s in (-1, 1): furn.box(x - 0.46, y + s * 1.2, 0.55, 0.04, 0.8, 0.6, "Lib_Gold")
     furn.box(x, y + 0.3, 1.2, 0.5, 0.7, 0.04, "Lib_Paper"); furn.box(x, y + 0.3, 1.23, 0.02, 0.7, 0.04, "Lib_Gold")   # 펼친 장부
     stack(x, y - 1.2, 1.18, 6); lamp(x + 0.1, y + 1.3, 1.18); stack(x + 1.4, y - 1.6, 1.18, 4)
-    col.box(x, y, 0.6, 1.0, 3.8, 1.2, "Lib_Wood")
-    for s in (-1, 1): col.box(x + 1.0, y + s * 1.6, 0.6, 2.1, 0.7, 1.2, "Lib_Wood")
+    # 사서 발판(조랭하프는 0.95m — 책상 1.18m 위로 목도리·품에 안은 책까지 보이게 0.95m 단 + 뒤쪽 두 칸 계단)
+    PH = 0.95
+    furn.box(x + 0.85, y, PH / 2, 1.5, 2.5, PH, "Lib_Wood"); furn.box(x + 0.85, y, PH + 0.01, 1.56, 2.56, 0.04, "Lib_WoodLight")
+    for k, (dx, hz) in enumerate(((1.85, PH * 2 / 3), (2.35, PH / 3))):
+        furn.box(x + dx, y, hz / 2, 0.5, 1.4, hz, "Lib_Wood"); furn.box(x + dx, y, hz + 0.01, 0.54, 1.44, 0.03, "Lib_WoodLight"); col.box(x + dx, y, hz / 2, 0.5, 1.4, hz, "Lib_Wood")
+    col.box(x + 0.85, y, PH / 2, 1.5, 2.5, PH, "Lib_Wood")
 librarian_desk(*LIB)
 for x in (-9.0, 9.0): urn(x, 31.2)
 # 열람실: 탁자 4(가운데 방은 2 + 하프물범 낭독대) · 바닥 촛대 · 사다리
@@ -429,7 +433,7 @@ marks = []
 def mark(name, p):
     e_ = bpy.data.objects.new(name, None); e_.empty_display_size = 0.5; e_.location = p; bpy.context.collection.objects.link(e_); marks.append(e_); return e_
 mark("Mark_Arrive", F.P(0, 2.4, 0.06)); mark("Mark_ArriveLook", F.P(0, 20, 0.06)); mark("Mark_ExitDoor", F.P(0, 1.0, 0.06)); mark("Mark_LibraryCenter", F.P(0, 34, 0.06))
-mark("Mark_Librarian", F.P(LIB[0] + 0.9, LIB[1], 0.06)); mark("Mark_LibrarianLook", F.P(0, LIB[1], 0.06))
+mark("Mark_Librarian", F.P(LIB[0] + 0.85, LIB[1], 1.0)); mark("Mark_LibrarianLook", F.P(0, LIB[1], 0.06))
 BOOKS = [(-44.6, 60.2, GAL + 1.0),      # 1 왼쪽 열람실 2층 회랑 안쪽 구석(높은 층)
          (44.2, 47.0, GAL + 1.0),       # 2 오른쪽 열람실 2층(사다리로 닿는 책장 위)
          (-9.5, 60.6, 1.0),            # 3 가운데 열람실 1층 회랑 밑 뒤 구석(숨은 구석)
@@ -467,6 +471,21 @@ if "--preview" in sys.argv:
     shot("castle_library_room.png", (-27.5, 41.5, 7.2), (-40, 56, 2.0), 18)
     shot("castle_library_transept.png", (10, 33.5, 7.8), (-40, 37, 2.0), 18)
     shot("castle_library_middle.png", (0, 38.5, 3.2), (0, 62, 4.6), 20)
+    # 사서 책상(미리보기 전용 — 사서 책갈피 모델 + 안경·책 소품을 발판 위에 세움, 내보내기에는 없음)
+    if (not only or "librarian" in only) and os.path.exists(os.path.join(EXP, "Joraeng.glb")):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(EXP, "Joraeng.glb"))
+        for nm in ("LibrarianSpecs", "LibrarianBook"):
+            fp = os.path.join(OUT, "..", "Npc", nm + ".fbx")
+            if os.path.exists(fp): bpy.ops.import_scene.fbx(filepath=fp)
+        new = [o for o in bpy.data.objects if o not in before]; root = bpy.data.objects.new("LibrarianRoot", None); sc.collection.objects.link(root)
+        for o in new:
+            if o.parent is None: o.parent = root
+            if o.type == "MESH":
+                for ms in o.material_slots:
+                    if ms.material and "Scarf" in ms.material.name and ms.material.use_nodes: ms.material.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.16, 0.45, 0.27, 1)
+        root.location = F.P(LIB[0] + 0.85, LIB[1], 0.97); root.rotation_euler = (0, 0, -math.pi / 2)
+        shot("castle_library_librarian.png", (6.2, 33.2, 1.75), (LIB[0] + 0.6, LIB[1], 1.25), 30)
     # 조감(천장 · 위쪽 벽을 숨기고 위에서)
     if not only or "overview" in only:
         ceilo.hide_render = True

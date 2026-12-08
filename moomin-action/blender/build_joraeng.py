@@ -219,7 +219,8 @@ if "--preview" in sys.argv:
 FISHER = "--fisher" in sys.argv   # 항구 어부(노란 어부 모자) — 모자 FBX + fisher_<표정> 초상화만 만듦(Joraeng.fbx 는 그대로)
 QUEEN = "--queen" in sys.argv     # 하프물범 여왕(왕관 · 망토 · 보석 지팡이) — 장신구 FBX 3개 + queen_<표정> 초상화 원본만 만듦
 JAILER = "--jailer" in sys.argv   # 지하 노역장 간수 하프(쇠 투구 · 열쇠 꾸러미 · 가죽 띠) — JailerHelmet/JailerKeys FBX + jailer_<표정> 초상화 원본
-if not FISHER and not QUEEN and not JAILER:
+LIBRARIAN = "--librarian" in sys.argv   # 왕궁 도서관 사서 책갈피(둥근 금테 안경 · 안경줄 · 초록 베레모 + 깃펜 · 품에 안은 가죽 책 + 초록 리본 책갈피) — LibrarianSpecs/LibrarianBook FBX + librarian_<표정> 초상화 원본
+if not FISHER and not QUEEN and not JAILER and not LIBRARIAN:
     glb, fbx = export_all("Joraeng", OUT, [arm, npc, scarf])
     os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "Joraeng.fbx"))
 elif FISHER:
@@ -398,7 +399,80 @@ if JAILER:
         vg_ = ob_.vertex_groups.new(name=bn_); vg_.add(list(range(len(ob_.data.vertices))), 1.0, "REPLACE"); bind(ob_, arm)
     if "--preview" in sys.argv:
         os.makedirs(PRE, exist_ok=True); preview(os.path.join(PRE, "jailer_front.png"), Vector((0.6, -2.4, 0.9)), Vector((0, 0, 0.55)), arm_ob=arm, action=A["Idle"], frame=1, size=480)
-if not FISHER and not QUEEN and not JAILER: print("EXPORTED", fbx, "verts:", len(npc.data.vertices), len(scarf.data.vertices))
+if LIBRARIAN:
+    # 사서 책갈피 — 모델 공간(기본 자세) 그대로 내보냄 → Unity NpcAccessory 가 뼈 bindpose 로 붙임.
+    # LibrarianSpecs(head): 둥근 금테 안경(눈 둘레 · 코 위 다리 · 옆머리로 가는 안경다리) + 양옆으로 늘어진 안경줄 + 기울어진 초록 벨벳 베레모(띠 · 꼭지) + 띠에 꽂은 흰 깃펜
+    # LibrarianBook(body): 왼쪽 가슴에 비스듬히 안은 붉은 가죽 책(금 모서리 · 금 글자 띠) + 위에서 길게 늘어진 초록 리본 책갈피 + 금 술
+    LG = M_("Librarian_Gold", (0.95, 0.72, 0.3), rough=0.25, metal=1.0); LV = M_("Librarian_Velvet", (0.12, 0.36, 0.2), rough=0.85, sheen=0.7)
+    LF = M_("Librarian_Feather", (0.97, 0.96, 0.92), rough=0.7, sheen=0.4); LQ = M_("Librarian_Quill", (0.22, 0.12, 0.06), rough=0.5)
+    LL = M_("Librarian_Leather", (0.45, 0.09, 0.07), rough=0.6); LP = M_("Librarian_Pages", (0.95, 0.9, 0.76), rough=0.9)
+    LR = M_("Librarian_Ribbon", (0.1, 0.5, 0.28), rough=0.7, sheen=0.5)
+    LM = [LG, LV, LF, LQ, LL, LP, LR]; G_, V_, F_, Q_, L_, P_, R_ = range(7)
+    def put(bm_, other):
+        me_ = bpy.data.meshes.new("t"); other.to_mesh(me_); other.free(); bm_.from_mesh(me_); bpy.data.meshes.remove(me_)
+    def box(bm_, M4, c_, sz, mi):
+        b_ = bmesh.new(); bmesh.ops.create_cube(b_, size=1.0)
+        bmesh.ops.transform(b_, matrix=M4 @ Matrix.Translation(c_) @ Matrix.Diagonal((*sz, 1)), verts=b_.verts[:])
+        for f in b_.faces: f.material_index = mi
+        put(bm_, b_)
+    sp = bmesh.new()
+    # 안경: 눈마다 둥근 테(표면에서 3.4cm 앞) · 다리 · 안경다리 · 안경줄
+    RIM = 0.054; hinge = {}
+    for s in (1, -1):
+        p, n = surf(EX * s, EZ, 0.034); Rn = facing(n)
+        put(sp, tube([p + Rn @ Vector((RIM * math.cos(2 * math.pi * k / 32), 0, RIM * 0.93 * math.sin(2 * math.pi * k / 32))) for k in range(33)], lambda t: 0.0048, sides=6, mat_idx=G_)[0])
+        h = p + Rn @ Vector((RIM * s, 0, 0.006)); hinge[s] = h
+        put(sp, tube([h, Vector((0.25 * s, -0.17, 0.712)), Vector((0.318 * s, -0.03, 0.705)), Vector((0.31 * s, 0.05, 0.69))], lambda t: 0.0042, sides=5, mat_idx=G_)[0])
+        put(sp, tube([h, h + Vector((0.02 * s, 0.0, -0.05)), Vector((0.3 * s, -0.16, 0.6)), Vector((0.335 * s, -0.08, 0.565))], lambda t: 0.0028, sides=5, mat_idx=G_)[0])
+        put(sp, ell(h, (0.008, 0.008, 0.008), None, G_, 8, 6))
+    a_, _ = surf(EX - RIM * 0.98, EZ + 0.008, 0.036); b_, _ = surf(-(EX - RIM * 0.98), EZ + 0.008, 0.036); m_, _ = surf(0, EZ + 0.02, 0.04)
+    put(sp, tube([a_, m_, b_], lambda t: 0.0045, sides=6, mat_idx=G_)[0])
+    # 베레모: 머리 위 납작한 타원 + 머리 둘레 띠 + 꼭지 → 한쪽(+x)으로 기울임
+    be = bmesh.new()
+    put(be, ell(Vector((0.03, 0.0, 0.935)), (0.27, 0.25, 0.068), None, V_, 28, 14))
+    RB = r_at(0.895) + 0.012
+    put(be, tube([Vector((RB * math.cos(2 * math.pi * k / 40), RB * DEPTH * math.sin(2 * math.pi * k / 40), 0.895)) for k in range(41)], lambda t: 0.02, sides=8, mat_idx=V_)[0])
+    put(be, tube([Vector((0.03, 0, 0.995)), Vector((0.035, 0.0, 1.02)), Vector((0.05, 0.0, 1.03))], lambda t: 0.012 * (1 - 0.4 * t), sides=6, mat_idx=V_)[0])
+    # 깃펜: 띠 오른쪽(+x 뒤쪽)에 꽂혀 뒤로 비스듬히 누움 — 깃대 + 한쪽으로 넓은 깃털 하나
+    q0 = Vector((0.19, 0.08, 0.9)); q1 = Vector((0.36, 0.33, 1.06)); qd = (q1 - q0).normalized()
+    put(be, tube([q0 - qd * 0.03, q1], lambda t: 0.0055 * (1 - 0.6 * t), sides=6, mat_idx=Q_)[0])
+    qrot = Vector((0, 0, 1)).rotation_difference(qd).to_matrix()
+    put(be, ell((q0 + q1) / 2 + qd * 0.05 + qrot @ Vector((0.0, 0, 0.0)), (0.038, 0.006, 0.12), qrot, F_, 16, 10))
+    bmesh.ops.transform(be, matrix=Matrix.Translation((0, 0, 0.9)) @ Matrix.Rotation(-0.2, 4, "Y") @ Matrix.Translation((0, 0, -0.9)), verts=be.verts[:])
+    put(sp, be)
+    bmesh.ops.recalc_face_normals(sp, faces=sp.faces[:]); specs = to_object("LibrarianSpecs", sp, LM)
+    # 책: 로컬(x 폭 · y 두께(-y 가 바깥) · z 높이) → 배 왼쪽 앞에 기울여 놓음
+    bk = bmesh.new(); W_, T_, H_ = 0.17, 0.055, 0.23
+    c0, nb_ = surf(0.11, 0.37, 0.0); Mb = Matrix.Translation(c0 + nb_ * (T_ / 2 + 0.012)) @ (facing(nb_) @ Matrix.Rotation(0.3, 3, "Y") @ Matrix.Rotation(-0.08, 3, "X")).to_4x4()
+    for yy in (-T_ / 2 + 0.006, T_ / 2 - 0.006): box(bk, Mb, (0, yy, 0), (W_, 0.012, H_), L_)            # 앞·뒤 표지
+    box(bk, Mb, (-W_ / 2 + 0.006, 0, 0), (0.014, T_, H_), L_)                                               # 책등
+    box(bk, Mb, (0.004, 0, 0), (W_ - 0.016, T_ - 0.018, H_ - 0.016), P_)                                    # 종이
+    for xx in (-W_ / 2 + 0.006, ):
+        for zz in (-H_ * 0.3, H_ * 0.3): box(bk, Mb, (xx - 0.002, 0, zz), (0.018, T_ + 0.004, 0.012), G_)   # 책등 금 띠
+    box(bk, Mb, (0.01, -T_ / 2 - 0.0005, 0.02), (0.09, 0.003, 0.05), G_)                                     # 앞 표지 금 글자 판
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            box(bk, Mb, (sx * (W_ / 2 - 0.016), -T_ / 2 - 0.001, sz * (H_ / 2 - 0.016)), (0.032, 0.004, 0.032), G_)   # 금 모서리
+    rib = [Mb @ Vector((0.03, 0.0, H_ / 2 - 0.004)), Mb @ Vector((0.035, -0.01, H_ / 2 + 0.012))]
+    rib += [Mb @ Vector((0.04 + 0.008 * math.sin(t * 3), -T_ / 2 - 0.02 - 0.01 * t, H_ / 2 - t * 0.2)) for t in [j / 8 for j in range(1, 9)]]
+    for k_ in range(len(rib) - 1):                                                                              # 납작한 리본(이웃 점 사이 얇은 판)
+        d_ = rib[k_ + 1] - rib[k_]; ln = d_.length; rq = Vector((0, 0, 1)).rotation_difference(d_.normalized()).to_matrix().to_4x4()
+        box(bk, Matrix.Translation((rib[k_] + rib[k_ + 1]) / 2) @ rq, (0, 0, 0), (0.026, 0.0025, ln + 0.004), R_)
+    tip_ = rib[-1]; put(bk, ell(tip_ + Vector((0, 0, -0.018)), (0.012, 0.012, 0.022), None, G_, 10, 8))            # 금 술
+    bmesh.ops.recalc_face_normals(bk, faces=bk.faces[:]); book = to_object("LibrarianBook", bk, LM)
+    NPCDIR = os.path.join(ROOT, "unity", "Assets", "Resources", "Npc"); os.makedirs(NPCDIR, exist_ok=True)
+    for ob_ in (specs, book):
+        bpy.ops.object.select_all(action="DESELECT"); ob_.select_set(True)
+        bpy.ops.export_scene.fbx(filepath=os.path.join(NPCDIR, ob_.name + ".fbx"), use_selection=True, object_types={"MESH"}, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y")
+        print("EXPORTED", ob_.name)
+    for ob_, bn_ in ((specs, "head"), (book, "body")):
+        vg_ = ob_.vertex_groups.new(name=bn_); vg_.add(list(range(len(ob_.data.vertices))), 1.0, "REPLACE"); bind(ob_, arm)
+    SCARF.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.16, 0.45, 0.27, 1); SCARF.diffuse_color = (0.16, 0.45, 0.27, 1)   # Unity scarfColor 와 같은 초록
+    if "--preview" in sys.argv:
+        os.makedirs(PRE, exist_ok=True)
+        preview(os.path.join(PRE, "librarian_front.png"), Vector((0.7, -2.3, 1.0)), Vector((0, 0, 0.58)), arm_ob=arm, action=A["Idle"], frame=1, size=560)
+        preview(os.path.join(PRE, "librarian_side.png"), Vector((2.2, -0.9, 1.05)), Vector((0, 0, 0.6)), arm_ob=arm, action=A["Idle"], frame=1, size=480)
+if not FISHER and not QUEEN and not JAILER and not LIBRARIAN: print("EXPORTED", fbx, "verts:", len(npc.data.vertices), len(scarf.data.vertices))
 
 # ── 대화창 초상화 원본: Workbench(평면 채색 + 외곽선 + 굴곡 음영) → tools/portrait_art.py 가 일러스트풍으로 마무리
 sc = bpy.context.scene
@@ -460,5 +534,5 @@ for key_, (act_name, fr, show) in EXPR.items():
     arm.animation_data.action = A[act_name]; sc.frame_set(fr)
     for nm, o in extras.items(): o.hide_render = not ((nm.startswith("shine") and key_ != "happy") or nm in show)
     for flat, tag in ((True, "flat"), (False, "shade")):
-        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
+        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'librarian' if LIBRARIAN else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
     print("✔ portrait raw", key_)

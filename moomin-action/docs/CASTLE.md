@@ -83,6 +83,7 @@
 - 벽 = 바깥 다각형 16변 하나(`V`): 아래 초록 다마스크 · 크림 징두리 · 1·2층 짙은 나무 책장(책등 그림) · 고딕 창 · 흰 벽감 · 하프물범 초상화 · 위 크림 띠 아치 고창. **2층 회랑**은 다각형을 GD 2.4m 안으로 민 띠(모든 벽을 따라 한 바퀴, 바닥 5m · 난간 · 금 받침 · 모서리 기둥) — 열람실 계단 3곳(25단, 위에서 옆걸음)으로 올라감
 - 샹들리에 10(Mark_Chandelier_*) · 충돌 `CastleLibrary_Collision`(벽 = 책장 앞면까지 · 회랑 · 난간 · 계단 쐐기 · 가구) · NavMesh 범위 100 × 16 × 100
 - 오가는 길: 알현실 입구 벽 옆(y -10) 계단 문 `LibraryHallDoor`(금 아치 + 오르는 계단 단 + 책 현판) ↔ 도서관 초록 양문. 장소 이름 "하프물범 여왕의 성 · 왕궁 도서관"(`CastleInterior.InLibrary`) · 웨이브 멈춤
-- 사서 = 하프물범 「책갈피」(조랭하프 · 가로 홀 ㄷ자 책상 뒤, Mark_Librarian) `Story/LibrarianStory.cs` → 퀘스트 「흩어진 전설의 책」(`Quests.LegendBooks`, `legend_book` ×5 → 경험치 1800 · 금화 800 · 「레인보우 딸기 단서」 `rainbow_clue` · 파란 물약 2).
+- 사서 = 하프물범 「책갈피」(조랭하프 · 가로 홀 ㄷ자 책상 뒤 0.95m 발판 위, Mark_Librarian). 모습 `blender/build_joraeng.py --librarian` → `Resources/Npc/LibrarianSpecs.fbx`(head: 둥근 금테 안경 · 안경줄 · 기울어진 초록 베레모 + 흰 깃펜) · `LibrarianBook.fbx`(body: 품에 안은 붉은 가죽 책 · 금 모서리 · 초록 리본 책갈피 + 금 술) · 초록 목도리 · 초상화 `librarian_<표정>`(`tools/portrait_art.py librarian`, 모음 previews/librarian_portraits_sheet.png) · 책상 미리보기 `LIB_SHOT=librarian` → previews/castle_library_librarian.png.
+  `Story/LibrarianStory.cs` → 퀘스트 「흩어진 전설의 책」(`Quests.LegendBooks`, `legend_book` ×5 → 경험치 1800 · 금화 800 · 「레인보우 딸기 단서」 `rainbow_clue` · 파란 물약 2).
 - 책 `World/LegendBook.cs`(퀘스트 중에만 보이고 무지개빛) 자리 Mark_Book_1..5: ① 왼쪽 열람실 2층 회랑 뒤 구석 ② 오른쪽 열람실 2층 ③ 가운데 열람실 회랑 밑 뒤 구석 ④ 본당 입구 쪽 열람 책상 위 ⑤ 가로 홀 왼쪽 끝 높은 고딕 창 아래
 - 미리보기 `--preview` → `previews/castle_library_{nave,entrance,room,transept,middle,overview}.png`
