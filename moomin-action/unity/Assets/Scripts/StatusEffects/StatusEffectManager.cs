@@ -6,12 +6,12 @@ namespace MoominAction
     /// <summary>상태이상 이름·색·규칙 설명(UI 공용).</summary>
     public static class StatusInfo
     {
-        public static string Name(StatusType t) => t switch { StatusType.Bleed => "출혈", StatusType.Burn => "화상", StatusType.Sinking => "침잠", StatusType.Tremor => "진동", StatusType.PowerUp => "힘", StatusType.PowerDown => "위력 감소", StatusType.Paralysis => "마비", _ => "" };
+        public static string Name(StatusType t) => t switch { StatusType.Bleed => "출혈", StatusType.Burn => "화상", StatusType.Sinking => "침잠", StatusType.Tremor => "진동", StatusType.PowerUp => "힘", StatusType.PowerDown => "위력 감소", StatusType.Paralysis => "마비", StatusType.Shock => "감전", _ => "" };
         public static Color ColorOf(StatusType t) => t switch
         {
             StatusType.Bleed => new Color(0.86f, 0.2f, 0.24f), StatusType.Burn => new Color(1f, 0.55f, 0.15f),
             StatusType.Sinking => new Color(0.29f, 0.39f, 0.85f), StatusType.Tremor => new Color(1f, 0.69f, 0.16f),
-            StatusType.PowerUp => new Color(1f, 0.84f, 0.42f), StatusType.PowerDown => new Color(0.62f, 0.66f, 0.78f), StatusType.Paralysis => new Color(0.82f, 0.9f, 0.3f), _ => Color.white,
+            StatusType.PowerUp => new Color(1f, 0.84f, 0.42f), StatusType.PowerDown => new Color(0.62f, 0.66f, 0.78f), StatusType.Paralysis => new Color(0.82f, 0.9f, 0.3f), StatusType.Shock => new Color(0.42f, 0.86f, 1f), _ => Color.white,
         };
         public static string Rule(StatusType t) => t switch
         {
@@ -22,10 +22,11 @@ namespace MoominAction
             StatusType.PowerUp => "코인을 던질 때 앞면 코인 위력 +강도, 횟수 -1",
             StatusType.PowerDown => "코인을 던질 때 앞면 코인 위력 -강도, 횟수 -1",
             StatusType.Paralysis => "코인을 던질 때 코인 위력 0, 횟수 -1",
+            StatusType.Shock => "스킬을 쓸 때 강도×10%(최대 60%) 확률로 감전 — 1.2초 경직되고 스킬 실패, 횟수 -1",
             _ => "",
         };
         public static string Hex(StatusType t) => ColorUtility.ToHtmlStringRGB(ColorOf(t));
-        public static readonly StatusType[] All = { StatusType.Bleed, StatusType.Burn, StatusType.Sinking, StatusType.Tremor, StatusType.PowerUp, StatusType.PowerDown, StatusType.Paralysis };
+        public static readonly StatusType[] All = { StatusType.Bleed, StatusType.Burn, StatusType.Sinking, StatusType.Tremor, StatusType.PowerUp, StatusType.PowerDown, StatusType.Paralysis, StatusType.Shock };
         /// <summary>코인 위력에 영향을 주는 효과(스킬 패널 위쪽 3칸).</summary>
         public static readonly StatusType[] Coin = { StatusType.PowerUp, StatusType.PowerDown, StatusType.Paralysis };
         /// <summary>스킬이 적중했을 때 상대가 아니라 '자신'에게 주는 효과.</summary>
@@ -47,9 +48,10 @@ namespace MoominAction
         [Header("Tremor Burst")] [Tooltip("경직 피해 = 강도 × 이 값 + 횟수 × perCount")] public int tremorStaggerPerPotency = 4; public int tremorStaggerPerCount = 2;
         [Header("Duration (초, 0 = 횟수가 다 될 때까지)")] public float bleedDuration = 0f, burnDuration = 0f, sinkingDuration = 0f, tremorDuration = 0f;
         [Tooltip("힘·위력 감소·마비 지속시간(초). 실시간 전투라 코인을 안 던지면 영원히 남지 않도록 기본 12초")] public float coinModifierDuration = 12f;
+        [Tooltip("감전 지속시간(초). 스킬을 안 쓰면 영원히 남지 않도록")] public float shockDuration = 15f;
 
         public readonly BleedEffect Bleed = new(); public readonly BurnEffect Burn = new(); public readonly SinkingEffect Sinking = new(); public readonly TremorEffect Tremor = new();
-        public readonly PowerUpEffect PowerUp = new(); public readonly PowerDownEffect PowerDown = new(); public readonly ParalysisEffect Paralysis = new();
+        public readonly PowerUpEffect PowerUp = new(); public readonly PowerDownEffect PowerDown = new(); public readonly ParalysisEffect Paralysis = new(); public readonly ShockEffect Shock = new();
         /// <summary>강도·횟수가 바뀔 때마다(UI 즉시 갱신용).</summary>
         public event Action Changed;
         /// <summary>효과 발동: (종류, 수치 — 체력/정신력/경직 피해).</summary>
@@ -64,11 +66,11 @@ namespace MoominAction
             foreach (var e in Effects) { e.MaxPotency = maxPotency; e.MaxCount = maxCount; }
             Burn.Interval = burnInterval; Tremor.PerPotency = tremorStaggerPerPotency; Tremor.PerCount = tremorStaggerPerCount;
             Bleed.Duration = bleedDuration; Burn.Duration = burnDuration; Sinking.Duration = sinkingDuration; Tremor.Duration = tremorDuration;
-            PowerUp.Duration = PowerDown.Duration = Paralysis.Duration = coinModifierDuration;
+            PowerUp.Duration = PowerDown.Duration = Paralysis.Duration = coinModifierDuration; Shock.Duration = shockDuration;
         }
-        StatusEffect[] effects; public StatusEffect[] Effects => effects ??= new StatusEffect[] { Bleed, Burn, Sinking, Tremor, PowerUp, PowerDown, Paralysis };
+        StatusEffect[] effects; public StatusEffect[] Effects => effects ??= new StatusEffect[] { Bleed, Burn, Sinking, Tremor, PowerUp, PowerDown, Paralysis, Shock };
         public StatusEffect Get(StatusType t) => t switch { StatusType.Bleed => Bleed, StatusType.Burn => Burn, StatusType.Sinking => Sinking, StatusType.Tremor => Tremor,
-            StatusType.PowerUp => PowerUp, StatusType.PowerDown => PowerDown, StatusType.Paralysis => Paralysis, _ => null };
+            StatusType.PowerUp => PowerUp, StatusType.PowerDown => PowerDown, StatusType.Paralysis => Paralysis, StatusType.Shock => Shock, _ => null };
         public bool HasAny { get { foreach (var e in Effects) if (e.Active) return true; return false; } }
 
         // ── 부여 ────────────────────────────────
@@ -112,6 +114,20 @@ namespace MoominAction
             bool broke = stats.AddStagger(staggerDamage); Fire(StatusType.Tremor, staggerDamage); return broke;
         }
 
+        /// <summary>감전: 이 캐릭터가 스킬을 쓰려 함. 감전되면 1.2초 경직(ICombatant.Stagger) + 번쩍 → true(스킬 실패).</summary>
+        public bool TryShock()
+        {
+            if (!Shock.Active || !stats.IsAlive) return false;
+            bool hit = Shock.OnSkillAttempt(UnityEngine.Random.value);
+            if (hit)
+            {
+                if (TryGetComponent<ICombatant>(out var cb)) cb.Stagger(ShockEffect.StunSeconds, 1f);
+                SparkBurst.Spawn(transform.position + Vector3.up * 1.2f, Vector3.up, 22, 4.5f, StatusInfo.ColorOf(StatusType.Shock));
+                Fire(StatusType.Shock, 1);
+            }
+            else Changed?.Invoke();
+            return hit;
+        }
         void Fire(StatusType t, int v) { Triggered?.Invoke(t, v); AnyTriggered?.Invoke(this, t, v); Changed?.Invoke(); }
 
         // ── 시간: 화상 간격·지속시간만(누적 후 간격을 넘을 때만 피해) ──

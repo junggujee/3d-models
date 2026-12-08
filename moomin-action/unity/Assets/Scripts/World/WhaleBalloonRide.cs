@@ -84,7 +84,9 @@ namespace MoominAction
                 yield return null;
             }
             // ── 열기구 습격: 구름 쉼터에 내려앉아 싸우기
-            if (host != null && (toSky || Random.value < 0.5f))
+            // 황제오리의 시련을 이긴 뒤(하늘 길이 열림): 소식을 못 들은 정찰대만 가끔(20%)
+            bool peace = EmperorDuck.TrialWon;
+            if (host != null && (peace ? Random.value < 0.2f : (toSky || Random.value < 0.5f)))
             {
                 bool ok = true; yield return Ambush(t, cc, from, toSky, r => ok = r);
                 if (!ok) { from.transform.SetPositionAndRotation(from.home, from.homeRot); from.burner.intensity = 0.8f; ThirdPersonCamera.EndCinematic(); InputAdapter.Locked = false; Busy = false; yield break; }
@@ -126,11 +128,12 @@ namespace MoominAction
             });
             while (!done) yield return null;
             InputAdapter.Locked = false;
-            Quests.AnnounceNow("열기구 습격!", "천상국 정찰대 — 날파리 고래 · 미니 오리"); Toast.Show("풍선고래: 으앗, 정찰대야! 구름 쉼터에 잠깐 내릴게, 쫓아 줘!");
+            if (EmperorDuck.TrialWon) { Quests.AnnounceNow("열기구 습격!", "아직 소식을 못 들은 정찰대"); Toast.Show("풍선고래: 어라, 황제님 명령을 못 들은 정찰대인가 봐! 잠깐 내릴게!"); }
+            else { Quests.AnnounceNow("열기구 습격!", "천상국 정찰대 — 날파리 고래 · 미니 오리"); Toast.Show("풍선고래: 으앗, 정찰대야! 구름 쉼터에 잠깐 내릴게, 쫓아 줘!"); }
             var gm = GameManager.Instance; GameObject fly = null, duck = null;
             if (gm != null) foreach (var e in gm.enemyPrefabs) { if (e == null) continue; if (e.name == "FlyWhale") fly = e; else if (e.name == "MiniDuck") duck = e; }
             var stats = t.GetComponent<CharacterStats>();
-            int[][] waves = toSky ? new[] { new[] { 3, 0 }, new[] { 2, 2 }, new[] { 2, 3 } } : new[] { new[] { 2, 1 }, new[] { 1, 3 } };
+            int[][] waves = EmperorDuck.TrialWon ? new[] { new[] { 1, 2 } } : toSky ? new[] { new[] { 3, 0 }, new[] { 2, 2 }, new[] { 2, 3 } } : new[] { new[] { 2, 1 }, new[] { 1, 3 } };
             if (fly == null && duck == null) { Debug.Log("[열기구] FlyWhale/MiniDuck 프리팹이 GameManager.enemyPrefabs 에 없음 — 습격 건너뜀"); waves = new int[0][]; }
             var alive = new System.Collections.Generic.List<CharacterStats>(); int lv = Experience.Instance != null ? Experience.Instance.level : 1;
             var home = new GameObject("WaypointHome").transform; home.position = center;

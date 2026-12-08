@@ -7,7 +7,7 @@
     C 성 안 광장(04): 격자 대리석 · 금 기둥 줄 · 가운데 분수 · 초록 소파 응접 자리 · 큰 시계 · 끝 나무 문
     D 영주의 거처(08·09): 살구빛 벽 + 금 장식 · 가죽 소파 · 흰 대리석 탁자 · 붉은 융단 · 벽난로 + 둥근 거울 · 크리스털 샹들리에 · 촛대 · 당구대 · 그림 액자
 표시: Mark_SkyPad · Mark_SkyArrive · Mark_SkyBalloon · Mark_GateFront · Mark_GateLook · Mark_IslandCenter /
-      Mark_InArrive · Mark_InArriveLook · Mark_InExit · Mark_Lord · Mark_LordLook · Mark_HallCenter · Mark_Light_* · Mark_Fountain · Mark_Fire · Mark_SkyLight_*
+      Mark_InArrive · Mark_InArriveLook · Mark_InExit · Mark_Lord · Mark_LordLook · Mark_HallCenter · Mark_Emperor · Mark_EmperorLook · Mark_EmperorArena · Mark_Light_* · Mark_Fountain · Mark_Fire · Mark_SkyLight_*
 실행: <bpy 파이썬> blender/build_sky_kingdom.py [--preview]   → Resources/World/SkyKingdom.fbx"""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(__file__))
@@ -240,6 +240,11 @@ for s in (-1, 1):
 bi.box(0, 39.6, 9.5, 4.5, 0.2, 5, "Sky_Blue"); bi.cyl((0, 39.4, 10.5), (0, 39.3, 10.5), 1.3, "Sky_Gold", seg=24); bi.box(0, 39.25, 10.5, 0.4, 0.06, 1.9, "Sky_BoltGlow", tilt=Matrix.Rotation(0.35, 3, "Y"))
 bi.box(0, 0.3, 3, 4.4, 0.2, 6, "Sky_Wood"); bi.box(0, 0.4, 6.1, 4.8, 0.2, 0.3, "Sky_Gold")                 # 정문
 for k, (x, y, z) in enumerate(((0, 8, 13.5), (0, 20, 13.5), (0, 33, 14.0))): chandelier(bi, x, y, z, 2.0); light(FN, (x, y, z - 0.5), "chandelier")
+# 황제오리(뇌황)의 옥좌: 층계참 위 금 옥좌 + 등받이 번개 문장 — 황제는 계단 아래(Mark_Emperor)에 서서 정문 쪽을 봄, 메인홀 바닥이 시련(전투) 자리
+bi.box(0, 30.9, 3.5 + 0.35, 2.4, 1.6, 0.7, "Sky_Gold"); bi.box(0, 31.5, 3.5 + 1.9, 2.4, 0.35, 3.2, "Sky_Gold"); bi.box(0, 31.3, 3.5 + 1.9, 1.9, 0.1, 2.6, "Sky_Blue")
+bi.box(0, 31.24, 3.5 + 2.1, 0.35, 0.06, 1.6, "Sky_BoltGlow", tilt=Matrix.Rotation(0.35, 3, "Y")); bi.sphere((0, 31.5, 3.5 + 3.65), (0.35, 0.35, 0.35), "Sky_Gold", seg=14, rings=8)
+for s_ in (-1, 1): bi.box(s_ * 1.3, 30.9, 3.5 + 1.0, 0.25, 1.6, 0.9, "Sky_Gold"); bi.sphere((s_ * 1.3, 31.6, 3.5 + 3.4), (0.22, 0.22, 0.22), "Sky_Gold", seg=10, rings=6)
+mark("Mark_Emperor", FN, (0, 17.4, 0.06)); mark("Mark_EmperorLook", FN, (0, 6, 0.06)); mark("Mark_EmperorArena", FN, (0, 11, 0.06))
 mark("Mark_InArrive", FN, (0, 3.0, 0.06)); mark("Mark_InArriveLook", FN, (0, 20, 0.06)); mark("Mark_InExit", FN, (0, 1.2, 0.06)); mark("Mark_HallCenter", FN, (0, 20, 0.06))
 # B 복도: x -15 → -70, y 7..13, 높이 8
 CY0, CY1, CX0, CX1, CHt = 7.0, 13.0, -70.0, -15.0, 8.0

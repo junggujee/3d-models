@@ -9,7 +9,8 @@ namespace MoominAction
     /// Resources/World/SkyKingdom.fbx(blender/build_sky_kingdom.py — 맵 좌표 하늘: 섬 z 700 · 실내 z 900 따로)를 GameManager 가 NavMesh 전에 Ensure.
     ///  · 충돌(*_Collision) · 빛나는 재질(Glow) · 점광원(Mark_Light_chandelier/sky/fountain/fire) · 섬 · 실내 NavMesh(Extra)
     ///  · 성 대문(Mark_GateFront) ↔ 메인홀 정문(Mark_InArrive/InExit) = SeaGate
-    ///  · Start: 영주(GameManager.thunderDuckPrefab → World/ThunderDuckLord)를 영주의 거처에, 풍선고래 열기구 두 대(마을 대장간 마당 · 섬 착륙장 — World/WhaleBalloonRide)
+    ///  · Start: 황제오리 콰과광(enemyPrefabs EmperorDuck → World/EmperorDuck)을 메인홀 대계단 아래(Mark_Emperor — 옥좌는 층계참)에,
+    ///           영주(GameManager.thunderDuckPrefab → World/ThunderDuckLord)를 영주의 거처에, 풍선고래 열기구 두 대(마을 대장간 마당 · 섬 착륙장 — World/WhaleBalloonRide)
     ///  · 구름 쉼터(SkyWaypoint — 열기구 길 중간): 날파리 고래 · 미니 오리 정찰대 습격 전투 자리(World/WhaleBalloonRide)
     ///  · 천상국 안 = 웨이브 멈춤(Inside)
     /// </summary>
@@ -86,7 +87,7 @@ namespace MoominAction
 
         void Start()
         {
-            SpawnLord();
+            SpawnLord(); SpawnEmperor();
             WhaleBalloonRide.Setup(this);
         }
         void SpawnLord()
@@ -97,6 +98,29 @@ namespace MoominAction
             if (NavMesh.SamplePosition(at, out var h, 2f, NavMesh.AllAreas)) at = h.position;
             var go = Instantiate(pf, at, Quaternion.LookRotation(look.sqrMagnitude > 0.01f ? look.normalized : Vector3.forward)); go.name = "콰르릉 대공";
             go.AddComponent<ThunderDuckLord>().Setup(this);
+        }
+
+        /// <summary>황제오리 콰과광(GameManager.enemyPrefabs 의 EmperorDuck)을 메인홀 대계단 아래에 세움 — 평소 평화(World/EmperorDuck).</summary>
+        public void SpawnEmperor()
+        {
+            var gm = GameManager.Instance; GameObject pf = null;
+            if (gm != null) foreach (var e in gm.enemyPrefabs) if (e != null && e.name == "EmperorDuck") { pf = e; break; }
+            if (pf == null) { Debug.Log("[천상국] 황제오리 프리팹 없음 — blender/build_emperor_duck.py + Moomin 메뉴"); return; }
+            Vector3 at = Mark("Mark_Emperor", innerB.center), look = Mark("Mark_EmperorLook", at + Vector3.back) - at; look.y = 0;
+            if (NavMesh.SamplePosition(at, out var h, 2f, NavMesh.AllAreas)) at = h.position;
+            if (emperorHome == null) { emperorHome = new GameObject("EmperorArena").transform; emperorHome.SetParent(transform, true); emperorHome.position = Mark("Mark_EmperorArena", at); }
+            var go = Instantiate(pf, at, Quaternion.LookRotation(look.sqrMagnitude > 0.01f ? look.normalized : Vector3.back)); go.name = "황제오리 콰과광";
+            go.AddComponent<EmperorDuck>().Setup(this, emperorHome);
+        }
+        Transform emperorHome;
+        /// <summary>시련에서 진 황제가 털썩 쓰러진 뒤 seconds 초 뒤에 다시 섬(승리 대화가 바로 열림).</summary>
+        public void RespawnEmperor(float seconds) => StartCoroutine(RespawnLater(seconds));
+        System.Collections.IEnumerator RespawnLater(float seconds)
+        {
+            float t = 0f; while (t < seconds) { if (!UIState.Paused) t += Time.deltaTime; yield return null; }
+            if (EmperorDuck.Current != null && EmperorDuck.Current.Fighting) yield break;
+            if (EmperorDuck.Current != null) Destroy(EmperorDuck.Current.gameObject);
+            SpawnEmperor(); var at = Mark("Mark_Emperor", innerB.center); LightningFx.Strike(at, 16f, 0.5f);
         }
 
         void Update()

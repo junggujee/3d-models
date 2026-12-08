@@ -1,5 +1,5 @@
 """
-상태이상 아이콘(화상 · 에너지 · 출혈 · 진동 · 침잠 / 힘 · 위력 감소 · 마비) — 검은 배경, 절제된 림버스풍(평면 채색 + 단단한 하이라이트 + 은은한 빛 번짐).
+상태이상 아이콘(화상 · 에너지 · 출혈 · 진동 · 침잠 / 힘 · 위력 감소 · 마비 · 감전) — 검은 배경, 절제된 림버스풍(평면 채색 + 단단한 하이라이트 + 은은한 빛 번짐).
 모양은 모두 SDF(거리장)로 그려 가장자리가 매끄럽고, 크기를 바꿔도 다시 만들 수 있음.
 
   python3 tools/status_icons.py            → unity/Assets/Resources/StatusIcons/*.png (투명 배경, 게임용)
@@ -218,8 +218,27 @@ def paralysis():
     return c.image('#C8E030', 0.85)
 
 
+def shock():
+    """감전: 굵은 번개 한 줄기 + 양옆으로 튀는 전기 호(弧) + 불티, 전기 하늘색."""
+    c = Canvas()
+    bolt = polygon([(0.18, 0.98), (-0.48, 0.02), (-0.06, 0.02), (-0.3, -0.98), (0.5, 0.12), (0.06, 0.12), (0.34, 0.98)])
+    arcs = []
+    for sx in (-1, 1):
+        ang = np.arctan2(Y, X * sx)
+        r = np.hypot(X, Y)
+        arc = np.abs(r - 0.78 - 0.05 * np.sin(ang * 13)) - 0.035
+        arcs.append(np.maximum(arc, np.abs(ang) - 0.55))
+    for d in arcs:
+        c.fill(offset(d, 0.012), '#0E4A66'); c.fill(d, '#9FE8FF', 0.95)
+    c.fill(offset(bolt, 0.02), '#0B3A55'); c.fill(bolt, vgrad('#F2FDFF', '#47B8F0'))
+    c.fill(offset(bolt, -0.06), '#FFFFFF', 0.85)
+    for (x, y) in ((-0.7, 0.55), (0.72, -0.5), (-0.55, -0.68), (0.62, 0.66)):
+        c.fill(circle(x, y, 0.045), '#CFF6FF', 0.95)
+    return c.image('#4FC8FF', 0.9)
+
+
 ICONS = [("Burn", burn), ("Energy", energy), ("Bleed", bleed), ("Tremor", tremor), ("Sinking", sinking),
-         ("PowerUp", power_up), ("PowerDown", power_down), ("Paralysis", paralysis)]
+         ("PowerUp", power_up), ("PowerDown", power_down), ("Paralysis", paralysis), ("Shock", shock)]
 
 def main():
     out_dir = os.path.join(ROOT, "unity", "Assets", "Resources", "StatusIcons"); os.makedirs(out_dir, exist_ok=True)

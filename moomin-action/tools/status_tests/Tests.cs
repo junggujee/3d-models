@@ -34,7 +34,14 @@ static class Tests
         var tr = new TremorEffect(); tr.Add(new StatusAmount(5, 3)); Eq(tr.PreviewBurst, 26, "진동 폭발 미리보기"); Eq(tr.Burst(7), 26, "진동 폭발 경직 피해");
         Eq(tr.Burst(7), 0, "같은 공격 폭발 중복 없음"); Eq(tr.Count, 2, "진동 횟수 -1"); Eq(tr.Potency, 5, "강도 유지"); Eq(tr.Burst(8), 24, "강도 5 횟수 2 → 24");
 
-        // 지속시간
+        // 감전: 스킬 시도마다 횟수 -1, 확률 = 강도×10%(최대 60%)
+        var sh = new ShockEffect(); Eq(sh.OnSkillAttempt(0.0), false, "감전 없으면 실패 없음");
+        sh.Add(new StatusAmount(3, 2)); Eq(sh.Chance, 0.3f, "감전 확률 강도3 → 30%", 1e-5f);
+        Eq(sh.OnSkillAttempt(0.29), true, "난수 < 확률 → 감전"); Eq(sh.Count, 1, "감전 횟수 -1");
+        Eq(sh.OnSkillAttempt(0.31), false, "난수 ≥ 확률 → 통과"); Eq(sh.Active, false, "통과해도 횟수 소모 → 제거");
+        var sh2 = new ShockEffect(); sh2.Add(new StatusAmount(9, 1)); Eq(sh2.Chance, 0.6f, "감전 확률 상한 60%", 1e-5f);
+        Eq(sh2.OnSkillAttempt(0.65), false, "상한 위 난수는 통과");
+
         var d1 = new SinkingEffect { Duration = 3f }; d1.Add(new StatusAmount(1, 5)); Eq(d1.TickDuration(2.9f), false, "지속시간 전"); Eq(d1.TickDuration(0.2f), true, "지속시간 만료"); Eq(d1.Active, false, "만료 후 제거");
 
         // 경직 게이지
@@ -280,6 +287,17 @@ static class Tests
         Eq(GoSunsinMath.ResolveBonus(4), 8, "필사즉생 +2×북소리"); Eq(GoSunsinMath.Gauge(2), "●●○○○", "게이지 글자");
         Eq(GoSunsinMath.MinPower(12, 1), 13, "뒷면 위력 = 기본 + 보너스"); Eq(GoSunsinMath.MaxPower(12, 5, 1), 18, "앞면 위력 = 기본 + 코인 + 보너스");
         Eq(GoSunsinMath.PreferBow(12f, true), true, "멀면 활"); Eq(GoSunsinMath.PreferBow(5f, true), false, "가까우면 칼"); Eq(GoSunsinMath.PreferBow(12f, false), false, "활이 쿨타임이면 칼");
+
+        // ── 황제오리 뇌운
+        Eq(EmperorDuckMath.Storm(0, StormEvent.PlayerShocked, false), 2, "감전 실패 +2"); Eq(EmperorDuckMath.Storm(5, StormEvent.Hit, false), 6, "적중 +1");
+        Eq(EmperorDuckMath.Storm(6, StormEvent.ClashWin, false), 6, "최대 6"); Eq(EmperorDuckMath.Storm(0, StormEvent.ClashLose, false), 0, "0 아래 없음");
+        Eq(EmperorDuckMath.Storm(4, StormEvent.Staggered, false), 0, "경직 → 0"); Eq(EmperorDuckMath.Storm(4, StormEvent.Staggered, true), 1, "2단계는 1 아래로 안 내려감");
+        Eq(EmperorDuckMath.FinalPowerBonus(5), 2, "뇌운 5 → +2"); Eq(EmperorDuckMath.ShockBonus(3), 0, "뇌운 3 → 감전 보너스 없음"); Eq(EmperorDuckMath.ShockBonus(4), 1, "뇌운 4 → 감전 +1");
+        Eq(EmperorDuckMath.Overcharged(6), true, "6 = 과충전"); Eq(EmperorDuckMath.JudgmentBonus(5, 4), 5, "천벌 = 감전(최대3) + 뇌운/2");
+        Eq(EmperorDuckMath.PreferBolt(12f, true), true, "멀면 번개 깃"); Eq(EmperorDuckMath.PreferBolt(12f, false), false, "쿨타임이면 아님");
+        var so = EmperorDuckMath.StrikeOffset(0, 3, 1f); Eq(so.x == 0f && so.z == 0f, true, "첫 낙뢰는 민미 위");
+        var s1 = EmperorDuckMath.StrikeOffset(1, 3, 0f); Eq((float)Math.Sqrt(s1.x * s1.x + s1.z * s1.z), EmperorDuckMath.StrikeRing, "나머지는 둘레", 1e-4f);
+        Eq(EmperorDuckMath.Gauge(2), "●●○○○○", "뇌운 게이지 글자");
 
         Console.WriteLine(fail == 0 ? $"✔ 전투 로직 테스트 {pass}개 통과" : $"✘ {fail}개 실패 / {pass}개 통과");
         return fail == 0 ? 0 : 1;

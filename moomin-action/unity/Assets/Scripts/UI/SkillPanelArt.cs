@@ -5,7 +5,7 @@ namespace MoominAction.UI
     /// <summary>스킬 패널용 붓 질감 스프라이트(흰색 — Image.color 로 속성색을 입힘). 거친 테두리·이름 띠·육각형·팔각 코인·빛 번짐·작은 아이콘.</summary>
     public static class SkillPanelArt
     {
-        static Sprite frame, fill, banner, bannerInk, slashes, hexFill, hexRing, glow, iconCoin, iconMin, iconMax, iconBleed, iconBurn, iconTremor, iconSinking, iconParalysis; static Sprite[] coins;
+        static Sprite frame, fill, banner, bannerInk, slashes, hexFill, hexRing, glow, iconCoin, iconMin, iconMax, iconBleed, iconBurn, iconTremor, iconSinking, iconParalysis, iconShock; static Sprite[] coins;
         static float Hash(int x, int y) { unchecked { int h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) & 0xffff) / 65535f; } }
         public static float Noise(float x, float y) { int xi = Mathf.FloorToInt(x), yi = Mathf.FloorToInt(y); float tx = x - xi, ty = y - yi; tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
             return Mathf.Lerp(Mathf.Lerp(Hash(xi, yi), Hash(xi + 1, yi), tx), Mathf.Lerp(Hash(xi, yi + 1), Hash(xi + 1, yi + 1), tx), ty); }
@@ -173,6 +173,7 @@ namespace MoominAction.UI
         {
             StatusType.PowerUp => IconMax, StatusType.PowerDown => IconMin,
             StatusType.Paralysis => iconParalysis ??= Icon((x, y) => Mathf.Max(Mathf.Abs(Mathf.Sqrt(x * x + y * y) - .62f) - .1f, -(Mathf.Abs(y - x * .4f + Mathf.Sin(x * 9f) * .18f) - .09f))),   // 끊긴 고리
+            StatusType.Shock => iconShock ??= Icon((x, y) => Mathf.Abs(x + .12f - (y > 0f ? -y * .55f : -y * .3f) + (Mathf.Abs(y) < .12f ? .25f : 0f)) - .16f + Mathf.Max(0f, Mathf.Abs(y) - .85f) * 3f),   // 번개
             StatusType.Bleed => iconBleed ??= Icon((x, y) => Mathf.Min(Mathf.Sqrt(x * x + (y + .25f) * (y + .25f)) - .55f, Mathf.Abs(x) * 1.6f + (y - .25f) - .55f)),   // 핏방울
             StatusType.Burn => iconBurn ??= Icon((x, y) => Mathf.Min(Mathf.Sqrt(x * x + (y + .35f) * (y + .35f)) - .5f, Mathf.Abs(x + Mathf.Sin(y * 3) * .15f) * 1.4f + (y - .2f) * .9f - .45f)),   // 불꽃
             StatusType.Sinking => iconSinking ??= Icon((x, y) => Mathf.Max(Mathf.Min(Mathf.Abs(y - .35f - Mathf.Sin(x * 5f) * .12f) - .11f, Mathf.Max(Mathf.Abs(x) * 1.1f - y * .9f - .55f, y + .05f)), Mathf.Abs(x) - .85f)),   // 물결 + 아래 화살표

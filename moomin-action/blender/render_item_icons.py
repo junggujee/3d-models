@@ -234,7 +234,28 @@ start("prison_pickaxe")
 cyl((0, 0, -0.9), (0, 0, 0.75), 0.06, 0.06, WOOD); o = cyl((-0.75, 0, 0.72), (0.75, 0, 0.72), 0.07, 0.07, M("PickIron", (0.45, 0.45, 0.5), rough=0.35, metal=0.9))
 for v in o.data.vertices: v.co.z -= 0.25 * (abs(v.co.x) / 0.75) ** 2
 box((0, 0, 0.72), (0.2, 0.18, 0.2), M("PickIron", (0.45, 0.45, 0.5)), bevel=0.02)
-TILT = {"sword_spark": (0, 0.7, 0), "sword_frost": (0, 0.7, 0), "sword_ember": (0, 0.7, 0), "bat_alloy": (0, 0.5, 0), "key_old": (0, 0, 0.4), "feather_silver": (0, 0.2, 0), "prison_pickaxe": (0, 0.7, 0)}
+# ── 황제오리 이야기(하프프 ↔ 천상국): 여왕의 친서 · 황제의 답신 · 뇌황의 흰 깃
+start("queen_letter")   # 하얀 봉투 + 하프물범 얼굴 파란 밀랍 봉인 + 금 테
+PAPER = M("LetterPaper", (0.96, 0.94, 0.88), rough=0.7); box((0, 0, 0.5), (1.5, 0.06, 1.0), PAPER, bevel=0.03)
+o = box((0, -0.04, 0.78), (1.5, 0.04, 0.7), PAPER, rot=(0, 0, 0)); [setattr(v.co, "z", v.co.z - 0.35 * (1 - abs(v.co.x) / 0.75)) for v in o.data.vertices if v.co.z < 0]
+cyl((0, -0.09, 0.55), (0, -0.14, 0.55), 0.22, 0.2, M("SealBlue", (0.2, 0.42, 0.85), rough=0.3))
+sph((0, -0.15, 0.58), (0.1, 0.03, 0.085), M("SealSeal", (0.95, 0.96, 1.0), rough=0.5))
+LG = M("LetterGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0)
+for zz in (0.06, 0.94): box((0, -0.035, zz), (1.42, 0.01, 0.04), LG)
+for xx in (-0.69, 0.69): box((xx, -0.035, 0.5), (0.04, 0.01, 0.9), LG)
+start("emperor_reply")  # 금 막대에 감긴 하늘색 두루마리 + 번개 금 봉인
+SCR = M("ScrollSky", (0.72, 0.88, 1.0), rough=0.6); cyl((-0.85, 0, 0.5), (0.85, 0, 0.5), 0.32, 0.32, SCR)
+for sx in (-1, 1): cyl((sx * 0.85, 0, 0.5), (sx * 1.0, 0, 0.5), 0.1, 0.1, M("ScrollGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0)); sph((sx * 1.05, 0, 0.5), (0.13, 0.13, 0.13), M("ScrollGold", (0.95, 0.75, 0.3)))
+box((0, -0.3, 0.5), (0.18, 0.05, 0.5), M("BoltGold", (1.0, 0.85, 0.3), rough=0.2, metal=1.0, emit=0.6), rot=(0, 0.45, 0))
+cyl((0, -0.28, 0.5), (0, -0.36, 0.5), 0.17, 0.17, M("SealPurple", (0.4, 0.15, 0.6), rough=0.3))
+start("thunder_plume")  # 황제의 흰 깃(살짝 휜 깃대 + 깃) + 금 고리 + 하늘빛 번개 무늬
+FE = M("PlumeWhite", (0.97, 0.96, 0.93), rough=0.85)
+for k in range(9):
+    t = k / 8; sph((0.05 * math.sin(t * 2.4), 0, 0.15 + 1.3 * t), (0.26 * math.sin(math.pi * (0.15 + 0.8 * t)) + 0.04, 0.03, 0.12), FE)
+cyl((0, 0, -0.2), (0.03, 0, 1.5), 0.025, 0.012, M("PlumeShaft", (0.9, 0.85, 0.7), rough=0.6))
+torus((0, 0, 0.05), 0.07, 0.025, M("PlumeGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0), seg=20, sides=8)
+for (z0, dx) in ((0.45, 0.05), (0.68, -0.05), (0.91, 0.05)): box((dx, -0.16, z0), (0.07, 0.03, 0.3), M("PlumeBolt", (0.3, 0.75, 1.0), rough=0.3, emit=1.5), rot=(0, 0.6 * (1 if dx > 0 else -1), 0))
+TILT = {"sword_spark": (0, 0.7, 0), "sword_frost": (0, 0.7, 0), "sword_ember": (0, 0.7, 0), "bat_alloy": (0, 0.5, 0), "key_old": (0, 0, 0.4), "feather_silver": (0, 0.2, 0), "prison_pickaxe": (0, 0.7, 0), "thunder_plume": (0, 0.5, 0)}
 
 # ── 렌더 ────────────────────────────────────────────────
 done = []

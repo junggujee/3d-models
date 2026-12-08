@@ -8,6 +8,7 @@
 | 화상 | 2초마다 (`burnInterval`) | 강도만큼 체력 손실 | 횟수 -1 |
 | 침잠 | 내가 공격에 맞을 때 (`CombatResolver.ApplyHit`) | 강도만큼 정신력 손실 (정신력이 없으면 기본은 체력 손실) | 횟수 -1 |
 | 진동 | 스스로는 발동하지 않음. `tremorBurstEnabled` 스킬에 맞을 때 폭발 | 경직 게이지 피해 = 강도×4 + 횟수×2 | 횟수 -1 |
+| 감전 | 내가 스킬을 쓸 때마다 (`SkillExecutor.UseSkill` → `StatusEffectManager.TryShock`) | 확률 강도×10%(최대 60%)로 1.2초 경직 + 스킬 실패(쿨타임 절반) | 시도마다 횟수 -1 |
 
 ### 코인 위력 효과 (스킬 패널 위쪽 3칸에 실시간 표시)
 
@@ -82,3 +83,8 @@
 - 침잠: 짙은 남색. 위는 겹겹이 짙어지는 응집된 구체, 아래는 액체처럼 흘러내리는 줄기와 떨어지는 방울
 - 게임에서는 `SkillPanelArt.StatusIcon` / `EnergyIcon`이 이 그림을 불러 씁니다(`Resources.Load`). 그림이 없으면 예전 흰색 아이콘에 상태이상 색을 입혀 대신 씁니다.
 - `Resources` 폴더에 둔 이유: UI를 코드로 만들기 때문에 Inspector 연결 없이 이름으로 불러오고, 빌드에도 포함시키기 위해서입니다. Unity 기본 임포트 설정(Default 텍스처) 그대로 쓰면 됩니다.
+
+## 감전 (Shock)
+- `StatusEffects/ShockEffect.cs`(순수 C#, status_tests): `Chance` = min(0.6, 강도 × 0.1), `OnSkillAttempt(roll)` 이 매 시도마다 횟수를 하나 줄이고 roll < Chance 면 실패.
+- 실패하면 `ICombatant.Stagger(1.2초)` + 불꽃 · `SkillExecutor.Shocked` / 정적 `AnyShocked`(황제오리 뇌운 +2) · 메시지 "감전! 몸이 찌릿해 스킬 실패". 기본 지속 15초(`shockDuration`).
+- 스킬 데이터 `Shock On Heads/Tails`(SkillLibrary `St(Shock, …)`). 아이콘 `Resources/StatusIcons/Shock.png`(하늘색 번개), 색 #6BDBFF.

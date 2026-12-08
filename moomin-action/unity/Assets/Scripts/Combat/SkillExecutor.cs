@@ -41,6 +41,8 @@ namespace MoominAction
         public readonly List<AttackContext> results = new();   // 이번 스킬의 공격별 결과(HUD)
 
         public event Action<SkillDefinition> SkillStarted; public event Action<AttackContext> CoinAttacked; public event Action<SkillDefinition, bool> SkillFinished; public event Action<SkillDefinition, string> SkillRefused;
+        /// <summary>감전으로 스킬이 실패함.</summary>
+        public event Action<SkillDefinition> Shocked; public static event Action<SkillExecutor, SkillDefinition> AnyShocked;
 
         readonly Dictionary<SkillDefinition, float> readyAt = new();
         bool isExecuting, coinDoneThisStage, hitboxHeld; int currentCoin, extraCoins; float t, stageStart, recoveryEnd;
@@ -65,6 +67,12 @@ namespace MoominAction
             float cd = CooldownLeft(skill); if (cd > 0) { SkillRefused?.Invoke(skill, $"재사용 대기 {cd:0.0}초"); return false; }
             if (stats.currentSanity < skill.sanityCost) { SkillRefused?.Invoke(skill, $"정신력 {skill.sanityCost} 필요"); return false; }
             if (!HasEnergyFor(skill)) { SkillRefused?.Invoke(skill, $"에너지 {skill.energyCost} 필요"); return false; }
+            // 감전: 강도×10% 확률로 경직 + 스킬 실패(비용은 안 씀 · 재사용 대기 절반)
+            if (status != null && status.TryShock())
+            {
+                if (skill.cooldown > 0) readyAt[skill] = Time.time + skill.cooldown * ShockEffect.CooldownShare;
+                SkillRefused?.Invoke(skill, "감전! 몸이 찌릿해 스킬 실패"); Shocked?.Invoke(skill); AnyShocked?.Invoke(this, skill); return false;
+            }
             if (isExecuting) Finish(false);
             if (skill.energyCost > 0) energy.Spend(skill.energyCost, skill.skillName);
             stats.ChangeSanity(-skill.sanityCost, skill.skillName);

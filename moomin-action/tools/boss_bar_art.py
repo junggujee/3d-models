@@ -124,6 +124,23 @@ def gosunsin(l, X, Y):
     for k in range(7):
         ax = 128 + (k - 3) * 13; l.put(cov(np.maximum(np.abs(X - ax - (Y - 40) * (k - 3) * 0.25) - 2.2, np.maximum(Y - 62, 30 - Y))), hexc('#E2463F'))
 
+def emperor(l, X, Y):
+    """황제오리 콰과광: 노란 오리 인형 얼굴(정면 · 주황 부리 · 검은 눈 · 하얀 눈썹 깃) + 금관(보석 · 번개)."""
+    head = np.hypot((X - 128) / 72, (Y - 150) / 64) - 1
+    l.put(cov(head * 40 + 2), hexc('#3A2A05')); l.put(cov(head * 40), hexc('#FFD43A')[None, None] * np.clip(1.25 - ((Y - 100) / 120)[..., None] * .45, .75, 1.25))
+    bill = np.hypot((X - 128) / 44, (Y - 176) / 18) - 1; l.put(cov(bill * 18 + 1.5), hexc('#8A3A08')); l.put(cov(bill * 18), hexc('#FF8A1E'))
+    l.put(cov(np.maximum(np.abs(Y - 176) - 1.2, np.abs(X - 128) - 34)), hexc('#B4500E'))
+    for ex in (92, 164):
+        l.put(cov(np.hypot(X - ex, Y - 140) - 9), hexc('#0A0A10')); l.put(cov(np.hypot(X - ex + 3, Y - 137) - 2.6), hexc('#FFFFFF'))
+        d = 1 if ex > 128 else -1
+        brow = np.maximum(np.abs((Y - 122) + (X - ex) * 0.32 * d) - 3.2, np.abs(X - ex) - 15); l.put(cov(brow), hexc('#FFFFFF'))
+    band = np.maximum(np.abs(Y - 92) - 9, np.abs(X - 128) - 58); l.put(cov(band + 2), hexc('#5A3A08')); l.put(cov(band), hexc('#F2C14E'))
+    for k in range(5):
+        ax = 128 + (k - 2) * 26; tip = np.maximum(np.abs(X - ax) - (84 - Y) * 0.45, np.maximum(Y - 84, 46 - Y)); l.put(cov(tip + 1.5), hexc('#5A3A08')); l.put(cov(tip), hexc('#F2C14E'))
+        l.put(cov(np.hypot(X - ax, Y - 92) - 4.2), hexc(['#3FA8FF', '#E23A3A', '#6BDBFF', '#E23A3A', '#3FA8FF'][k]))
+    zz = np.minimum(np.maximum(np.abs((X - 128) + (Y - 34) * 0.55) - 3, np.maximum(Y - 34, 14 - Y)), np.maximum(np.abs((X - 126) + (Y - 50) * 0.55) - 3, np.maximum(Y - 62, 30 - Y)))
+    l.put(cov(zz + 1.5), hexc('#0A2A4A')); l.put(cov(zz), hexc('#BFF2FF'))
+
 def bear(l, X, Y):
     """곰곰이: 졸린 갈색 곰 얼굴(둥근 귀 · 감긴 눈 · 밝은 주둥이 · 코) + 머리 위 Zzz + 사골곰뼈."""
     head = np.hypot((X - 128) / 64, (Y - 140) / 58) - 1
@@ -152,4 +169,4 @@ def default(l, X, Y):
     for ex in (108, 148): l.put(cov(np.hypot((X - ex) / 12, (Y - 132) / 7) - 1), hexc('#4A0E0E'))
 
 if __name__ == "__main__":
-    frame(); cap(); emblem("Whale", whale); emblem("WhaleKing", whale_king); emblem("Mandu", mandu); emblem("Bear", bear); emblem("GoSunsin", gosunsin); emblem("Default", default)
+    frame(); cap(); emblem("Whale", whale); emblem("WhaleKing", whale_king); emblem("Mandu", mandu); emblem("Bear", bear); emblem("GoSunsin", gosunsin); emblem("EmperorDuck", emperor); emblem("Default", default)

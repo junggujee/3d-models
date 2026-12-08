@@ -9,13 +9,13 @@ namespace MoominAction
     /// <summary>일러스트를 따로 넣지 않았을 때 코드로 그리는 스케치의 동작 종류.</summary>
     public enum SkillMotif { Slash, Thrust, Smash, Rush, Flurry, Beam, Leap, Spout, Throw, Barrage, Bomb, Bubbles }
     /// <summary>일러스트 주인공 실루엣: 사람(민미·곰 등) / 고래고래.</summary>
-    public enum IllustrationSubject { Humanoid, Whale, Slime, Block, Seal, General }
+    public enum IllustrationSubject { Humanoid, Whale, Slime, Block, Seal, General, Emperor }
     /// <summary>광역 모양: 원 = 공격자 중심 반경 areaRadius · 직선 = 앞으로 길이 areaRadius, 폭 areaWidth(빔).</summary>
     public enum AreaShape { Circle, Line }
     /// <summary>코인 판정 순간의 특수 연출(Effects/SkillVfx).</summary>
     public enum SkillVfx { None, WhaleBeam, Shockwave, WaterSpout }
     /// <summary>원거리 투사체 모양(Combat/Projectile 이 코드로 만듦).</summary>
-    public enum ProjectileKind { Gear, Bubble, LaserDisc, Orb, Strawberry, Arrow }
+    public enum ProjectileKind { Gear, Bubble, LaserDisc, Orb, Strawberry, Arrow, Bolt }
 
     public static class SkillAttributes
     {
@@ -98,6 +98,7 @@ namespace MoominAction
         [Tooltip("적중 시 '자신'에게: 앞면 코인 위력 +강도")] public StatusAmount powerUpOnHeads, powerUpOnTails;
         [Tooltip("적중 시 상대에게: 앞면 코인 위력 -강도")] public StatusAmount powerDownOnHeads, powerDownOnTails;
         [Tooltip("적중 시 상대에게: 코인 위력 0 (강도 무시, 횟수만)")] public StatusAmount paralysisOnHeads, paralysisOnTails;
+        [Tooltip("적중 시 상대에게 감전: 스킬을 쓸 때 강도×10% 확률로 경직 + 스킬 실패")] public StatusAmount shockOnHeads, shockOnTails;
         [Header("Energy")] [Tooltip("사용에 필요한(소비하는) 에너지")] [Min(0)] public int energyCost; [Tooltip("공격이 명중할 때마다 얻는 에너지(기본 명중 보너스에 더해짐)")] [Min(0)] public int energyGain;
         [Header("Hit (단일 공격: 사거리·각도 안에서 한 명)")] public float range = 2f; public float angle = 120f; public float knockback = 4f; [Tooltip("공격마다 앞으로 미끄러지는 속도")] public float lunge = 0f;
         [Tooltip("돌진 시작(공격 시작부터 초)")] public float lungeDelay = 0f; [Tooltip("돌진 시간(초)")] public float lungeTime = 0.3f;
@@ -113,7 +114,7 @@ namespace MoominAction
             StatusType.Bleed => heads ? bleedOnHeads : bleedOnTails, StatusType.Burn => heads ? burnOnHeads : burnOnTails,
             StatusType.Sinking => heads ? sinkingOnHeads : sinkingOnTails, StatusType.Tremor => heads ? tremorOnHeads : tremorOnTails,
             StatusType.PowerUp => heads ? powerUpOnHeads : powerUpOnTails, StatusType.PowerDown => heads ? powerDownOnHeads : powerDownOnTails,
-            StatusType.Paralysis => heads ? paralysisOnHeads : paralysisOnTails, _ => default,
+            StatusType.Paralysis => heads ? paralysisOnHeads : paralysisOnTails, StatusType.Shock => heads ? shockOnHeads : shockOnTails, _ => default,
         };
         public bool InflictsStatus(StatusType t) => !StatusOn(t, true).IsEmpty || !StatusOn(t, false).IsEmpty;
         public bool HasAnyStatus { get { foreach (var t in StatusInfo.All) if (InflictsStatus(t)) return true; return false; } }

@@ -9,6 +9,7 @@ namespace MoominAction
     /// 그 뒤: 선택지 ① 이 왕국에 대해 자세히 소개해줘 민미 ② 장비에 축복을 부탁해 민미(퀘스트 끝내기 전엔 잠김)
     ///             ③ 끼루룩 끼룩끼룩 민미민미 → "? 뭐야 하프 너 고래족이었나." → "어쩔 수 없군." → "넌 지하감옥으로 가라" → 지하감옥
     ///         (+ 곰기름을 다 모았으면 바치기 · 물러나기)
+///         ④ 등불을 밝힌 뒤: 「구름 위로 보내는 친서」 — 천상국 황제오리 콰과광에게 친서(queen_letter) → 뇌정의 시련 → 답신(emperor_reply)을 가져오면 완료(황제의 비밀을 말할지 고름)
     /// </summary>
     public static class QueenStory
     {
@@ -48,6 +49,9 @@ namespace MoominAction
             var state = q != null ? Quests.Log.State(q.id) : QuestState.NotStarted;
             bool done = state == QuestState.Completed, ready = q != null && Quests.CanTurnIn(q);
             string hello = ready ? "그 반짝이는 병은… 곰기름이로구나!" : state == QuestState.Active ? "곰기름은 구했느냐? 등불이 그대를 기다리고 있단다." : done ? "민미, 왔구나. 샹들리에가 다시 환하게 빛나는구나." : "다시 왔구나, 민미.";
+            var lq0 = Quests.Get(Quests.QueenLetter);
+            if (lq0 != null && Quests.CanTurnIn(lq0)) hello = "그 하늘빛 두루마리… 번개 금 봉인! 설마 천상국 황제의 답신이냐?";
+            else if (lq0 != null && Quests.Log.IsActive(lq0.id)) hello = "친서는 황제에게 닿았느냐? 천상국 메인홀의 그 시끄러운 오리 말이다.";
             d.Say(ready ? "surprised" : "normal", ready ? "Surprised" : "Talk", hello);
             var choices = new List<DialogueChoice>
             {
@@ -57,6 +61,12 @@ namespace MoominAction
             };
             if (ready) choices.Insert(0, new DialogueChoice { text = "곰기름 두 병을 바친다", next = "turnin", primary = true, act = () => Quests.TurnIn(q), failNext = "menu" });
             if (q != null && state == QuestState.NotStarted) choices.Add(new DialogueChoice { text = "등불 일을 맡을게요 민미", next = "accept", act = () => Quests.Accept(q) });
+            // 황제오리 연계: 「구름 위로 보내는 친서」(등불을 밝힌 뒤 열림)
+            var lq = Quests.Get(Quests.QueenLetter); var lstate = lq != null ? Quests.Log.State(lq.id) : QuestState.NotStarted;
+            if (lq != null && done && lstate == QuestState.NotStarted) choices.Insert(1, new DialogueChoice { text = "천상국과는 정말 화해할 수 없나요? 민미", next = "sky", primary = !ready });
+            if (lq != null && lstate == QuestState.Active && Quests.CanTurnIn(lq)) choices.Insert(0, new DialogueChoice { text = "황제오리의 답신을 전한다", next = "reply", primary = true });
+            else if (lq != null && lstate == QuestState.Active && !EmperorDuck.LetterRead && !EmperorDuck.HasItem("queen_letter"))
+                choices.Insert(1, new DialogueChoice { text = "친서를… 잃어버렸어요 민미", next = "relost" });
             choices.Add(new DialogueChoice { text = "물러날게요 민미", next = "bye" });
             d.Say("normal", "Idle", "무슨 일로 왔느냐, 민미?").Label("menu").Choose(choices.ToArray());
 
@@ -81,6 +91,31 @@ namespace MoominAction
             d.Say("surprised", "Surprised", "-? 뭐야 하프 너 고래족이었나.").Label("whale");
             d.Say("troubled", "No", "-어쩔 수 없군.");
             d.Say("troubled", "Idle", "-넌 지하감옥으로 가라").OnShow(() => { if (CastleInterior.Instance != null) CastleInterior.Instance.pendingDungeon = true; }).End();
+
+            // 황제오리 연계 — 친서 맡기기
+            if (Quests.Get(Quests.QueenLetter) is QuestDef lqd)
+            {
+                d.Say("troubled", "Idle", "…천상국 말이냐. 백 년 전 하늘에서 큰 구름 하나가 사라진 뒤로, 그 번개 오리들은 하프프를 '구름 도둑'이라 부르지.").Label("sky");
+                d.Say("troubled", "No", "짐의 망토 안감은 할머니 여왕께서 북쪽 얼음 바다에서 가져오신 눈꽃 솜이니라. 구름 따위가 아니야. 하지만 그들은 듣지 않는구나.");
+                d.Say("normal", "Talk", "천상국을 다스리는 이는 콰르릉 대공의 형, 황제오리 콰과광. 성미가 불같지만… 용기 있는 자의 말은 듣는다고 하더구나.");
+                d.Say("normal", "QuestAccept", $"민미, 열기구를 타고 올라가 이 친서를 황제에게 전해 주겠느냐? 백 년 묵은 다툼을 이제 끝내고 싶구나.\n<color=#8A5A1E>퀘스트 — {lqd.title}</color>")
+                 .Choose(new DialogueChoice { text = "제가 전할게요 민미!", next = "skyyes", primary = true, act = () => { if (!Quests.Accept(lqd)) return false; EmperorDuck.Give("queen_letter"); return true; } },
+                         new DialogueChoice { text = "조금 생각해 볼게요 민미", next = "menu" });
+                d.Say("happy", "Yes", "고맙구나. 대장간의 풍선고래에게 부탁하면 열기구를 태워 줄 게다. 정찰대를 조심하거라 — 그 오리들은 하프프 냄새만 맡아도 달려드니.").Label("skyyes");
+                d.Say("normal", "Talk", "황제는 천상국 성 메인홀, 큰 계단 아래에 있다고 들었다. 짐의 이름을 대거라.").Then("menu");
+                d.Say("surprised", "Surprised", "잃어버렸다고? …후후, 괜찮다. 짐이 한 통 더 써 주마. 이번엔 꼭 품에 넣어 두거라.").Label("relost").OnShow(() => EmperorDuck.Give("queen_letter")).Then("menu");
+                // 답신 → 완료(황제의 비밀을 말할지 고르기)
+                d.Say("surprised", "Surprised", $"…『하프프의 여왕께. 그대의 사신이 짐의 번개를 끝까지 견뎠다. 백 년의 일은 서로의 오해였다 치고, 오늘부터 천상국은 하프프에 하늘 길을 연다. — 뇌황 콰과광』\n<color=#8A5A1E>보상 — {lqd.RewardLine}</color>").Label("reply")
+                 .OnShow(() => Quests.TurnIn(lqd));
+                d.Say("troubled", "No", "흥, '서로의' 오해라니. 끝까지 자기 탓이라고는 한 줄도 안 쓰는구나… 그 오리 황제답다.")
+                 .Choose(new DialogueChoice { text = "사실은요… (황제의 비밀을 말한다)", next = "secret" }, new DialogueChoice { text = "(비밀은 지켜 드린다)", next = "keep", primary = true });
+                d.Say("surprised", "Surprised", "뭐라? 어린 황제가 번개 연습을 하다가 구름을 홀랑 태웠다고?!").Label("secret");
+                d.Say("happy", "Laugh", "호호호…! 백 년 동안 그걸 감추느라 하늘 길을 막았단 말이냐. 이것 참… 미워할 수가 없구나.");
+                d.Say("happy", "Yes", "걱정 말거라, 짐도 입을 다물겠다. 두 나라의 평화가 그깟 구름 한 조각보다 무겁지 않겠느냐.").Then("peace");
+                d.Say("normal", "Idle", "…무언가 알고 있는 얼굴이로구나. 하지만 말하지 않는구나.").Label("keep");
+                d.Say("happy", "Yes", "약속을 지키는 사신이라. 황제가 그대를 믿은 까닭을 알겠다.");
+                d.Say("happy", "Laugh", "고맙다, 민미. 이제 하프프의 아이들도 구름 위 하늘을 마음껏 올려다볼 수 있겠구나. 정찰대도 더는 열기구를 막지 않을 게다.").Label("peace").Then("menu");
+            }
 
             // 퀘스트 완료 · 수락 · 작별
             d.Say("happy", "QuestComplete", q != null ? $"오오… 이 진한 향! 등불이 다시 별처럼 빛나겠구나. 고맙다, 민미.\n<color=#8A5A1E>보상 — {q.RewardLine}</color>" : "고맙구나.").Label("turnin");

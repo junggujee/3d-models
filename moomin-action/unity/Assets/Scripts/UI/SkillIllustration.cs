@@ -37,8 +37,9 @@ namespace MoominAction.UI
                 float x = (i + .5f) / W * ASP, y = (j + .5f) / H, dx = x - fx - .35f, dy = y - .5f;
                 lum[j * W + i] += 0.22f * Mathf.Exp(-(dx * dx / .25f + dy * dy / .35f)) * (0.6f + 0.8f * SkillPanelArt.Noise(x * 6, y * 6 + 3));
             }
-            WhalePose? wp = null; CubePose? cp = null; int genProp = -1;
-            if (s.subject == IllustrationSubject.General) pose = GeneralScene(s.skillId, fx, out genProp);
+            WhalePose? wp = null; CubePose? cp = null; EmpPose? ep = null; int genProp = -1;
+            if (s.subject == IllustrationSubject.Emperor) { ep = EmperorScene(s.skillId, fx); pose = null; }
+            else if (s.subject == IllustrationSubject.General) pose = GeneralScene(s.skillId, fx, out genProp);
             else if (s.subject == IllustrationSubject.Whale) { wp = WhaleScene(s.motif, fx); pose = null; }
             else if (s.subject == IllustrationSubject.Slime || s.subject == IllustrationSubject.Block || s.subject == IllustrationSubject.Seal) { var cc = CubeScene(s.motif, fx, s.subject == IllustrationSubject.Block); cc.seal = s.subject == IllustrationSubject.Seal; cp = cc; pose = null; }
             else switch (s.motif)
@@ -78,7 +79,8 @@ namespace MoominAction.UI
                 lum[idx] = v;
             }
             bool laser = s.skillId.StartsWith("LASER"); neon = new float[W * H];
-            if (wp.HasValue) WhaleFigure(wp.Value); else if (cp.HasValue) CubeFigure(cp.Value);
+            if (ep.HasValue) EmperorFigure(ep.Value);
+            else if (wp.HasValue) WhaleFigure(wp.Value); else if (cp.HasValue) CubeFigure(cp.Value);
             else if (genProp >= 0) Figure(pose, fx, genProp, true);
             else Figure(pose, fx, s.skillId.StartsWith("SHIELD") ? 1 : s.skillId.StartsWith("DUAL") ? 2 : laser ? 3 : 0);
             // 색 입히기
@@ -440,6 +442,94 @@ namespace MoominAction.UI
                     for (int k = 0; k < 4; k++) Arc(fx + .45f, .04f, .35f + k * .2f, .05f + k * .025f, 0f, 180f, .01f, .8f, .4f, 24);
                     return new[] { 40f, 100f, 70f, -30f, -150f, -60f };
             }
+        }
+
+        // ── 황제오리(천상국 뇌황) — 둥근 오리 실루엣 + 황제관 + 끌리는 망토 + 뇌정 삼지창. Python 쌍둥이: illustration_preview.emp_scene / emperor
+        struct EmpPose { public float ox, lean, fa, wa; public EmpPose(float ox, float lean, float fa, float wa) { this.ox = ox; this.lean = lean; this.fa = fa; this.wa = wa; } }
+        /// <summary>번개 줄기: a → b 를 n 마디로 나누고 마디마다 옆으로 꺾음(Hr 로 고정 — 난수 없음). 굵은 빛 + 가는 흰 심.</summary>
+        static void Zig(float x0, float y0, float x1, float y1, int n, float amp, float w, float l, float ac, int seed)
+        {
+            float dx = x1 - x0, dy = y1 - y0, L = Mathf.Max(1e-5f, Mathf.Sqrt(dx * dx + dy * dy)), nx = -dy / L, ny = dx / L; float px = x0, py = y0;
+            for (int k = 1; k <= n; k++)
+            {
+                float t = (float)k / n, o = k == n ? 0f : (Hr(seed + k * 7) - .5f) * 2f * amp; float qx = x0 + dx * t + nx * o, qy = y0 + dy * t + ny * o;
+                Stroke(px, py, qx, qy, w, l, ac, false); Stroke(px, py, qx, qy, w * .35f, 1f, 0f, false); px = qx; py = qy;
+            }
+        }
+        static EmpPose EmperorScene(string id, float fx)
+        {
+            switch (id)
+            {
+                case "EMP_THRUST":   // 뇌정 찌르기: 삼지창 끝에서 앞으로 뻗는 번개 + 갈라지는 가지
+                    Zig(fx + .45f, .52f, ASP + .05f, .55f, 9, .05f, .028f, 1f, .4f, 11);
+                    for (int k = 0; k < 4; k++) Zig(fx + .7f + k * .22f, .54f, fx + .8f + k * .24f, .54f + (k % 2 == 0 ? .22f : -.2f), 4, .03f, .008f, .85f, 0f, 30 + k * 9);
+                    for (int k = 0; k < 16; k++) { float y = .2f + .6f * Hr(k + 70), x0 = fx * Hr(k + 90); Stroke(x0, y, x0 - .2f - .3f * Hr(k + 110), y, .003f, .45f, 0f, true); }
+                    return new EmpPose(fx, 14f, -2f, 2f);
+                case "EMP_SWEEP":    // 천둥 후려치기: 크게 도는 가로 호 + 호를 따라 튀는 번개
+                    Arc(fx + .1f, .45f, .95f, .32f, 160f, -30f, .035f, 1f, .3f, 30); Arc(fx + .1f, .43f, .8f, .25f, 150f, -20f, .012f, .85f, 0f, 26);
+                    for (int k = 0; k < 7; k++) { float a = (150f - 170f * k / 6f) * Mathf.Deg2Rad; float x0 = fx + .1f + Mathf.Cos(a) * .95f, y0 = .45f + Mathf.Sin(a) * .32f; Zig(x0, y0, x0 + .06f, y0 + .16f * (Hr(k + 3) - .3f), 3, .025f, .006f, .9f, 0f, 50 + k * 5); }
+                    return new EmpPose(fx, -4f, 25f, -15f);
+                case "EMP_HAMMER":   // 벼락 내려찍기: 앞 땅에 꽂힌 창 + 땅에서 솟는 번개 가시 + 충격 고리
+                    { float cx = fx + .5f; for (int k = 0; k < 12; k++) { float a = (20f + 140f * Hr(k + 200)) * Mathf.Deg2Rad, l = .25f + .4f * Hr(k + 220); Zig(cx, .05f, cx + Mathf.Cos(a) * l * 1.4f, .05f + Mathf.Sin(a) * l, 4, .03f, .007f + .01f * Hr(k + 240), .95f, Hr(k) > .6f ? 1f : 0f, 260 + k * 11); }
+                      for (int k = 0; k < 3; k++) Arc(cx, .05f, .3f + k * .2f, .05f + k * .025f, 0f, 180f, .01f, .8f, .35f, 22); }
+                    return new EmpPose(fx, 12f, -35f, -60f);
+                case "EMP_BOLT":     // 번개 깃 화살: 창끝에서 부채꼴로 날아가는 번개 세 줄기
+                    for (int k = -1; k <= 1; k++) Zig(fx + .42f, .66f, ASP + .05f, .66f + k * .24f, 8, .04f, .016f, 1f, k == 0 ? .4f : 0f, 300 + k * 17);
+                    for (int k = 0; k < 10; k++) { float a = (-40f + 80f * Hr(k + 320)) * Mathf.Deg2Rad; Stroke(fx + .42f, .66f, fx + .42f + Mathf.Cos(a) * .12f, .66f + Mathf.Sin(a) * .1f, .005f, .9f, 0f, true); }
+                    return new EmpPose(fx, 4f, 18f, 32f);
+                case "EMP_STORM":    // 번개 회오리: 몸을 감는 겹 고리 + 고리 위의 번개 + 바닥 소용돌이
+                    for (int k = 0; k < 4; k++) Arc(fx, .4f + k * .06f, .45f + k * .14f, .12f + k * .04f, k * 50f, k * 50f + 320f, .014f, .9f, k == 0 ? .4f : 0f, 32);
+                    for (int k = 0; k < 8; k++) { float a = k * 45f * Mathf.Deg2Rad; float x0 = fx + Mathf.Cos(a) * (.5f + .2f * Hr(k + 400)), y0 = .45f + Mathf.Sin(a) * .18f; Zig(x0, y0, x0 + .05f, y0 + .18f, 3, .03f, .006f, .9f, 0f, 410 + k * 3); }
+                    for (int k = 0; k < 4; k++) Arc(fx, .05f, .3f + k * .16f, .03f + k * .015f, 0f, 360f, .006f, .6f, 0f, 30);
+                    return new EmpPose(fx, 0f, 0f, 0f);
+                case "EMP_SMITE":    // 뇌정 강림: 하늘로 치켜든 창 + 하늘에서 창끝과 앞 땅으로 떨어지는 굵은 번개 + 먹구름 띠
+                    Zig(fx + .2f, 1.05f, fx + .12f, .86f, 4, .03f, .02f, 1f, .3f, 500);
+                    Zig(fx + .75f, 1.05f, fx + .85f, .04f, 10, .07f, .04f, 1f, .5f, 520); Zig(fx + 1.2f, 1.05f, fx + 1.25f, .3f, 7, .05f, .016f, .85f, 0f, 540);
+                    for (int k = 0; k < 5; k++) Arc(fx + .3f + k * .3f, 1.0f, .2f, .06f, 180f, 360f, .02f, .5f, 0f, 16);
+                    for (int k = 0; k < 3; k++) Arc(fx + .85f, .04f, .2f + k * .14f, .04f + k * .02f, 0f, 180f, .009f, .8f, .4f, 20);
+                    return new EmpPose(fx, -6f, 78f, 88f);
+                case "EMP_SCEPTER":  // 황제의 일갈(합 반격): 앞을 막은 번개 방패(겹 호) + 그 틈으로 찌르는 번개
+                    for (int k = 0; k < 3; k++) Arc(fx + .25f, .5f, .3f + k * .05f, .38f + k * .05f, -70f, 70f, .014f - k * .003f, .9f, k == 0 ? .4f : 0f, 20);
+                    Zig(fx + .35f, .52f, ASP + .1f, .55f, 7, .04f, .02f, 1f, .3f, 600);
+                    return new EmpPose(fx, 20f, 0f, 2f);
+                default:             // EMP_JUDGMENT 천벌 — 뇌황의 심판: 등 뒤 후광 고리 + 하늘에서 쏟아지는 번개 여럿 + 갈라진 땅
+                    for (int k = 0; k < 3; k++) Arc(fx - .02f, .62f, .22f + k * .1f, .22f + k * .1f, 0f, 360f, .008f, .8f, .4f, 30);
+                    for (int k = 0; k < 7; k++) { float x0 = fx + .4f + k * .2f; Zig(x0, 1.05f, x0 + .05f * (Hr(k + 700) - .5f), .04f + .1f * Hr(k + 720), 8, .05f, .012f + .02f * Hr(k + 740), 1f, Hr(k) > .5f ? 1f : 0f, 760 + k * 13); }
+                    for (int k = 0; k < 14; k++) { float x0 = fx - .5f + 2f * Hr(k + 800); Stroke(x0, .03f, x0 + .1f * (Hr(k + 820) - .5f), .03f + .06f * Hr(k + 840), .006f, .7f, 0f, true); }
+                    return new EmpPose(fx, -10f, 96f, 92f);
+            }
+        }
+        /// <summary>황제오리 실루엣 SDF. bright = 황제관 · 눈 · 망토 털 테두리 · 삼지창(밝게).</summary>
+        static void EmperorFigure(EmpPose p)
+        {
+            float lean = p.lean * Mathf.Deg2Rad, fa = p.fa * Mathf.Deg2Rad, wa = p.wa * Mathf.Deg2Rad;
+            var up = new Vector2(Mathf.Sin(lean), Mathf.Cos(lean));
+            var body = new Vector2(p.ox, .3f); var head = body + up * .21f + new Vector2(.03f, 0f); var sh = body + up * .07f + new Vector2(.06f, 0f);
+            var hand = sh + new Vector2(Mathf.Cos(fa), Mathf.Sin(fa)) * .15f; var dir = new Vector2(Mathf.Cos(wa), Mathf.Sin(wa)); var nrm = new Vector2(-dir.y, dir.x);
+            var tip = hand + dir * .36f; var butt = hand - dir * .2f;
+            ForBox(p.ox - .65f, 0f, p.ox + .75f, 1.05f, (idx, x, y) =>
+            {
+                float d = Ell(x, y, body, .17f, .155f, lean);                                                  // 통통한 몸
+                d = Mathf.Min(d, Mathf.Sqrt((x - head.x) * (x - head.x) + (y - head.y) * (y - head.y)) - .1f);   // 큰 둥근 머리
+                d = Mathf.Min(d, Ell(x, y, head + new Vector2(.11f, -.02f), .06f, .024f, -.1f));                // 넓적 부리
+                float robe = Mathf.Min(Seg(x, y, body.x - .06f, body.y + .1f, body.x - .3f, .03f, out _) - .07f, Ell(x, y, new Vector2(body.x - .2f, .06f), .18f, .055f, 0f));   // 끌리는 망토
+                d = Mathf.Min(d, robe);
+                d = Mathf.Min(d, Seg(x, y, sh.x, sh.y, hand.x, hand.y, out _) - .03f);                           // 앞날개
+                d = Mathf.Min(d, Ell(x, y, new Vector2(body.x + .05f, .02f), .07f, .02f, 0f));                   // 물갈퀴
+                var cb = head + new Vector2(0f, .085f); float crown = Mathf.Max(Mathf.Abs(x - cb.x) - .065f, Mathf.Abs(y - cb.y - .02f) - .025f);   // 황제관 띠
+                for (int k = -1; k <= 1; k++) crown = Mathf.Min(crown, Seg(x, y, cb.x + k * .045f, cb.y + .04f, cb.x + k * .055f, cb.y + .085f - Mathf.Abs(k) * .02f, out _) - .008f);
+                crown = Mathf.Min(crown, Mathf.Sqrt((x - cb.x) * (x - cb.x) + (y - cb.y - .1f) * (y - cb.y - .1f)) - .016f);   // 꼭대기 구슬
+                d = Mathf.Min(d, crown);
+                float eye = Mathf.Sqrt((x - head.x - .045f) * (x - head.x - .045f) + (y - head.y - .02f) * (y - head.y - .02f)) - .011f;
+                float fur = Mathf.Abs(robe) < .008f && y < .1f ? -1f : 1f;                                       // 망토 아랫단 흰 털
+                float spear = Seg(x, y, butt.x, butt.y, tip.x, tip.y, out _) - .007f;                            // 삼지창 자루 + 세 갈래 번개 날
+                for (int k = -1; k <= 1; k++) { var b0 = tip + nrm * (k * .035f); var b1 = b0 + dir * (k == 0 ? .1f : .07f) + nrm * (k * .012f); spear = Mathf.Min(spear, Seg(x, y, b0.x, b0.y, b1.x, b1.y, out _) - .006f); }
+                spear = Mathf.Min(spear, Seg(x, y, tip.x - nrm.x * .04f, tip.y - nrm.y * .04f, tip.x + nrm.x * .04f, tip.y + nrm.y * .04f, out _) - .006f);
+                float rim = Mathf.Clamp01(1 - Mathf.Abs(d) * H * 0.35f) * Mathf.Clamp01(glow[idx]);
+                if (d < 0) lum[idx] = 0.02f + 0.15f * rim; lum[idx] = Mathf.Max(lum[idx], rim * 0.8f);
+                if (crown < 0f || eye < 0f) lum[idx] = 0.85f; if (fur < 0f && d < .004f) lum[idx] = Mathf.Max(lum[idx], .7f);
+                if (spear < 0f) lum[idx] = 0.95f;
+            });
         }
 
         /// <summary>레이저 블레이더 스킬 무늬(난수 없음 — tools/illustration_preview.py 의 laser_scene 과 같음).</summary>

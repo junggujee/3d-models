@@ -115,7 +115,7 @@ def icon(name, size): return Image.open(os.path.join(ICONS, name + ".png")).resi
 def hexc(h): return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 ATTR = {"Red": (.86, .16, .2), "Blue": (.2, .45, .95), "Yellow": (.95, .78, .15), "Purple": (.6, .3, .9), "Orange": (.98, .5, .12), "Green": (.3, .75, .3)}
-STATUS_HEX = {"Bleed": "#DB333D", "Burn": "#FF8C26", "Sinking": "#4A63D9", "Tremor": "#FFB029", "PowerUp": "#FFD66B", "PowerDown": "#9EA8C7", "Paralysis": "#D1E64D"}
+STATUS_HEX = {"Bleed": "#DB333D", "Burn": "#FF8C26", "Sinking": "#4A63D9", "Tremor": "#FFB029", "PowerUp": "#FFD66B", "PowerDown": "#9EA8C7", "Paralysis": "#D1E64D", "Shock": "#6BDBFF"}
 CREAM = (.94, .89, .78)
 
 def text(img, xy, s, size, color, font=FONT_B, anchor="la", italic=False, outline=None, stroke=0):

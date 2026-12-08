@@ -31,6 +31,8 @@ namespace MoominAction
         public const string QueenLamps = "queen_lamps";
         /// <summary>어부 철썩이의 부탁 — 선착장에서 낚은 넙치 3마리(넙치 요리).</summary>
         public const string FisherFlounder = "fisher_flounder";
+        /// <summary>여왕의 두 번째 부탁 — 천상국 황제오리에게 친서를 전하고 답신을 받아 오기(구름 도둑 전쟁 끝내기). 「여왕의 등불」을 끝낸 뒤 열림.</summary>
+        public const string QueenLetter = "queen_letter";
         /// <summary>여왕과 처음 인사를 나눴는가(퀘스트와 별개 기록).</summary>
         public const string QueenMet = "queen_met";
         public static readonly QuestLog Log = new QuestLog();
@@ -64,6 +66,12 @@ namespace MoominAction
                 id = FisherFlounder, title = "철썩이의 넙치 요리", giver = "철썩이",
                 summary = "어부 철썩이가 오랜만에 넙치 요리를 하고 싶어 한다. 선착장 다리의 낚시터에서 넙치 세 마리를 낚아 가져다주자. 느낌표가 뜨면 재빨리 클릭, 그다음엔 연타!",
                 itemId = "fish_flounder", itemName = "넙치", itemCount = 3, rewardExp = 600, rewardGold = 300, rewardItems = new[] { ("potion_red", 2), ("fish_salmon", 1) },
+            });
+            Add(new QuestDef
+            {
+                id = QueenLetter, title = "구름 위로 보내는 친서", giver = "하프물범 여왕",
+                summary = "여왕 하프리나가 「구름 도둑 전쟁」을 끝내고 싶어 한다. 풍선고래 열기구를 타고 천상국에 올라가, 메인홀의 황제오리 뇌황에게 여왕의 친서를 전하고 답신을 받아 오자.",
+                itemId = "emperor_reply", itemName = "황제의 답신", itemCount = 1, rewardExp = 2600, rewardGold = 1200, rewardItems = new[] { ("potion_red", 3), ("potion_blue", 2), ("shard_star", 5) },
             });
             Log.Changed += (_, __) => Updated?.Invoke();
         }

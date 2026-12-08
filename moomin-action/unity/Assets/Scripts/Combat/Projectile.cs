@@ -107,9 +107,25 @@ namespace MoominAction
             var sh = Shader.Find("Universal Render Pipeline/Lit"); if (sh == null) sh = Shader.Find("Standard");
             var m = new Material(sh) { color = c }; if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c); return m;
         }
-        static Material arrowShaft, arrowHead, arrowFletch;
+        static Material arrowShaft, arrowHead, arrowFletch, boltMat, boltCoreMat;
         void BuildVisual(bool heads)
         {
+            if (skill.projectileKind == ProjectileKind.Bolt)
+            {   // 번개(황제오리): 앞(+Z)으로 꺾인 빛 막대 네 마디(하늘색 겉 + 흰 심) + 점광원 + 하늘색 잔상
+                if (boltMat == null) { boltMat = new Material(Shader.Find("Sprites/Default")) { color = new Color(0.45f, 0.85f, 1f, 0.9f) }; boltCoreMat = new Material(Shader.Find("Sprites/Default")) { color = new Color(0.95f, 1f, 1f, 1f) }; }
+                var bt = new GameObject("Bolt"); bt.transform.SetParent(transform, false); spin = null;
+                Vector3[] pts = { new(0f, 0f, -0.45f), new(0.09f, 0.03f, -0.18f), new(-0.08f, -0.02f, 0.08f), new(0.07f, 0.02f, 0.3f), new(0f, 0f, 0.5f) };
+                for (int k = 0; k < pts.Length - 1; k++)
+                    foreach (var (m, w) in new[] { (boltMat, 0.09f), (boltCoreMat, 0.035f) })
+                    {
+                        var c = GameObject.CreatePrimitive(PrimitiveType.Cube); Destroy(c.GetComponent<Collider>()); c.transform.SetParent(bt.transform, false);
+                        Vector3 a0 = pts[k], a1 = pts[k + 1]; c.transform.localPosition = (a0 + a1) * 0.5f; c.transform.localRotation = Quaternion.LookRotation(a1 - a0);
+                        c.transform.localScale = new Vector3(w, w, (a1 - a0).magnitude + w * 0.5f); var r = c.GetComponent<Renderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    }
+                var lb = new GameObject("Glow").AddComponent<Light>(); lb.transform.SetParent(transform, false); lb.type = LightType.Point; lb.range = 3.2f; lb.intensity = heads ? 2.4f : 1.5f; lb.color = new Color(0.5f, 0.85f, 1f);
+                var trL = gameObject.AddComponent<TrailRenderer>(); trL.time = 0.16f; trL.startWidth = 0.18f; trL.endWidth = 0f; trL.material = Trail(); trL.startColor = new Color(0.55f, 0.9f, 1f, 0.75f); trL.endColor = new Color(0.3f, 0.6f, 1f, 0f);
+                return;
+            }
             if (skill.projectileKind == ProjectileKind.Arrow)
             {   // 화살(각궁 · 고순신): 나무 화살대 + 쇠 촉 + 흰 깃 3장, 앞(+Z)을 보고 날아감 · 앞면이면 파란 잔상
                 if (arrowShaft == null) { arrowShaft = LitMat(new Color(0.62f, 0.46f, 0.28f)); arrowHead = LitMat(new Color(0.75f, 0.78f, 0.82f)); arrowFletch = LitMat(new Color(0.92f, 0.92f, 0.9f)); }

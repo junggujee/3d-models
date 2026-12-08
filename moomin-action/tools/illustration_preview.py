@@ -68,6 +68,81 @@ def hr(i):
     """고정 난수(C# SkillIllustration.Hr 와 같은 식)."""
     v = math.sin(i * 12.9898) * 43758.5453; return v - math.floor(v)
 
+# ── 황제오리(천상국 뇌황) — C# SkillIllustration.EmperorScene / EmperorFigure 와 같음
+def zig(stroke, x0, y0, x1, y1, n, amp, w, l, ac, seed):
+    """번개 줄기(C# Zig): n 마디, 마디마다 Hr 로 옆으로 꺾음. 굵은 빛 + 가는 흰 심."""
+    dx, dy = x1 - x0, y1 - y0; L = max(1e-5, math.hypot(dx, dy)); nx, ny = -dy / L, dx / L; px, py = x0, y0
+    for k in range(1, n + 1):
+        t = k / n; o = 0.0 if k == n else (hr(seed + k * 7) - .5) * 2 * amp; qx, qy = x0 + dx * t + nx * o, y0 + dy * t + ny * o
+        stroke((px, py), (qx, qy), w, l, ac, taper=False); stroke((px, py), (qx, qy), w * .35, 1, 0, taper=False); px, py = qx, qy
+
+def emp_scene(sid, fx, stroke, arc, ASP):
+    """황제오리 기술 장면 → 자세 (ox, 기울기, 앞날개 각, 창 각)."""
+    Z = lambda *a: zig(stroke, *a)
+    if sid == "EMP_THRUST":
+        Z(fx + .45, .52, ASP + .05, .55, 9, .05, .028, 1, .4, 11)
+        for k in range(4): Z(fx + .7 + k * .22, .54, fx + .8 + k * .24, .54 + (.22 if k % 2 == 0 else -.2), 4, .03, .008, .85, 0, 30 + k * 9)
+        for k in range(16): y = .2 + .6 * hr(k + 70); x0 = fx * hr(k + 90); stroke((x0, y), (x0 - .2 - .3 * hr(k + 110), y), .003, .45, 0)
+        return (fx, 14, -2, 2)
+    if sid == "EMP_SWEEP":
+        arc((fx + .1, .45), .95, .32, 160, -30, .035, 1, .3, n=30); arc((fx + .1, .43), .8, .25, 150, -20, .012, .85, 0, n=26)
+        for k in range(7):
+            a = math.radians(150 - 170 * k / 6); x0, y0 = fx + .1 + math.cos(a) * .95, .45 + math.sin(a) * .32; Z(x0, y0, x0 + .06, y0 + .16 * (hr(k + 3) - .3), 3, .025, .006, .9, 0, 50 + k * 5)
+        return (fx, -4, 25, -15)
+    if sid == "EMP_HAMMER":
+        cx = fx + .5
+        for k in range(12):
+            a = math.radians(20 + 140 * hr(k + 200)); l = .25 + .4 * hr(k + 220)
+            Z(cx, .05, cx + math.cos(a) * l * 1.4, .05 + math.sin(a) * l, 4, .03, .007 + .01 * hr(k + 240), .95, 1 if hr(k) > .6 else 0, 260 + k * 11)
+        for k in range(3): arc((cx, .05), .3 + k * .2, .05 + k * .025, 0, 180, .01, .8, .35, n=22)
+        return (fx, 12, -35, -60)
+    if sid == "EMP_BOLT":
+        for k in (-1, 0, 1): Z(fx + .42, .66, ASP + .05, .66 + k * .24, 8, .04, .016, 1, .4 if k == 0 else 0, 300 + k * 17)
+        for k in range(10): a = math.radians(-40 + 80 * hr(k + 320)); stroke((fx + .42, .66), (fx + .42 + math.cos(a) * .12, .66 + math.sin(a) * .1), .005, .9, 0)
+        return (fx, 4, 18, 32)
+    if sid == "EMP_STORM":
+        for k in range(4): arc((fx, .4 + k * .06), .45 + k * .14, .12 + k * .04, k * 50, k * 50 + 320, .014, .9, .4 if k == 0 else 0, n=32)
+        for k in range(8):
+            a = math.radians(k * 45); x0, y0 = fx + math.cos(a) * (.5 + .2 * hr(k + 400)), .45 + math.sin(a) * .18; Z(x0, y0, x0 + .05, y0 + .18, 3, .03, .006, .9, 0, 410 + k * 3)
+        for k in range(4): arc((fx, .05), .3 + k * .16, .03 + k * .015, 0, 360, .006, .6, 0, n=30)
+        return (fx, 0, 0, 0)
+    if sid == "EMP_SMITE":
+        Z(fx + .2, 1.05, fx + .12, .86, 4, .03, .02, 1, .3, 500)
+        Z(fx + .75, 1.05, fx + .85, .04, 10, .07, .04, 1, .5, 520); Z(fx + 1.2, 1.05, fx + 1.25, .3, 7, .05, .016, .85, 0, 540)
+        for k in range(5): arc((fx + .3 + k * .3, 1.0), .2, .06, 180, 360, .02, .5, 0, n=16)
+        for k in range(3): arc((fx + .85, .04), .2 + k * .14, .04 + k * .02, 0, 180, .009, .8, .4, n=20)
+        return (fx, -6, 78, 88)
+    if sid == "EMP_SCEPTER":
+        for k in range(3): arc((fx + .25, .5), .3 + k * .05, .38 + k * .05, -70, 70, .014 - k * .003, .9, .4 if k == 0 else 0, n=20)
+        Z(fx + .35, .52, ASP + .1, .55, 7, .04, .02, 1, .3, 600)
+        return (fx, 20, 0, 2)
+    for k in range(3): arc((fx - .02, .62), .22 + k * .1, .22 + k * .1, 0, 360, .008, .8, .4, n=30)   # EMP_JUDGMENT
+    for k in range(7):
+        x0 = fx + .4 + k * .2; Z(x0, 1.05, x0 + .05 * (hr(k + 700) - .5), .04 + .1 * hr(k + 720), 8, .05, .012 + .02 * hr(k + 740), 1, 1 if hr(k) > .5 else 0, 760 + k * 13)
+    for k in range(14): x0 = fx - .5 + 2 * hr(k + 800); stroke((x0, .03), (x0 + .1 * (hr(k + 820) - .5), .03 + .06 * hr(k + 840)), .006, .7, 0)
+    return (fx, -10, 96, 92)
+
+def emperor(X, Y, pose):
+    """황제오리 실루엣 SDF → (몸 거리, 밝은 곳(관 · 눈), 흰 털, 창 거리)."""
+    ox, lean, fa, wa = pose[0], math.radians(pose[1]), math.radians(pose[2]), math.radians(pose[3])
+    up = (math.sin(lean), math.cos(lean)); body = (ox, .3); head = (body[0] + up[0] * .21 + .03, body[1] + up[1] * .21); sh = (body[0] + up[0] * .07 + .06, body[1] + up[1] * .07)
+    hand = (sh[0] + math.cos(fa) * .15, sh[1] + math.sin(fa) * .15); dx, dy = math.cos(wa), math.sin(wa); nx, ny = -dy, dx
+    tip = (hand[0] + dx * .36, hand[1] + dy * .36); butt = (hand[0] - dx * .2, hand[1] - dy * .2)
+    d = ell(X, Y, body, .17, .155, lean); d = np.minimum(d, np.hypot(X - head[0], Y - head[1]) - .1); d = np.minimum(d, ell(X, Y, (head[0] + .11, head[1] - .02), .06, .024, -.1))
+    robe = np.minimum(capsule(X, Y, (body[0] - .06, body[1] + .1), (body[0] - .3, .03), .07), ell(X, Y, (body[0] - .2, .06), .18, .055)); d = np.minimum(d, robe)
+    d = np.minimum(d, capsule(X, Y, sh, hand, .03)); d = np.minimum(d, ell(X, Y, (body[0] + .05, .02), .07, .02))
+    cb = (head[0], head[1] + .085); crown = np.maximum(np.abs(X - cb[0]) - .065, np.abs(Y - cb[1] - .02) - .025)
+    for k in (-1, 0, 1): crown = np.minimum(crown, capsule(X, Y, (cb[0] + k * .045, cb[1] + .04), (cb[0] + k * .055, cb[1] + .085 - abs(k) * .02), .008))
+    crown = np.minimum(crown, np.hypot(X - cb[0], Y - cb[1] - .1) - .016); d = np.minimum(d, crown)
+    eye = np.hypot(X - head[0] - .045, Y - head[1] - .02) - .011
+    fur = (np.abs(robe) < .008) & (Y < .1)
+    spear = capsule(X, Y, butt, tip, .007)
+    for k in (-1, 0, 1):
+        b0 = (tip[0] + nx * k * .035, tip[1] + ny * k * .035); ln = .1 if k == 0 else .07; b1 = (b0[0] + dx * ln + nx * k * .012, b0[1] + dy * ln + ny * k * .012)
+        spear = np.minimum(spear, capsule(X, Y, b0, b1, .006))
+    spear = np.minimum(spear, capsule(X, Y, (tip[0] - nx * .04, tip[1] - ny * .04), (tip[0] + nx * .04, tip[1] + ny * .04), .006))
+    return d, (crown < 0) | (eye < 0), fur & (d < .004), spear
+
 def gen_scene(sid, fx, stroke, arc, ASP):
     """고순신 기술 장면(C# SkillIllustration.GeneralScene 과 같음) → (자세, 소품 4 장검 · 5 각궁)."""
     D = math.radians
@@ -240,7 +315,7 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene
         for k in range(n): stroke(P(k / n), P((k + 1) / n), w * max(.12, math.sin(math.pi * (k + .5) / n)), l, ac, taper=False)
     fx = R(0.45, 0.7)
     lum = lum + 0.22 * np.exp(-((X - fx - 0.35) ** 2 / 0.25 + (Y - 0.5) ** 2 / 0.35)) * (0.6 + 0.8 * noise(X * 6, Y * 6 + 3))   # 연기 같은 밝은 배경(실루엣이 보이게)
-    W_ = None; C_ = None; G_ = None   # 고래 · 일반 몬스터 실루엣 설정
+    W_ = None; C_ = None; G_ = None; EP_ = None   # 고래 · 일반 몬스터 실루엣 설정
     if subject == "whale":
         if motif == "Beam":     # 주둥이를 들고 앞으로 굵은 빛줄기 + 결 + 고리
             W_ = ((fx - .25, .4), 1.0, 14, .45, -.4); _, tip, _, _ = whale(X, Y, *W_[:3], W_[3], W_[4])
@@ -306,6 +381,8 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene
             C_ = ((fx + .3, .4), 1.0, 1.25, .84, -8)
             for k in range(34): y = R(.1, .9); x0 = R(0, fx); stroke((x0, y), (x0 - R(.3, .8), y), R(.002, .012), R(.3, .9), R(0, 1) > .75)
         pose = None
+    elif subject == "emperor":   # 황제오리: 스킬 id 마다 정해진 장면(C# EmperorScene)
+        EP_ = emp_scene(scene, fx, stroke, arc, ASP); pose = None
     elif subject == "general":   # 고순신: 스킬 id 마다 정해진 장면(C# GeneralScene)
         pose, prop = gen_scene(scene, fx, stroke, arc, ASP)
     elif motif == "Slash":
@@ -340,14 +417,16 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene
     cell = 6; gx = (np.arange(W) % cell - cell / 2) ; gy = (np.arange(H) % cell - cell / 2); GX, GY = np.meshgrid(gx, gy)
     dots = np.hypot(GX, GY) < (lum * cell * 0.75); mid = (lum > .15) & (lum < .6); lum = np.where(mid, np.where(dots, lum + .15, lum - .08), lum)
     # 실루엣(검정) + 가장자리 빛
-    if W_ is not None: d, _, hole, _ = whale(X, Y, *W_[:3], W_[3], W_[4]); wd = np.full_like(X, 1.0)
+    if EP_ is not None: d, eb, ef, esp = emperor(X, Y, EP_); wd = np.full_like(X, 1.0)
+    elif W_ is not None: d, _, hole, _ = whale(X, Y, *W_[:3], W_[3], W_[4]); wd = np.full_like(X, 1.0)
     elif C_ is not None:
         d, P = cube(X, Y, C_[0], C_[1], C_[2], C_[3], C_[4], subject); wd = np.full_like(X, 1.0)
         if subject == "block" and G_ is None and subject != "seal": d = np.minimum(d, gear(X, Y, P(.24, 0), .085 * C_[1]))   # 옆에 붙은 톱니
     else: d, wd, tip = figure(X, Y, pose, fx, 1.0, prop, subject == "general")
     rim = np.clip(1 - np.abs(d) * H * 0.35, 0, 1) * np.clip(glow, 0, 1)
     lum = np.where(d < 0, 0.02 + 0.15 * rim, lum); lum = np.maximum(lum, rim * 0.8)
-    if subject == "general": lum = np.where(figure.bright, 0.8, lum)   # 투구 금테 · 고래 눈
+    if subject == "general": lum = np.where(figure.bright, 0.8, lum)
+    if EP_ is not None: lum = np.where(eb, 0.85, lum); lum = np.where(ef, np.maximum(lum, .7), lum); lum = np.where(esp < 0, 0.95, lum)   # 황제관·눈 · 망토 털 · 삼지창   # 투구 금테 · 고래 눈
     lum = np.where(wd < 0, 1.0 if prop == 3 else 0.9, lum)   # 무기(밝은 칼날)
     neon = np.exp(-np.maximum(wd, 0) * 38) if prop == 3 else None   # 레이저: 칼날 번짐
     if W_ is not None:   # 고래: 눈의 흰 점 + 숨구멍 물방울(밝게) — 실루엣이어도 고래고래로 알아보게
@@ -405,6 +484,11 @@ if __name__ == "__main__":
     out = Image.new("RGB", (W * 3 + 16, H * 4 + 20), (30, 30, 30))
     for i, (sid, ac) in enumerate(GS): out.paste(render("Slash", 81 + i, ac, "general", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
     out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "gosunsin_skill_illustrations.png"))
+    # 황제오리(천상국 뇌황) 기술 8종(SkillLibrary EMP_* — 둥근 오리 실루엣 · 황제관 · 망토 · 뇌정 삼지창, 번개 줄기)
+    EMP = ["EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_STORM", "EMP_SMITE", "EMP_SCEPTER", "EMP_JUDGMENT"]
+    out = Image.new("RGB", (W * 3 + 16, H * 3 + 16), (30, 30, 30))
+    for i, sid in enumerate(EMP): out.paste(render("Slash", 101 + i, (242, 199, 38) if sid != "EMP_JUDGMENT" else (153, 77, 230), "emperor", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
+    out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "emperor_skill_illustrations.png"))
     # 펫 하프물범 기술 2종(몽실 박치기 Rush · 물방울 뿜기 Throw)
     out = Image.new("RGB", (W * 2 + 12, H + 8), (30, 30, 30))
     for i, m in enumerate(["Rush", "Throw"]): out.paste(render(m, 61 + i, (51, 115, 242), "seal"), (4 + i * (W + 4), 4))

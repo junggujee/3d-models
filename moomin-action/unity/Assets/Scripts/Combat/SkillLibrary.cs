@@ -36,6 +36,7 @@ namespace MoominAction
                     case StatusType.Sinking: s.sinkingOnHeads = h; s.sinkingOnTails = l; break; case StatusType.Tremor: s.tremorOnHeads = h; s.tremorOnTails = l; break;
                     case StatusType.PowerUp: s.powerUpOnHeads = h; s.powerUpOnTails = l; break; case StatusType.PowerDown: s.powerDownOnHeads = h; s.powerDownOnTails = l; break;
                     case StatusType.Paralysis: s.paralysisOnHeads = h; s.paralysisOnTails = l; break;
+                    case StatusType.Shock: s.shockOnHeads = h; s.shockOnTails = l; break;
                 }
             }
             void Energy(string id, int cost, int gain, bool burst = false) { if (map.TryGetValue(id, out var s)) { s.energyCost = cost; s.energyGain = gain; s.tremorBurstEnabled = burst; } }
@@ -239,6 +240,37 @@ namespace MoominAction
             St("GOSUN_WING", StatusType.PowerDown, 1, 1); St("GOSUN_WHIRL", StatusType.Sinking, 2, 2, 1, 1); St("GOSUN_RESOLVE", StatusType.Tremor, 8, 3, 5, 2);
             Energy("GOSUN_CLEAVE", 0, 6, true); Energy("GOSUN_RESOLVE", 0, 10, true);
             // ── 열기구 길 하늘 몬스터(천상국 정찰대): 날파리 고래(파랑) · 미니 오리(노랑) — 클립 Attack1/2 타격 11(0.37초)
+            // ── 황제오리(천상국 뇌황 · 메인홀 「뇌정의 시련」 보스, World/EmperorDuck) — 속성 노랑 · 뇌정 삼지창 · 모든 기술이 감전(스킬을 쓸 때 강도×10% 확률로 경직 + 실패)
+            //    클립 타격 프레임(build_emperor_duck.py): Attack1/2 11(0.37초) · Attack3 15(0.5) · Smite 22(0.73) · Storm 한 바퀴 36(코인 0.3초 간격)
+            Add(S("EMP_THRUST", "뇌정 찌르기", 13, 5, 3, 1.0f, 6f, 0, 0.55f, 0.37f, 0.5f, new[] { "Attack1", "Attack1", "Attack1" }, 4.2f, 70, 6f, windup: 0.45f, lunge: 3f,
+                  desc: "번개 날 셋 달린 삼지창으로 세 번 깊게 찌른다. 합 가능. \"짐의 창끝에 번개가 깃들었느니라꽥!\""));
+            Add(S("EMP_SWEEP", "천둥 후려치기", 15, 6, 2, 1.05f, 9f, 0, 0.6f, 0.37f, 0.6f, new[] { "Attack2", "Attack2" }, 4.6f, 220, 9f, windup: 0.55f,
+                  desc: "삼지창을 크게 휘둘러 앞을 넓게 후려친다. 천둥소리와 함께 감전시킨다. 합 가능."));
+            Add(S("EMP_HAMMER", "벼락 내려찍기", 24, 9, 1, 1.3f, 12f, 0, 0.8f, 0.5f, 1.0f, new[] { "Attack3" }, 4.2f, 360, 14f, windup: 0.9f,
+                  desc: "창을 머리 위로 들어 땅에 내려찍는다. 둘레 4m 에 번개 가시가 솟는다. 합 불가."));
+            Add(S("EMP_BOLT", "번개 깃 화살", 9, 4, 3, 0.9f, 7f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1" }, 18f, 30, 3f, windup: 0.45f,
+                  desc: "창끝에서 번개 세 줄기를 부채꼴로 쏜다. 멀리 있으면 이것부터 쓴다."));
+            Add(S("EMP_STORM", "번개 회오리", 9, 3, 4, 0.85f, 13f, 0, 0.3f, 0.3f, 0.8f, new[] { "Storm", "-", "-", "-" }, 5.2f, 360, 6f, windup: 0.7f,
+                  desc: "2단계 — 창을 옆으로 뻗고 한 바퀴 돌며 둘레 5m 를 네 번 감전시킨다. 합 불가."));
+            Add(S("EMP_SMITE", "뇌정 강림", 11, 4, 1, 0.9f, 12f, 0, 0.8f, 0.73f, 0.9f, new[] { "Smite" }, 16f, 360, 4f, windup: 0.8f,
+                  desc: "2단계 — 창을 하늘로 치켜들어 번개 다섯 줄기를 떨어뜨린다. 떨어질 자리가 미리 보인다. 합 불가."));
+            Add(S("EMP_SCEPTER", "황제의 일갈", 15, 6, 1, 1.1f, 1f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1" }, 3.6f, 120, 10f, windup: 0.1f, lunge: 6f,
+                  desc: "번개 홀로 공격을 막아 낸 뒤 곧바로 되찌른다(완벽 방어일 때만)."));
+            Add(S("EMP_JUDGMENT", "천벌 — 뇌황의 심판", 30, 11, 1, 1.5f, 40f, 0, 1f, 0.73f, 1.6f, new[] { "Smite" }, 7f, 360, 18f, windup: 1.4f, unblockable: true,
+                  desc: "필살기(체력 25%) — 메인홀 전체에 천벌의 번개를 내린다. 민미가 감전돼 있을수록 강해진다(감전 강도만큼 최종 위력 +, 최대 3). 막을 수 없지만 피할 수는 있다."));
+            if (map.TryGetValue("EMP_HAMMER", out var eh)) { eh.isAreaAttack = true; eh.areaRadius = 4.2f; eh.canBeClashed = false; eh.vfx = SkillVfx.Shockwave; }
+            if (map.TryGetValue("EMP_BOLT", out var eb)) { eb.isProjectile = true; eb.projectileKind = ProjectileKind.Bolt; eb.projectileSpeed = 19f; eb.projectileRadius = 0.32f; eb.projectileHoming = 10f; eb.projectileCount = 3; eb.projectileSpread = 22f; }
+            if (map.TryGetValue("EMP_STORM", out var es)) { es.isAreaAttack = true; es.areaRadius = 5.2f; es.canBeClashed = false; }
+            if (map.TryGetValue("EMP_SMITE", out var em)) { em.isProjectile = true; em.canBeClashed = false; em.projectileKind = ProjectileKind.Bolt; em.projectileRadius = 0.35f; em.projectileLob = true; em.projectileCount = 5; em.lobTime = 1.0f; em.lobScatter = 3.5f; em.areaRadius = 1.9f; }
+            if (map.TryGetValue("EMP_JUDGMENT", out var ej)) { ej.isAreaAttack = true; ej.areaRadius = 7f; ej.canBeClashed = false; ej.vfx = SkillVfx.Shockwave; ej.canBeEvaded = true; }
+            foreach (var id in new[] { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_STORM", "EMP_SMITE", "EMP_SCEPTER", "EMP_JUDGMENT" })
+                if (map.TryGetValue(id, out var ek)) ek.subject = IllustrationSubject.Emperor;   // 일러스트 = 황제오리 실루엣 + 번개(SkillIllustration.EmperorScene)
+            Look("EMP_THRUST", SkillAttribute.Yellow, SkillMotif.Thrust); Look("EMP_SWEEP", SkillAttribute.Yellow, SkillMotif.Slash); Look("EMP_HAMMER", SkillAttribute.Yellow, SkillMotif.Smash);
+            Look("EMP_BOLT", SkillAttribute.Yellow, SkillMotif.Throw); Look("EMP_STORM", SkillAttribute.Yellow, SkillMotif.Flurry); Look("EMP_SMITE", SkillAttribute.Yellow, SkillMotif.Barrage);
+            Look("EMP_SCEPTER", SkillAttribute.Yellow, SkillMotif.Thrust); Look("EMP_JUDGMENT", SkillAttribute.Purple, SkillMotif.Leap);
+            St("EMP_THRUST", StatusType.Shock, 1, 1); St("EMP_SWEEP", StatusType.Shock, 1, 1); St("EMP_HAMMER", StatusType.Shock, 2, 1, 1, 1); St("EMP_BOLT", StatusType.Shock, 1, 1);
+            St("EMP_STORM", StatusType.Shock, 1, 1); St("EMP_SMITE", StatusType.Shock, 2, 1, 1, 1); St("EMP_SCEPTER", StatusType.Shock, 2, 1); St("EMP_JUDGMENT", StatusType.Shock, 3, 2, 2, 1);
+            Energy("EMP_HAMMER", 0, 6, false); Energy("EMP_JUDGMENT", 0, 10, false);
             Add(S("FLYWHALE_RAM", "윙윙 박치기", 8, 3, 2, 1.0f, 4f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 2.4f, 100, 6f, windup: 0.4f, lunge: 7f,
                   desc: "잠자리 날개를 윙윙 떨며 머리부터 들이받는다. 두 번."));
             Add(S("FLYWHALE_SPIT", "물방울 침", 7, 3, 2, 0.9f, 6f, 0, 0.6f, 0.37f, 0.5f, new[] { "Attack2", "Attack2" }, 12f, 30, 2f, windup: 0.45f,
