@@ -64,7 +64,30 @@ namespace MoominAction
             {
                 var (ax, az) = StarVertex(k); var (bx, bz) = StarVertex(k + 2); list.Add((ax, az, bx, bz));
             }
+            for (int k = 0; k < 5; k++) { var (vx, vz) = StarVertex(k); list.Add((0f, 0f, vx, vz)); }   // 별: 가운데서 꼭짓점으로 뻗는 갈래 5(다방향)
             return list;
+        }
+        // ── 단계(코인) = 삼지창 동작 하나: 0 내려찍기 → 십자 · 1 옆으로 휘두르기 → 대각선 · 2 높이 들어 크게 → 별(덤 코인도 별)
+        public const int OriStages = 3;
+        /// <summary>대각선 줄기가 휘두르는 방향을 따라 차례로 떨어지는 간격(초).</summary>
+        public const float OriDiagStep = 0.13f;
+        /// <summary>코인 번호 → 단계(0 십자 · 1 대각선 · 2 별, 그 뒤는 별).</summary>
+        public static int OriStage(int coinIndex) => coinIndex < 0 ? 0 : coinIndex >= OriStages ? OriStages - 1 : coinIndex;
+        /// <summary>Pattern(stage) 의 줄기마다 땅에 닿는 시각(코인 판정 순간 기준, 초). 십자·별 = 모두 동시 0,
+        /// 대각선 = 오른쪽 앞(줄기 0) → 왼쪽 앞(3) → 왼쪽 뒤(2) → 오른쪽 뒤(1) 순서(삼지창을 오른쪽에서 왼쪽으로 휘두른 방향).</summary>
+        public static float[] OriSegmentDelays(int stage)
+        {
+            int n = Pattern(stage).Count; var d = new float[n];
+            if (stage == 1) { int[] order = { 0, 3, 2, 1 }; for (int i = 0; i < order.Length && i < n; i++) d[order[i]] = i * OriDiagStep; }
+            return d;
+        }
+        /// <summary>단계가 끝나기까지(마지막 줄기가 닿는 시각).</summary>
+        public static float OriStageSpan(int stage) { float m = 0f; foreach (var x in OriSegmentDelays(stage)) if (x > m) m = x; return m; }
+        /// <summary>줄기 seg 하나 위인가(폭의 절반 안).</summary>
+        public static bool InSegment(int stage, int seg, float px, float pz)
+        {
+            var list = Pattern(stage); if (seg < 0 || seg >= list.Count) return false; var s = list[seg];
+            return DistToSegment(px, pz, s.ax, s.az, s.bx, s.bz) <= PatternWidth * 0.5f;
         }
         /// <summary>오각별 꼭짓점 k(0 = 정면).</summary>
         public static (float x, float z) StarVertex(int k)
@@ -134,5 +157,14 @@ namespace MoominAction
         }
 
         public static string Gauge(int g) => new string('●', Math.Max(0, Math.Min(MaxStorm, g))) + new string('○', MaxStorm - Math.Max(0, Math.Min(MaxStorm, g)));
+    }
+    /// <summary>"오"번"리"개"오"공"리"격 — 같은 단계 안에서는 한 대상이 한 번만 맞음(십자·대각선·별은 서로 독립 판정).</summary>
+    public class OriStageHits
+    {
+        readonly HashSet<(int stage, int target)> hit = new();
+        /// <summary>처음이면 true(기록), 이 단계에서 이미 맞았으면 false.</summary>
+        public bool TryHit(int stage, int targetId) => hit.Add((stage, targetId));
+        public int Count => hit.Count;
+        public void Clear() => hit.Clear();
     }
 }

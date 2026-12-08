@@ -39,7 +39,7 @@ namespace MoominAction
         };
         static readonly string[] Phase1 = { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_ORIBEON" };
         // "오"번"리"개"오"공"리"격 — 시전 순간의 자리·방향에 고정한 낙뢰 줄기 + 먹구름 · 끼룩 천벌(반드시 합) 창
-        Vector3 oriPos; Quaternion oriRot = Quaternion.identity; StormCloudFx oriCloud; AttackContext kirukCtx; float kirukEnd, nextKiruk, kirukForceUntil; bool kirukForcing; TelegraphIndicator kirukTele;
+        Vector3 oriPos; Quaternion oriRot = Quaternion.identity; OribeonStorm oriStorm; Transform tipBone; Vector3 tipLocal; AttackContext kirukCtx; float kirukEnd, nextKiruk, kirukForceUntil; bool kirukForcing; TelegraphIndicator kirukTele;
 
         public void Setup(SkyKingdom k, Transform homeT)
         {
@@ -49,13 +49,14 @@ namespace MoominAction
             int pl = Experience.Instance != null ? Experience.Instance.level : 1; ec.SetLevel(Mathf.Max(12, pl + 3));
             ec.skills = new List<SkillDefinition>(); foreach (var id in Phase1) { var sk = SkillLibrary.Get(id); if (sk != null) ec.skills.Add(sk); } if (ec.skills.Count > 0) ec.basicSkill = ec.skills[0];
             stats.Died += OnDefeated; ec.customTelegraph = CustomTelegraph;
-            if (exec != null) { exec.SkillStarted += OnSkillStarted; exec.CoinAttacked += OnCoin; exec.SkillFinished += (s, done) => { if (judgmentBonus != 0) { judgmentBonus = 0; Refresh(); } if (oriCloud != null) { oriCloud.Part(1.2f); oriCloud = null; } }; }
+            if (exec != null) { exec.SkillStarted += OnSkillStarted; exec.CoinAttacked += OnCoin; exec.SkillFinished += (s, done) => { if (judgmentBonus != 0) { judgmentBonus = 0; Refresh(); } if (oriStorm != null) { oriStorm.End(); oriStorm = null; } }; }
             Seaside.GlowLamps(gameObject);
+            foreach (var b in GetComponentsInChildren<Transform>(true)) if (b.name == "wing.R" || b.name == "wing_R") { tipBone = b; tipLocal = b.InverseTransformPoint(transform.TransformPoint(TipRest)); break; }   // 기본 자세에서 삼지창 끝을 뼈에 묶어 둠
             flash = new GameObject("BoltFlash").AddComponent<Light>(); flash.transform.SetParent(transform, false); flash.transform.localPosition = new Vector3(-0.9f, 3.2f, 0.2f);
             flash.type = LightType.Point; flash.color = LightningFx.Sky; flash.range = 16f; flash.intensity = 0f;
             Peace(); Refresh();
         }
-        void OnDestroy() { if (Current == this) Current = null; foreach (var s in strikes) if (s.tele) s.tele.Hide(); if (oriCloud != null) oriCloud.Part(0.5f); }
+        void OnDestroy() { if (Current == this) Current = null; foreach (var s in strikes) if (s.tele) s.tele.Hide(); if (oriStorm != null) oriStorm.Kill(); }
         void OnEnable() { ClashManager.ClashEnded += OnClashEnded; DefenseController.AnyGuardResolved += OnGuardResolved; CharacterStats.AnyStaggerBroken += OnStaggerBroken; SkillExecutor.AnyShocked += OnAnyShocked; }
         void OnDisable() { ClashManager.ClashEnded -= OnClashEnded; DefenseController.AnyGuardResolved -= OnGuardResolved; CharacterStats.AnyStaggerBroken -= OnStaggerBroken; SkillExecutor.AnyShocked -= OnAnyShocked; if (playerStats != null) playerStats.Damaged -= OnPlayerDamaged; }
 
@@ -176,7 +177,7 @@ namespace MoominAction
             if (s.skillId == "EMP_ORIBEON")
             {
                 oriPos = transform.position; Vector3 f = transform.forward; f.y = 0; oriRot = Quaternion.LookRotation(f.sqrMagnitude > 0.01f ? f.normalized : Vector3.forward);
-                if (oriCloud != null) oriCloud.Part(0.4f); oriCloud = StormCloudFx.Spawn(oriPos + Vector3.up * 11f, 7.5f);
+                if (oriStorm != null) oriStorm.Kill(); oriStorm = OribeonStorm.Begin(transform, oriPos, oriRot, TridentTip);
                 TelegraphWave(0, s.windup + s.HitTime(0)); return true;
             }
             if (s.mustClash) { kirukTele = TelegraphIndicator.Show(transform, Vector3.zero, 2.6f / Mathf.Max(0.01f, transform.localScale.x), s.windup, new Color(0.3f, 0.6f, 1f, 0.45f)); return true; }
@@ -193,23 +194,17 @@ namespace MoominAction
                 TelegraphIndicator.ShowLine(pv, len, EmperorDuckMath.PatternWidth, seconds, new Color(1f, 0.85f, 0.25f, 0.5f)); Destroy(pv.gameObject, seconds + 0.7f);
             }
         }
-        /// <summary>코인 하나 = 줄기 무리 하나: 0 십자 → 1 대각선 → 2 별(덤 코인은 다시 처음부터). 줄기 위면 ApplyHit(회피·방어·감전·에너지 그대로), 다음 무리 예고.</summary>
+        /// <summary>삼지창 끝(오른 날개 뼈에 묶음 — 뼈가 없으면 기본 자세 자리).</summary>
+        Vector3 TridentTip() => tipBone ? tipBone.TransformPoint(tipLocal) : transform.TransformPoint(TipRest);
+        static readonly Vector3 TipRest = new Vector3(0.94f, 2.85f, 0.22f);   // build_emperor_duck.py 삼지창 가운데 날 끝(×S 1.24, Blender → Unity 좌우·앞뒤)
+        /// <summary>코인 하나 = 삼지창 동작 하나 = 줄기 무리 하나: 0 내려찍기 → 십자 · 1 휘두르기 → 대각선(차례로) · 2 크게 → 별. 판정·연출은 OribeonStorm(줄기가 땅에 닿는 순간 ApplyHit), 다음 무리 예고.</summary>
         void OribeonWave(AttackContext ctx)
         {
-            int wave = ctx.coinIndex % 3, n = 0;
-            foreach (var g in EmperorDuckMath.Pattern(wave))
-            {
-                Vector3 a = OriWorld(g.ax, g.az), b = OriWorld(g.bx, g.bz); int steps = Mathf.Max(1, Mathf.RoundToInt(Vector3.Distance(a, b) / EmperorDuckMath.PatternBoltSpacing));
-                for (int i = 0; i <= steps; i++) { Vector3 p = Vector3.Lerp(a, b, i / (float)steps); LightningFx.Bolt(p + Vector3.up * 13f, p, 0.32f, n % 5 == 0, 8, null, 0f); n++; }
-            }
-            if (oriCloud != null) oriCloud.Flash(1f); ThirdPersonCamera.Shake(0.28f, 0.45f); flashT = 0.7f;
-            if (playerStats != null && playerStats.IsAlive)
-            {
-                Vector3 local = Quaternion.Inverse(oriRot) * (playerStats.transform.position - oriPos);
-                if (EmperorDuckMath.InPattern(wave, local.x, local.z)) exec.resolver.ApplyHit(ctx, playerStats);
-            }
+            int stage = EmperorDuckMath.OriStage(ctx.coinIndex);
+            if (oriStorm != null) oriStorm.Strike(ctx, exec.resolver, stats);
+            ThirdPersonCamera.Shake(0.2f, 0.3f); flashT = stage == 2 ? 1.2f : 0.7f;
             var s = ctx.skill; int next = ctx.coinIndex + 1;
-            if (next < exec.TotalCoins) TelegraphWave(next % 3, Mathf.Max(0.6f, Mathf.Max(s.attackInterval, s.HitTime(ctx.coinIndex) + s.activeWindow) - s.HitTime(ctx.coinIndex) + s.HitTime(next)));
+            if (next < exec.TotalCoins) TelegraphWave(EmperorDuckMath.OriStage(next), Mathf.Max(0.6f, Mathf.Max(s.attackInterval, s.HitTime(ctx.coinIndex) + s.activeWindow) - s.HitTime(ctx.coinIndex) + s.HitTime(next)));
         }
 
         /// <summary>평화: 플레이어 편(맞지 않음) · 보스바 끔 · 제자리.</summary>

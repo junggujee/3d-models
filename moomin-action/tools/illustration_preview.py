@@ -121,7 +121,7 @@ def emp_scene(sid, fx, stroke, arc, ASP):
         for k in range(7): x0 = fx + .3 + k * .2; Z(x0, .94, x0 + .06 * (hr(k + 910) - .5), .05, 8, .05, .01 + .016 * hr(k + 920), 1, .4 if k % 3 == 0 else 0, 930 + k * 13)
         cx = fx + .95; stroke((cx - .55, .05), (cx + .55, .05), .012, .9, .4); stroke((cx, .01), (cx, .14), .012, .9, .4)
         for k in range(5):
-            a0, a1 = math.radians(90 + k * 144), math.radians(90 + (k + 1) * 144); stroke((cx + math.cos(a0) * .42, .07 + math.sin(a0) * .06), (cx + math.cos(a1) * .42, .07 + math.sin(a1) * .06), .006, .8, 0)
+            a0, a1 = math.radians(90 + k * 144), math.radians(90 + (k + 1) * 144); stroke((cx + math.cos(a0) * .42, .07 + math.sin(a0) * .06), (cx + math.cos(a1) * .42, .07 + math.sin(a1) * .06), .006, .8, 0); stroke((cx, .07), (cx + math.cos(a0) * .42, .07 + math.sin(a0) * .06), .004, .7, 0)
         return (fx, 10, -30, -55)
     if sid == "EMP_KIRUK":   # 사용자 구상안 그림 2: 먹구름 속 후광 고리 · 햇살 · 번개 기둥 — 빛나는 거대 황제가 삼지창을 겨눔, 오른쪽 아래 민미
         ox, cy = fx + .2, .62

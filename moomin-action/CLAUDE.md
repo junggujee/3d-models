@@ -215,7 +215,7 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - `World/EmperorDuck.cs`(SkyKingdom.SpawnEmperor 가 메인홀 Mark_Emperor 에 세움 · 평화 ↔ 시련 · 지면 RespawnEmperor 로 다시 서서 승리 대화) · 대사 `Story/EmperorDuckStory.cs` · 여왕 연계 퀘스트 `Quests.QueenLetter`(queen_letter → emperor_reply, 보상 thunder_plume)
 - 규칙 `Crafting/EmperorDuckMath.cs`(뇌운 0~6 · 50% 낙뢰 · 25% 천벌, status_tests) · 기술 EMP_* 10개 · 낙뢰 `Effects/LightningFx.cs` · 투사체 `ProjectileKind.Bolt` · 일러스트 `IllustrationSubject.Emperor`(C# EmperorScene ↔ Python emp_scene 같이)
 - 시련 승리(TrialWon) 뒤: 동맹 보류 + 조건(붙잡은 고래들을 바다로 돌려보낸 뒤) · 정찰대 철수 → WhaleBalloonRide 습격 20% · 1웨이브. 황제 말끝 "~오리", 친서 대사는 사용자 지정 문장 그대로
-- 새 기술: EMP_ORIBEON(합 불가 광역 · 먹구름 `Effects/StormCloudFx` · 십자→대각→별 번개 `EmperorDuckMath.Pattern`) · EMP_KIRUK(특수 필살기 · **반드시 합** 파란 코인 `SkillDefinition.mustClash` — 안 치면 강제 합, 비기면 +1 강제 승리, 이기면 전부 취소 · 지면 `World/EmperorJudgment` 9초 컷신(타임라인 `EmperorDuckMath.KJ*`: 먹구름 → 부리 → 낙뢰 7 → 햇빛·후광 → 거대 빛 황제 → 삼지창), 민미 체력 1 남김 · 감전은 마지막 1번 · 효과음 `Effects/SynthSfx`). 피해는 `scriptedHits` + `ApplyHit`
+- 새 기술: EMP_ORIBEON(천둥 심판 — 합 불가 광역 · `World/OribeonStorm`: 먹구름·어두워짐·창끝 기 모음 → 내려찍기 십자 → 휘두르기 대각선 차례로 → 별(변5+갈래5) 섬광·충격파 → 구름 걷힘·자국 정리, 줄기가 땅에 닿는 순간 판정 · 단계마다 한 번 `OriStageHits` · 모양/시각 `EmperorDuckMath.Pattern/OriSegmentDelays`) · EMP_KIRUK(특수 필살기 · **반드시 합** 파란 코인 `SkillDefinition.mustClash` — 안 치면 강제 합, 비기면 +1 강제 승리, 이기면 전부 취소 · 지면 `World/EmperorJudgment` 9초 컷신(타임라인 `EmperorDuckMath.KJ*`: 먹구름 → 부리 → 낙뢰 7 → 햇빛·후광 → 거대 빛 황제 → 삼지창), 민미 체력 1 남김 · 감전은 마지막 1번 · 효과음 `Effects/SynthSfx`). 피해는 `scriptedHits` + `ApplyHit`
 
 ## 레인보우 딸기 전설 · 벽화 · 왕궁 도서관 (상세: docs/SKY_KINGDOM.md · CASTLE.md)
 - 설정(사용자 지정): 오리·하프·고래는 한 바다의 세 친구 → 레인보우 딸기를 두고 전쟁 → 고래는 바다, 하프는 땅, 오리는 하늘로. 글 `Story/RainbowLegend.cs`(순수 C#, 사용자 원문 그대로 — 고치지 말 것)

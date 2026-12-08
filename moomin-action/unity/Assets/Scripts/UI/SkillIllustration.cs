@@ -496,11 +496,11 @@ namespace MoominAction.UI
                     for (int k = 0; k < 3; k++) Arc(fx + .25f, .5f, .3f + k * .05f, .38f + k * .05f, -70f, 70f, .014f - k * .003f, .9f, k == 0 ? .4f : 0f, 20);
                     Zig(fx + .35f, .52f, ASP + .1f, .55f, 7, .04f, .02f, 1f, .3f, 600);
                     return new EmpPose(fx, 20f, 0f, 2f);
-                case "EMP_ORIBEON":  // "오"번"리"개"오"공"리"격: 머리 위 먹구름 띠 + 구름에서 땅으로 쏟아지는 줄기 + 땅의 십자·별 금
+                case "EMP_ORIBEON":  // "오"번"리"개"오"공"리"격: 머리 위 먹구름 띠 + 구름에서 땅으로 쏟아지는 줄기 + 땅의 십자·별(변 5 + 갈래 5) 금
                     for (int k = 0; k < 7; k++) Arc(fx + .05f + k * .26f, .98f + .03f * Hr(k + 900), .2f, .08f, 180f, 360f, .03f, .55f, 0f, 16);
                     for (int k = 0; k < 7; k++) { float x0 = fx + .3f + k * .2f; Zig(x0, .94f, x0 + .06f * (Hr(k + 910) - .5f), .05f, 8, .05f, .01f + .016f * Hr(k + 920), 1f, k % 3 == 0 ? .4f : 0f, 930 + k * 13); }
                     { float cx = fx + .95f; Stroke(cx - .55f, .05f, cx + .55f, .05f, .012f, .9f, .4f, false); Stroke(cx, .01f, cx, .14f, .012f, .9f, .4f, false);
-                      for (int k = 0; k < 5; k++) { float a0 = (90f + k * 144f) * Mathf.Deg2Rad, a1 = (90f + (k + 1) * 144f) * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a0) * .42f, .07f + Mathf.Sin(a0) * .06f, cx + Mathf.Cos(a1) * .42f, .07f + Mathf.Sin(a1) * .06f, .006f, .8f, 0f, false); } }
+                      for (int k = 0; k < 5; k++) { float a0 = (90f + k * 144f) * Mathf.Deg2Rad, a1 = (90f + (k + 1) * 144f) * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a0) * .42f, .07f + Mathf.Sin(a0) * .06f, cx + Mathf.Cos(a1) * .42f, .07f + Mathf.Sin(a1) * .06f, .006f, .8f, 0f, false); Stroke(cx, .07f, cx + Mathf.Cos(a0) * .42f, .07f + Mathf.Sin(a0) * .06f, .004f, .7f, 0f, false); } }
                     return new EmpPose(fx, 10f, -30f, -55f);
                 case "EMP_KIRUK":    // 끼룩 천벌(사용자 구상안 그림 2): 먹구름 속 금빛 후광 고리 · 쏟아지는 햇살 · 양옆 번개 기둥 — 빛나는 거대 황제가 삼지창을 겨눈 순간, 오른쪽 아래 작은 털뭉치(민미)
                     { float ox = fx + .2f, cy = .62f;

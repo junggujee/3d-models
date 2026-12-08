@@ -299,11 +299,17 @@ static class Tests
         var s1 = EmperorDuckMath.StrikeOffset(1, 3, 0f); Eq((float)Math.Sqrt(s1.x * s1.x + s1.z * s1.z), EmperorDuckMath.StrikeRing, "나머지는 둘레", 1e-4f);
         Eq(EmperorDuckMath.Gauge(2), "●●○○○○", "뇌운 게이지 글자");
         // ── "오"번"리"개"오"공"리"격 낙뢰 줄기 · 끼룩 천벌
-        Eq(EmperorDuckMath.Pattern(0).Count, 4, "십자 = 줄기 4"); Eq(EmperorDuckMath.Pattern(2).Count, 5, "별 = 변 5");
+        Eq(EmperorDuckMath.Pattern(0).Count, 4, "십자 = 줄기 4"); Eq(EmperorDuckMath.Pattern(2).Count, 10, "별 = 변 5 + 갈래 5");
         Eq(EmperorDuckMath.InPattern(0, 0f, 5f), true, "십자: 정면 줄기 위"); Eq(EmperorDuckMath.InPattern(0, 4f, 4f), false, "십자: 대각선 사이는 안전");
         Eq(EmperorDuckMath.InPattern(1, 4f, 4f), true, "대각선: 45° 줄기 위"); Eq(EmperorDuckMath.InPattern(1, 0f, 5f), false, "대각선: 정면은 안전");
+        Eq(EmperorDuckMath.OriStage(0), 0, "코인 0 = 십자"); Eq(EmperorDuckMath.OriStage(2), 2, "코인 2 = 별"); Eq(EmperorDuckMath.OriStage(3), 2, "덤 코인 = 별");
+        var dd = EmperorDuckMath.OriSegmentDelays(1); Eq(dd[0], 0f, "대각선: 오른쪽 앞 먼저", 1e-5f); Eq(dd[3], EmperorDuckMath.OriDiagStep, "대각선: 왼쪽 앞 둘째", 1e-5f); Eq(dd[1], 3 * EmperorDuckMath.OriDiagStep, "대각선: 오른쪽 뒤 마지막", 1e-5f);
+        Eq(EmperorDuckMath.OriStageSpan(0), 0f, "십자 = 동시", 1e-5f); Eq(EmperorDuckMath.OriStageSpan(2), 0f, "별 = 동시", 1e-5f);
+        Eq(EmperorDuckMath.InSegment(1, 0, 4f, 4f), true, "대각선 줄기 0 = 오른쪽 앞"); Eq(EmperorDuckMath.InSegment(1, 3, 4f, 4f), false, "다른 줄기는 아님");
+        Eq(EmperorDuckMath.InPattern(2, 0f, 0f), true, "별: 가운데(갈래가 모임)"); Eq(EmperorDuckMath.InPattern(2, 0f, -6f), false, "별: 뒤쪽 두 팔 사이 바깥은 안전");
+        var oh = new OriStageHits(); Eq(oh.TryHit(0, 7), true, "단계 0 첫 적중"); Eq(oh.TryHit(0, 7), false, "같은 단계 중복 없음"); Eq(oh.TryHit(1, 7), true, "다음 단계는 독립");
         var sv = EmperorDuckMath.StarVertex(0); Eq(sv.z, EmperorDuckMath.PatternStarRadius, "별 꼭짓점 0 = 정면", 1e-4f);
-        Eq(EmperorDuckMath.InPattern(2, 0f, 0f), false, "별: 한가운데(오각형 안)는 안전"); Eq(EmperorDuckMath.InPattern(2, sv.x, sv.z), true, "별: 꼭짓점은 맞음");
+        Eq(EmperorDuckMath.InPattern(2, sv.x, sv.z), true, "별: 꼭짓점은 맞음");
         Eq(EmperorDuckMath.DistToSegment(0f, 1f, -1f, 0f, 1f, 0f), 1f, "선분 거리", 1e-5f); Eq(EmperorDuckMath.DistToSegment(3f, 0f, -1f, 0f, 1f, 0f), 2f, "선분 끝 너머", 1e-5f);
         float kb = EmperorDuckMath.KirukBoltDamage(301f, 7, 0.55f); Eq(kb * 7f, 165f, "벼락 7번 = (체력-1)×55%", 1e-3f);
         Eq(EmperorDuckMath.KirukFinalDamage(301f - kb * 7f), 301f - kb * 7f - 1f, "삼지창 = 남은 체력 - 1", 1e-3f); Eq(EmperorDuckMath.KirukBoltDamage(1f, 7, 0.55f), 0f, "체력 1 이면 벼락 피해 0");
