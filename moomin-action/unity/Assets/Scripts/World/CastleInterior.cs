@@ -20,7 +20,7 @@ namespace MoominAction
         bool inited;
         public Vector3 Mark(string n, Vector3 fb) => marks.TryGetValue(n, out var t) && t != null ? t.position : fb;
         /// <summary>성 안(실내 공간 근처)에 있는가 — 장소 이름 · 웨이브 · 날씨용.</summary>
-        public static bool Inside(Vector3 p) { if (Instance == null) return false; if (InDungeon(p)) return true; var d = p - Instance.Mark("Mark_HallCenter", Instance.transform.position); return Mathf.Abs(d.y) < 40f && new Vector2(d.x, d.z).magnitude < 60f; }
+        public static bool Inside(Vector3 p) { if (Instance == null) return false; if (InDungeon(p) || InLibrary(p)) return true; var d = p - Instance.Mark("Mark_HallCenter", Instance.transform.position); return Mathf.Abs(d.y) < 40f && new Vector2(d.x, d.z).magnitude < 60f; }
 
         public static CastleInterior Ensure()
         {
@@ -63,9 +63,77 @@ namespace MoominAction
             AddLight(Mark("Mark_ThroneSeat", hc) + Vector3.up * 4f, new Color(1f, 0.9f, 0.7f), 16f, 1.6f, false);
             BuildDoors();
             BuildDungeon();
+            BuildLibrary();
         }
 
-        void Start() { SpawnQueen(); SpawnJailer(); SpawnDolphins(); }
+        void Start() { SpawnQueen(); SpawnJailer(); SpawnDolphins(); SpawnLibrarian(); }
+
+        // ── 왕궁 도서관(알현실 위 2층 — blender/build_castle_library.py, 사용자 참고 그림 구조): 본당 + 가로 홀 + 열람실 3 · 2층 회랑 · 계단 3
+        //    알현실 입구 벽 옆 계단 문(LibraryHallDoor) ↔ 도서관 초록 양문 · 사서 책갈피(책상 뒤) · 전설의 책 자리 Mark_Book_1..5
+        GameObject library; Npc librarian;
+        static readonly string[] LibraryTextures = { "Damask", "Tile", "Carpet", "Books" };
+        void BuildLibrary()
+        {
+            var prefab = Resources.Load<GameObject>("World/CastleLibrary");
+            if (prefab == null) { Debug.Log("[성 안] Resources/World/CastleLibrary.fbx 없음 — blender/build_castle_library.py"); return; }
+            library = Instantiate(prefab, transform.parent); library.name = "CastleLibrary";
+            foreach (var t in library.GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith("Mark_") && !marks.ContainsKey(t.name)) marks[t.name] = t;
+            var texMats = new Dictionary<string, Material>();
+            foreach (var mf in library.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var r = mf.GetComponent<MeshRenderer>(); bool col = mf.name.Contains("_Collision");
+                if (col)
+                {
+                    var mc = mf.gameObject.GetComponent<MeshCollider>(); if (mc == null) mc = mf.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = mf.sharedMesh;
+                    if (r != null) r.enabled = false; continue;
+                }
+                if (r == null) continue;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                var ms = r.sharedMaterials; bool any = false;
+                for (int i = 0; i < ms.Length; i++)                                                       // 다마스크 벽지 · 타일 · 카펫 · 책등 그림(tools/library_art.py)
+                {
+                    if (ms[i] == null) continue;
+                    foreach (var tn in LibraryTextures)
+                    {
+                        if (!ms[i].name.StartsWith("Lib_" + tn)) continue;
+                        if (!texMats.TryGetValue(tn, out var m))
+                        {
+                            m = new Material(ms[i]); var tex = Resources.Load<Texture2D>("World/Library/" + tn);
+                            if (tex != null) { tex.wrapMode = TextureWrapMode.Repeat; m.mainTexture = tex; m.color = Color.white; if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", Color.white); }
+                            texMats[tn] = m;
+                        }
+                        ms[i] = m; any = true; break;
+                    }
+                }
+                if (any) r.sharedMaterials = ms;
+            }
+            Seaside.GlowLamps(library); Physics.SyncTransforms();
+            Vector3 lc = Mark("Mark_LibraryCenter", library.transform.position);
+            NavMeshBaker.Extra.Add(new Bounds(lc + Vector3.up * 5f, new Vector3(100f, 16f, 100f)));
+            for (int i = 1; i <= 10; i++) AddLight(Mark("Mark_Chandelier_" + i, lc + Vector3.up * 8f), new Color(1f, 0.85f, 0.62f), 20f, 2.2f, true);
+            var hall = new GameObject("LibraryStair_Up").AddComponent<SeaGate>(); hall.transform.SetParent(transform, true); hall.signHeight = 5.6f;
+            Vector3 hs = Mark("Mark_HallStair", transform.position), hsl = Mark("Mark_HallStairLook", hs + Vector3.right);
+            hall.Configure(hs, Mark("Mark_Arrive", lc), Mark("Mark_ArriveLook", lc), "F   계단으로 2층 도서관에 올라가기", "왕궁 도서관", false);
+            hall.arriveText = "구래성 왕궁 도서관 — 쉿, 발소리는 작게"; hall.onArrive = () => Quests.AnnounceNow("왕궁 도서관", "구래성 2층");
+            var down = new GameObject("LibraryStair_Down").AddComponent<SeaGate>(); down.transform.SetParent(library.transform, true); down.signHeight = 5.2f;
+            down.Configure(Mark("Mark_ExitDoor", lc), hs, hsl, "F   알현실로 내려가기", "알현실", false);
+            down.arriveText = "알현실로 내려왔다";
+            for (int i = 0; i < RainbowLegend.Chapters.Length && i < 5; i++)                              // 전설의 책 5권(퀘스트 중에만 보이고 빛남 — LegendBook)
+                LegendBook.Spawn(i, Mark("Mark_Book_" + (i + 1), lc), Quaternion.Euler(0f, 37f * i, 0f), library.transform);
+        }
+        void SpawnLibrarian()
+        {
+            var gm = GameManager.Instance; if (library == null || gm == null || gm.npcPrefab == null || librarian != null) return;
+            Vector3 at = Mark("Mark_Librarian", library.transform.position), look = Mark("Mark_LibrarianLook", at + Vector3.left) - at; look.y = 0;
+            var go = Instantiate(gm.npcPrefab, at, look.sqrMagnitude > 0.01f ? Quaternion.LookRotation(look) : Quaternion.identity, library.transform); go.name = "NPC_사서책갈피";
+            if (go.TryGetComponent<UnityEngine.AI.NavMeshAgent>(out var ag)) ag.enabled = false;            // 책상 뒤에서 움직이지 않음
+            if (!go.TryGetComponent<Npc>(out var npc)) npc = go.AddComponent<Npc>();
+            npc.npcName = "사서 책갈피"; npc.portrait = "joraeng"; npc.place = "구래성 · 왕궁 도서관"; npc.story = LibrarianStory.Build; npc.questId = Quests.LegendBooks;
+            npc.wanderRadius = 0f; npc.interactRange = 3.4f; npc.scarfColor = new Color(0.16f, 0.45f, 0.27f); npc.ApplyLook();
+            librarian = npc;
+        }
+        /// <summary>왕궁 도서관 안에 있는가(장소 이름 · 웨이브).</summary>
+        public static bool InLibrary(Vector3 p) { if (Instance == null || Instance.library == null) return false; var d = p - Instance.Mark("Mark_LibraryCenter", p); return d.y > -4f && d.y < 18f && Mathf.Abs(d.x) < 50f && Mathf.Abs(d.z) < 50f; }
 
         /// <summary>돌고래 죄수 20: 노역장에서 곡괭이질 7 · 분주히 통통 6 · 감방에 박혀 있음 7(Mark_Cell_*).</summary>
         void SpawnDolphins()

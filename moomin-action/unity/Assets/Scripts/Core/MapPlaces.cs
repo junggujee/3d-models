@@ -87,6 +87,7 @@ namespace MoominAction
         public static string NearestName(Vector3 world)
         {
             if (CastleInterior.InDungeon(world)) return "하프물범 여왕의 성 · 지하감옥";
+            if (CastleInterior.InLibrary(world)) return "하프물범 여왕의 성 · 왕궁 도서관";
             if (CastleInterior.Inside(world)) return "하프물범 여왕의 성 · 알현실";
             if (Palace.Near(world)) return "바다 밑 용궁";
             if (Seaside.InHarbor(world)) return "남쪽 선착장";

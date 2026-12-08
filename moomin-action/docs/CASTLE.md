@@ -71,14 +71,18 @@
 - 아이템 아이콘 7개(돌덩이·광석 5·곡괭이) = `render_item_icons.py`
 
 ## 다음
-- 대현관 · 연회장 · 도서관 · 침실 · 지하 · 전망대(각각 만들기 전에 사용자에게 확인)
+- 대현관 · 연회장 · 침실 · 전망대(각각 만들기 전에 사용자에게 확인) — 도서관은 완성
 
 ## 끼룩 전쟁 · 탈옥 루트
 - 오래전 고래족과 하프물범의 전쟁. 고래들이 하프프에서 셀 수 없이 많이 붙잡혔고, 그 뒤로 고래 말을 하면 지하 광산으로 보내는 것이 법(여왕 왕국 소개 · 돌고래 대사).
 - 노역장 구석(Mark_Rock_16 바깥)의 숨은 포탈 = 탈옥 루트 → 곰곰이의 동굴 채석장(docs/BEAR_CAVE.md).
 
-## 왕궁 도서관(알현실 위 2층 — 사용자 지정, 방 모델은 사용자 참고 그림을 받은 뒤)
-- 계획(사용자 선택): 웅장한 돔 서고 — 원형 돔 천장 + 여러 층 책장 고리 + 사다리, 가운데 하프물범 조각 낭독대. 왕궁풍(참고 그림 예정).
-- 사서 = 하프물범 「책갈피」 `Story/LibrarianStory.cs`(Npc.story 로 연결) → 퀘스트 「흩어진 전설의 책」(`Quests.LegendBooks`, 전설의 책 `legend_book` ×5 → 경험치 1800 · 금화 800 · 「레인보우 딸기 단서」 `rainbow_clue` · 파란 물약 2).
-- 책 `World/LegendBook.cs`: 퀘스트 중 · 아직 안 찾았을 때만 보이고 무지개빛으로 은은히 빛남. F = 그 권 읽기(`LegendScroll.PlayChapter`) → 가방에 1권 + 기록 legend_book_N. 순서 상관없음. 다 돌려주면 전설 전문(`PlayAll`). 끝난 뒤 "처음부터 다시 읽기".
-- 남은 일: 방 모델(`build_castle_library.py` 예정) · 계단/문 연결 · 책 자리 Mark_Book_1..5(높은 층 · 사다리 위 · 숨은 구석) · 사서 배치.
+## 왕궁 도서관(알현실 위 2층 — 사용자 지정 · 참고 그림 12장 구조)
+- 모델 `blender/build_castle_library.py` → `Resources/World/CastleLibrary.fbx`(성 위 하늘 z 300 — 알현실 260 · 지하감옥 230 과 따로) · 질감 `tools/library_art.py` → `Resources/World/Library/{Damask,Tile,Carpet,Books}.png`(먼저 돌릴 것 — Unity 는 `CastleInterior.BuildLibrary` 가 재질 이름 `Lib_*` 으로 붙임, UV 는 Blender 가 상자 투영으로 미터 단위)
+- 평면(참고 평면도·조감도): 입구 본당 14 × 30m(초록 양문 · 보랏빛 카펫 + 금 테두리 · 경사 열람 책상 4줄 × 2 · 흰 갓 등 · 초록 의자 · 노란 장미 화분) → 가로 홀 92 × 10m(탁자 4 · 사서 책상) → 열람실 3칸 22 × 22m(사이 = 막힌 덩어리 · 탁자 · 촛대 · 사다리 · 나무 계단, 가운데 방은 하프물범 조각 낭독대)
+- 벽 = 바깥 다각형 16변 하나(`V`): 아래 초록 다마스크 · 크림 징두리 · 1·2층 짙은 나무 책장(책등 그림) · 고딕 창 · 흰 벽감 · 하프물범 초상화 · 위 크림 띠 아치 고창. **2층 회랑**은 다각형을 GD 2.4m 안으로 민 띠(모든 벽을 따라 한 바퀴, 바닥 5m · 난간 · 금 받침 · 모서리 기둥) — 열람실 계단 3곳(25단, 위에서 옆걸음)으로 올라감
+- 샹들리에 10(Mark_Chandelier_*) · 충돌 `CastleLibrary_Collision`(벽 = 책장 앞면까지 · 회랑 · 난간 · 계단 쐐기 · 가구) · NavMesh 범위 100 × 16 × 100
+- 오가는 길: 알현실 입구 벽 옆(y -10) 계단 문 `LibraryHallDoor`(금 아치 + 오르는 계단 단 + 책 현판) ↔ 도서관 초록 양문. 장소 이름 "하프물범 여왕의 성 · 왕궁 도서관"(`CastleInterior.InLibrary`) · 웨이브 멈춤
+- 사서 = 하프물범 「책갈피」(조랭하프 · 가로 홀 ㄷ자 책상 뒤, Mark_Librarian) `Story/LibrarianStory.cs` → 퀘스트 「흩어진 전설의 책」(`Quests.LegendBooks`, `legend_book` ×5 → 경험치 1800 · 금화 800 · 「레인보우 딸기 단서」 `rainbow_clue` · 파란 물약 2).
+- 책 `World/LegendBook.cs`(퀘스트 중에만 보이고 무지개빛) 자리 Mark_Book_1..5: ① 왼쪽 열람실 2층 회랑 뒤 구석 ② 오른쪽 열람실 2층 ③ 가운데 열람실 회랑 밑 뒤 구석 ④ 본당 입구 쪽 열람 책상 위 ⑤ 가로 홀 왼쪽 끝 높은 고딕 창 아래
+- 미리보기 `--preview` → `previews/castle_library_{nave,entrance,room,transept,middle,overview}.png`
