@@ -9,7 +9,7 @@ namespace MoominAction
     /// 그 뒤: 선택지 ① 이 왕국에 대해 자세히 소개해줘 민미 ② 장비에 축복을 부탁해 민미(퀘스트 끝내기 전엔 잠김)
     ///             ③ 끼루룩 끼룩끼룩 민미민미 → "? 뭐야 하프 너 고래족이었나." → "어쩔 수 없군." → "넌 지하감옥으로 가라" → 지하감옥
     ///         (+ 곰기름을 다 모았으면 바치기 · 물러나기)
-///         ④ 등불을 밝힌 뒤: 「구름 위로 보내는 친서」 — 천상국 황제오리 콰과광에게 친서(queen_letter) → 뇌정의 시련 → 답신(emperor_reply)을 가져오면 완료(황제의 비밀을 말할지 고름)
+///         ④ 등불을 밝힌 뒤: 「구름 위로 보내는 친서」 — 천상국 황제오리 콰과광에게 친서(queen_letter) → 뇌정의 시련 → 답신(emperor_reply: 동맹 보류 + 조건 — 붙잡은 고래들을 바다로)을 가져오면 완료
     /// </summary>
     public static class QueenStory
     {
@@ -78,7 +78,7 @@ namespace MoominAction
             d.Say("normal", "Talk", "고래들이 끼룩끼룩 몰려와 언덕을 넘보았으나, 하프프의 근위대가 그물과 얼음 창으로 막아 냈다. 그때 이 왕국에서 붙잡힌 고래가 셀 수도 없었단다.");
             d.Say("troubled", "Idle", "그 뒤로 하프프에서 '끼룩' 소리는 곧 고래족의 말… 고래 말을 하는 자는 지금도 지하 광산으로 보내는 것이 이 나라의 법이니라.");
             d.Say("normal", "Talk", "…요즘 고래고래 임금님이 생일 잔치를 연다니, 언젠가는 화해할 날도 오겠지.");
-            d.Say("troubled", "No", "하늘 위의 천상국은 또 다른 이야기다. 그 시끄러운 번개 오리들은 짐의 망토 안감이 자기네 구름이라며 생트집을 잡지. 하프프 하늘 길도 막아 버렸느니라. 흥.");
+            d.Say("troubled", "No", "하늘 위의 천상국은 고래족의 오랜 벗이니라. 끼룩 전쟁 뒤로 그 번개 오리들은 하프프를 원수로 여기고 하늘 길도 막아 버렸지. 흥.");
             d.Say("normal", "Talk", "성문은 맨두가, 성 안은 근위대가 지킨다. 성 깊은 곳엔 짐도 함부로 열지 않는 보물고와…");
             d.Say("happy", "Laugh", "…말 안 듣는 이들이 땀 흘리는 지하감옥과 광산 노역장이 있지. 후후, 그대는 갈 일이 없겠지?").Then("menu");
 
@@ -95,26 +95,23 @@ namespace MoominAction
             // 황제오리 연계 — 친서 맡기기
             if (Quests.Get(Quests.QueenLetter) is QuestDef lqd)
             {
-                d.Say("troubled", "Idle", "…천상국 말이냐. 백 년 전 하늘에서 큰 구름 하나가 사라진 뒤로, 그 번개 오리들은 하프프를 '구름 도둑'이라 부르지.").Label("sky");
-                d.Say("troubled", "No", "짐의 망토 안감은 할머니 여왕께서 북쪽 얼음 바다에서 가져오신 눈꽃 솜이니라. 구름 따위가 아니야. 하지만 그들은 듣지 않는구나.");
+                d.Say("troubled", "Idle", "…천상국 말이냐. 그 번개 오리들은 바다의 고래국과 오랜 동맹이니라. 끼룩 전쟁 뒤로 하프프를 원수로 여기지.").Label("sky");
+                d.Say("troubled", "No", "고래들의 바다가 반이나 부서졌다고, 하프프 광산에 고래들이 갇혀 있다고… 그 일로 천상국은 하프프 하늘 길을 막았느니라.");
+                d.Say("normal", "Talk", "허나 하늘과 대지가 손을 잡는다면, 아주 먼 옛날 세 친구가 갈라선 그날부터 이어진 다툼도 끝낼 수 있지 않겠느냐.");
                 d.Say("normal", "Talk", "천상국을 다스리는 이는 콰르릉 대공의 형, 황제오리 콰과광. 성미가 불같지만… 용기 있는 자의 말은 듣는다고 하더구나.");
-                d.Say("normal", "QuestAccept", $"민미, 열기구를 타고 올라가 이 친서를 황제에게 전해 주겠느냐? 백 년 묵은 다툼을 이제 끝내고 싶구나.\n<color=#8A5A1E>퀘스트 — {lqd.title}</color>")
+                d.Say("normal", "QuestAccept", $"민미, 열기구를 타고 올라가 동맹을 청하는 이 친서를 황제에게 전해 주겠느냐? 하늘 길을 다시 열고 싶구나.\n<color=#8A5A1E>퀘스트 — {lqd.title}</color>")
                  .Choose(new DialogueChoice { text = "제가 전할게요 민미!", next = "skyyes", primary = true, act = () => { if (!Quests.Accept(lqd)) return false; EmperorDuck.Give("queen_letter"); return true; } },
                          new DialogueChoice { text = "조금 생각해 볼게요 민미", next = "menu" });
                 d.Say("happy", "Yes", "고맙구나. 대장간의 풍선고래에게 부탁하면 열기구를 태워 줄 게다. 정찰대를 조심하거라 — 그 오리들은 하프프 냄새만 맡아도 달려드니.").Label("skyyes");
                 d.Say("normal", "Talk", "황제는 천상국 성 메인홀, 큰 계단 아래에 있다고 들었다. 짐의 이름을 대거라.").Then("menu");
                 d.Say("surprised", "Surprised", "잃어버렸다고? …후후, 괜찮다. 짐이 한 통 더 써 주마. 이번엔 꼭 품에 넣어 두거라.").Label("relost").OnShow(() => EmperorDuck.Give("queen_letter")).Then("menu");
-                // 답신 → 완료(황제의 비밀을 말할지 고르기)
-                d.Say("surprised", "Surprised", $"…『하프프의 여왕께. 그대의 사신이 짐의 번개를 끝까지 견뎠다. 백 년의 일은 서로의 오해였다 치고, 오늘부터 천상국은 하프프에 하늘 길을 연다. — 뇌황 콰과광』\n<color=#8A5A1E>보상 — {lqd.RewardLine}</color>").Label("reply")
+                // 답신 → 완료(동맹 보류 + 조건)
+                d.Say("surprised", "Surprised", $"…『하프프의 여왕께. 그대의 사신이 짐의 번개를 끝까지 견뎠으니, 오늘부터 천상국 정찰대는 하프프의 열기구를 막지 않겠다. 허나 동맹은 하프국이 붙잡은 고래들을 바다로 돌려보낸 뒤에 논하겠오리. — 뇌황 콰과광』\n<color=#8A5A1E>보상 — {lqd.RewardLine}</color>").Label("reply")
                  .OnShow(() => Quests.TurnIn(lqd));
-                d.Say("troubled", "No", "흥, '서로의' 오해라니. 끝까지 자기 탓이라고는 한 줄도 안 쓰는구나… 그 오리 황제답다.")
-                 .Choose(new DialogueChoice { text = "사실은요… (황제의 비밀을 말한다)", next = "secret" }, new DialogueChoice { text = "(비밀은 지켜 드린다)", next = "keep", primary = true });
-                d.Say("surprised", "Surprised", "뭐라? 어린 황제가 번개 연습을 하다가 구름을 홀랑 태웠다고?!").Label("secret");
-                d.Say("happy", "Laugh", "호호호…! 백 년 동안 그걸 감추느라 하늘 길을 막았단 말이냐. 이것 참… 미워할 수가 없구나.");
-                d.Say("happy", "Yes", "걱정 말거라, 짐도 입을 다물겠다. 두 나라의 평화가 그깟 구름 한 조각보다 무겁지 않겠느냐.").Then("peace");
-                d.Say("normal", "Idle", "…무언가 알고 있는 얼굴이로구나. 하지만 말하지 않는구나.").Label("keep");
-                d.Say("happy", "Yes", "약속을 지키는 사신이라. 황제가 그대를 믿은 까닭을 알겠다.");
-                d.Say("happy", "Laugh", "고맙다, 민미. 이제 하프프의 아이들도 구름 위 하늘을 마음껏 올려다볼 수 있겠구나. 정찰대도 더는 열기구를 막지 않을 게다.").Label("peace").Then("menu");
+                d.Say("troubled", "No", "…고래들을 바다로, 라. 끝에 붙은 '오리'까지 그 오리 황제답구나.");
+                d.Say("troubled", "Idle", "지하 광산의 고래들은 끼룩 전쟁 때부터 붙잡혀 온 이들이니라. 짐의 대신들이 쉽게 고개를 끄덕이지는 않을 게다…");
+                d.Say("normal", "Talk", "그래도 하늘 길이 열렸고, 황제가 문을 완전히 닫지는 않았구나. 이것만으로도 백 년 만의 일이니라.");
+                d.Say("happy", "Yes", "고맙다, 민미. 고래들의 일은… 짐이 깊이 생각해 보마. 언젠가 그대에게 다시 부탁할 날이 올지도 모르겠구나.").Then("menu");
             }
 
             // 퀘스트 완료 · 수락 · 작별

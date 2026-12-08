@@ -54,6 +54,10 @@
 
 (이전 규칙) 방어: 정면 피해 ×0.3, 방어 시작 0.2초 안이면 **패링**(피해 없음, 공격자 경직 1초·취약 ×1.5, 정신력 +5). `unblockable` 스킬(보스 방어 부수기)은 막을 수 없음.
 
+### 반드시 합(파란 코인) · 대본 타격
+- `SkillDefinition.mustClash`: 파란 코인(패널 코인 모양 4/5, `CoinDisplay.Look.MustClash`). 방어·회피 불가로 함께 쓰고, 히트박스가 열린 동안 상대가 합을 쳐서 **이겨야만** 안 맞음. 비기면 mustClash 쪽 위력 +1 → 강제 승리(`ClashOutcome.mustClashBump`).
+- `SkillDefinition.scriptedHits`: CombatResolver 가 자동으로 때리지 않고(합은 상대 쪽 Tick 에서 그대로 일어남) 주인 스크립트가 `resolver.ApplyHit` 으로 피해를 줌 — 합에서 이겨도 ApplyResult 가 때리지 않음. 예: 황제오리 EMP_ORIBEON(모양 판정) · EMP_KIRUK(지면 천벌 연출, docs/EMPEROR_DUCK.md).
+
 ## 적 AI 행동 점수(명세 8-3)
 | 상황 | 공격 | 방어 | 회피 |
 |---|---|---|---|

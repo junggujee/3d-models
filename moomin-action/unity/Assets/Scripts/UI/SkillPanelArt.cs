@@ -123,13 +123,13 @@ namespace MoominAction.UI
         });
         public static Sprite Glow => glow ??= Make(64, 64, (i, j) => { float x = (i + .5f) / 32 - 1, y = (j + .5f) / 32 - 1; return A(Mathf.Pow(Mathf.Clamp01(1 - Mathf.Sqrt(x * x + y * y)), 2f)); });
 
-        /// <summary>팔각 코인: 0 대기(테두리만) · 1 앞면(금색, 양각) · 2 뒷면(회색) · 3 중단(붉은 금).</summary>
+        /// <summary>팔각 코인: 0 대기(테두리만) · 1 앞면(금색, 양각) · 2 뒷면(회색) · 3 중단(붉은 금) · 4 파란 코인(반드시 합, 대기·앞면) · 5 파란 코인 뒷면.</summary>
         public static Sprite Coin(int look)
         {
             if (coins == null)
             {
-                coins = new Sprite[4];
-                for (int k = 0; k < 4; k++)
+                coins = new Sprite[6];
+                for (int k = 0; k < 6; k++)
                 {
                     int kk = k;
                     coins[k] = Make(64, 64, (i, j) =>
@@ -141,12 +141,14 @@ namespace MoominAction.UI
                             case 1: { var c = Color.Lerp(new Color(1f, .9f, .5f), new Color(.8f, .55f, .15f), (y * -.5f + .5f) * .8f + r * .3f); if (oct > -.12f) c *= .7f; if (Mathf.Abs(r - .45f) < .04f) c = Color.Lerp(c, new Color(1f, .97f, .8f), .6f); c.a = a; return c; }
                             case 2: { var c = Color.Lerp(new Color(.55f, .53f, .5f), new Color(.3f, .29f, .28f), r); if (oct > -.12f) c *= .75f; c.a = a; return c; }
                             case 3: { var c = new Color(.35f, .07f, .07f); if (Mathf.Abs(Mathf.Abs(x) - Mathf.Abs(y)) < .1f && r < .7f) c = new Color(.95f, .25f, .2f); if (oct > -.12f) c = new Color(.6f, .15f, .12f); c.a = a; return c; }
+                            case 4: { var c = Color.Lerp(new Color(.55f, .85f, 1f), new Color(.1f, .3f, .85f), (y * -.5f + .5f) * .7f + r * .35f); if (oct > -.12f) c = new Color(.85f, .72f, .35f); if (Mathf.Abs(r - .45f) < .04f) c = Color.Lerp(c, Color.white, .7f); c.a = a; return c; }
+                            case 5: { var c = Color.Lerp(new Color(.2f, .32f, .6f), new Color(.08f, .12f, .3f), r); if (oct > -.12f) c = new Color(.55f, .46f, .25f); c.a = a; return c; }
                             default: return new Color(.75f, .58f, .25f, oct > -.14f ? a : 0f);
                         }
                     });
                 }
             }
-            return coins[Mathf.Clamp(look, 0, 3)];
+            return coins[Mathf.Clamp(look, 0, 5)];
         }
 
         // ── 작은 아이콘(흰색)

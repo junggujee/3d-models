@@ -33,7 +33,7 @@ namespace MoominAction
 
         public void Tick(AttackContext attack, SkillDefinition skill)
         {
-            if (attack.cancelled || !stats.IsAlive || (executor != null && executor.Held) || skill.isProjectile) return;
+            if (attack.cancelled || !stats.IsAlive || (executor != null && executor.Held) || skill.isProjectile || skill.scriptedHits) return;   // scriptedHits: 피해는 주인 스크립트가(상대가 휘두르면 상대 쪽 Tick 에서 합은 일어남)
             if (!skill.isAreaAttack && attack.hitTargets.Count > 0) return;   // 단일 공격: 이 코인은 이미 한 명에게 판정됨
             foreach (var target in FindTargets(skill))
             {

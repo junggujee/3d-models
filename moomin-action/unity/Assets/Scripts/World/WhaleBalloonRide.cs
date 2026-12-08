@@ -112,7 +112,7 @@ namespace MoominAction
             if (toSky) Quests.AnnounceNow("천상국", "구름 위에 뜬 번개오리의 왕국");
             else Toast.Show("마을 대장간 마당 — 풍선고래: 또 타고 싶으면 언제든 말해~");
         }
-        static readonly string[] AmbushLines = { "미니 오리: 하프프 놈이다꽥! 천상국 하늘 길은 못 지나간다꽥!", "미니 오리: 정찰대 출동꽥! 열기구를 터뜨려라꽥!", "윙윙윙… 날파리 고래 떼가 몰려온다!", "미니 오리: 구름 한 조각도 못 가져간다꽥!" };
+        static readonly string[] AmbushLines = { "미니 오리: 하프프 놈이다꽥! 천상국 하늘 길은 못 지나간다꽥!", "미니 오리: 정찰대 출동꽥! 열기구를 터뜨려라꽥!", "윙윙윙… 날파리 고래 떼가 몰려온다!", "미니 오리: 고래국의 원수는 못 지나간다꽥!" };
         /// <summary>구름 쉼터 습격 전투. 끝나면 열기구에 다시 탄 상태(true) · 민미가 쓰러지면 false.</summary>
         static IEnumerator Ambush(Transform t, CharacterController cc, WhaleBalloonRide b, bool toSky, System.Action<bool> result)
         {

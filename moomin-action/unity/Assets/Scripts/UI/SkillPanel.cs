@@ -106,7 +106,9 @@ namespace MoominAction.UI
             for (int i = 0; i < coins.Count; i++)
             {
                 bool on = i < s.coinCount; coins[i].gameObject.SetActive(on); sideCoins[i].gameObject.SetActive(on && i < res.Count); sideText[i].gameObject.SetActive(on && i < res.Count); if (!on) continue;
-                int look = i < res.Count ? (res[i].isHeads ? 1 : 2) : broken ? 3 : 0; coins[i].sprite = SkillPanelArt.Coin(look);
+                int look = i < res.Count ? (res[i].isHeads ? 1 : 2) : broken ? 3 : 0;
+                if (s.mustClash && look != 3) look = look == 2 ? 5 : 4;   // 반드시 합: 파란 코인
+                coins[i].sprite = SkillPanelArt.Coin(look);
                 if (i < res.Count) { sideCoins[i].sprite = SkillPanelArt.Coin(look); sideText[i].text = (res[i].isHeads ? "앞면" : "뒷면") + $"  <size=18>{res[i].power}</size>" + ModTag(res[i].modifiers); }
             }
             side.gameObject.SetActive(res.Count > 0); side.sizeDelta = new Vector2(176, 52 + 40 * Mathf.Max(1, res.Count));

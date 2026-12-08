@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace MoominAction
 {
@@ -47,6 +48,49 @@ namespace MoominAction
             double a = phase + 2 * Math.PI * (k - 1) / Math.Max(1, n - 1);
             return ((float)(Math.Cos(a) * StrikeRing), (float)(Math.Sin(a) * StrikeRing));
         }
+        // ── "오"번"리"개"오"공"리"격: 먹구름 아래 낙뢰 줄기 세 번 — 십자(+) → 대각선(×) → 오각별(☆)
+        public const float PatternReach = 8.4f, PatternWidth = 2.2f, PatternStarRadius = 7.2f, PatternBoltSpacing = 1.8f;
+        /// <summary>낙뢰 줄기(선분) 목록 — 황제 기준 로컬(x 오른쪽, z 앞). wave 0 십자 · 1 대각선 · 2 오각별 다섯 변.</summary>
+        public static List<(float ax, float az, float bx, float bz)> Pattern(int wave)
+        {
+            var list = new List<(float, float, float, float)>();
+            if (wave < 2)
+            {
+                double off = wave == 0 ? 0 : Math.PI / 4;
+                for (int k = 0; k < 4; k++) { double a = off + k * Math.PI / 2; list.Add((0f, 0f, (float)(Math.Sin(a) * PatternReach), (float)(Math.Cos(a) * PatternReach))); }
+                return list;
+            }
+            for (int k = 0; k < 5; k++)
+            {
+                var (ax, az) = StarVertex(k); var (bx, bz) = StarVertex(k + 2); list.Add((ax, az, bx, bz));
+            }
+            return list;
+        }
+        /// <summary>오각별 꼭짓점 k(0 = 정면).</summary>
+        public static (float x, float z) StarVertex(int k)
+        {
+            double a = 2 * Math.PI * (k % 5) / 5; return ((float)(Math.Sin(a) * PatternStarRadius), (float)(Math.Cos(a) * PatternStarRadius));
+        }
+        /// <summary>점 (px, pz) 에서 선분까지 거리.</summary>
+        public static float DistToSegment(float px, float pz, float ax, float az, float bx, float bz)
+        {
+            float dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz; float t = l2 > 1e-6f ? ((px - ax) * dx + (pz - az) * dz) / l2 : 0f;
+            t = t < 0 ? 0 : t > 1 ? 1 : t; float qx = ax + dx * t - px, qz = az + dz * t - pz; return (float)Math.Sqrt(qx * qx + qz * qz);
+        }
+        /// <summary>이번 줄기 무리에 맞는가(어느 선분이든 폭의 절반 안).</summary>
+        public static bool InPattern(int wave, float px, float pz)
+        {
+            foreach (var s in Pattern(wave)) if (DistToSegment(px, pz, s.ax, s.az, s.bx, s.bz) <= PatternWidth * 0.5f) return true;
+            return false;
+        }
+
+        // ── 끼룩으로 얼룩진 주댕이, 응당 마땅한 천벌을 내리노니라!: 반드시 합(파란 코인) — 지면 체력이 꼭 1 남음
+        public const float KirukCooldown = 30f, KirukFirstAt = 14f, KirukRange = 7f, KirukWindow = 1.8f;
+        public const int KirukBolts = 7; public const float KirukBoltShare = 0.55f;
+        /// <summary>천벌 컷신 피해 나누기: 체력 hp 를 1 만 남기도록 — 벼락 bolts 번이 share 만큼 나눠 깎고, 마지막 삼지창이 나머지(남은 체력 - 1).</summary>
+        public static float KirukBoltDamage(float hp, int bolts, float share) => hp <= 1f || bolts <= 0 ? 0f : (hp - 1f) * share / bolts;
+        public static float KirukFinalDamage(float hpNow) => hpNow > 1f ? hpNow - 1f : 0f;
+
         public static string Gauge(int g) => new string('●', Math.Max(0, Math.Min(MaxStorm, g))) + new string('○', MaxStorm - Math.Max(0, Math.Min(MaxStorm, g)));
     }
 }

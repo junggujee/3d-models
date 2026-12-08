@@ -13,7 +13,7 @@
 미리보기: `previews/sky_exterior|island|waypoint|hall|corridor|plaza|lord_room.png` · `sky_flyers.png` · `thunder_duck_*.png` · `whale_balloon.png`
 
 ## 적대 관계 (사용자 지정)
-천상국은 하프프(하프물범 왕국)와 **적대국** — "구름 도둑 전쟁": 천상국은 하프프가 구름을 훔쳐 간다고 의심해 하늘 길에 정찰대를 띄운다. 대장장이는 출발 전 구름 쉼터의 정찰대를 경고하고, 여왕도 천상국과 사이가 나쁘다고 말한다. 대공은 정찰대를 뚫고 온 민미를 "용감한 손님"으로 맞는다.
+천상국은 하프프(하프물범 왕국)와 **적대국**, 바다의 **고래국과 동맹** — 끼룩 전쟁에서 하프프가 고래국 바다를 반파하고 고래들을 붙잡아 간 뒤로 하늘 길에 정찰대를 띄운다(뿌리는 레인보우 딸기 전설). 대장장이는 출발 전 구름 쉼터의 정찰대를 경고하고, 여왕도 천상국과 사이가 나쁘다고 말한다. 대공은 정찰대를 뚫고 온 민미를 "용감한 손님"으로 맞는다.
 
 ## 열기구 습격 (전투 웨이브 이벤트)
 - 구름 쉼터 `SkyWaypoint`(OW = (-150, 150, 460) · 반지름 17 구름 원판 · Mark_WPDock / WPCenter / WPArrive / WPSpawn_1..8).
@@ -32,3 +32,10 @@
 
 ## 다음에 할 수 있는 것
 - 영주 퀘스트 · 오리 기사 석상 보스(성문 수호자) · 천상국 상점/보상 · 월드맵 핀.
+
+## 메인홀 벽화 4점 · 레인보우 딸기 전설
+- 그림: 사용자 그림 4장 → `Resources/World/Murals/mural_1..4.jpg`(원본 `docs/refs/sky_mural_*.jpg`). 1 세 친구가 손을 모음 · 2 전설의 무지개 딸기 · 3 전쟁 · 4 하늘/땅/바다로 떠남.
+- 자리(사용자 선택): 정문과 대계단 사이 양쪽 벽에 둘씩 — 메인홀 좌표 벽 x ±15, y 4·16, 높이 3.3(아래층 금 몰딩 판 위). `World/SkyMural.cs` 가 `Mark_InExit`·`Mark_HallCenter` 로 좌표를 맞춰 런타임에 세움(모델 재내보내기 불필요).
+- 순서: 정문 쪽 왼 → 오른 → 계단 쪽 왼 → 오른 = 딸기(2권) · 전쟁(3권) · 떠남(4권) · 다시 하나로(5권). F = 전설 두루마리 `LegendScroll.PlayMural`(벽화 이름 · 설명 + 그 장).
+- 전설 글: `Story/RainbowLegend.cs`(순수 C#, 사용자 원문 5장 + 맺음말). 연출 `UI/LegendScroll.cs`: 낡은 양피지 위 금빛 글자가 한 줄씩, 줄마다 벽화 · 바다/대지/하늘 그림(mural_4 잘라 만든 `Resources/UI/Legend/sea|land|sky.jpg`), 마지막 질문 뒤 암전 → 맺음말. 그림 `tools/legend_art.py`, 미리보기 `tools/legend_mock.py`(배치 숫자 같이).
+- 전문이 나오는 때(사용자 선택): 새 게임 프롤로그(`GameManager.Prologue`, 기록 prologue_legend) · 왕궁 도서관 책 5권을 모두 돌려줬을 때.

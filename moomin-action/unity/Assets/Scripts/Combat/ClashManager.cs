@@ -17,6 +17,8 @@ namespace MoominAction
         public int playerCoinsLeft, enemyCoinsLeft; public readonly List<(int player, int enemy, int pc, int ec)> rounds = new();
         /// <summary>진 쪽이 파괴불가 코인이라 스킬이 끊기지 않았음.</summary>
         public bool loserUnbroken;
+        /// <summary>반드시 합(파란 코인) 기술이 비겨서 위력 +1 로 강제 승리함.</summary>
+        public bool mustClashBump;
     }
 
     /// <summary>
@@ -65,6 +67,13 @@ namespace MoominAction
                 o.playerPower = p.power + pb; o.enemyPower = e.power + eb; o.result = ComparePower(o.playerPower, o.enemyPower); o.rounds.Add((o.playerPower, o.enemyPower, 1, 1));
             }
             else LimbusRounds(p, e, o, pb, eb);
+            // 반드시 합(파란 코인): 비기면 그 기술 위력 +1 → 강제 승리(황제오리 끼룩 천벌 — 사용자 지정)
+            if (o.result == ClashResult.Draw && (p.skill.mustClash || e.skill.mustClash))
+            {
+                o.mustClashBump = true;
+                if (e.skill.mustClash) { o.enemyPower++; e.power++; o.result = ClashResult.EnemyWin; } else { o.playerPower++; p.power++; o.result = ClashResult.PlayerWin; }
+                if (o.rounds.Count > 0) { var r = o.rounds[o.rounds.Count - 1]; o.rounds[o.rounds.Count - 1] = (o.playerPower, o.enemyPower, r.pc, r.ec); }
+            }
 
             Clashed?.Invoke(o);
             if (choreography && isActiveAndEnabled) StartCoroutine(Sequence(o, p, e)); else { ApplyResult(o, p, e); ClashEnded?.Invoke(o); }
@@ -190,7 +199,7 @@ namespace MoominAction
                 lose.cancelled = true;
                 if (lose.skill != null && lose.skill.unbreakableCoins) { o.loserUnbroken = true; SparkBurst.Spawn(lose.owner.transform.position + Vector3.up, Vector3.up, 30, 5f, SparkBurst.Crimson); }   // 파괴불가 코인: 이 코인만 지고 스킬은 이어 감
                 else { lose.owner.Interrupt(); if (lose.owner.TryGetComponent<ICombatant>(out var lc)) lc.Stagger(loserStagger, loserVulnerable); }
-                if (lose.owner.stats.IsAlive) win.owner.resolver.ApplyHit(win, lose.owner.stats);   // 이긴 공격은 그대로 명중
+                if (lose.owner.stats.IsAlive && !win.skill.scriptedHits) win.owner.resolver.ApplyHit(win, lose.owner.stats);   // 이긴 공격은 그대로 명중(scriptedHits 는 주인 스크립트가 ClashEnded 에서)
                 if (!choreography) { SparkBurst.Spawn(mid, Vector3.up, 45, 7f, win == p ? SparkBurst.Gold : SparkBurst.Crimson); HitStop.Do(0.12f); }
             }
             else

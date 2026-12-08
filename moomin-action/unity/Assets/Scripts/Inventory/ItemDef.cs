@@ -122,14 +122,19 @@ namespace MoominAction
             Add(new ItemDef { id = "whale_mapae", name = "고래 마패", type = ItemType.Artifact, grade = "S", icon = IconKind.Artifact, color = new Color(0.6f, 0.4f, 0.18f), maxStack = 1, value = 600,
                               stats = new EquipStats { evadePower = 2, moveSpeed = 0.1f, health = 20 }, model = "Equipment/WhaleMapae@hips",
                               description = "고래 무늬가 돋을새김된 둥근 놋쇠 마패. 고래바다왕국 어느 바다에서든 이것만 보이면 길을 비켜 준다고 한다. 허리에 매달면 발걸음이 가벼워진다." });
-            // ── 황제오리 이야기(하프프 ↔ 천상국 화해 — Story/QueenStory · Story/EmperorDuckStory, 아이콘 render_item_icons.py)
+            // ── 황제오리 이야기(하프프 ↔ 천상국 동맹 제안 — Story/QueenStory · Story/EmperorDuckStory, 아이콘 render_item_icons.py)
             Add(new ItemDef { id = "queen_letter", name = "여왕의 친서", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.4f, 0.6f, 1f), maxStack = 1, value = 0,
-                description = "하프물범 여왕 하프리나가 천상국 황제에게 보내는 친서. 하프물범 얼굴이 찍힌 파란 밀랍으로 봉해져 있다. 「구름 도둑 전쟁」을 끝내자는 내용이라고." });
+                description = "하프물범 여왕 하프리나가 천상국 황제에게 보내는 친서. 하프물범 얼굴이 찍힌 파란 밀랍으로 봉해져 있다. 천상국에 동맹을 청하는 내용이라고." });
             Add(new ItemDef { id = "emperor_reply", name = "황제의 답신", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.7f, 0.88f, 1f), maxStack = 1, value = 0,
-                description = "천상국 황제오리 뇌황이 하프리나 여왕에게 보내는 하늘색 두루마리. 번개 금 봉인이 찍혀 있다. 구래성 알현실의 여왕에게 전하자." });
+                description = "천상국 황제오리 뇌황이 하프리나 여왕에게 보내는 하늘색 두루마리. 번개 금 봉인이 찍혀 있다. 동맹은 붙잡힌 고래들이 바다로 돌아간 뒤에 논하겠다는 내용. 구래성 알현실의 여왕에게 전하자." });
             Add(new ItemDef { id = "thunder_plume", name = "뇌황의 흰 깃", type = ItemType.Artifact, grade = "S", icon = IconKind.Artifact, color = new Color(0.95f, 0.95f, 1f), maxStack = 1, value = 700,
                 stats = new EquipStats { finalPower = 1, attack = 3f, moveSpeed = 0.05f },
                 description = "「뇌정의 시련」을 견딘 자에게 황제오리가 직접 뽑아 주는 흰 눈썹 깃. 금 고리에 하늘빛 번개 무늬가 어려 있다. 지니면 코인 위력 +1 · 공격력 +3." });
+            // ── 레인보우 딸기 전설(왕궁 도서관 — Story/LibrarianStory · World/LegendBook · Story/RainbowLegend)
+            Add(new ItemDef { id = "legend_book", name = "전설의 책", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.86f, 0.62f, 0.95f), maxStack = 5, value = 0,
+                description = "왕궁 도서관에서 찾은 「레인보우 딸기의 전설」 한 권. 무지개빛 금박 제목이 은은히 빛난다. 다섯 권을 모아 하프물범 사서에게 돌려주자." });
+            Add(new ItemDef { id = "rainbow_clue", name = "레인보우 딸기 단서", type = ItemType.Key, icon = IconKind.Key, color = new Color(1f, 0.55f, 0.7f), maxStack = 1, value = 0,
+                description = "전설의 책 다섯 권 사이에 끼워져 있던 낡은 바다 지도. 오리 · 하프 · 고래가 손을 모은 그림 아래에 '세 친구가 처음 만난 바다'라는 글씨와 일곱 빛깔 점 하나가 찍혀 있다." });
             // ── 집에서 찾은 장비(blender/build_home_gear.py — 3D 모양·아이콘)
             Add(new ItemDef { id = "robe_blanket", name = "이불 로브", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "A", icon = IconKind.Artifact, color = new Color(0.66f, 0.6f, 0.85f), maxStack = 1, value = 150,
                               stats = new EquipStats { health = 25, damageReduction = 0.08f }, model = "Equipment/Robe_Body@hips|Equipment/Robe_Hood@head",

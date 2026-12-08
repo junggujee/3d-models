@@ -138,9 +138,11 @@ namespace MoominAction
         }
 
         /// <summary>Pending 을 지금 씬에 적용(GameManager.Start 가 부름). 가방은 Inventory.Awake 가 먼저 가져감.</summary>
+        /// <summary>이번 장면이 새 게임으로 시작했는지(불러오기가 아님) — GameManager 가 프롤로그(레인보우 딸기 전설)를 띄울 때 봄.</summary>
+        public static bool StartedNew { get; private set; }
         public static void ApplyPending(GameManager gm)
         {
-            var d = Pending; Pending = null; LoadedPet = null;
+            var d = Pending; Pending = null; LoadedPet = null; StartedNew = d == null;
             if (d == null) { RunStats.Reset(); Quests.NewGame(); Hunts.NewGame(); return; }
             LoadedPet = d.pet; Quests.Import(d.quests); Hunts.Import(d.hunts);
             PlayTime = d.playSeconds;

@@ -31,8 +31,10 @@ namespace MoominAction
         public const string QueenLamps = "queen_lamps";
         /// <summary>어부 철썩이의 부탁 — 선착장에서 낚은 넙치 3마리(넙치 요리).</summary>
         public const string FisherFlounder = "fisher_flounder";
-        /// <summary>여왕의 두 번째 부탁 — 천상국 황제오리에게 친서를 전하고 답신을 받아 오기(구름 도둑 전쟁 끝내기). 「여왕의 등불」을 끝낸 뒤 열림.</summary>
+        /// <summary>여왕의 두 번째 부탁 — 천상국 황제오리에게 동맹을 청하는 친서를 전하고 답신을 받아 오기(하프프 ↔ 천상국 적대, 천상국 = 고래국 동맹). 「여왕의 등불」을 끝낸 뒤 열림.</summary>
         public const string QueenLetter = "queen_letter";
+        /// <summary>왕궁 도서관 하프물범 사서의 부탁 — 서고 곳곳에 흩어진 「레인보우 딸기의 전설」 책 5권(World/LegendBook · Story/LibrarianStory). 보상 = 레인보우 딸기 단서.</summary>
+        public const string LegendBooks = "legend_books";
         /// <summary>여왕과 처음 인사를 나눴는가(퀘스트와 별개 기록).</summary>
         public const string QueenMet = "queen_met";
         public static readonly QuestLog Log = new QuestLog();
@@ -70,15 +72,21 @@ namespace MoominAction
             Add(new QuestDef
             {
                 id = QueenLetter, title = "구름 위로 보내는 친서", giver = "하프물범 여왕",
-                summary = "여왕 하프리나가 「구름 도둑 전쟁」을 끝내고 싶어 한다. 풍선고래 열기구를 타고 천상국에 올라가, 메인홀의 황제오리 뇌황에게 여왕의 친서를 전하고 답신을 받아 오자.",
+                summary = "여왕 하프리나가 천상국과 동맹을 맺고 싶어 한다. 고래국의 벗인 천상국은 하프프를 원수로 여긴다. 풍선고래 열기구를 타고 올라가, 메인홀의 황제오리 뇌황에게 동맹을 청하는 친서를 전하고 답신을 받아 오자.",
                 itemId = "emperor_reply", itemName = "황제의 답신", itemCount = 1, rewardExp = 2600, rewardGold = 1200, rewardItems = new[] { ("potion_red", 3), ("potion_blue", 2), ("shard_star", 5) },
+            });
+            Add(new QuestDef
+            {
+                id = LegendBooks, title = "흩어진 전설의 책", giver = "하프물범 사서",
+                summary = "왕궁 도서관의 사서가 「레인보우 딸기의 전설」 다섯 권을 잃어버렸다. 서고 높은 층 · 사다리 위 · 숨은 구석에서 은은히 빛나는 책을 찾아 읽고 사서에게 돌려주자. 순서는 상관없다.",
+                itemId = "legend_book", itemName = "전설의 책", itemCount = 5, rewardExp = 1800, rewardGold = 800, rewardItems = new[] { ("rainbow_clue", 1), ("potion_blue", 2) },
             });
             Log.Changed += (_, __) => Updated?.Invoke();
         }
         static void Add(QuestDef q) => defs[q.id] = q;
         public static QuestDef Get(string id) => id != null && defs.TryGetValue(id, out var q) ? q : null;
 
-        static Inventory Bag
+        public static Inventory Bag
         {
             get { var gm = GameManager.Instance; if (gm == null || gm.player == null) return null; return gm.player.TryGetComponent<Inventory>(out var inv) ? inv : null; }
         }

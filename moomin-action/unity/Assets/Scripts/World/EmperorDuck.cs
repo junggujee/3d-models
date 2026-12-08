@@ -6,7 +6,8 @@ namespace MoominAction
     /// <summary>
     /// 천상국 황제 「황제오리 콰과광」(뇌황 — 콰르릉 대공의 형, blender/build_emperor_duck.py → Models/EmperorDuck.fbx, 프리팹 EmperorDuck = enemyPrefabs 이름으로).
     /// SkyKingdom 이 메인홀 대계단 아래(Mark_Emperor)에 세움 — 평소엔 플레이어 편(F 대화 Story/EmperorDuckStory), 「뇌정의 시련」을 받으면 메인홀 바닥에서 전투.
-    ///  · 하프프 연계(사용자 지정 — 여왕과 연계): 여왕의 친서(퀘스트 「구름 위로 보내는 친서」) → 시련 → 이기면 답신 + 뇌황의 흰 깃 → 여왕에게
+    ///  · 하프프 연계(사용자 지정): 하프국 ↔ 천상국 적대 · 고래국 ↔ 천상국 동맹. 여왕의 동맹 제안 친서 → "우리 친구 고래국을 반파시킨 하프국이…" 시련 → 이기면 동맹 보류 + 조건(고래 포로 석방) 답신 + 뇌황의 흰 깃
+    ///  · "오"번"리"개"오"공"리"격(EMP_ORIBEON): 먹구름 + 낙뢰 줄기 십자 → 대각선 → 별(EmperorDuckMath.Pattern) · 끼룩 천벌(EMP_KIRUK): 반드시 합(파란 코인) — 지면 World/EmperorJudgment 컷신, 체력 1
     ///  · 기술(EMP_*)은 모두 감전(스킬을 쓸 때 강도×10% 확률로 1.2초 경직 + 스킬 실패 — StatusEffects/ShockEffect)
     ///  · 뇌운 0~6(Crafting/EmperorDuckMath): 민미 감전 실패 +2 · 첫 적중 +1 · 합 승리 +1 · 합 패배 -1 · 경직 0 → 2개마다 최종 위력 +1 · 4 이상 감전 강도 +1 · 6 과충전(코인 +1)
     ///  · 50% 「폭풍의 황제」: 번개 회오리 · 뇌정 강림 추가 + 7초마다 낙뢰 3개(예고 1.1초) · 25% 필살기 「천벌 — 뇌황의 심판」(민미 감전 강도만큼 더 셈)
@@ -33,10 +34,12 @@ namespace MoominAction
         public bool Fighting => fighting && !defeated;
         static readonly string[] Lines =
         {
-            "황제오리: 콰과광!! 짐의 번개 앞에 고개를 숙여라꽥!", "황제오리: 털복숭이 주제에 제법이구나… 꽥!", "황제오리: 천상국의 하늘은 짐의 것이니라꽥!",
-            "황제오리: 찌릿하냐꽥? 그것이 천상국의 위엄이다!", "황제오리: 뇌정의 시련은 아직 끝나지 않았느니라꽥!",
+            "황제오리: 콰과광!! 짐의 번개 앞에 고개를 숙이라오리!", "황제오리: 하프국 털복숭이 주제에 제법이구나오리…!", "황제오리: 천상국의 하늘은 짐의 것이니라오리!",
+            "황제오리: 찌릿하냐오리? 그것이 고래국을 짓밟은 값이니라!", "황제오리: 뇌정의 시련은 아직 끝나지 않았느니라오리!",
         };
-        static readonly string[] Phase1 = { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT" };
+        static readonly string[] Phase1 = { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_ORIBEON" };
+        // "오"번"리"개"오"공"리"격 — 시전 순간의 자리·방향에 고정한 낙뢰 줄기 + 먹구름 · 끼룩 천벌(반드시 합) 창
+        Vector3 oriPos; Quaternion oriRot = Quaternion.identity; StormCloudFx oriCloud; AttackContext kirukCtx; float kirukEnd, nextKiruk; TelegraphIndicator kirukTele;
 
         public void Setup(SkyKingdom k, Transform homeT)
         {
@@ -45,14 +48,14 @@ namespace MoominAction
             stats.displayName = "황제오리 콰과광"; stats.attribute = SkillAttribute.Yellow; ec.isBoss = true; ec.bossEmblem = "EmperorDuck"; ec.kind = "EmperorDuck";
             int pl = Experience.Instance != null ? Experience.Instance.level : 1; ec.SetLevel(Mathf.Max(12, pl + 3));
             ec.skills = new List<SkillDefinition>(); foreach (var id in Phase1) { var sk = SkillLibrary.Get(id); if (sk != null) ec.skills.Add(sk); } if (ec.skills.Count > 0) ec.basicSkill = ec.skills[0];
-            stats.Died += OnDefeated;
-            if (exec != null) { exec.SkillStarted += OnSkillStarted; exec.CoinAttacked += OnCoin; exec.SkillFinished += (s, done) => { if (judgmentBonus != 0) { judgmentBonus = 0; Refresh(); } }; }
+            stats.Died += OnDefeated; ec.customTelegraph = CustomTelegraph;
+            if (exec != null) { exec.SkillStarted += OnSkillStarted; exec.CoinAttacked += OnCoin; exec.SkillFinished += (s, done) => { if (judgmentBonus != 0) { judgmentBonus = 0; Refresh(); } if (oriCloud != null) { oriCloud.Part(1.2f); oriCloud = null; } }; }
             Seaside.GlowLamps(gameObject);
             flash = new GameObject("BoltFlash").AddComponent<Light>(); flash.transform.SetParent(transform, false); flash.transform.localPosition = new Vector3(-0.9f, 3.2f, 0.2f);
             flash.type = LightType.Point; flash.color = LightningFx.Sky; flash.range = 16f; flash.intensity = 0f;
             Peace(); Refresh();
         }
-        void OnDestroy() { if (Current == this) Current = null; foreach (var s in strikes) if (s.tele) s.tele.Hide(); }
+        void OnDestroy() { if (Current == this) Current = null; foreach (var s in strikes) if (s.tele) s.tele.Hide(); if (oriCloud != null) oriCloud.Part(0.5f); }
         void OnEnable() { ClashManager.ClashEnded += OnClashEnded; DefenseController.AnyGuardResolved += OnGuardResolved; CharacterStats.AnyStaggerBroken += OnStaggerBroken; SkillExecutor.AnyShocked += OnAnyShocked; }
         void OnDisable() { ClashManager.ClashEnded -= OnClashEnded; DefenseController.AnyGuardResolved -= OnGuardResolved; CharacterStats.AnyStaggerBroken -= OnStaggerBroken; SkillExecutor.AnyShocked -= OnAnyShocked; if (playerStats != null) playerStats.Damaged -= OnPlayerDamaged; }
 
@@ -66,17 +69,27 @@ namespace MoominAction
         void Refresh()
         {
             stats.equipFinalPower = EmperorDuckMath.FinalPowerBonus(storm) + judgmentBonus;
-            stats.epithet = fighting ? $"천상국의 뇌황 · 뇌운 {EmperorDuckMath.Gauge(storm)}" : TrialWon ? "천상국의 뇌황 · 하프프의 벗" : "천상국의 뇌황(雷皇)";
+            stats.epithet = fighting ? $"천상국의 뇌황 · 뇌운 {EmperorDuckMath.Gauge(storm)}" : TrialWon ? "천상국의 뇌황 · 고래국의 벗" : "천상국의 뇌황(雷皇)";
         }
         void OnAnyShocked(SkillExecutor who, SkillDefinition s)
         {
             if (!fighting || who == null || playerStats == null || who.gameObject != playerStats.gameObject) return;
-            Charge(StormEvent.PlayerShocked); Toast.Show(Random.value < 0.5f ? "황제오리: 찌릿하냐꽥? 콰하하!" : "황제오리: 짐의 번개가 네 몸을 묶었느니라꽥!");
+            Charge(StormEvent.PlayerShocked); Toast.Show(Random.value < 0.5f ? "황제오리: 찌릿하냐오리? 콰하하!" : "황제오리: 짐의 번개가 네 몸을 묶었느니라오리!");
         }
         void OnClashEnded(ClashOutcome o)
         {
             if (!fighting || o == null || exec == null || o.enemyAttack == null || o.enemyAttack.owner != exec) return;
             if (o.result == ClashResult.EnemyWin) Charge(StormEvent.ClashWin); else if (o.result == ClashResult.PlayerWin) Charge(StormEvent.ClashLose);
+            if (o.enemyAttack.skill != null && o.enemyAttack.skill.mustClash)
+            {
+                kirukCtx = null; if (kirukTele) kirukTele.Hide();
+                if (o.result == ClashResult.PlayerWin) { Toast.Show("황제오리: 끼… 끼룩?! 짐의 천벌을 받아치다니오리!!"); Quests.AnnounceNow("천벌을 받아쳤다!", "파란 코인을 이겼다"); }
+                else
+                {
+                    if (o.mustClashBump) { Toast.Show("황제오리: 비겼다고? 천벌은 비기지 않느니라오리! (위력 +1 — 강제 승리)"); Quests.AnnounceNow("천벌 위력 +1", "비기면 황제의 강제 승리"); }
+                    if (playerStats != null) EmperorJudgment.Play(this, playerStats, o.enemyAttack);
+                }
+            }
         }
         void OnStaggerBroken(CharacterStats who) { if (who == stats && fighting) { storm = EmperorDuckMath.Storm(storm, StormEvent.Staggered, phase2); Refresh(); Toast.Show("뇌운이 흩어졌다! (황제 경직)"); } }
         void OnPlayerDamaged(float amount, Vector3 a, Vector3 b)
@@ -89,8 +102,8 @@ namespace MoominAction
         {
             if (who != def || !counterArmed || !fighting || !stats.IsAlive) return;
             counterArmed = false;
-            if (!perfect) { Toast.Show("황제오리: 꽥… 무거운 일격이로구나!"); return; }
-            Toast.Show($"황제오리: 무엄하다꽥!! (방어 {guardPower} > 공격 {attackPower}) — 황제의 일갈!");
+            if (!perfect) { Toast.Show("황제오리: 오리… 무거운 일격이로구나!"); return; }
+            Toast.Show($"황제오리: 무엄하다오리!! (방어 {guardPower} > 공격 {attackPower}) — 황제의 일갈!");
             var c = SkillLibrary.Get("EMP_SCEPTER"); if (c != null && player != null) { stats.Guarding = false; ec.Attack(c, player); }
         }
         bool PlayerSwinging() => playerStats != null && playerStats.TryGetComponent<SkillExecutor>(out var px) && px.IsExecuting && px.Phase != SkillPhase.Recovery;
@@ -98,14 +111,16 @@ namespace MoominAction
         void OnSkillStarted(SkillDefinition s)
         {
             hitThisSkill = false; if (s == null || !fighting) return;
-            if (EmperorDuckMath.Overcharged(storm)) { exec.GrantExtraCoins(1); storm = EmperorDuckMath.OverchargeKeep; Refresh(); Toast.Show($"황제오리: 과충전이다꽥!! ({s.skillName} 코인 +1)"); }
+            if (EmperorDuckMath.Overcharged(storm)) { exec.GrantExtraCoins(1); storm = EmperorDuckMath.OverchargeKeep; Refresh(); Toast.Show($"황제오리: 과충전이다오리!! ({s.skillName} 코인 +1)"); }
             if (s.skillId == "EMP_JUDGMENT")
             {
                 int sp = playerStatus != null && playerStatus.Shock.Active ? playerStatus.Shock.Potency : 0;
                 judgmentBonus = EmperorDuckMath.JudgmentBonus(sp, storm); storm = phase2 ? EmperorDuckMath.Phase2Floor : 0; Refresh();
-                Toast.Show($"황제오리: 천벌을 받아라꽥!!! (최종 위력 +{judgmentBonus})");
+                Toast.Show($"황제오리: 천벌을 받으라오리!!! (최종 위력 +{judgmentBonus})");
             }
-            if (s.skillId == "EMP_SMITE" || s.skillId == "EMP_JUDGMENT") flashT = 1.2f;
+            if (s.skillId == "EMP_SMITE" || s.skillId == "EMP_JUDGMENT" || s.skillId == "EMP_ORIBEON") flashT = 1.2f;
+            if (s.skillId == "EMP_ORIBEON") Toast.Show("황제오리: 하늘이여, 먹구름을 모으라오리! \"오\"번\"리\"개\"오\"공\"리\"격!!");
+            else if (s.mustClash) { Quests.AnnounceNow("반드시 합! — 파란 코인", "방어·회피 불가. 코인이 빛나는 동안 합을 쳐서 이겨라!"); Toast.Show("황제오리: 끼룩으로 얼룩진 주댕이… 받아 보아라오리!"); }
             else if (Random.value < 0.45f) Toast.Show($"황제오리: {s.skillName}!");
         }
         /// <summary>코인마다: 뇌정 강림은 창끝에 하늘의 번개가 꽂힘 · 천벌은 메인홀 둘레에 낙뢰가 쏟아짐 · 벼락 내려찍기는 앞 땅에 번개.</summary>
@@ -113,10 +128,60 @@ namespace MoominAction
         {
             var s = ctx != null ? ctx.skill : null; if (s == null) return;
             Vector3 fwd = transform.forward; fwd.y = 0; fwd.Normalize();
+            if (s.skillId == "EMP_ORIBEON") { OribeonWave(ctx); return; }
+            if (s.mustClash)
+            {
+                kirukCtx = ctx; kirukEnd = Time.time + EmperorDuckMath.KirukWindow; flashT = 0.8f;
+                SparkBurst.Spawn(transform.position + Vector3.up * 3.4f, Vector3.up, 60, 6f, new Color(0.35f, 0.65f, 1f));
+                if (kirukTele) kirukTele.Hide(); kirukTele = TelegraphIndicator.Show(transform, Vector3.zero, 2.6f / Mathf.Max(0.01f, transform.localScale.x), EmperorDuckMath.KirukWindow, new Color(0.3f, 0.6f, 1f, 0.55f));
+                Toast.Show("파란 코인이 빛난다 — 지금 합을 쳐라!"); return;
+            }
             if (s.skillId == "EMP_SMITE") LightningFx.Strike(transform.position + fwd * 0.4f - transform.right * 1.1f + Vector3.up * 3.6f, 14f, 0.4f);
             else if (s.skillId == "EMP_HAMMER") LightningFx.Strike(transform.position + fwd * 2.4f, 10f, 0.3f);
             else if (s.skillId == "EMP_JUDGMENT")
                 for (int k = 0; k < 9; k++) { float a = k * 40f * Mathf.Deg2Rad; float r = k == 0 ? 0f : Random.Range(2f, 6.5f); LightningFx.Strike(transform.position + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r), 16f, k == 0 ? 0.6f : 0.35f); }
+        }
+
+        /// <summary>예고를 직접 그림: "오"번"리"개"오"공"리"격 = 먹구름 + 첫 줄기(십자) 예고, 끼룩 천벌 = 파란 원.</summary>
+        bool CustomTelegraph(SkillDefinition s)
+        {
+            if (s.skillId == "EMP_ORIBEON")
+            {
+                oriPos = transform.position; Vector3 f = transform.forward; f.y = 0; oriRot = Quaternion.LookRotation(f.sqrMagnitude > 0.01f ? f.normalized : Vector3.forward);
+                if (oriCloud != null) oriCloud.Part(0.4f); oriCloud = StormCloudFx.Spawn(oriPos + Vector3.up * 11f, 7.5f);
+                TelegraphWave(0, s.windup + s.HitTime(0)); return true;
+            }
+            if (s.mustClash) { kirukTele = TelegraphIndicator.Show(transform, Vector3.zero, 2.6f / Mathf.Max(0.01f, transform.localScale.x), s.windup, new Color(0.3f, 0.6f, 1f, 0.45f)); return true; }
+            return false;
+        }
+        Vector3 OriWorld(float x, float z) => oriPos + oriRot * new Vector3(x, 0f, z);
+        /// <summary>낙뢰 줄기 예고: 선분마다 노란 직사각형(TelegraphIndicator.ShowLine — 줄기 시작점에 둔 받침).</summary>
+        void TelegraphWave(int wave, float seconds)
+        {
+            foreach (var g in EmperorDuckMath.Pattern(wave))
+            {
+                Vector3 a = OriWorld(g.ax, g.az), b = OriWorld(g.bx, g.bz), d = b - a; d.y = 0; float len = d.magnitude; if (len < 0.1f) continue;
+                var pv = new GameObject("OribeonLine").transform; pv.position = a + Vector3.up * 0.03f; pv.rotation = Quaternion.LookRotation(d / len);
+                TelegraphIndicator.ShowLine(pv, len, EmperorDuckMath.PatternWidth, seconds, new Color(1f, 0.85f, 0.25f, 0.5f)); Destroy(pv.gameObject, seconds + 0.7f);
+            }
+        }
+        /// <summary>코인 하나 = 줄기 무리 하나: 0 십자 → 1 대각선 → 2 별(덤 코인은 다시 처음부터). 줄기 위면 ApplyHit(회피·방어·감전·에너지 그대로), 다음 무리 예고.</summary>
+        void OribeonWave(AttackContext ctx)
+        {
+            int wave = ctx.coinIndex % 3, n = 0;
+            foreach (var g in EmperorDuckMath.Pattern(wave))
+            {
+                Vector3 a = OriWorld(g.ax, g.az), b = OriWorld(g.bx, g.bz); int steps = Mathf.Max(1, Mathf.RoundToInt(Vector3.Distance(a, b) / EmperorDuckMath.PatternBoltSpacing));
+                for (int i = 0; i <= steps; i++) { Vector3 p = Vector3.Lerp(a, b, i / (float)steps); LightningFx.Bolt(p + Vector3.up * 13f, p, 0.32f, n % 5 == 0, 8, null, 0f); n++; }
+            }
+            if (oriCloud != null) oriCloud.Flash(1f); ThirdPersonCamera.Shake(0.28f, 0.45f); flashT = 0.7f;
+            if (playerStats != null && playerStats.IsAlive)
+            {
+                Vector3 local = Quaternion.Inverse(oriRot) * (playerStats.transform.position - oriPos);
+                if (EmperorDuckMath.InPattern(wave, local.x, local.z)) exec.resolver.ApplyHit(ctx, playerStats);
+            }
+            var s = ctx.skill; int next = ctx.coinIndex + 1;
+            if (next < exec.TotalCoins) TelegraphWave(next % 3, Mathf.Max(0.6f, Mathf.Max(s.attackInterval, s.HitTime(ctx.coinIndex) + s.activeWindow) - s.HitTime(ctx.coinIndex) + s.HitTime(next)));
         }
 
         /// <summary>평화: 플레이어 편(맞지 않음) · 보스바 끔 · 제자리.</summary>
@@ -132,9 +197,9 @@ namespace MoominAction
             pendingFight = false; fighting = true; stats.team = Team.Enemy; ec.showBossBar = true; stats.ResetStats(); phase2 = false; usedJudgment = false; judgmentAt = -1f;
             ec.skills.Clear(); foreach (var id in Phase1) { var sk = SkillLibrary.Get(id); if (sk != null) ec.skills.Add(sk); }
             if (brain != null) { brain.personality = EnemyPersonality.Boss; brain.aggroRange = 30f; brain.externalIdle = false; brain.home = home; brain.leash = 14f; }
-            Quests.AnnounceNow("⚡  뇌정의 시련 — 황제오리 콰과광  ⚡", "짐의 번개를 견뎌 보아라꽥!");
+            Quests.AnnounceNow("⚡  뇌정의 시련 — 황제오리 콰과광  ⚡", "그러면 번개로 증명하오리!");
             ThirdPersonCamera.Shake(0.35f, 0.8f); LightningFx.Strike(transform.position, 18f, 0.6f); flashT = 1f;
-            nextLine = Time.time + 9f; nextStrike = 0f; storm = 0; judgmentBonus = 0; Refresh();
+            nextLine = Time.time + 9f; nextStrike = 0f; storm = 0; judgmentBonus = 0; Refresh(); nextKiruk = Time.time + EmperorDuckMath.KirukFirstAt; kirukCtx = null;
         }
 
         void Update()
@@ -153,13 +218,23 @@ namespace MoominAction
             float d = Vector3.Distance(player.position, transform.position);
             if (!fighting) { PeaceUpdate(d); return; }
             if (playerStats != null && !playerStats.IsAlive) { EndTrialLost(); return; }
+            if (EmperorJudgment.Running) return;   // 천벌 컷신 중
+            // 끼룩 천벌: 파란 코인이 빛나는 동안 합이 없으면 → 천벌(방어·회피 불가)
+            if (kirukCtx != null && !kirukCtx.clashed && !stats.InClash && Time.time >= kirukEnd)
+            {
+                var kc = kirukCtx; kirukCtx = null; if (kirukTele) kirukTele.Hide();
+                if (playerStats != null && playerStats.IsAlive && !kc.cancelled) { Toast.Show("황제오리: 합도 못 치느냐오리!"); EmperorJudgment.Play(this, playerStats, kc); return; }
+            }
+            var kiruk = SkillLibrary.Get("EMP_KIRUK");
+            if (kiruk != null && Time.time >= nextKiruk && !ec.Busy && !stats.InClash && d < EmperorDuckMath.KirukRange)
+            { nextKiruk = Time.time + EmperorDuckMath.KirukCooldown; ec.Attack(kiruk, player); }
             // 2단계 「폭풍의 황제」
             if (!phase2 && stats.currentHealth <= stats.maxHealth * EmperorDuckMath.Phase2At)
             {
                 phase2 = true; storm = Mathf.Max(storm, EmperorDuckMath.Phase2Floor); Refresh();
                 foreach (var id in new[] { "EMP_STORM", "EMP_SMITE" }) { var k = SkillLibrary.Get(id); if (k != null && !ec.skills.Contains(k)) ec.skills.Add(k); }
                 ec.moveSpeed *= 1.12f; var ag = GetComponent<UnityEngine.AI.NavMeshAgent>(); if (ag) ag.speed = ec.moveSpeed;
-                Quests.AnnounceNow("2단계 — 폭풍의 황제", "콰과과광!!! 하늘이여, 짐의 분노를 내려라꽥!"); ThirdPersonCamera.Shake(0.3f, 1f); flashT = 1.4f;
+                Quests.AnnounceNow("2단계 — 폭풍의 황제", "콰과과광!!! 하늘이여, 짐의 분노를 내리라오리!"); ThirdPersonCamera.Shake(0.3f, 1f); flashT = 1.4f;
                 LightningFx.Strike(transform.position + Vector3.up * 3.5f, 18f, 0.7f); nextStrike = Time.time + 2.5f;
             }
             if (phase2) StrikeUpdate();
@@ -167,12 +242,12 @@ namespace MoominAction
             var judgment = SkillLibrary.Get("EMP_JUDGMENT");
             if (!usedJudgment && judgment != null && stats.currentHealth <= stats.maxHealth * EmperorDuckMath.JudgmentAt)
             {
-                if (judgmentAt < 0f) { judgmentAt = Time.time + 1.4f; Toast.Show("황제오리: 하늘이여… 천벌을 내리소서… 꽥!!"); ThirdPersonCamera.Shake(0.25f, 1.3f); Play("Thunder"); }
+                if (judgmentAt < 0f) { judgmentAt = Time.time + 1.4f; Toast.Show("황제오리: 하늘이여… 천벌을 내리소서오리!!"); ThirdPersonCamera.Shake(0.25f, 1.3f); Play("Thunder"); }
                 else if (Time.time >= judgmentAt && !ec.Busy && !stats.InClash) { ec.Attack(judgment, player); usedJudgment = true; }
             }
             // 황제의 일갈: 가까이서 휘두르면 막기(9초마다)
             if (!ec.Busy && !stats.Guarding && Time.time >= nextGuard && d < EmperorDuckMath.GuardRange && PlayerSwinging())
-            { nextGuard = Time.time + EmperorDuckMath.GuardCooldown; counterArmed = true; ec.Guard(player, EmperorDuckMath.GuardSeconds); Toast.Show("황제오리: 무엄하다꽥!"); }
+            { nextGuard = Time.time + EmperorDuckMath.GuardCooldown; counterArmed = true; ec.Guard(player, EmperorDuckMath.GuardSeconds); Toast.Show("황제오리: 무엄하다오리!"); }
             // 멀면 번개 깃 화살 먼저
             if (!ec.Busy && !stats.InClash && Time.time >= nextBolt)
             {
@@ -214,7 +289,7 @@ namespace MoominAction
                 ec.Hold(); Vector3 to = player.position - transform.position; to.y = 0;
                 if (to.sqrMagnitude > 0.1f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), 3f * Time.deltaTime);
                 if (JustLost && d < 7f) { JustLost = false; Talk(); return; }
-                if (!greeted) { greeted = true; Play("Thunder"); flashT = 0.9f; LightningFx.Strike(transform.position - transform.right * 1.1f + Vector3.up * 3.6f, 12f, 0.3f); Toast.Show(TrialWon ? "황제오리: 오오, 짐의 벗 민미로구나꽥!" : "콰과광!!! …누구냐꽥, 짐의 메인홀에 털 냄새를 풍기는 자는!"); }
+                if (!greeted) { greeted = true; Play("Thunder"); flashT = 0.9f; LightningFx.Strike(transform.position - transform.right * 1.1f + Vector3.up * 3.6f, 12f, 0.3f); Toast.Show(TrialWon ? "황제오리: 오, 번개를 견딘 하프국의 사신이로구나오리." : "콰과광!!! …누구냐오리, 짐의 메인홀에 하프국 털 냄새를 풍기는 자는!"); }
                 if (d < 6f) Interaction.Offer(this, d, "F   황제오리 콰과광에게 알현", Talk);
             }
             else
@@ -246,7 +321,7 @@ namespace MoominAction
             defeated = true; fighting = false; foreach (var s in strikes) if (s.tele) s.tele.Hide(); strikes.Clear();
             Mark(TrialWonId); JustLost = true;
             Quests.AnnounceNow("뇌정의 시련을 견뎌 냈다!", "황제오리 콰과광이 털썩 주저앉았다");
-            Toast.Show("황제오리: 콰… 콰과광… 꽥…"); LightningFx.Strike(transform.position, 16f, 0.5f);
+            Toast.Show("황제오리: 콰… 콰과광… 오리…"); LightningFx.Strike(transform.position, 16f, 0.5f);
             if (kingdom != null) kingdom.RespawnEmperor(5f);
         }
 

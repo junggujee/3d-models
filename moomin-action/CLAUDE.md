@@ -205,13 +205,20 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 
 ## 천상국 · 콰르릉 대공 · 풍선고래 열기구 (상세: docs/SKY_KINGDOM.md)
 - 섬 + 성 외관 + 실내 4공간(메인홀 대계단 → 복도 → 분수 광장 → 영주의 거처) `blender/build_sky_kingdom.py` → SkyKingdom.fbx(섬 z 700 · 실내 z 900 따로, 대문 ↔ 정문 SeaGate) · 런타임 `World/SkyKingdom.cs`(NavMesh 전 Ensure · 웨이브 멈춤)
-- 영주 = 천둥번개 오리 **콰르릉 대공**(노란 오리 인형 모양 — 사용자 사진) `blender/build_thunder_duck.py` → Models/ThunderDuck.fbx · duck_normal · `World/ThunderDuckLord.cs` · `Story/ThunderDuckStory.cs`(말끝 "꽥") · GameManager.thunderDuckPrefab
+- 영주 = 천둥번개 오리 **콰르릉 대공**(노란 오리 인형 모양 — 사용자 사진) `blender/build_thunder_duck.py` → Models/ThunderDuck.fbx · duck_normal · `World/ThunderDuckLord.cs` · `Story/ThunderDuckStory.cs`(말끝 "꽥" — 형 황제는 "오리") · GameManager.thunderDuckPrefab
 - 가는 법 = 풍선고래 열기구 `blender/build_whale_balloon.py` → WhaleBalloon.fbx · `World/WhaleBalloonRide.cs`(대장간 마당 ↔ 착륙장, 대장장이 대화 "천상국에 데려다줘" 또는 F · 떠오름/내려앉음 연출 · `InputAdapter.Locked`)
-- 천상국은 하프프와 **적대국**(구름 도둑 전쟁). 열기구 이동 중 **습격 이벤트**: 구름 쉼터 SkyWaypoint(z 460)에 내려 날파리 고래 FlyWhale · 미니 오리 MiniDuck 웨이브(`blender/build_sky_flyers.py` · 스킬 FLYWHALE_* / MINIDUCK_* · 프리팹은 enemyPrefabs 이름으로 찾음, minWave 999 라 일반 웨이브엔 안 나옴) → `WhaleBalloonRide.Ambush`. 열기구는 하늘색
+- 천상국은 하프프와 **적대국** · 고래국과 **동맹**(끼룩 전쟁 — 하프프가 고래국 바다를 반파). 뿌리 = 레인보우 딸기 전설. 열기구 이동 중 **습격 이벤트**: 구름 쉼터 SkyWaypoint(z 460)에 내려 날파리 고래 FlyWhale · 미니 오리 MiniDuck 웨이브(`blender/build_sky_flyers.py` · 스킬 FLYWHALE_* / MINIDUCK_* · 프리팹은 enemyPrefabs 이름으로 찾음, minWave 999 라 일반 웨이브엔 안 나옴) → `WhaleBalloonRide.Ambush`. 열기구는 하늘색
 
 ## 황제오리 콰과광 · 감전 (상세: docs/EMPEROR_DUCK.md · STATUS_ENERGY.md)
 - 감전 `StatusEffects/ShockEffect.cs`: 스킬을 쓸 때마다 확률(강도×10%, 최대 60%)로 1.2초 경직 + 스킬 실패 — `SkillExecutor.UseSkill` 의 `StatusEffectManager.TryShock`. 스킬 필드 shockOnHeads/Tails
 - 모델 `blender/build_emperor_duck.py` → Models/EmperorDuck.fbx(+ `--preview` · `--portrait` emperor_*) · 프리팹 EmperorDuck(enemyPrefabs, minWave 999) · 문장 BossEmblem_EmperorDuck
 - `World/EmperorDuck.cs`(SkyKingdom.SpawnEmperor 가 메인홀 Mark_Emperor 에 세움 · 평화 ↔ 시련 · 지면 RespawnEmperor 로 다시 서서 승리 대화) · 대사 `Story/EmperorDuckStory.cs` · 여왕 연계 퀘스트 `Quests.QueenLetter`(queen_letter → emperor_reply, 보상 thunder_plume)
-- 규칙 `Crafting/EmperorDuckMath.cs`(뇌운 0~6 · 50% 낙뢰 · 25% 천벌, status_tests) · 기술 EMP_* 8개 · 낙뢰 `Effects/LightningFx.cs` · 투사체 `ProjectileKind.Bolt` · 일러스트 `IllustrationSubject.Emperor`(C# EmperorScene ↔ Python emp_scene 같이)
-- 화해(TrialWon) 뒤 WhaleBalloonRide 습격 20% · 1웨이브
+- 규칙 `Crafting/EmperorDuckMath.cs`(뇌운 0~6 · 50% 낙뢰 · 25% 천벌, status_tests) · 기술 EMP_* 10개 · 낙뢰 `Effects/LightningFx.cs` · 투사체 `ProjectileKind.Bolt` · 일러스트 `IllustrationSubject.Emperor`(C# EmperorScene ↔ Python emp_scene 같이)
+- 시련 승리(TrialWon) 뒤: 동맹 보류 + 조건(붙잡은 고래들을 바다로 돌려보낸 뒤) · 정찰대 철수 → WhaleBalloonRide 습격 20% · 1웨이브. 황제 말끝 "~오리", 친서 대사는 사용자 지정 문장 그대로
+- 새 기술: EMP_ORIBEON(합 불가 광역 · 먹구름 `Effects/StormCloudFx` · 십자→대각→별 번개 `EmperorDuckMath.Pattern`) · EMP_KIRUK(**반드시 합** 파란 코인 `SkillDefinition.mustClash` — 비기면 +1 강제 승리, 지면 `World/EmperorJudgment` 연출: 부리 못 박기 → 벼락 4초 → 햇빛 → 거대 삼지창, 민미 체력 1 남김). 피해는 `scriptedHits` + `ApplyHit`
+
+## 레인보우 딸기 전설 · 벽화 · 왕궁 도서관 (상세: docs/SKY_KINGDOM.md · CASTLE.md)
+- 설정(사용자 지정): 오리·하프·고래는 한 바다의 세 친구 → 레인보우 딸기를 두고 전쟁 → 고래는 바다, 하프는 땅, 오리는 하늘로. 글 `Story/RainbowLegend.cs`(순수 C#, 사용자 원문 그대로 — 고치지 말 것)
+- 연출 `UI/LegendScroll.cs`(PlayAll/PlayChapter/PlayMural — 양피지 금빛 글자 한 줄씩 · 그림 교차 · 마지막 질문 뒤 암전, UIState.Paused + 실제 시간, `InputAdapter.AdvancePressed`) ↔ `tools/legend_art.py`·`legend_mock.py`(배치 숫자 같이)
+- 천상국 메인홀 벽화 4점 `World/SkyMural.cs`(양쪽 벽 둘씩, 마크로 좌표 맞춤) · 프롤로그 = 새 게임 때 한 번(`GameManager.Prologue`, SaveSystem.StartedNew)
+- 왕궁 도서관(알현실 위 2층, **방 모델은 사용자 참고 그림 대기**): 사서 `Story/LibrarianStory.cs` · 책 `World/LegendBook.cs` · 퀘스트 `Quests.LegendBooks`(legend_book ×5 → rainbow_clue)

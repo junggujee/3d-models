@@ -105,6 +105,8 @@ namespace MoominAction
         public CoinEffect coinEffect = CoinEffect.None;
         [Header("무기 고유")] [Tooltip("코인마다 타격 시점(비우면 hitTime) — 회절원참격의 마지막 내려찍기처럼 클립마다 다를 때")] public float[] hitTimes;
         [Tooltip("파괴불가 코인(빨간 코인): 합에서 져도 스킬이 끊기지 않고 남은 코인을 이어서 씀")] public bool unbreakableCoins;
+        [Tooltip("피해를 CombatResolver 가 아니라 주인 스크립트가 ApplyHit 으로 줌(패턴 낙뢰 · 반드시 합 기술) — 히트박스는 열려 있어 합은 가능")] public bool scriptedHits;
+        [Tooltip("반드시 합(파란 코인): 방어·회피 불가, 히트박스가 열린 동안 합을 쳐서 이겨야만 안 맞음")] public bool mustClash;
         [Tooltip("회전 쌍검 결투 고조가 최대일 때만 사용(쓰면 고조 0)")] public bool requiresDuelHeat;
         [Tooltip("특수 연출(vfx)을 마지막 코인에서만")] public bool vfxLastCoinOnly;
         [TextArea] public string description;

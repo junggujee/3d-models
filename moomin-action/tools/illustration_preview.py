@@ -116,6 +116,24 @@ def emp_scene(sid, fx, stroke, arc, ASP):
         for k in range(3): arc((fx + .25, .5), .3 + k * .05, .38 + k * .05, -70, 70, .014 - k * .003, .9, .4 if k == 0 else 0, n=20)
         Z(fx + .35, .52, ASP + .1, .55, 7, .04, .02, 1, .3, 600)
         return (fx, 20, 0, 2)
+    if sid == "EMP_ORIBEON":
+        for k in range(7): arc((fx + .05 + k * .26, .98 + .03 * hr(k + 900)), .2, .08, 180, 360, .03, .55, 0, n=16)
+        for k in range(7): x0 = fx + .3 + k * .2; Z(x0, .94, x0 + .06 * (hr(k + 910) - .5), .05, 8, .05, .01 + .016 * hr(k + 920), 1, .4 if k % 3 == 0 else 0, 930 + k * 13)
+        cx = fx + .95; stroke((cx - .55, .05), (cx + .55, .05), .012, .9, .4); stroke((cx, .01), (cx, .14), .012, .9, .4)
+        for k in range(5):
+            a0, a1 = math.radians(90 + k * 144), math.radians(90 + (k + 1) * 144); stroke((cx + math.cos(a0) * .42, .07 + math.sin(a0) * .06), (cx + math.cos(a1) * .42, .07 + math.sin(a1) * .06), .006, .8, 0)
+        return (fx, 10, -30, -55)
+    if sid == "EMP_KIRUK":
+        cx = fx + .88
+        for k in range(5): arc((cx - .5 + k * .25, 1.0), .19, .07, 180, 360, .03, .55, 0, n=16)
+        arc((cx, .86), .42, .07, 0, 360, .012, 1, .4, n=36)
+        arc((cx, .62), .13, .26, 200, 340, .03, 1, .3, n=22); stroke((cx - .12, .7), (cx, .3), .02, 1, .3); stroke((cx + .12, .7), (cx, .3), .02, 1, .3)
+        arc((cx, .17), .11, .1, 0, 360, .016, .85, 0, n=24)
+        for k in range(4):
+            a = math.radians(200 + k * 45); Z(cx + math.cos(a) * .42, .86 + math.sin(a) * .07, cx + .03 * (hr(k + 950) - .5), .22, 6, .04, .008 + .008 * hr(k + 960), 1, .4 if k % 2 == 0 else 0, 970 + k * 11)
+        for k in range(12):
+            a = math.radians(k * 30); stroke((cx + math.cos(a) * .14, .17 + math.sin(a) * .12), (cx + math.cos(a) * .26, .17 + math.sin(a) * .2), .005, .9, 0)
+        return (fx, -8, 80, 86)
     for k in range(3): arc((fx - .02, .62), .22 + k * .1, .22 + k * .1, 0, 360, .008, .8, .4, n=30)   # EMP_JUDGMENT
     for k in range(7):
         x0 = fx + .4 + k * .2; Z(x0, 1.05, x0 + .05 * (hr(k + 700) - .5), .04 + .1 * hr(k + 720), 8, .05, .012 + .02 * hr(k + 740), 1, 1 if hr(k) > .5 else 0, 760 + k * 13)
@@ -484,10 +502,11 @@ if __name__ == "__main__":
     out = Image.new("RGB", (W * 3 + 16, H * 4 + 20), (30, 30, 30))
     for i, (sid, ac) in enumerate(GS): out.paste(render("Slash", 81 + i, ac, "general", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
     out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "gosunsin_skill_illustrations.png"))
-    # 황제오리(천상국 뇌황) 기술 8종(SkillLibrary EMP_* — 둥근 오리 실루엣 · 황제관 · 망토 · 뇌정 삼지창, 번개 줄기)
-    EMP = ["EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_STORM", "EMP_SMITE", "EMP_SCEPTER", "EMP_JUDGMENT"]
-    out = Image.new("RGB", (W * 3 + 16, H * 3 + 16), (30, 30, 30))
-    for i, sid in enumerate(EMP): out.paste(render("Slash", 101 + i, (242, 199, 38) if sid != "EMP_JUDGMENT" else (153, 77, 230), "emperor", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
+    # 황제오리(천상국 뇌황) 기술 10종(SkillLibrary EMP_* — 둥근 오리 실루엣 · 황제관 · 망토 · 뇌정 삼지창, 번개 줄기)
+    EMP = ["EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_STORM", "EMP_SMITE", "EMP_SCEPTER", "EMP_JUDGMENT", "EMP_ORIBEON", "EMP_KIRUK"]
+    EAC = {"EMP_JUDGMENT": (153, 77, 230), "EMP_KIRUK": (51, 115, 242)}
+    out = Image.new("RGB", (W * 3 + 16, H * 4 + 20), (30, 30, 30))
+    for i, sid in enumerate(EMP): out.paste(render("Slash", 101 + i, EAC.get(sid, (242, 199, 38)), "emperor", scene=sid), (4 + (i % 3) * (W + 4), 4 + (i // 3) * (H + 4)))
     out.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "previews", "emperor_skill_illustrations.png"))
     # 펫 하프물범 기술 2종(몽실 박치기 Rush · 물방울 뿜기 Throw)
     out = Image.new("RGB", (W * 2 + 12, H + 8), (30, 30, 30))

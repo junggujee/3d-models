@@ -67,6 +67,18 @@ namespace MoominAction
             if (npcPrefab != null && !TryGetComponent<VillageSpawner>(out _)) gameObject.AddComponent<VillageSpawner>().npcPrefab = npcPrefab;
             if (enemyPrefabs.Count > 0 && !TryGetComponent<HuntZoneSpawner>(out _)) gameObject.AddComponent<HuntZoneSpawner>().prefabs = enemyPrefabs;   // 토벌 구역(NavMesh 를 구운 뒤)
             if (!TryGetComponent<InteractionRunner>(out _)) gameObject.AddComponent<InteractionRunner>();   // F 상호작용(펫·NPC) 정리
+            if (SaveSystem.StartedNew && !Quests.Log.IsDone(PrologueId)) StartCoroutine(Prologue());
+        }
+
+        /// <summary>새 게임 프롤로그: 레인보우 딸기의 전설 전문(UI/LegendScroll — 사용자 지정). 한 번만(Quests.Log 기록 → 저장에 포함).</summary>
+        public const string PrologueId = "prologue_legend";
+        System.Collections.IEnumerator Prologue()
+        {
+            Quests.Log.Accept(PrologueId); Quests.Log.Complete(PrologueId);
+            yield return null;
+            while (SceneFader.Busy) yield return null;
+            yield return new WaitForSecondsRealtime(0.6f);
+            UI.LegendScroll.PlayAll(() => Toast.Show("세 왕국의 전설은 지금도 이어지고 있다…"));
         }
         public void AddScore(int s) { Score += s; }
         void OnDestroy() { RunStats.Unhook(); StunFx.Unhook(); Hunts.Unhook(); if (Instance == this) Instance = null; }

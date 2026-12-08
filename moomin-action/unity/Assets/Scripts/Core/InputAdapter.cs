@@ -93,5 +93,7 @@ namespace MoominAction
         public static bool LockOnPressed() => Locked ? false : LockOnPressed_Raw();
         public static int QuickPressed() => Locked ? -1 : QuickPressed_Raw();
         public static bool PetCommandPressed() => Locked ? false : PetCommandPressed_Raw();
+        /// <summary>연출 넘기기(전설 두루마리 등 — 메뉴 입력이라 Locked 와 무관): 확인 키 · 좌클릭 · F.</summary>
+        public static bool AdvancePressed() => ConfirmPressed() || AttackPressed_Raw() || InteractPressed_Raw();
     }
 }

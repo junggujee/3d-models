@@ -90,6 +90,11 @@ def coin(look, size):
         c = np.where((octd > -.12)[..., None], c * .7, c); c = np.where((np.abs(r - .45) < .04)[..., None], c * .4 + np.array([1, .97, .8]) * .6, c)
     elif look == 2:
         t = np.clip(r, 0, 1)[..., None]; c = np.array([.55, .53, .5]) * (1 - t) + np.array([.3, .29, .28]) * t; c = np.where((octd > -.12)[..., None], c * .75, c)
+    elif look == 4:   # 반드시 합: 파란 코인(대기·앞면) — SkillPanelArt.Coin(4)
+        t = np.clip((y * -.5 + .5) * .7 + r * .35, 0, 1)[..., None]; c = np.array([.55, .85, 1]) * (1 - t) + np.array([.1, .3, .85]) * t
+        c = np.where((octd > -.12)[..., None], np.array([.85, .72, .35]), c); c = np.where((np.abs(r - .45) < .04)[..., None], c * .3 + .7, c)
+    elif look == 5:   # 파란 코인 뒷면
+        t = np.clip(r, 0, 1)[..., None]; c = np.array([.2, .32, .6]) * (1 - t) + np.array([.08, .12, .3]) * t; c = np.where((octd > -.12)[..., None], np.array([.55, .46, .25]), c)
     else:
         c = np.broadcast_to(np.array([.75, .58, .25]), (64, 64, 3)); a = np.where(octd > -.14, a, 0)
     img = np.dstack([c, a])[::-1]; return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGBA").resize((size, size), Image.LANCZOS)

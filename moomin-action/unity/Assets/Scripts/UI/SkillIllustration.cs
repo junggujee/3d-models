@@ -492,6 +492,21 @@ namespace MoominAction.UI
                     for (int k = 0; k < 3; k++) Arc(fx + .25f, .5f, .3f + k * .05f, .38f + k * .05f, -70f, 70f, .014f - k * .003f, .9f, k == 0 ? .4f : 0f, 20);
                     Zig(fx + .35f, .52f, ASP + .1f, .55f, 7, .04f, .02f, 1f, .3f, 600);
                     return new EmpPose(fx, 20f, 0f, 2f);
+                case "EMP_ORIBEON":  // "오"번"리"개"오"공"리"격: 머리 위 먹구름 띠 + 구름에서 땅으로 쏟아지는 줄기 + 땅의 십자·별 금
+                    for (int k = 0; k < 7; k++) Arc(fx + .05f + k * .26f, .98f + .03f * Hr(k + 900), .2f, .08f, 180f, 360f, .03f, .55f, 0f, 16);
+                    for (int k = 0; k < 7; k++) { float x0 = fx + .3f + k * .2f; Zig(x0, .94f, x0 + .06f * (Hr(k + 910) - .5f), .05f, 8, .05f, .01f + .016f * Hr(k + 920), 1f, k % 3 == 0 ? .4f : 0f, 930 + k * 13); }
+                    { float cx = fx + .95f; Stroke(cx - .55f, .05f, cx + .55f, .05f, .012f, .9f, .4f, false); Stroke(cx, .01f, cx, .14f, .012f, .9f, .4f, false);
+                      for (int k = 0; k < 5; k++) { float a0 = (90f + k * 144f) * Mathf.Deg2Rad, a1 = (90f + (k + 1) * 144f) * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a0) * .42f, .07f + Mathf.Sin(a0) * .06f, cx + Mathf.Cos(a1) * .42f, .07f + Mathf.Sin(a1) * .06f, .006f, .8f, 0f, false); } }
+                    return new EmpPose(fx, 10f, -30f, -55f);
+                case "EMP_KIRUK":    // 끼룩 천벌: 먹구름 + 금 고리 → 거대 부리가 작은 털뭉치(민미)를 못처럼 박음 + 고리에서 모이는 벼락
+                    { float cx = fx + .88f;
+                      for (int k = 0; k < 5; k++) Arc(cx - .5f + k * .25f, 1.0f, .19f, .07f, 180f, 360f, .03f, .55f, 0f, 16);
+                      Arc(cx, .86f, .42f, .07f, 0f, 360f, .012f, 1f, .4f, 36);
+                      Arc(cx, .62f, .13f, .26f, 200f, 340f, .03f, 1f, .3f, 22); Stroke(cx - .12f, .7f, cx, .3f, .02f, 1f, .3f, false); Stroke(cx + .12f, .7f, cx, .3f, .02f, 1f, .3f, false);   // 아래를 향한 부리
+                      Arc(cx, .17f, .11f, .1f, 0f, 360f, .016f, .85f, 0f, 24);   // 눌린 털뭉치
+                      for (int k = 0; k < 4; k++) { float a = (200f + k * 45f) * Mathf.Deg2Rad; Zig(cx + Mathf.Cos(a) * .42f, .86f + Mathf.Sin(a) * .07f, cx + .03f * (Hr(k + 950) - .5f), .22f, 6, .04f, .008f + .008f * Hr(k + 960), 1f, k % 2 == 0 ? .4f : 0f, 970 + k * 11); }
+                      for (int k = 0; k < 12; k++) { float a = k * 30f * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a) * .14f, .17f + Mathf.Sin(a) * .12f, cx + Mathf.Cos(a) * .26f, .17f + Mathf.Sin(a) * .2f, .005f, .9f, 0f, true); } }
+                    return new EmpPose(fx, -8f, 80f, 86f);
                 default:             // EMP_JUDGMENT 천벌 — 뇌황의 심판: 등 뒤 후광 고리 + 하늘에서 쏟아지는 번개 여럿 + 갈라진 땅
                     for (int k = 0; k < 3; k++) Arc(fx - .02f, .62f, .22f + k * .1f, .22f + k * .1f, 0f, 360f, .008f, .8f, .4f, 30);
                     for (int k = 0; k < 7; k++) { float x0 = fx + .4f + k * .2f; Zig(x0, 1.05f, x0 + .05f * (Hr(k + 700) - .5f), .04f + .1f * Hr(k + 720), 8, .05f, .012f + .02f * Hr(k + 740), 1f, Hr(k) > .5f ? 1f : 0f, 760 + k * 13); }

@@ -12,6 +12,7 @@ namespace MoominAction
     ///  · Start: 황제오리 콰과광(enemyPrefabs EmperorDuck → World/EmperorDuck)을 메인홀 대계단 아래(Mark_Emperor — 옥좌는 층계참)에,
     ///           영주(GameManager.thunderDuckPrefab → World/ThunderDuckLord)를 영주의 거처에, 풍선고래 열기구 두 대(마을 대장간 마당 · 섬 착륙장 — World/WhaleBalloonRide)
     ///  · 구름 쉼터(SkyWaypoint — 열기구 길 중간): 날파리 고래 · 미니 오리 정찰대 습격 전투 자리(World/WhaleBalloonRide)
+    ///  · 메인홀 벽화 4점(World/SkyMural — 레인보우 딸기 전설, F = 전설 두루마리)
     ///  · 천상국 안 = 웨이브 멈춤(Inside)
     /// </summary>
     public class SkyKingdom : MonoBehaviour
@@ -88,6 +89,7 @@ namespace MoominAction
         void Start()
         {
             SpawnLord(); SpawnEmperor();
+            SkyMural.Build(this);
             WhaleBalloonRide.Setup(this);
         }
         void SpawnLord()
