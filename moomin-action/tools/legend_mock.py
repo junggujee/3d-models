@@ -10,8 +10,8 @@ PREV = os.path.join(ROOT, "previews")
 W, H = 1920, 1080
 
 # LegendScroll.cs 와 같게
-SCROLL = (1700, 1000); TITLE_Y = 372; HEAD_Y = 322; IMAGE_Y = 108; IMAGE_W = 620; IMAGE_H = 349; FRAME_PAD = 16
-TEXT_TOP = -92; TEXT_H = 318; TEXT_W = 1240; LINE_GAP = 16; HINT_Y = -402
+SCROLL = (1860, 1064); TITLE_Y = 418; HEAD_Y = 368; IMAGE_X = -310; IMAGE_Y = -40; IMAGE_W = 940; IMAGE_H = 700; FRAME_PAD = 16
+TEXT_X = 505; TEXT_TOP = 320; TEXT_H = 700; TEXT_W = 560; LINE_GAP = 18; HINT_X = 505; HINT_Y = -438
 TITLE_SIZE = 50; HEAD_SIZE = 28; LINE_SIZE = 29; HINT_SIZE = 18
 GOLD_TOP = (250, 209, 107); GOLD_BOTTOM = (168, 107, 26); INK = (51, 26, 8)
 
@@ -70,9 +70,9 @@ def picture(img, name):
     for (x0, x1, dx0, dx1) in ((0, bs, 0, b), (bs, S - bs, b, fw - b), (S - bs, S, fw - b, fw)):
         for (y0, y1, dy0, dy1) in ((0, bs, 0, b), (bs, S - bs, b, fh - b), (S - bs, S, fh - b, fh)):
             part(x0, y0, x1, y1, dx0, dy0, dx1, dy1)
-    img.alpha_composite(out, (int(sx(-fw / 2)), int(sy(IMAGE_Y + fh / 2))))
+    img.alpha_composite(out, (int(sx(IMAGE_X - fw / 2)), int(sy(IMAGE_Y + fh / 2))))
     tint = np.asarray(pic.resize((pw, ph), Image.LANCZOS)).astype(np.float32) * np.array([1, .95, .86])
-    img.paste(Image.fromarray(tint.clip(0, 255).astype(np.uint8)), (int(sx(-pw / 2)), int(sy(IMAGE_Y + ph / 2))))
+    img.paste(Image.fromarray(tint.clip(0, 255).astype(np.uint8)), (int(sx(IMAGE_X - pw / 2)), int(sy(IMAGE_Y + ph / 2))))
 
 
 def base(title, head, image):
@@ -84,14 +84,14 @@ def base(title, head, image):
     gold_text(img, head, ImageFont.truetype(F_HEAD, HEAD_SIZE), sx(0), sy(HEAD_Y) - HEAD_SIZE * 0.65, glow=False)
     picture(img, image)
     d = ImageDraw.Draw(img); f = ImageFont.truetype(F_BODY, HINT_SIZE); t = "클릭 · Space  다음      Esc  건너뛰기"
-    d.text((sx(0) - d.textlength(t, font=f) / 2, sy(HINT_Y) - HINT_SIZE / 2), t, font=f, fill=(89, 56, 26, 217))
+    d.text((sx(HINT_X) - d.textlength(t, font=f) / 2, sy(HINT_Y) - HINT_SIZE / 2), t, font=f, fill=(89, 56, 26, 217))
     return img
 
 
 def lines(img, texts, last_alpha=1.0):
     f = ImageFont.truetype(F_BODY, LINE_SIZE); y = sy(TEXT_TOP)
     for i, t in enumerate(texts):
-        h = gold_text(img, t, f, sx(0), y, width=TEXT_W, alpha=last_alpha if i == len(texts) - 1 else 1.0)
+        h = gold_text(img, t, f, sx(TEXT_X), y, width=TEXT_W, alpha=last_alpha if i == len(texts) - 1 else 1.0)
         y += max(LINE_SIZE * 1.4, h) + LINE_GAP
 
 
@@ -101,7 +101,7 @@ def main():
     src = open(os.path.join(ROOT, "unity", "Assets", "Scripts", "Story", "RainbowLegend.cs"), encoding="utf-8").read()
     ch4 = re.findall(r'new Line\("([^"]+)"', src.split("제4권")[1].split("제5권")[0])
     img = base("레인보우 딸기의 전설", "제4권 · 셋으로 나뉜 세상", "sea")
-    lines(img, ch4[2:5], 0.55)
+    lines(img, ch4[0:5], 0.55)
     img.convert("RGB").save(os.path.join(PREV, "legend_scroll_mock.png")); print("✔ legend_scroll_mock.png")
 
     ch2 = re.findall(r'new Line\("([^"]+)"', src.split("제2권")[1].split("제3권")[0])

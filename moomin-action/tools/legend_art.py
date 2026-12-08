@@ -13,8 +13,8 @@ os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(11)
 
 # 배치(UI 단위) — LegendScroll.cs 의 SCROLL/PAPER/ROD 와 같게
-SCROLL = (1700, 1000)      # 그림 전체(봉 포함)
-PAPER = (1560, 900)        # 양피지
+SCROLL = (1860, 1064)      # 그림 전체(봉 포함) — 화면(1920×1080)을 거의 채움
+PAPER = (1720, 964)        # 양피지
 ROD_H = 46                 # 봉 굵기
 FRAME = 192; FRAME_B = 60  # 그림 틀 원본 크기(픽셀, 2배 해상도 — UITheme.Art 는 pixelsPerUnit 200) · 9분할 테두리 60px = UI 30
 

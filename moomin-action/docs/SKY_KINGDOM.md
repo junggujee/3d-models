@@ -37,5 +37,6 @@
 - 그림: 사용자 그림 4장 → `Resources/World/Murals/mural_1..4.jpg`(원본 `docs/refs/sky_mural_*.jpg`). 1 세 친구가 손을 모음 · 2 전설의 무지개 딸기 · 3 전쟁 · 4 하늘/땅/바다로 떠남.
 - 자리(사용자 선택): 정문과 대계단 사이 양쪽 벽에 둘씩 — 메인홀 좌표 벽 x ±15, y 4·16, 높이 3.3(아래층 금 몰딩 판 위). `World/SkyMural.cs` 가 `Mark_InExit`·`Mark_HallCenter` 로 좌표를 맞춰 런타임에 세움(모델 재내보내기 불필요).
 - 순서: 정문 쪽 왼 → 오른 → 계단 쪽 왼 → 오른 = 딸기(2권) · 전쟁(3권) · 떠남(4권) · 다시 하나로(5권). F = 전설 두루마리 `LegendScroll.PlayMural`(벽화 이름 · 설명 + 그 장).
-- 전설 글: `Story/RainbowLegend.cs`(순수 C#, 사용자 원문 5장 + 맺음말). 연출 `UI/LegendScroll.cs`: 낡은 양피지 위 금빛 글자가 한 줄씩, 줄마다 벽화 · 바다/대지/하늘 그림(mural_4 잘라 만든 `Resources/UI/Legend/sea|land|sky.jpg`), 마지막 질문 뒤 암전 → 맺음말. 그림 `tools/legend_art.py`, 미리보기 `tools/legend_mock.py`(배치 숫자 같이).
+- 2층 회랑 받침 기둥은 y 1 · 10 · 22 · 34(벽화 y 4 · 16 바로 앞을 가리지 않게 옮김). 벽에 걸린 모습 확인 `blender/render_sky_murals.py` → previews/sky_murals/(정면 4 · 옆 · 홀 전경 · sheet.jpg)
+- 전설 글: `Story/RainbowLegend.cs`(순수 C#, 사용자 원문 5장 + 맺음말). 연출 `UI/LegendScroll.cs`(두루마리 1860×1064 · 2단: 왼쪽 큰 그림 칸 940×700 — 가로 그림 940×529 · 세로 그림 497×700, 오른쪽 글 칸 560 폭): 낡은 양피지 위 금빛 글자가 한 줄씩, 줄마다 벽화 · 바다/대지/하늘 그림(mural_4 잘라 만든 `Resources/UI/Legend/sea|land|sky.jpg`), 마지막 질문 뒤 암전 → 맺음말. 그림 `tools/legend_art.py`, 미리보기 `tools/legend_mock.py`(배치 숫자 같이).
 - 전문이 나오는 때(사용자 선택): 새 게임 프롤로그(`GameManager.Prologue`, 기록 prologue_legend) · 왕궁 도서관 책 5권을 모두 돌려줬을 때.

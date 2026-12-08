@@ -20,8 +20,9 @@ namespace MoominAction.UI
     public class LegendScroll : MonoBehaviour
     {
         // 배치(UI 단위, 1920×1080 화면 가운데 기준) — tools/legend_mock.py 와 같게
-        public const float ScrollW = 1700f, ScrollH = 1000f, TitleY = 372f, HeadY = 322f, ImageY = 108f, ImageW = 620f, ImageH = 349f, FramePad = 16f,
-                           TextTop = -92f, TextH = 318f, TextW = 1240f, LineGap = 16f, HintY = -402f;
+        // 2단: 왼쪽 = 큰 그림(가로 그림 940×529 · 세로 그림 497×700) · 오른쪽 = 글 줄(세로로 쌓이고 넘치면 오래된 줄부터 사라짐)
+        public const float ScrollW = 1860f, ScrollH = 1064f, TitleY = 418f, HeadY = 368f, ImageX = -310f, ImageY = -40f, ImageW = 940f, ImageH = 700f, FramePad = 16f,
+                           TextX = 505f, TextTop = 320f, TextH = 700f, TextW = 560f, LineGap = 18f, HintX = 505f, HintY = -438f;
         public const int TitleSize = 50, HeadSize = 28, LineSize = 29, HintSize = 18;
         public static readonly Color GoldTop = new Color(0.98f, 0.82f, 0.42f), GoldBottom = new Color(0.66f, 0.42f, 0.10f),
                                      InkShadow = new Color(0.20f, 0.10f, 0.03f, 0.85f), GlowColor = new Color(1f, 0.80f, 0.35f, 0.30f), HintColor = new Color(0.35f, 0.22f, 0.10f, 0.85f);
@@ -55,16 +56,16 @@ namespace MoominAction.UI
             title = Gold(StyleDisplay(Txt(root, RainbowLegend.Title, TitleSize, Color.white, TextAnchor.MiddleCenter), true)); At(title.rectTransform, new Vector2(.5f, .5f), new Vector2(0, TitleY), new Vector2(1300, 70));
             head = Gold(StyleHeading(Txt(root, "", HeadSize, Color.white, TextAnchor.MiddleCenter))); At(head.rectTransform, new Vector2(.5f, .5f), new Vector2(0, HeadY), new Vector2(1300, 40));
 
-            frame = Img(root, "Frame", UITheme.Art("Legend", "ImageFrame", new Vector4(30, 30, 30, 30)), Color.white); At(frame.rectTransform, new Vector2(.5f, .5f), new Vector2(0, ImageY), frameTarget + Vector2.one * FramePad * 2);
+            frame = Img(root, "Frame", UITheme.Art("Legend", "ImageFrame", new Vector4(30, 30, 30, 30)), Color.white); At(frame.rectTransform, new Vector2(.5f, .5f), new Vector2(ImageX, ImageY), frameTarget + Vector2.one * FramePad * 2);
             frame.color = new Color(1, 1, 1, 0);
             for (int i = 0; i < 2; i++)
             {
-                var r = NewRect("Picture" + i, root); At(r, new Vector2(.5f, .5f), new Vector2(0, ImageY), frameTarget);
+                var r = NewRect("Picture" + i, root); At(r, new Vector2(.5f, .5f), new Vector2(ImageX, ImageY), frameTarget);
                 pics[i] = r.gameObject.AddComponent<RawImage>(); pics[i].raycastTarget = false; pics[i].color = new Color(1f, .95f, .86f, 0f);
             }
 
-            textArea = NewRect("Lines", root); Set(textArea, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, 1f), new Vector2(0, TextTop), new Vector2(TextW, TextH));
-            hint = Txt(root, "클릭 · Space  다음      Esc  건너뛰기", HintSize, HintColor, TextAnchor.MiddleCenter); At(hint.rectTransform, new Vector2(.5f, .5f), new Vector2(0, HintY), new Vector2(900, 30));
+            textArea = NewRect("Lines", root); Set(textArea, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, 1f), new Vector2(TextX, TextTop), new Vector2(TextW, TextH));
+            hint = Txt(root, "클릭 · Space  다음      Esc  건너뛰기", HintSize, HintColor, TextAnchor.MiddleCenter); At(hint.rectTransform, new Vector2(.5f, .5f), new Vector2(HintX, HintY), new Vector2(TextW, 30));
             if (hint.TryGetComponent<Shadow>(out var hs)) hs.enabled = false;
 
             night = Box(root, "Night", Color.black); Stretch(night.rectTransform); night.color = new Color(0, 0, 0, 0);

@@ -216,7 +216,7 @@ for s in (-1, 1):
         bi.cyl((s * (HX - 4.1), y, GZ), (s * (HX - 4.1), y, GZ + 1.0), 0.05, "Sky_Gold", seg=6)
     bi.box(s * (HX - 4.1), 11, GZ + 1.05, 0.12, 18, 0.1, "Sky_Gold"); bi.box(s * (HX - 4.1), 35.5, GZ + 1.05, 0.12, 9, 0.1, "Sky_Gold")
     ci.box(s * (HX - 4.1), 11, GZ + 0.6, 0.2, 18, 1.2, "Sky_Gold"); ci.box(s * (HX - 4.1), 35.5, GZ + 0.6, 0.2, 9, 1.2, "Sky_Gold")
-    for y in range(4, 40, 8): column(bi, s * (HX - 4.1), y, 0.0, GZ - 0.4, 0.4)
+    for y in (1.0, 10.0, 22.0, 34.0): column(bi, s * (HX - 4.1), y, 0.0, GZ - 0.4, 0.4)   # 벽화(y 4 · 16, World/SkyMural.cs) 앞을 가리지 않는 자리
 bi.box(0, HY1 - 2, GZ - 0.2, 22, 4, 0.4, "Sky_Marble"); ci.box(0, HY1 - 2, GZ - 0.2, 22, 4, 0.4, "Sky_Marble")
 # 대계단: 가운데 한 줄 → 층계참 → 양쪽으로 갈라져 앞으로 올라가 회랑으로
 for i in range(12):
