@@ -84,12 +84,54 @@ namespace MoominAction
             return false;
         }
 
-        // ── 끼룩으로 얼룩진 주댕이, 응당 마땅한 천벌을 내리노니라!: 반드시 합(파란 코인) — 지면 체력이 꼭 1 남음
+        // ── 끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!: 반드시 합(파란 코인) — 지면 체력이 꼭 1 남음
         public const float KirukCooldown = 30f, KirukFirstAt = 14f, KirukRange = 7f, KirukWindow = 1.8f;
         public const int KirukBolts = 7; public const float KirukBoltShare = 0.55f;
         /// <summary>천벌 컷신 피해 나누기: 체력 hp 를 1 만 남기도록 — 벼락 bolts 번이 share 만큼 나눠 깎고, 마지막 삼지창이 나머지(남은 체력 - 1).</summary>
         public static float KirukBoltDamage(float hp, int bolts, float share) => hp <= 1f || bolts <= 0 ? 0f : (hp - 1f) * share / bolts;
         public static float KirukFinalDamage(float hpNow) => hpNow > 1f ? hpNow - 1f : 0f;
+        /// <summary>강제 합: 창이 닫히기 KirukForceLead 초 전에 민미가 저절로 휘두름, KirukForceGrace 초 안에 코인이 안 나오면 합 기권(패배).</summary>
+        public const float KirukForceLead = 0.6f, KirukForceGrace = 1.4f;
+
+        /// <summary>천벌 컷신 타임라인(초, 사용자 명세): 먹구름 0~0.8 · 부리 0.8~1.5 · 연속 낙뢰 1.5~5.5 · 구름 걷힘·햇빛 5.5~6.5 · 황제 강림 6.5~8.0 · 삼지창 8.0~9.0 · 그 뒤 경직·복귀.</summary>
+        public const float KJCloud = 0f, KJBeak = 0.8f, KJBolts = 1.5f, KJSun = 5.5f, KJDescend = 6.5f, KJStrike = 8.0f, KJEnd = 9.0f, KJStagger = 1.0f;
+        /// <summary>부리가 내리꽂히는 순간(구름에서 천천히 나오다가 마지막에 쾅).</summary>
+        public const float KJBeakImpact = 1.3f;
+        /// <summary>삼지창이 꿰뚫는 순간.</summary>
+        public const float KJStrikeImpact = 8.35f;
+        /// <summary>최소 간격(낙뢰가 겹치지 않게).</summary>
+        public const float KirukMinGap = 0.28f;
+
+        /// <summary>
+        /// 낙뢰 n 번의 타격 시각(KJBolts..KJSun 안, 오름차순, 간격 ≥ KirukMinGap) — 고르게 나눈 뒤 seed 로 흔들어 박자를 불규칙하게(사용자 명세: 낙뢰마다 타이밍을 다르게).
+        /// 마지막 두 줄기는 몰아치듯 가깝게.
+        /// </summary>
+        public static float[] KirukBoltTimes(int n, int seed)
+        {
+            n = Math.Max(0, n); var t = new float[n]; if (n == 0) return t;
+            float span = KJSun - KJBolts - 0.25f, step = span / n; uint h = (uint)seed * 2654435761u + 12345u;
+            for (int k = 0; k < n; k++)
+            {
+                h ^= h << 13; h ^= h >> 17; h ^= h << 5; float j = (h % 1000u) / 1000f - 0.5f;   // -0.5..0.5
+                float squeeze = k >= n - 2 ? 0.55f : 1f;
+                t[k] = KJBolts + 0.1f + step * (k + 0.5f) + j * step * 0.6f * squeeze;
+            }
+            if (n >= 2) t[n - 1] = Math.Min(KJSun - 0.15f, t[n - 2] + Math.Max(KirukMinGap, step * 0.55f));
+            for (int k = 1; k < n; k++) if (t[k] < t[k - 1] + KirukMinGap) t[k] = t[k - 1] + KirukMinGap;
+            float over = t[n - 1] - (KJSun - 0.1f);
+            if (over > 0f) for (int k = 0; k < n; k++) t[k] -= over;
+            if (t[0] < KJBolts) { float sh = KJBolts - t[0]; for (int k = 0; k < n; k++) t[k] += sh; }
+            return t;
+        }
+
+        /// <summary>k 번째 낙뢰가 떨어지는 자리(민미 기준 x, z 미터) — 첫 줄기와 마지막 줄기는 정통으로(0,0), 나머지는 반경 0.5~1.4m 를 돌며(사용자 명세: 낙하 지점을 다르게).</summary>
+        public static (float x, float z) KirukBoltOffset(int k, int n, int seed)
+        {
+            if (k <= 0 || k >= n - 1) return (0f, 0f);
+            uint h = (uint)(seed * 7919 + k * 104729) ^ 0x9E3779B9u; h ^= h << 13; h ^= h >> 17; h ^= h << 5;
+            float a = k * 2.399f + (h % 628u) / 100f, r = 0.5f + (h / 628u % 90u) / 100f;
+            return ((float)Math.Cos(a) * r, (float)Math.Sin(a) * r);
+        }
 
         public static string Gauge(int g) => new string('●', Math.Max(0, Math.Min(MaxStorm, g))) + new string('○', MaxStorm - Math.Max(0, Math.Min(MaxStorm, g)));
     }

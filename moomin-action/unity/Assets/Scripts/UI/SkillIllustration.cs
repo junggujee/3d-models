@@ -445,7 +445,11 @@ namespace MoominAction.UI
         }
 
         // ── 황제오리(천상국 뇌황) — 둥근 오리 실루엣 + 황제관 + 끌리는 망토 + 뇌정 삼지창. Python 쌍둥이: illustration_preview.emp_scene / emperor
-        struct EmpPose { public float ox, lean, fa, wa; public EmpPose(float ox, float lean, float fa, float wa) { this.ox = ox; this.lean = lean; this.fa = fa; this.wa = wa; } }
+        struct EmpPose
+        {
+            public float ox, lean, fa, wa, s, oy; public bool radiant;   // s = 크기(1 = 보통), oy = 위로 올림, radiant = 빛나는 모습(밝은 몸 + 검은 윤곽 — 끼룩 천벌 강림)
+            public EmpPose(float ox, float lean, float fa, float wa, float s = 1f, float oy = 0f, bool radiant = false) { this.ox = ox; this.lean = lean; this.fa = fa; this.wa = wa; this.s = s; this.oy = oy; this.radiant = radiant; }
+        }
         /// <summary>번개 줄기: a → b 를 n 마디로 나누고 마디마다 옆으로 꺾음(Hr 로 고정 — 난수 없음). 굵은 빛 + 가는 흰 심.</summary>
         static void Zig(float x0, float y0, float x1, float y1, int n, float amp, float w, float l, float ac, int seed)
         {
@@ -498,15 +502,16 @@ namespace MoominAction.UI
                     { float cx = fx + .95f; Stroke(cx - .55f, .05f, cx + .55f, .05f, .012f, .9f, .4f, false); Stroke(cx, .01f, cx, .14f, .012f, .9f, .4f, false);
                       for (int k = 0; k < 5; k++) { float a0 = (90f + k * 144f) * Mathf.Deg2Rad, a1 = (90f + (k + 1) * 144f) * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a0) * .42f, .07f + Mathf.Sin(a0) * .06f, cx + Mathf.Cos(a1) * .42f, .07f + Mathf.Sin(a1) * .06f, .006f, .8f, 0f, false); } }
                     return new EmpPose(fx, 10f, -30f, -55f);
-                case "EMP_KIRUK":    // 끼룩 천벌: 먹구름 + 금 고리 → 거대 부리가 작은 털뭉치(민미)를 못처럼 박음 + 고리에서 모이는 벼락
-                    { float cx = fx + .88f;
-                      for (int k = 0; k < 5; k++) Arc(cx - .5f + k * .25f, 1.0f, .19f, .07f, 180f, 360f, .03f, .55f, 0f, 16);
-                      Arc(cx, .86f, .42f, .07f, 0f, 360f, .012f, 1f, .4f, 36);
-                      Arc(cx, .62f, .13f, .26f, 200f, 340f, .03f, 1f, .3f, 22); Stroke(cx - .12f, .7f, cx, .3f, .02f, 1f, .3f, false); Stroke(cx + .12f, .7f, cx, .3f, .02f, 1f, .3f, false);   // 아래를 향한 부리
-                      Arc(cx, .17f, .11f, .1f, 0f, 360f, .016f, .85f, 0f, 24);   // 눌린 털뭉치
-                      for (int k = 0; k < 4; k++) { float a = (200f + k * 45f) * Mathf.Deg2Rad; Zig(cx + Mathf.Cos(a) * .42f, .86f + Mathf.Sin(a) * .07f, cx + .03f * (Hr(k + 950) - .5f), .22f, 6, .04f, .008f + .008f * Hr(k + 960), 1f, k % 2 == 0 ? .4f : 0f, 970 + k * 11); }
-                      for (int k = 0; k < 12; k++) { float a = k * 30f * Mathf.Deg2Rad; Stroke(cx + Mathf.Cos(a) * .14f, .17f + Mathf.Sin(a) * .12f, cx + Mathf.Cos(a) * .26f, .17f + Mathf.Sin(a) * .2f, .005f, .9f, 0f, true); } }
-                    return new EmpPose(fx, -8f, 80f, 86f);
+                case "EMP_KIRUK":    // 끼룩 천벌(사용자 구상안 그림 2): 먹구름 속 금빛 후광 고리 · 쏟아지는 햇살 · 양옆 번개 기둥 — 빛나는 거대 황제가 삼지창을 겨눈 순간, 오른쪽 아래 작은 털뭉치(민미)
+                    { float ox = fx + .2f, cy = .62f;
+                      for (int k = 0; k < 8; k++) Arc(fx - .45f + k * .3f, .98f + .04f * Hr(k + 940), .24f, .09f, 180f, 360f, .035f, .5f, 0f, 16);   // 먹구름 띠
+                      for (int k = 0; k < 4; k++) { float y = .45f + .12f * k; Arc(fx - .55f + (k % 2) * .1f, y, .16f, .07f, 0f, 360f, .025f, .45f, 0f, 14); Arc(fx + 1.55f - (k % 2) * .1f, y, .16f, .07f, 0f, 360f, .025f, .45f, 0f, 14); }
+                      Arc(ox, cy + .18f, .56f, .12f, 0f, 360f, .02f, 1f, .4f, 44); Arc(ox, cy + .18f, .64f, .15f, 0f, 360f, .008f, .8f, 0f, 44);   // 후광 고리(두 겹)
+                      for (int k = 0; k < 13; k++) { float x1 = ox - .9f + 1.8f * k / 12f; Stroke(ox + (x1 - ox) * .15f, cy + .15f, x1, .02f, .004f + .01f * Hr(k + 945), .55f, 0f, true); }   // 아래로 퍼지는 햇살
+                      for (int k = 0; k < 4; k++) { float x0 = k < 2 ? fx - .45f + k * .22f : fx + 1.25f + (k - 2) * .22f; Zig(x0, 1.0f, x0 + .05f * (Hr(k + 950) - .5f), .02f, 9, .05f, .012f + .01f * Hr(k + 960), 1f, k % 2 == 0 ? .4f : 0f, 970 + k * 11); }   // 번개 기둥
+                      float mx = ox + .8f, my = .07f; Arc(mx, my, .05f, .045f, 0f, 360f, .014f, .85f, 0f, 20);   // 작은 털뭉치(민미)
+                      for (int k = 0; k < 10; k++) { float a = (k * 36f + 10f) * Mathf.Deg2Rad; Stroke(mx + Mathf.Cos(a) * .07f, my + Mathf.Sin(a) * .06f, mx + Mathf.Cos(a) * .15f, my + Mathf.Sin(a) * .12f, .005f, .9f, 0f, true); }
+                      return new EmpPose(ox, 0f, -20f, -35f, 1.4f, -.08f, true); }
                 default:             // EMP_JUDGMENT 천벌 — 뇌황의 심판: 등 뒤 후광 고리 + 하늘에서 쏟아지는 번개 여럿 + 갈라진 땅
                     for (int k = 0; k < 3; k++) Arc(fx - .02f, .62f, .22f + k * .1f, .22f + k * .1f, 0f, 360f, .008f, .8f, .4f, 30);
                     for (int k = 0; k < 7; k++) { float x0 = fx + .4f + k * .2f; Zig(x0, 1.05f, x0 + .05f * (Hr(k + 700) - .5f), .04f + .1f * Hr(k + 720), 8, .05f, .012f + .02f * Hr(k + 740), 1f, Hr(k) > .5f ? 1f : 0f, 760 + k * 13); }
@@ -517,13 +522,14 @@ namespace MoominAction.UI
         /// <summary>황제오리 실루엣 SDF. bright = 황제관 · 눈 · 망토 털 테두리 · 삼지창(밝게).</summary>
         static void EmperorFigure(EmpPose p)
         {
-            float lean = p.lean * Mathf.Deg2Rad, fa = p.fa * Mathf.Deg2Rad, wa = p.wa * Mathf.Deg2Rad;
+            float lean = p.lean * Mathf.Deg2Rad, fa = p.fa * Mathf.Deg2Rad, wa = p.wa * Mathf.Deg2Rad, sc = p.s, oy = p.oy;
             var up = new Vector2(Mathf.Sin(lean), Mathf.Cos(lean));
             var body = new Vector2(p.ox, .3f); var head = body + up * .21f + new Vector2(.03f, 0f); var sh = body + up * .07f + new Vector2(.06f, 0f);
             var hand = sh + new Vector2(Mathf.Cos(fa), Mathf.Sin(fa)) * .15f; var dir = new Vector2(Mathf.Cos(wa), Mathf.Sin(wa)); var nrm = new Vector2(-dir.y, dir.x);
             var tip = hand + dir * .36f; var butt = hand - dir * .2f;
-            ForBox(p.ox - .65f, 0f, p.ox + .75f, 1.05f, (idx, x, y) =>
+            ForBox(p.ox - .65f * sc, Mathf.Max(0f, oy), p.ox + .75f * sc, Mathf.Min(1.05f, oy + 1.05f * sc), (idx, wx, wy) =>
             {
+                float x = p.ox + (wx - p.ox) / sc, y = (wy - oy) / sc;   // 크기·높이 → 기본 자세 좌표
                 float d = Ell(x, y, body, .17f, .155f, lean);                                                  // 통통한 몸
                 d = Mathf.Min(d, Mathf.Sqrt((x - head.x) * (x - head.x) + (y - head.y) * (y - head.y)) - .1f);   // 큰 둥근 머리
                 d = Mathf.Min(d, Ell(x, y, head + new Vector2(.11f, -.02f), .06f, .024f, -.1f));                // 넓적 부리
@@ -540,7 +546,16 @@ namespace MoominAction.UI
                 float spear = Seg(x, y, butt.x, butt.y, tip.x, tip.y, out _) - .007f;                            // 삼지창 자루 + 세 갈래 번개 날
                 for (int k = -1; k <= 1; k++) { var b0 = tip + nrm * (k * .035f); var b1 = b0 + dir * (k == 0 ? .1f : .07f) + nrm * (k * .012f); spear = Mathf.Min(spear, Seg(x, y, b0.x, b0.y, b1.x, b1.y, out _) - .006f); }
                 spear = Mathf.Min(spear, Seg(x, y, tip.x - nrm.x * .04f, tip.y - nrm.y * .04f, tip.x + nrm.x * .04f, tip.y + nrm.y * .04f, out _) - .006f);
+                d *= sc; spear *= sc;
                 float rim = Mathf.Clamp01(1 - Mathf.Abs(d) * H * 0.35f) * Mathf.Clamp01(glow[idx]);
+                if (p.radiant)
+                {   // 빛나는 강림: 밝은 몸(안쪽일수록 더 밝게) + 검은 윤곽, 눈은 검게
+                    lum[idx] = Mathf.Max(lum[idx], rim * 0.8f);
+                    if (d < 0) lum[idx] = 0.74f + 0.2f * Mathf.Clamp01(-d * 8f);
+                    if (Mathf.Abs(d) < 1.6f / H) lum[idx] = 0.1f;
+                    if (crown < 0f) lum[idx] = 0.97f; if (eye < 0f) lum[idx] = 0.08f; if (spear < 0f) lum[idx] = 1f;
+                    return;
+                }
                 if (d < 0) lum[idx] = 0.02f + 0.15f * rim; lum[idx] = Mathf.Max(lum[idx], rim * 0.8f);
                 if (crown < 0f || eye < 0f) lum[idx] = 0.85f; if (fur < 0f && d < .004f) lum[idx] = Mathf.Max(lum[idx], .7f);
                 if (spear < 0f) lum[idx] = 0.95f;

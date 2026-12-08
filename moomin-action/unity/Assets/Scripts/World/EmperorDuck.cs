@@ -39,7 +39,7 @@ namespace MoominAction
         };
         static readonly string[] Phase1 = { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT", "EMP_ORIBEON" };
         // "오"번"리"개"오"공"리"격 — 시전 순간의 자리·방향에 고정한 낙뢰 줄기 + 먹구름 · 끼룩 천벌(반드시 합) 창
-        Vector3 oriPos; Quaternion oriRot = Quaternion.identity; StormCloudFx oriCloud; AttackContext kirukCtx; float kirukEnd, nextKiruk; TelegraphIndicator kirukTele;
+        Vector3 oriPos; Quaternion oriRot = Quaternion.identity; StormCloudFx oriCloud; AttackContext kirukCtx; float kirukEnd, nextKiruk, kirukForceUntil; bool kirukForcing; TelegraphIndicator kirukTele;
 
         public void Setup(SkyKingdom k, Transform homeT)
         {
@@ -82,7 +82,7 @@ namespace MoominAction
             if (o.result == ClashResult.EnemyWin) Charge(StormEvent.ClashWin); else if (o.result == ClashResult.PlayerWin) Charge(StormEvent.ClashLose);
             if (o.enemyAttack.skill != null && o.enemyAttack.skill.mustClash)
             {
-                kirukCtx = null; if (kirukTele) kirukTele.Hide();
+                kirukCtx = null; kirukForcing = false; if (kirukTele) kirukTele.Hide();
                 if (o.result == ClashResult.PlayerWin) { Toast.Show("황제오리: 끼… 끼룩?! 짐의 천벌을 받아치다니오리!!"); Quests.AnnounceNow("천벌을 받아쳤다!", "파란 코인을 이겼다"); }
                 else
                 {
@@ -91,6 +91,34 @@ namespace MoominAction
                 }
             }
         }
+        /// <summary>강제 합 진행(true = 이번 프레임은 여기서 끝).</summary>
+        bool KirukForceTick()
+        {
+            if (playerStats == null || !playerStats.IsAlive || kirukCtx.cancelled) { kirukCtx = null; kirukForcing = false; if (kirukTele) kirukTele.Hide(); return false; }
+            var px = playerStats.GetComponent<SkillExecutor>();
+            if (!kirukForcing)
+            {
+                if (Time.time < kirukEnd - EmperorDuckMath.KirukForceLead) return false;
+                kirukForcing = true; kirukForceUntil = Time.time + EmperorDuckMath.KirukForceGrace; if (exec) exec.Held = true;   // 천벌 코인을 붙잡아 둠
+                Vector3 to = transform.position - player.position; to.y = 0; if (to.sqrMagnitude > 0.01f) player.rotation = Quaternion.LookRotation(to);
+                Toast.Show("반드시 합! — 파란 코인이 민미를 끌어당긴다"); Quests.AnnounceNow("강제 합", "천벌은 피할 수 없다 — 합으로 이겨라!");
+                var cm = playerStats.GetComponent<CombatManager>();
+                if (px != null && cm != null && (!px.IsExecuting || px.CanCancel)) { if (px.IsExecuting) px.Interrupt(); px.UseSkill(cm.SlotSkill(0)); }
+            }
+            var pa = px != null ? px.CurrentAttack : null;
+            if (pa != null && pa.HitboxOpen && !pa.clashed && pa.skill != null && pa.skill.MeleeClashable)
+            {
+                var kc = kirukCtx; kirukForcing = false; if (exec) exec.Held = false;
+                ClashManager.Instance.Resolve(pa, kc); return true;   // 결과는 OnClashEnded
+            }
+            if (Time.time >= kirukForceUntil)
+            {
+                var kc = kirukCtx; kirukCtx = null; kirukForcing = false; if (exec) exec.Held = false; if (kirukTele) kirukTele.Hide();
+                Toast.Show("황제오리: 합도 못 치느냐오리! (합 기권 — 패배)"); EmperorJudgment.Play(this, playerStats, kc); return true;
+            }
+            return true;
+        }
+
         void OnStaggerBroken(CharacterStats who) { if (who == stats && fighting) { storm = EmperorDuckMath.Storm(storm, StormEvent.Staggered, phase2); Refresh(); Toast.Show("뇌운이 흩어졌다! (황제 경직)"); } }
         void OnPlayerDamaged(float amount, Vector3 a, Vector3 b)
         {
@@ -120,7 +148,7 @@ namespace MoominAction
             }
             if (s.skillId == "EMP_SMITE" || s.skillId == "EMP_JUDGMENT" || s.skillId == "EMP_ORIBEON") flashT = 1.2f;
             if (s.skillId == "EMP_ORIBEON") Toast.Show("황제오리: 하늘이여, 먹구름을 모으라오리! \"오\"번\"리\"개\"오\"공\"리\"격!!");
-            else if (s.mustClash) { Quests.AnnounceNow("반드시 합! — 파란 코인", "방어·회피 불가. 코인이 빛나는 동안 합을 쳐서 이겨라!"); Toast.Show("황제오리: 끼룩으로 얼룩진 주댕이… 받아 보아라오리!"); }
+            else if (s.mustClash) { Quests.AnnounceNow("반드시 합! — 파란 코인", "방어·회피 불가. 코인이 빛나는 동안 합을 쳐서 이겨라!"); Toast.Show("황제오리: 끼룩으로 얼룩진 주둥이… 받아 보아라오리!"); }
             else if (Random.value < 0.45f) Toast.Show($"황제오리: {s.skillName}!");
         }
         /// <summary>코인마다: 뇌정 강림은 창끝에 하늘의 번개가 꽂힘 · 천벌은 메인홀 둘레에 낙뢰가 쏟아짐 · 벼락 내려찍기는 앞 땅에 번개.</summary>
@@ -219,12 +247,9 @@ namespace MoominAction
             if (!fighting) { PeaceUpdate(d); return; }
             if (playerStats != null && !playerStats.IsAlive) { EndTrialLost(); return; }
             if (EmperorJudgment.Running) return;   // 천벌 컷신 중
-            // 끼룩 천벌: 파란 코인이 빛나는 동안 합이 없으면 → 천벌(방어·회피 불가)
-            if (kirukCtx != null && !kirukCtx.clashed && !stats.InClash && Time.time >= kirukEnd)
-            {
-                var kc = kirukCtx; kirukCtx = null; if (kirukTele) kirukTele.Hide();
-                if (playerStats != null && playerStats.IsAlive && !kc.cancelled) { Toast.Show("황제오리: 합도 못 치느냐오리!"); EmperorJudgment.Play(this, playerStats, kc); return; }
-            }
+            // 끼룩 천벌(사용자 명세 — 반드시 합): 파란 코인이 빛나는 동안 합이 없으면 창이 닫히기 직전 「강제 합」 — 민미가 저절로 기본 공격을 휘둘러 합이 열림.
+            //   연출은 합 판정이 끝난 뒤(OnClashEnded)에만. 휘두를 수 없으면(경직·감전 실패) 합 기권 = 패배로 처리.
+            if (kirukCtx != null && !kirukCtx.clashed && !stats.InClash) { if (KirukForceTick()) return; }
             var kiruk = SkillLibrary.Get("EMP_KIRUK");
             if (kiruk != null && Time.time >= nextKiruk && !ec.Busy && !stats.InClash && d < EmperorDuckMath.KirukRange)
             { nextKiruk = Time.time + EmperorDuckMath.KirukCooldown; ec.Attack(kiruk, player); }

@@ -260,8 +260,8 @@ namespace MoominAction
                   desc: "필살기(체력 25%) — 메인홀 전체에 천벌의 번개를 내린다. 민미가 감전돼 있을수록 강해진다(감전 강도만큼 최종 위력 +, 최대 3). 막을 수 없지만 피할 수는 있다."));
             Add(S("EMP_ORIBEON", "\"오\"번\"리\"개\"오\"공\"리\"격", 14, 6, 3, 1.25f, 22f, 0, 1.4f, 0.73f, 1.0f, new[] { "Smite", "Attack2", "Storm" }, 9f, 360, 8f, windup: 1.6f,
                   desc: "하늘에 먹구름을 부르고 삼지창을 내리치고 휘두른다 — 구름에서 낙뢰 줄기가 십자(+) → 대각선(×) → 별(☆) 모양으로 땅에 쏟아진다. 줄기 사이로 피할 것. 합 불가 · 감전."));
-            Add(S("EMP_KIRUK", "끼룩으로 얼룩진 주댕이, 응당 마땅한 천벌을 내리노니라!", 16, 8, 1, 1.0f, 30f, 0, 2.2f, 0.4f, 0.6f, new[] { "Thunder" }, 7f, 360, 0f, windup: 1.8f, unblockable: true,
-                  desc: "반드시 합(파란 코인) — 방어도 회피도 안 된다. 코인이 빛나는 동안 합을 쳐서 이겨야만 피한다(비기면 위력 +1 로 황제 승리). 맞으면 먹구름 · 거대 부리 · 4초 벼락 · 뇌황의 삼지창 — 체력이 꼭 1 남는다."));
+            Add(S("EMP_KIRUK", "끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!", 18, 9, 1, 1.0f, 30f, 0, 2.2f, 0.4f, 0.6f, new[] { "Thunder" }, 7f, 360, 0f, windup: 1.8f, unblockable: true,
+                  desc: "특수 필살기 · 반드시 합(파란 코인 1 · 위력 매우 높음) — 방어도 회피도 안 된다. 합을 치지 않으면 저절로 휘둘러 합이 열리고, 합에서 이겨야만 천벌 전체가 취소된다(비기면 위력 +1 로 황제 승리). 지면 먹구름 · 거대 부리 · 연속 낙뢰 · 햇빛 속 황제 강림 · 번개 삼지창 — 체력이 꼭 1 남고 감전."));
             if (map.TryGetValue("EMP_ORIBEON", out var eo)) { eo.isAreaAttack = true; eo.areaRadius = 9f; eo.canBeClashed = false; eo.scriptedHits = true; eo.hitTimes = new[] { 0.73f, 0.37f, 0.3f }; }
             if (map.TryGetValue("EMP_KIRUK", out var ek2)) { ek2.scriptedHits = true; ek2.mustClash = true; ek2.canBeEvaded = false; ek2.activeWindow = EmperorDuckMath.KirukWindow; }
             if (map.TryGetValue("EMP_HAMMER", out var eh)) { eh.isAreaAttack = true; eh.areaRadius = 4.2f; eh.canBeClashed = false; eh.vfx = SkillVfx.Shockwave; }

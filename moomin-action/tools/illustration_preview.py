@@ -123,17 +123,19 @@ def emp_scene(sid, fx, stroke, arc, ASP):
         for k in range(5):
             a0, a1 = math.radians(90 + k * 144), math.radians(90 + (k + 1) * 144); stroke((cx + math.cos(a0) * .42, .07 + math.sin(a0) * .06), (cx + math.cos(a1) * .42, .07 + math.sin(a1) * .06), .006, .8, 0)
         return (fx, 10, -30, -55)
-    if sid == "EMP_KIRUK":
-        cx = fx + .88
-        for k in range(5): arc((cx - .5 + k * .25, 1.0), .19, .07, 180, 360, .03, .55, 0, n=16)
-        arc((cx, .86), .42, .07, 0, 360, .012, 1, .4, n=36)
-        arc((cx, .62), .13, .26, 200, 340, .03, 1, .3, n=22); stroke((cx - .12, .7), (cx, .3), .02, 1, .3); stroke((cx + .12, .7), (cx, .3), .02, 1, .3)
-        arc((cx, .17), .11, .1, 0, 360, .016, .85, 0, n=24)
+    if sid == "EMP_KIRUK":   # 사용자 구상안 그림 2: 먹구름 속 후광 고리 · 햇살 · 번개 기둥 — 빛나는 거대 황제가 삼지창을 겨눔, 오른쪽 아래 민미
+        ox, cy = fx + .2, .62
+        for k in range(8): arc((fx - .45 + k * .3, .98 + .04 * hr(k + 940)), .24, .09, 180, 360, .035, .5, 0, n=16)
         for k in range(4):
-            a = math.radians(200 + k * 45); Z(cx + math.cos(a) * .42, .86 + math.sin(a) * .07, cx + .03 * (hr(k + 950) - .5), .22, 6, .04, .008 + .008 * hr(k + 960), 1, .4 if k % 2 == 0 else 0, 970 + k * 11)
-        for k in range(12):
-            a = math.radians(k * 30); stroke((cx + math.cos(a) * .14, .17 + math.sin(a) * .12), (cx + math.cos(a) * .26, .17 + math.sin(a) * .2), .005, .9, 0)
-        return (fx, -8, 80, 86)
+            y = .45 + .12 * k; arc((fx - .55 + (k % 2) * .1, y), .16, .07, 0, 360, .025, .45, 0, n=14); arc((fx + 1.55 - (k % 2) * .1, y), .16, .07, 0, 360, .025, .45, 0, n=14)
+        arc((ox, cy + .18), .56, .12, 0, 360, .02, 1, .4, n=44); arc((ox, cy + .18), .64, .15, 0, 360, .008, .8, 0, n=44)
+        for k in range(13): x1 = ox - .9 + 1.8 * k / 12; stroke((ox + (x1 - ox) * .15, cy + .15), (x1, .02), .004 + .01 * hr(k + 945), .55, 0)
+        for k in range(4):
+            x0 = fx - .45 + k * .22 if k < 2 else fx + 1.25 + (k - 2) * .22; Z(x0, 1.0, x0 + .05 * (hr(k + 950) - .5), .02, 9, .05, .012 + .01 * hr(k + 960), 1, .4 if k % 2 == 0 else 0, 970 + k * 11)
+        mx, my = ox + .8, .07; arc((mx, my), .05, .045, 0, 360, .014, .85, 0, n=20)
+        for k in range(10):
+            a = math.radians(k * 36 + 10); stroke((mx + math.cos(a) * .07, my + math.sin(a) * .06), (mx + math.cos(a) * .15, my + math.sin(a) * .12), .005, .9, 0)
+        return (ox, 0, -20, -35, 1.4, -.08, True)
     for k in range(3): arc((fx - .02, .62), .22 + k * .1, .22 + k * .1, 0, 360, .008, .8, .4, n=30)   # EMP_JUDGMENT
     for k in range(7):
         x0 = fx + .4 + k * .2; Z(x0, 1.05, x0 + .05 * (hr(k + 700) - .5), .04 + .1 * hr(k + 720), 8, .05, .012 + .02 * hr(k + 740), 1, 1 if hr(k) > .5 else 0, 760 + k * 13)
@@ -141,8 +143,10 @@ def emp_scene(sid, fx, stroke, arc, ASP):
     return (fx, -10, 96, 92)
 
 def emperor(X, Y, pose):
-    """황제오리 실루엣 SDF → (몸 거리, 밝은 곳(관 · 눈), 흰 털, 창 거리)."""
+    """황제오리 실루엣 SDF → (몸 거리, 밝은 곳(관 · 눈), 흰 털, 창 거리, 관, 눈). pose[4] 크기 · pose[5] 위로 · pose[6] 빛나는 모습(C# EmpPose.s/oy/radiant)."""
     ox, lean, fa, wa = pose[0], math.radians(pose[1]), math.radians(pose[2]), math.radians(pose[3])
+    sc, oy = (pose[4], pose[5]) if len(pose) > 4 else (1.0, 0.0)
+    X, Y = ox + (X - ox) / sc, (Y - oy) / sc
     up = (math.sin(lean), math.cos(lean)); body = (ox, .3); head = (body[0] + up[0] * .21 + .03, body[1] + up[1] * .21); sh = (body[0] + up[0] * .07 + .06, body[1] + up[1] * .07)
     hand = (sh[0] + math.cos(fa) * .15, sh[1] + math.sin(fa) * .15); dx, dy = math.cos(wa), math.sin(wa); nx, ny = -dy, dx
     tip = (hand[0] + dx * .36, hand[1] + dy * .36); butt = (hand[0] - dx * .2, hand[1] - dy * .2)
@@ -159,7 +163,7 @@ def emperor(X, Y, pose):
         b0 = (tip[0] + nx * k * .035, tip[1] + ny * k * .035); ln = .1 if k == 0 else .07; b1 = (b0[0] + dx * ln + nx * k * .012, b0[1] + dy * ln + ny * k * .012)
         spear = np.minimum(spear, capsule(X, Y, b0, b1, .006))
     spear = np.minimum(spear, capsule(X, Y, (tip[0] - nx * .04, tip[1] - ny * .04), (tip[0] + nx * .04, tip[1] + ny * .04), .006))
-    return d, (crown < 0) | (eye < 0), fur & (d < .004), spear
+    return d * sc, (crown < 0) | (eye < 0), fur & (d < .004), spear * sc, crown < 0, eye < 0
 
 def gen_scene(sid, fx, stroke, arc, ASP):
     """고순신 기술 장면(C# SkillIllustration.GeneralScene 과 같음) → (자세, 소품 4 장검 · 5 각궁)."""
@@ -435,7 +439,7 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene
     cell = 6; gx = (np.arange(W) % cell - cell / 2) ; gy = (np.arange(H) % cell - cell / 2); GX, GY = np.meshgrid(gx, gy)
     dots = np.hypot(GX, GY) < (lum * cell * 0.75); mid = (lum > .15) & (lum < .6); lum = np.where(mid, np.where(dots, lum + .15, lum - .08), lum)
     # 실루엣(검정) + 가장자리 빛
-    if EP_ is not None: d, eb, ef, esp = emperor(X, Y, EP_); wd = np.full_like(X, 1.0)
+    if EP_ is not None: d, eb, ef, esp, ecr, eey = emperor(X, Y, EP_); wd = np.full_like(X, 1.0)
     elif W_ is not None: d, _, hole, _ = whale(X, Y, *W_[:3], W_[3], W_[4]); wd = np.full_like(X, 1.0)
     elif C_ is not None:
         d, P = cube(X, Y, C_[0], C_[1], C_[2], C_[3], C_[4], subject); wd = np.full_like(X, 1.0)
@@ -444,7 +448,10 @@ def render(motif, seed, accent, subject="human", prop=0, laser_scene=None, scene
     rim = np.clip(1 - np.abs(d) * H * 0.35, 0, 1) * np.clip(glow, 0, 1)
     lum = np.where(d < 0, 0.02 + 0.15 * rim, lum); lum = np.maximum(lum, rim * 0.8)
     if subject == "general": lum = np.where(figure.bright, 0.8, lum)
-    if EP_ is not None: lum = np.where(eb, 0.85, lum); lum = np.where(ef, np.maximum(lum, .7), lum); lum = np.where(esp < 0, 0.95, lum)   # 황제관·눈 · 망토 털 · 삼지창   # 투구 금테 · 고래 눈
+    if EP_ is not None and len(EP_) > 6 and EP_[6]:   # 빛나는 강림(C# EmpPose.radiant): 밝은 몸 + 검은 윤곽 · 관 · 검은 눈 · 흰 창
+        lum = np.where(d < 0, 0.74 + 0.2 * np.clip(-d * 8, 0, 1), lum); lum = np.where(np.abs(d) < 1.6 / H, 0.1, lum)
+        lum = np.where(ecr, 0.97, lum); lum = np.where(eey, 0.08, lum); lum = np.where(esp < 0, 1.0, lum)
+    elif EP_ is not None: lum = np.where(eb, 0.85, lum); lum = np.where(ef, np.maximum(lum, .7), lum); lum = np.where(esp < 0, 0.95, lum)   # 황제관·눈 · 망토 털 · 삼지창   # 투구 금테 · 고래 눈
     lum = np.where(wd < 0, 1.0 if prop == 3 else 0.9, lum)   # 무기(밝은 칼날)
     neon = np.exp(-np.maximum(wd, 0) * 38) if prop == 3 else None   # 레이저: 칼날 번짐
     if W_ is not None:   # 고래: 눈의 흰 점 + 숨구멍 물방울(밝게) — 실루엣이어도 고래고래로 알아보게

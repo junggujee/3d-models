@@ -307,6 +307,24 @@ static class Tests
         Eq(EmperorDuckMath.DistToSegment(0f, 1f, -1f, 0f, 1f, 0f), 1f, "선분 거리", 1e-5f); Eq(EmperorDuckMath.DistToSegment(3f, 0f, -1f, 0f, 1f, 0f), 2f, "선분 끝 너머", 1e-5f);
         float kb = EmperorDuckMath.KirukBoltDamage(301f, 7, 0.55f); Eq(kb * 7f, 165f, "벼락 7번 = (체력-1)×55%", 1e-3f);
         Eq(EmperorDuckMath.KirukFinalDamage(301f - kb * 7f), 301f - kb * 7f - 1f, "삼지창 = 남은 체력 - 1", 1e-3f); Eq(EmperorDuckMath.KirukBoltDamage(1f, 7, 0.55f), 0f, "체력 1 이면 벼락 피해 0");
+        // 천벌 타임라인(사용자 명세 0~9초) · 낙뢰 박자/자리
+        bool okT = true, okGap = true, okIrr = false;
+        for (int seed = 0; seed < 40; seed++)
+        {
+            var bt = EmperorDuckMath.KirukBoltTimes(EmperorDuckMath.KirukBolts, seed);
+            for (int k = 0; k < bt.Length; k++)
+            {
+                if (bt[k] < EmperorDuckMath.KJBolts || bt[k] > EmperorDuckMath.KJSun) okT = false;
+                if (k > 0 && bt[k] - bt[k - 1] < EmperorDuckMath.KirukMinGap - 1e-4f) okGap = false;
+                if (k > 1 && Math.Abs((bt[k] - bt[k - 1]) - (bt[k - 1] - bt[k - 2])) > 0.05f) okIrr = true;
+            }
+        }
+        Eq(okT, true, "낙뢰 시각은 모두 1.5~5.5초 안"); Eq(okGap, true, "낙뢰 간격 ≥ 0.28초(겹치지 않음)"); Eq(okIrr, true, "낙뢰 박자가 불규칙");
+        Eq(EmperorDuckMath.KirukBolts >= 5, true, "낙뢰 5번 이상");
+        Eq(EmperorDuckMath.KirukBoltOffset(0, 7, 3).x, 0f, "첫 낙뢰 = 정통"); Eq(EmperorDuckMath.KirukBoltOffset(6, 7, 3).z, 0f, "마지막 낙뢰 = 정통");
+        var o3 = EmperorDuckMath.KirukBoltOffset(3, 7, 3); float r3 = (float)Math.Sqrt(o3.x * o3.x + o3.z * o3.z); Eq(r3 >= 0.5f && r3 <= 1.4f, true, "가운데 낙뢰는 0.5~1.4m 옆");
+        Eq(EmperorDuckMath.KJBeak < EmperorDuckMath.KJBeakImpact && EmperorDuckMath.KJBeakImpact < EmperorDuckMath.KJBolts, true, "부리는 0.8~1.5초 사이에 박음");
+        Eq(EmperorDuckMath.KJStrike < EmperorDuckMath.KJStrikeImpact && EmperorDuckMath.KJStrikeImpact < EmperorDuckMath.KJEnd, true, "삼지창은 8~9초 사이에 꿰뚫음");
 
 
         Console.WriteLine(fail == 0 ? $"✔ 전투 로직 테스트 {pass}개 통과" : $"✘ {fail}개 실패 / {pass}개 통과");
