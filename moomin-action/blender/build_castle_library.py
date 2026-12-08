@@ -75,10 +75,10 @@ def blocked(e, t0, t1, level):
         if (lv == level or lv == 2) and t1 > tc - w / 2 - 0.35 and t0 < tc + w / 2 + 0.35: return True
     return False
 
-# ── 바닥 · 카펫 · 천장 ──────────────────────────────────────────
+# ── 바닥 · 카펫 · 천장(보이는 판은 정확한 크기 — 겹치면 같은 면끼리 검게 보임) ──────────────────────────────────────────
 for (x0, x1, y0, y1) in [(-NX, NX, 0, NY), (-TX, TX, TY0, TY1)] + [(a, b2, TY1, RY1) for (a, b2) in ROOMS]:
     shell.box((x0 + x1) / 2, (y0 + y1) / 2, -0.25, x1 - x0, y1 - y0, 0.5, "Lib_Tile"); col.box((x0 + x1) / 2, (y0 + y1) / 2, -0.25, x1 - x0 + 1, y1 - y0 + 1, 0.5, "Lib_Tile")
-    ceil.box((x0 + x1) / 2, (y0 + y1) / 2, CEIL + 0.2, x1 - x0 + 1, y1 - y0 + 1, 0.4, "Lib_Cream"); col.box((x0 + x1) / 2, (y0 + y1) / 2, CEIL + 0.4, x1 - x0 + 2, y1 - y0 + 2, 0.8, "Lib_Cream")
+    ceil.box((x0 + x1) / 2, (y0 + y1) / 2, CEIL + 0.2, x1 - x0, y1 - y0, 0.4, "Lib_Cream"); col.box((x0 + x1) / 2, (y0 + y1) / 2, CEIL + 0.4, x1 - x0 + 2, y1 - y0 + 2, 0.8, "Lib_Cream")
     # 천장 금테 격자(안쪽 직사각 둘)
     for k, ins in enumerate((GD + 0.6, GD + 2.0)):
         if x1 - x0 - 2 * ins < 2 or y1 - y0 - 2 * ins < 2: continue
