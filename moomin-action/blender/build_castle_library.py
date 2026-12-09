@@ -407,7 +407,7 @@ for k in range(3): hd.box(0.29, YD - 0.3 + k * 0.3, 4.75, 0.02, 0.16, 0.24, ["Li
 hall_door = hd.done("LibraryHallDoor")
 
 # ── UV(질감 재질만): 바닥·벽 = 상자 투영(미터 / 무늬 크기) · 책 = 벽을 따라 7.2m × 책장 높이 ───────
-SIZE = {"Lib_Damask": 1.2, "Lib_Tile": 1.4, "Lib_Carpet": 1.0}
+SIZE = {"Lib_Damask": 1.2, "Lib_Tile": 1.4, "Lib_Carpet": 1.0, "Lib_Wood": 1.6, "Lib_WoodDark": 1.6, "Lib_WoodLight": 1.6, "Lib_Paper": 1.2, "Lib_Cream": 1.2, "Lib_CreamShade": 1.2}   # 뒤 둘 = 짙은 나무·양피지(tools/castle_texture_art.py)
 def uv_fix(o):
     me = o.data; uv = me.uv_layers.new(name="UVMap") if not me.uv_layers else me.uv_layers[0]
     names = [m.name for m in me.materials]

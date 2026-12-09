@@ -54,6 +54,7 @@ namespace MoominAction
                 if (collider && r != null) r.enabled = false;
                 else if (r != null && mf.name.StartsWith("CastleHall")) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;   // 실내는 그림자 대신 등불 빛
             }
+            CastleTextures.Apply(gameObject, CastleTextures.Hall);                                  // 대리석 · 금박 카펫 · 나무(tools/castle_texture_art.py)
             Seaside.GlowLamps(gameObject);
             Physics.SyncTransforms();
             Vector3 hc = Mark("Mark_HallCenter", transform.position);
@@ -107,6 +108,7 @@ namespace MoominAction
                 }
                 if (any) r.sharedMaterials = ms;
             }
+            CastleTextures.Apply(library, CastleTextures.Library);                                    // 짙은 나무 · 양피지
             Seaside.GlowLamps(library); Physics.SyncTransforms();
             Vector3 lc = Mark("Mark_LibraryCenter", library.transform.position);
             NavMeshBaker.Extra.Add(new Bounds(lc + Vector3.up * 5f, new Vector3(100f, 16f, 100f)));
@@ -194,6 +196,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/CastleDungeon");
             if (prefab == null) { Debug.Log("[성 안] Resources/World/CastleDungeon.fbx 없음 — blender/build_castle_dungeon.py"); return; }
             dungeon = Instantiate(prefab, transform.parent); dungeon.name = "CastleDungeon";
+            CastleTextures.Apply(dungeon, CastleTextures.Dungeon);                                  // 젖은 돌 · 녹슨 쇠 · 나무
             Transform template = null; var rockMarks = new List<Transform>();
             foreach (var t in dungeon.GetComponentsInChildren<Transform>(true))
             {

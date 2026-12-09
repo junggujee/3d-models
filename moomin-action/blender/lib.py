@@ -103,6 +103,24 @@ def box_uv(ob, tile_m, name="UVMap"):
     me.uv_layers.active = uv
 
 
+def box_uv_mats(ob, tiles, name="UVMap"):
+    """재질 이름별로 상자 투영 UV(좌표 ÷ 타일 길이) — tiles = {재질: 미터}. 목록에 없는 재질의 면은 건드리지 않음(기존 UV 가 있으면 유지).
+    tools/castle_texture_art.py 의 TILE_M 과 같게."""
+    me = ob.data; names = [m.name if m else "" for m in me.materials]
+    if not any(n in tiles for n in names): return 0
+    uv = me.uv_layers[name] if name in me.uv_layers else me.uv_layers.new(name=name)
+    k = 0
+    for poly in me.polygons:
+        t = tiles.get(names[poly.material_index] if poly.material_index < len(names) else "")
+        if not t: continue
+        n = poly.normal; ax = max(range(3), key=lambda i: abs(n[i])); i, j = [(1, 2), (0, 2), (0, 1)][ax]
+        for li in poly.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv = (c[i] / t, c[j] / t)
+        k += 1
+    me.uv_layers.active = uv
+    return k
+
+
 def join(objs, name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.select_set(True)

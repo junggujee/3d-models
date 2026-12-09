@@ -219,6 +219,9 @@ for i, x in enumerate(CELLX): mark(f"Mark_Torch_{i + 1}", F.P(x - 0.3, YB - 1.2,
 for i, (lx, ly) in enumerate(LANTS): mark(f"Mark_Lantern_{i + 1}", F.P(lx + 0.6, ly, (6.8 if ly < SY + 2 else 3.0) - 0.6))
 ROCKS = [(5, -8), (9, -1), (11, 3), (17, -9), (19, 2.5), (23, -8.5), (25, 4), (28, -7), (29, 0.5), (33, -2), (34, 3), (40, -2), (41, 3.5), (7, 3.5), (21, -1.5), (36, -11)]
 for i, (rx, ry) in enumerate(ROCKS): mark(f"Mark_Rock_{i + 1}", F.P(rx, ry, 0.02))
+# 질감용 UV(젖은 돌 · 녹슨 쇠 · 나무) — tools/castle_texture_art.py 의 TILE_M 과 같게
+DUN_TILES = {"Dun_Stone": 2.0, "Dun_StoneDark": 2.0, "Dun_Rock": 2.0, "Dun_Iron": 1.0, "Dun_Wood": 1.6, "Dun_WoodDark": 1.6}
+for o in (hall, door, dc, gate, gc, template): box_uv_mats(o, DUN_TILES)
 allobj = [hall, door, dc, gate, gc, template, col] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in allobj: o.select_set(True)

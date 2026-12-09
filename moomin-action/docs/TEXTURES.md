@@ -33,3 +33,14 @@
 - 강도 조절: 스크립트 상단 `STYLE`의 종류별 값(median 평탄화, quant 색 단계, lines 윤곽선, lift 밝기).
 - `build_map.py`를 다시 돌리면 텍스처가 새로 만들어지므로 `tools/city_src_textures`를 지우고 이 스크립트를 다시 실행.
 - 유니티에서의 모습은 미확인. 미리보기: `previews/city_textures_watercolor.png` (왼쪽 원본 | 오른쪽 수채화).
+
+### 성 안 (방마다 다른 질감) — 적용됨
+| 방 | 질감 | 재질 이름 |
+|---|---|---|
+| 알현실 | 대리석(회색·금빛 결) + 붉은 벨벳 위 금박 카펫 + 나무 | Hall_Marble/Stone/Hex/Vault · Hall_Carpet · Hall_Wood |
+| 도서관 | 짙은 나무결 + 양피지(얼룩·섬유) | Lib_Wood* · Lib_Paper/Cream/CreamShade (기존 다마스크·타일·카펫·책등은 그대로) |
+| 지하감옥 | 젖은 돌담(이끼 낀 줄눈·물 반짝) + 녹슨 쇠 + 나무 | Dun_Stone/StoneDark/Rock · Dun_Iron · Dun_Wood* |
+- 그림 `tools/castle_texture_art.py` → `unity/Assets/Resources/World/Castle/*.png` (알베도만, 입체감은 명암으로 구움). 미리보기 `previews/texture_castle.png`.
+- UV: `blender/lib.py box_uv_mats`(재질별 타일 길이 m)를 세 build_castle_*.py 가 부름 → FBX 3개 다시 내보냄. 타일 길이는 `castle_texture_art.py TILE_M` 과 같게.
+- Unity: `World/CastleTextures.cs`가 재질 이름으로 복사본에 그림을 붙임(그림 파일이 없으면 원래 재질 그대로). 카펫·쇠는 색이 그림에 들어 있어 재질 색을 흰색으로.
+- 확인할 것(유니티): 대리석 결 크기(3m) · 금박 양 · 젖은 돌 반짝임 정도 → 안 맞으면 `TILE_M`·`CastleTextures` 의 gloss 조절. 노멀 맵은 쓰지 않음(구운 명암만).

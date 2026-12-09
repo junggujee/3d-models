@@ -358,6 +358,9 @@ for i, xc in enumerate(CHAND): mark(f"Mark_Chandelier_{i + 1}", F.P(xc, 0, 12.0)
 mark("Mark_Window", F.P(L - 3.0, 0, 14.0))
 mark("Mark_DoorFront", Fd.P(2.6, 0, 0.06)); mark("Mark_DoorLook", Fd.P(10.0, 0, 0.06))
 
+# 질감용 UV(대리석 · 금박 카펫 · 나무) — tools/castle_texture_art.py 의 TILE_M 과 같게
+HALL_TILES = {"Hall_Marble": 3.0, "Hall_Stone": 3.0, "Hall_Hex": 3.0, "Hall_Vault": 3.0, "Hall_Carpet": 2.0, "Hall_Wood": 1.6}
+for o in (hall, door): box_uv_mats(o, HALL_TILES)
 allobj = [hall, col, door] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in allobj: o.select_set(True)
