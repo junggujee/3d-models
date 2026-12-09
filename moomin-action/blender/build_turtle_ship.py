@@ -221,6 +221,7 @@ mark("Mark_ArenaCenter", (AX, AY, DECK + 0.16)); mark("Mark_BossSpawn", (AX, AY 
 mark("Mark_HingeL", (-HINGE, 0, SB)); mark("Mark_HingeR", (HINGE, 0, SB)); mark("Mark_Bow", (0, HY - 4.2, HZ)); mark("Mark_Stern", (0, TY, TZ))
 for i, p in enumerate(TORCHES): mark(f"Mark_ShipTorch_{i + 1}", p)
 os.makedirs(OUT, exist_ok=True)
+for o in (hull, deck, body, shellL, shellR): box_uv_mats(o, REAL_TILES)                  # 사실적 질감용 UV
 ALL = [hull, deck, body, shellL, shellR, col] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in ALL: o.select_set(True)

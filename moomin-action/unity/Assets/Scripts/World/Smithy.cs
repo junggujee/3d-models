@@ -34,6 +34,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/Smithy");
             if (prefab == null) { Debug.Log("[대장간] Resources/World/Smithy.fbx 없음 — blender/build_smithy.py"); return null; }
             var go = Instantiate(prefab); go.name = "Smithy";
+            CastleTextures.Apply(go, CastleTextures.Real, "World/Real/");                              // 사실적 돌·벽돌·회벽·슬레이트·나무·쇠(tools/real_texture_art.py)
             var world = GameObject.Find("World"); if (world != null) go.transform.SetParent(world.transform, false);
             var s = go.AddComponent<Smithy>(); s.Init(); return s;
         }

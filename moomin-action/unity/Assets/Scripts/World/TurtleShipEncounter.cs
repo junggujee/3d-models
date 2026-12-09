@@ -72,6 +72,7 @@ namespace MoominAction
             var o = Ocean.Instance; Vector3 outDir = player.position - o.islandCenter; outDir.y = 0; outDir = outDir.sqrMagnitude > 0.01f ? outDir.normalized : Vector3.forward;
             Vector3 at = player.position + Quaternion.Euler(0f, Random.Range(-55f, 55f), 0f) * outDir * SpawnDistance; Vector3 face = player.position - at; face.y = 0;
             ship = Instantiate(prefab, new Vector3(at.x, Ocean.SurfaceAt(at), at.z), Quaternion.LookRotation(face.normalized)); ship.name = "TurtleShip";
+            CastleTextures.Apply(ship, CastleTextures.Real, "World/Real/");                            // 낡은 널빤지 · 육각 철판 등딱지 · 돛 천
             marks.Clear(); torches.Clear();
             foreach (var tr in ship.GetComponentsInChildren<Transform>(true))
             {

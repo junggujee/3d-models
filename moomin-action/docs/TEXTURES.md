@@ -64,3 +64,14 @@
 | 흰 대리석 벽·석상 | 구름결 대리석 + 가는 금빛 번개 상감(3m) | Sky_Marble · Sky_White · Sky_Statue |
 - 그림 `tools/sky_texture_art.py` → `Resources/World/Sky/*.png`, 미리보기 `previews/texture_sky.png`. UV `box_uv_mats`(build_sky_kingdom.py), 적용 `CastleTextures.Sky`(SkyKingdom.Ensure).
 - 확인할 것(유니티): 번개 무늬 크기(1m 에 3×3개 — 작은 장식엔 촘촘할 수 있음 → `TILE_M["GoldBolt"]` 키움) · 솜구름 그늘 세기.
+
+### 대장간 · 곰곰이 동굴 · 거북선 (사실적) — 적용됨
+공용 질감 10종 `tools/real_texture_art.py` → `Resources/World/Real/*.png` (미리보기 `previews/texture_real.png` = 대표 재질 색을 곱한 실제 색).
+| 곳 | 질감 |
+|---|---|
+| 대장간 | 거친 돌 쌓기(Smithy_Stone*) · 붉은 벽돌 어긋쌓기(Smithy_Brick) · 회벽 실금·빗물 얼룩(Smithy_Plaster) · 슬레이트 지붕(Smithy_Roof) · 낡은 널빤지(Smithy_Wood*) · 단조 쇠(Smithy_Iron) |
+| 곰곰이 동굴 + 숲 입구 + 광석 바위 | 지층 바위(Cave_Rock* · Cave_Carve · CaveMouth_Stone/Patch) · 흙바닥 자갈·짚(Cave_Dirt) · 널빤지(Cave_Wood*) · 단조 쇠(Cave_Iron) |
+| 거북선 | 널빤지(Ship_Wood* · Keel · Batten · Arena_Plank) · 육각 철판 등딱지 + 리벳 + 청록 녹(Ship_Shell — 색을 그림에 넣음) · 쇠 가시(Ship_Spike) · 돛 천(Ship_Sail) |
+- 알베도 평균 0.8(대비를 키워 사실적인 음영) → 원래 재질 색보다 약 20% 어두움. 너무 어두우면 `norm1` 의 target 을 올림.
+- 타일 길이는 `blender/lib.py REAL_TILES` = `real_texture_art.py TILE_M` = `CastleTextures.Real`(세 곳 같게). 고래 인형 머리(Whale_*)는 매끈하게 그대로.
+- `CastleTextures` 는 이제 재질 복사본을 정적 캐시로 공유(광석 바위·거북선을 여러 번 만들어도 재질이 늘지 않음).

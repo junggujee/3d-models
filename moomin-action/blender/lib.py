@@ -121,6 +121,12 @@ def box_uv_mats(ob, tiles, name="UVMap"):
     return k
 
 
+# 사실적 질감 타일 길이(미터) — tools/real_texture_art.py 의 TILE_M · Unity CastleTextures.Real 과 같게(대장간 · 곰 동굴 · 거북선 공용)
+REAL_TILES = {"Smithy_Stone": 2.4, "Smithy_StoneDark": 2.4, "Smithy_Brick": 1.6, "Smithy_Wood": 2.0, "Smithy_WoodDark": 2.0, "Smithy_Plaster": 2.5, "Smithy_Roof": 1.6, "Smithy_Iron": 0.8,
+              "Cave_Rock": 4.0, "Cave_RockDark": 4.0, "Cave_Carve": 4.0, "CaveMouth_Stone": 4.0, "CaveMouth_Patch": 4.0, "Cave_Dirt": 3.0, "Cave_Wood": 2.0, "Cave_WoodDark": 2.0, "Cave_Iron": 0.8,
+              "Ship_Wood": 2.0, "Ship_WoodLight": 2.0, "Ship_WoodDark": 2.0, "Ship_Keel": 2.0, "Ship_Batten": 2.0, "Arena_Plank": 2.0, "Ship_Shell": 1.6, "Ship_Spike": 0.8, "Ship_Sail": 1.5}
+
+
 def join(objs, name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.select_set(True)

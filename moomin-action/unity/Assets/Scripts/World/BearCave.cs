@@ -30,6 +30,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/BearCave");
             if (prefab == null) { Debug.Log("[곰 동굴] Resources/World/BearCave.fbx 없음 — blender/build_bear_cave.py"); return null; }
             var go = Instantiate(prefab); go.name = "BearCave";
+            CastleTextures.Apply(go, CastleTextures.Real, "World/Real/");                              // 지층 바위 · 흙바닥 · 나무 · 쇠
             var world = GameObject.Find("World"); if (world != null) go.transform.SetParent(world.transform, false);
             var c = go.AddComponent<BearCave>();
             if (gm != null) foreach (var e in gm.enemyPrefabs) if (e != null && e.name == "SleepyBear") { c.bearPrefab = e; break; }
@@ -85,6 +86,7 @@ namespace MoominAction
             if (!ok) at = MapPlaces.BlenderToWorld(Forest[0].x, Forest[0].y);
             Vector3 plaza = MapPlaces.TryWorldPosition("plaza", out var pw) ? pw : at + Vector3.back * 30f, dir = plaza - at; dir.y = 0; dir = dir.sqrMagnitude > 0.01f ? dir.normalized : Vector3.forward;
             mouth = Instantiate(prefab, at + Vector3.down * 0.25f, Quaternion.LookRotation(dir)); mouth.name = "BearCaveMouth";
+            CastleTextures.Apply(mouth, CastleTextures.Real, "World/Real/");
             foreach (var mf in mouth.GetComponentsInChildren<MeshFilter>(true))
             {
                 if (!mf.name.Contains("_Collision")) continue;
@@ -137,7 +139,7 @@ namespace MoominAction
         /// <summary>광석 바위 하나(OreRock.fbx + 충돌 + MineRock: 노역장 아님).</summary>
         public static MineRock MakeOreRock(GameObject prefab, Vector3 at, Transform parent)
         {
-            var go = Instantiate(prefab, at, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), parent); go.name = "OreRock";
+            var go = Instantiate(prefab, at, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f), parent); go.name = "OreRock"; CastleTextures.Apply(go, CastleTextures.Real, "World/Real/");
             go.transform.localScale *= Random.Range(0.9f, 1.25f);
             foreach (var mf in go.GetComponentsInChildren<MeshFilter>(true)) { var c = mf.gameObject.AddComponent<MeshCollider>(); c.sharedMesh = mf.sharedMesh; c.convex = true; }
             Seaside.GlowLamps(go);

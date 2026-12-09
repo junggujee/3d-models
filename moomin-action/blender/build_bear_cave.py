@@ -255,6 +255,7 @@ def export(objs, name):
     for o in objs: o.select_set(True)
     p = os.path.join(OUT, name + ".fbx"); bpy.ops.export_scene.fbx(filepath=p, use_selection=True, object_types={"MESH", "EMPTY"}, apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", mesh_smooth_type="FACE")
     print("EXPORTED", name, f"{os.path.getsize(p) / 1e6:.2f} MB")
+for o in (orerock, mouth, cave, floor): box_uv_mats(o, REAL_TILES)                      # 사실적 질감용 UV
 export([orerock], "OreRock"); export([mouth, mouth_col, mouth_mark], "BearCaveMouth"); export([cave, floor, cave_col, blanket_on, blanket_off] + marks, "BearCave")
 print("faces", len(cave.data.polygons))
 if "--preview" in sys.argv:

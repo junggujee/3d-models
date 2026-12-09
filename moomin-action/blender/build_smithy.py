@@ -222,6 +222,7 @@ mark("Mark_Yard", F.P(HD + 2.2, 0, 0.14))
 mark("Mark_Sign", F.P(HD + 0.5, -HW - 0.1, 2.5))
 for i, (lx, ly, lz) in enumerate(LAMPS): mark(f"Mark_Lamp_{i + 1}", F.P(lx, ly, lz))
 
+box_uv_mats(smithy, REAL_TILES)                                                       # 사실적 질감용 UV
 allobj = [smithy, col] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in allobj: o.select_set(True)

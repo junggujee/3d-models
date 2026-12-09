@@ -52,10 +52,25 @@ namespace MoominAction
             { "Sky_Marble", new Rule("CloudMarble", false, 0.6f) }, { "Sky_White", new Rule("CloudMarble", false, 0.55f) }, { "Sky_Statue", new Rule("CloudMarble", false, 0.4f) },
         };
 
+        // 사실적 질감(tools/real_texture_art.py → Resources/World/Real): 대장간 · 곰곰이 동굴(+ 입구 · 광석 바위) · 거북선
+        public static readonly Dictionary<string, Rule> Real = new Dictionary<string, Rule>
+        {
+            { "Smithy_Stone", new Rule("Masonry", false, 0.12f) }, { "Smithy_StoneDark", new Rule("Masonry", false, 0.12f) }, { "Smithy_Brick", new Rule("Brick", false, 0.1f) },
+            { "Smithy_Wood", new Rule("Planks", false, 0.15f) }, { "Smithy_WoodDark", new Rule("Planks", false, 0.15f) }, { "Smithy_Plaster", new Rule("Plaster", false, 0.05f) },
+            { "Smithy_Roof", new Rule("Slate", false, 0.25f) }, { "Smithy_Iron", new Rule("ForgedIron", false, 0.45f) },
+            { "Cave_Rock", new Rule("CaveRock", false, 0.15f) }, { "Cave_RockDark", new Rule("CaveRock", false, 0.15f) }, { "Cave_Carve", new Rule("CaveRock", false, 0.1f) },
+            { "CaveMouth_Stone", new Rule("CaveRock", false, 0.12f) }, { "CaveMouth_Patch", new Rule("CaveRock", false, 0.12f) }, { "Cave_Dirt", new Rule("Dirt", false, 0.05f) },
+            { "Cave_Wood", new Rule("Planks", false, 0.15f) }, { "Cave_WoodDark", new Rule("Planks", false, 0.15f) }, { "Cave_Iron", new Rule("ForgedIron", false, 0.45f) },
+            { "Ship_Wood", new Rule("Planks", false, 0.2f) }, { "Ship_WoodLight", new Rule("Planks", false, 0.2f) }, { "Ship_WoodDark", new Rule("Planks", false, 0.2f) },
+            { "Ship_Keel", new Rule("Planks", false, 0.2f) }, { "Ship_Batten", new Rule("Planks", false, 0.2f) }, { "Arena_Plank", new Rule("Planks", false, 0.2f) },
+            { "Ship_Shell", new Rule("ShellPlate", true, 0.5f) }, { "Ship_Spike", new Rule("ForgedIron", false, 0.5f) }, { "Ship_Sail", new Rule("Canvas", false, 0.02f) },
+        };
+        static readonly Dictionary<string, Material> shared = new Dictionary<string, Material>();   // 여러 번 만드는 물체(광석 바위 · 거북선)도 재질 하나를 같이 씀
+
         /// <summary>root 아래 모든 렌더러에서 규칙 표에 있는 재질을 그림 붙은 복사본으로 바꿈(재질 이름 앞부분 일치 — "Hall_Marble (Instance)" 도 잡음).</summary>
         public static void Apply(GameObject root, Dictionary<string, Rule> rules, string folder = "World/Castle/")
         {
-            var made = new Dictionary<string, Material>(); var texs = new Dictionary<string, Texture2D>();
+            var made = shared; var texs = new Dictionary<string, Texture2D>();
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
             {
                 var ms = r.sharedMaterials; bool any = false;
