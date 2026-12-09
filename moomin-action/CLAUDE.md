@@ -25,7 +25,7 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 구조: CombatManager(플레이어 입력) → SkillExecutor(공격 순서, 플레이어·적 공용) → CoinSystem(판정) → AttackContext(결과) → CombatResolver(히트박스·피해) → ClashManager(위력 비교). 적: EnemyBrain → EnemyDecisionSystem(점수) → EnemyCombatController(NavMesh 이동·행동).
 - 코인 하나 = 공격 한 번, 공격 위력 = 기본 + (앞면 ? 코인 위력 : 0) (누적 아님). 클래시는 양쪽 히트박스가 동시에 열렸을 때만, 이미 던진 코인으로 비교. 진 쪽은 남은 코인 소모 없이 중단.
 - 체력·정신력은 CharacterStats 하나(예전 Health·SanitySystem 은 삭제). 팀은 CharacterStats.team.
-- 스킬 수치: SkillLibrary(기본) → 메뉴가 Assets/Data/Skills/*.asset 생성·연결. 정신력 비용은 "이 이상일 때 사용 가능 + 소모".
+- 스킬 수치: SkillLibrary(기본) → 메뉴가 Assets/Data/Skills/*.asset 생성·연결. 정신력 비용은 "이 이상일 때 사용 가능 + 소모"(적). **민미는 2026-12 패닉 규칙**(`Crafting/PanicMath.cs` · `Player/PanicController.cs` · `SkillExecutor.sanityDebt`): 기본 공격 항상 · 스킬은 모자라도 사용(빚) · 0 미만 패닉(앞면 코인 위력 -10→-1 · -20→-2) · -10 떨어진 의욕 연출 · -30 몸부림 5초(클립 Panic) → 0 · 합 승리 +5+소모량 · 행운의 고래반지(스킬 명중 피해 15당 +1). 상세 docs/COMBAT.md
 - **수정 후 반드시 `tools/compile_check.sh` 로 컴파일 확인**(dotnet-sdk-8.0 필요, Unity 참조 어셈블리는 NuGet 에서 자동 다운로드). 수식을 바꾸면 `tools/coin_sim.py` 도 같이 고쳐 balance.md 재생성.
 - Unity 함정: 직렬화 필드·GetComponent 결과에 `??`/`??=` 금지(에디터의 '가짜 null'), `using System;` 파일에서는 `UnityEngine.Random`/`[UnityEngine.Range]`, 정적 이벤트는 구독 해제(CombatHUD.Dispose).
 - 키: Space 회피, 좌클릭 공격, 우클릭 방어(0.2초 패링), Q/E/R 스킬, Tab 조준, I 가방.

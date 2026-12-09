@@ -158,6 +158,8 @@ namespace MoominAction
                          pattern = new[] { "SFS" }, keys = "S=shard_star F=feather_silver" },
             new Recipe { id = "craft_pearl_ring", result = "ring_pearl", note = "무지개 진주를 별 조각 네 개로 감싼다.",
                          pattern = new[] { ".S.", "SPS", ".S." }, keys = "S=shard_star P=rainbow_pearl" },
+            new Recipe { id = "craft_lucky_ring", result = "lucky_whale_ring", note = "돌고래스톤을 은 광석 네 개로 감싼다. 스킬을 맞히면 정신력이 돌아오는 고래반지.",
+                         pattern = new[] { ".S.", "SDS", ".S." }, keys = "S=ore_silver D=dolphin_stone" },
             new Recipe { id = "craft_core_charm", result = "charm_tremor", note = "맨두의 진동 코어 위아래로 불씨 가루.",
                          pattern = new[] { "D", "M", "D" }, keys = "D=dust_fire M=mandu_core" },
             new Recipe { id = "craft_thunder_sword", result = "sword_thunder", showcase = true, note = "금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다.",

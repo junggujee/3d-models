@@ -165,6 +165,24 @@ def guard(act):  # 방어 자세(루프, 12f): 두 팔을 얼굴 앞으로 모�
         key(arm, "hips", f, rot=E("hips", X, -0.12 * v), loc=Vector((0, -0.05 * v * K, 0)))
         key(arm, "ear.L", f, rot=E("ear.L", Y, 0.25 * v)); key(arm, "ear.R", f, rot=E("ear.R", Y, -0.25 * v))
 
+def E2(b, ax1, a1, ax2, a2):   # 월드 축 두 번 회전(ax1 → ax2)을 로컬 오일러로
+    M = arm.data.bones[b].matrix_local.to_3x3()
+    return (M.inverted() @ Matrix.Rotation(a2, 3, ax2) @ Matrix.Rotation(a1, 3, ax1) @ M).to_euler()
+
+def panic(act):  # 몸부림(루프, 30f — 정신력 -30, 5초): 두 팔을 번갈아 머리 위로 허우적 · 고개 도리도리 · 몸 들썩 · 귀 펄럭 · 눈 질끈
+    for f in range(1, 31, 3):
+        ph = (f - 1) / 30 * 2 * math.pi
+        a, b = math.sin(ph * 2), math.sin(ph * 2 + math.pi)
+        key(arm, "arm.L", f, rot=E2("arm.L", X, -1.6 - 0.9 * a, Y, -0.4 * a)); key(arm, "arm.R", f, rot=E2("arm.R", X, -1.6 - 0.9 * b, Y, 0.4 * b))
+        key(arm, "head", f, rot=E2("head", Z, 0.32 * math.sin(ph * 3), X, -0.12))
+        key(arm, "hips", f, rot=E2("hips", Z, 0.14 * math.sin(ph * 2), X, -0.08), loc=Vector((0, 0, 0.035 * abs(math.sin(ph * 2)) * K * 1.6)))
+        key(arm, "leg.L", f, rot=E("leg.L", X, 0.25 * a)); key(arm, "leg.R", f, rot=E("leg.R", X, 0.25 * b))
+        key(arm, "ear.L", f, rot=E("ear.L", Y, 0.45 * math.sin(ph * 4))); key(arm, "ear.R", f, rot=E("ear.R", Y, -0.45 * math.sin(ph * 4)))
+        key(arm, "tail1", f, rot=E("tail1", Z, 0.6 * math.sin(ph * 3)))
+    key(arm, "arm.L", 31, rot=E2("arm.L", X, -1.6, Y, 0)); key(arm, "arm.R", 31, rot=E2("arm.R", X, -1.6, Y, 0))
+    for f in (1, 31):
+        for e in ("eye.L", "eye.R"): key(arm, e, f, scale=Vector((1, 0.18, 1)))   # 눈 질끈
+
 ACTS = {}
 ACTS["Idle"] = anim("Idle", 61, idle)
 ACTS["Walk"] = anim("Walk", 31, walk(1.0))
@@ -176,6 +194,7 @@ ACTS["Roll"] = anim("Roll", 20, roll, loop=False)
 ACTS["Guard"] = anim("Guard", 12, guard)
 ACTS["Hit"] = anim("Hit", 18, hit, loop=False)
 ACTS["Death"] = anim("Death", 40, death, loop=False)
+ACTS["Panic"] = anim("Panic", 31, panic)   # 2026-12 패닉 몸부림(Player/PanicController)
 import moomin_weapon_anims   # 베개 방패 · 회전 쌍검 클립(ShieldGuard·ShieldBash… · DualGuard·DualSlash1…)
 ACTS.update(moomin_weapon_anims.build(arm, new_action, key, finish_action, K))
 
@@ -185,6 +204,7 @@ if "--preview" in sys.argv:
     preview(os.path.join(PRE, "moomin_front.png"), T(1.2, 1.2, 5.6), c, arm_ob=arm, action=ACTS["Idle"], frame=1)
     preview(os.path.join(PRE, "moomin_guard.png"), T(1.6, 1.3, 5.2), c, arm_ob=arm, action=ACTS["Guard"], frame=6)
     preview(os.path.join(PRE, "moomin_roll.png"), T(3.4, 1.4, 4.8), c, arm_ob=arm, action=ACTS["Roll"], frame=10)
+    preview(os.path.join(PRE, "moomin_panic.png"), T(1.2, 1.3, 5.6), c, arm_ob=arm, action=ACTS["Panic"], frame=8)
     for nm, fr in (("moomin_attack", 11), ("moomin_walk", 8)):
         preview(os.path.join(PRE, nm + ".png"), T(3.4, 1.4, 4.8), c, arm_ob=arm, action=ACTS[nm.split("_")[1].capitalize() if nm != "moomin_attack" else "Attack1"], frame=fr)
 

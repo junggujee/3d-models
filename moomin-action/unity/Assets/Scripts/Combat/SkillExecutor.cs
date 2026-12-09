@@ -55,7 +55,9 @@ namespace MoominAction
         }
 
         public float CooldownLeft(SkillDefinition s) => s != null && readyAt.TryGetValue(s, out var r) ? Mathf.Max(0, r - Time.time) : 0f;
-        public bool IsReady(SkillDefinition s) => s != null && CooldownLeft(s) <= 0f && stats.currentSanity >= s.sanityCost && HasEnergyFor(s);
+        public bool IsReady(SkillDefinition s) => s != null && CooldownLeft(s) <= 0f && PanicMath.CanAfford(stats.currentSanity, s.sanityCost, sanityDebt) && HasEnergyFor(s);
+        /// <summary>정신력 빚 + 패닉 규칙(민미 — PlayerController 가 켬): 정신력이 모자라도 스킬 사용(소모는 그대로), 0 미만이면 앞면 코인 위력 -1/-2.</summary>
+        [System.NonSerialized] public bool sanityDebt;
         /// <summary>에너지가 충분한가(EnergyManager 가 없으면 비용 0 인 스킬만).</summary>
         public bool HasEnergyFor(SkillDefinition s) => s == null || s.energyCost <= 0 || (energy != null && energy.CanSpend(s.energyCost));
 
@@ -65,7 +67,7 @@ namespace MoominAction
             if (skill == null || !stats.IsAlive) return false;
             if (isExecuting && Phase != SkillPhase.Recovery) return false;
             float cd = CooldownLeft(skill); if (cd > 0) { SkillRefused?.Invoke(skill, $"재사용 대기 {cd:0.0}초"); return false; }
-            if (stats.currentSanity < skill.sanityCost) { SkillRefused?.Invoke(skill, $"정신력 {skill.sanityCost} 필요"); return false; }
+            if (!PanicMath.CanAfford(stats.currentSanity, skill.sanityCost, sanityDebt)) { SkillRefused?.Invoke(skill, $"정신력 {skill.sanityCost} 필요"); return false; }   // 기본 공격은 항상 · 민미는 빚 허용(Crafting/PanicMath)
             if (!HasEnergyFor(skill)) { SkillRefused?.Invoke(skill, $"에너지 {skill.energyCost} 필요"); return false; }
             // 감전: 강도×10% 확률로 경직 + 스킬 실패(비용은 안 씀 · 재사용 대기 절반)
             if (status != null && status.TryShock())
@@ -126,7 +128,8 @@ namespace MoominAction
             // 코인 위력 보정(힘·위력 감소·마비)을 이 코인에 한 번 적용 → 최종 위력 = 기본 + (앞면 ? 보정된 코인 위력 : 0) + 장비 보너스(예: 파란 머리띠 +1)
             ctx.modifiers = status != null ? status.UseCoinModifiers(ctx.id) : default;
             var opp = LevelOpponent(); ctx.levelBonus = opp != null ? LevelMath.CoinBonus(stats.level, opp.level) : 0;   // 레벨 차이: 3레벨마다 코인 위력 ±1(최대 ±3)
-            ctx.power = EquipmentMath.FinalPower(s.basePower, ctx.modifiers.CoinValue(LevelMath.CoinPower(s.coinPower, ctx.levelBonus)), r.heads, stats.equipFinalPower);
+            ctx.panicPenalty = sanityDebt ? PanicMath.CoinPenalty(stats.currentSanity) : 0;   // 패닉: -10 부터 -1 · -20 부터 -2(앞면 코인 위력)
+            ctx.power = EquipmentMath.FinalPower(s.basePower, ctx.modifiers.CoinValue(LevelMath.CoinPower(s.coinPower, ctx.levelBonus + ctx.panicPenalty)), r.heads, stats.equipFinalPower);
             CurrentAttack = ctx; results.Add(ctx); currentCoin++; coinDoneThisStage = true; if (hitboxHeld) ctx.activeUntil = float.MaxValue;
             CoinAttacked?.Invoke(ctx);
             if (status != null) status.OnCoinUsed(ctx);   // 출혈: 공격 코인을 쓸 때(같은 ctx.id 로는 한 번만)

@@ -20,6 +20,8 @@ namespace MoominAction
         public int affinity;
         /// <summary>레벨 차이로 더해진 코인 위력(LevelMath.CoinBonus) — 화면 표시용.</summary>
         public int levelBonus;
+        /// <summary>패닉 보정(정신력 -10 부터 -1, -20 부터 -2 — 민미). 앞면 코인 위력에 더함.</summary>
+        public int panicPenalty;
         public readonly HashSet<CharacterStats> hitTargets = new();
 
         public AttackContext(int power, bool isHeads) { this.power = power; this.isHeads = isHeads; isResolved = true; }

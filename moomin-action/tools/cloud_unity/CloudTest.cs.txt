@@ -27,7 +27,22 @@ public static class CloudTest
     static void Check(string what, bool ok, string detail = "") => log.Add($"[check] {(ok ? "○" : "×")} {what} {detail}");
 
     // 시나리오: (시각, 이름, 동작). 이름이 있으면 그 순간 촬영. -mode hud 면 HUD 촬영만(해상도 비교용).
-    static (float t, string shot, System.Action act)[] Steps { get { var m = SessionState.GetString("CloudTest.mode", "verify"); return m == "hud" ? HudSteps : m == "title" ? TitleSteps : VerifySteps; } }
+    static (float t, string shot, System.Action act)[] Steps { get { var m = SessionState.GetString("CloudTest.mode", "verify"); return m == "hud" ? HudSteps : m == "title" ? TitleSteps : m == "panic" ? PanicSteps : VerifySteps; } }
+    static void SetSanity(int v) { ps.ChangeSanity(v - ps.currentSanity, "테스트"); }
+    static readonly (float t, string shot, System.Action act)[] PanicSteps =
+    {
+        (1.0f, null, () => { Time.captureDeltaTime = 1f / 30f; MoominAction.DebugCheats.God = true; }),
+        (2.2f, null, SkipPrologue),
+        (3.0f, null, () => { pl = GameObject.FindGameObjectWithTag("Player"); ps = pl.GetComponent<MoominAction.CharacterStats>(); ClearEnemies(); SetSanity(-12); }),
+        (3.6f, null, () => MoominAction.InputAdapter.TestAttack = true),
+        (3.9f, null, () => Check("정신력 -12 에서 기본 공격", Ex.IsExecuting, Ex.CurrentSkill != null ? Ex.CurrentSkill.skillName : "없음")),
+        (5.0f, null, () => MoominAction.InputAdapter.TestSkill = 0),
+        (5.4f, "p1_demoralized", () => { var q = pl.GetComponent<MoominAction.CombatManager>().SlotSkill(1); Check("정신력 모자라도 Q 사용(빚)", Ex.CooldownLeft(q) > 0f, $"정신력 {ps.currentSanity}"); }),
+        (6.5f, null, () => { ClearEnemies(); SetSanity(-31); }),
+        (7.2f, "p2_breakdown", () => { Check("-30 → 몸부림 시작", MoominAction.PanicController.Active, $"정신력 {ps.currentSanity}"); startPos = pl.transform.position; MoominAction.InputAdapter.TestMove = new Vector2(0, 1); }),
+        (9.0f, null, () => { MoominAction.InputAdapter.TestMove = null; Check("몸부림 중 이동 불가", Vector3.Distance(startPos, pl.transform.position) < 0.3f, $"{Vector3.Distance(startPos, pl.transform.position):0.00}m"); }),
+        (12.6f, "p3_recovered", () => Check("5초 뒤 정신력 0 회복", !MoominAction.PanicController.Active && ps.currentSanity == 0, $"Active={MoominAction.PanicController.Active} 정신력 {ps.currentSanity}")),
+    };
     static readonly (float t, string shot, System.Action act)[] TitleSteps = { (1.0f, null, () => Time.captureDeltaTime = 1f / 30f), (4.0f, "title", null) };
     static readonly (float t, string shot, System.Action act)[] HudSteps =
     {

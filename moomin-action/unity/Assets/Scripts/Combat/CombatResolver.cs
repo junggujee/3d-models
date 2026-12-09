@@ -19,7 +19,8 @@ namespace MoominAction
         CharacterStats stats; SkillExecutor executor; LockOnSystem lockOn; EnemyCombatController enemy; static readonly Collider[] buffer = new Collider[64];
         readonly List<CharacterStats> found = new(), picked = new();
 
-        void Awake() { stats = GetComponent<CharacterStats>(); executor = GetComponent<SkillExecutor>(); lockOn = GetComponent<LockOnSystem>(); enemy = GetComponent<EnemyCombatController>(); }
+        void Awake() { stats = GetComponent<CharacterStats>(); executor = GetComponent<SkillExecutor>(); lockOn = GetComponent<LockOnSystem>(); enemy = GetComponent<EnemyCombatController>(); inv = GetComponent<Inventory>(); }
+        Inventory inv; Inventory Inv => inv;   // 행운의 고래반지(장착 확인)
         Vector3 Origin => (attackPoint ? attackPoint.position : transform.position + Vector3.up * 0.8f);
 
         /// <summary>코인이 판정된 순간 호출(첫 검사). 이후 히트박스가 열려 있는 동안 Tick 으로 계속 검사.</summary>
@@ -147,6 +148,7 @@ namespace MoominAction
             target.TakeDamage(dmg, hitPoint, to.normalized * skill.knockback + Vector3.up * 1.5f);
             if (wasInvulnerable) return;   // 회피됨
             attack.isHit = true; stats.ChangeSanity(CharacterStats.HitLanded, "명중");
+            if (skill != null && !skill.skillId.StartsWith("BASIC") && Inv != null && Inv.IsEquipped(PanicMath.RingId)) stats.ChangeSanity(PanicMath.RingSanity(dmg), "행운의 고래반지");   // 스킬 명중 → 피해 비례 회복
             ApplyStatusAndEnergy(attack, target, hitPoint);
             SparkBurst.Spawn(hitPoint, -to.normalized + Vector3.up * 0.5f, attack.isHeads ? 40 : 22, attack.isHeads ? 7f : 4.5f, attack.isHeads ? SparkBurst.Gold : (stats.team == Team.Enemy ? SparkBurst.Crimson : (Color?)null));
             DamageDealt?.Invoke(attack, target, dmg);

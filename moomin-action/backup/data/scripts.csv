@@ -2,15 +2,15 @@
 Character/CharacterStats.cs,Character,144,IDamageable Team SanityState CharacterStats ICombatant,모든 캐릭터(플레이어·적)가 공통으로 갖는 체력·정신력·방어 상태(명세 v2 3-1).
 Character/StaggerGauge.cs,Character,27,StaggerGauge,경직 게이지(체력과 별개). 피해가 쌓여 최대치에 닿으면 '깨짐'(true 반환) → 게이지 0 으로 되돌림.
 Coin/CoinSystem.cs,Coin,37,CoinResult CoinMath CoinSystem,코인 하나의 판정 결과.
-Combat/AttackContext.cs,Combat,30,AttackContext,"공격 하나(= 코인 하나)의 결과(명세 v2 4-2). 코인을 던지는 순간 만들어지고, 같은 공격의 피해·클래시 계산은 모두 이 값을 씀."
+Combat/AttackContext.cs,Combat,32,AttackContext,"공격 하나(= 코인 하나)의 결과(명세 v2 4-2). 코인을 던지는 순간 만들어지고, 같은 공격의 피해·클래시 계산은 모두 이 값을 씀."
 Combat/ClashManager.cs,Combat,238,ClashResult ClashMode ClashOutcome ClashManager,StageCompare = 명세 v2: 지금 공격(코인 1개)의 위력만 비교. LimbusRounds = 림버스식: 양쪽 남은 코인을 매 라운드 다시 던져 지는 쪽이 코인 1개씩 잃음.
 Combat/CombatCore.cs,Combat,33,CombatState DamageCalculator HitStop Runner,캐릭터 행동 상태(설계서 2-2). Idle/Move 는 이동 여부로 자동 결정.
-Combat/CombatResolver.cs,Combat,184,CombatResolver,"공격 대상 탐색과 피해 처리. <b>코인 판정(SkillExecutor, 공격마다 1번 → AttackContext)과 대상별 피해 판정(여기)을 분리.</b>"
+Combat/CombatResolver.cs,Combat,186,CombatResolver,"공격 대상 탐색과 피해 처리. <b>코인 판정(SkillExecutor, 공격마다 1번 → AttackContext)과 대상별 피해 판정(여기)을 분리.</b>"
 Combat/LockOnSystem.cs,Combat,36,LockOnSystem,"Tab 타깃 고정: 화면 가운데에 가까운 적을 조준, 다시 누르면 해제. 대상이 죽거나 멀어지면 다음 적으로 넘어감."
 Combat/Projectile.cs,Combat,328,Projectile,원거리 투사체(SkillDefinition.isProjectile). 코인이 판정되면 CombatResolver.ResolveAttack 이 Launch → 이미 정해진 AttackContext(위력·앞뒷면)를 싣고 날아감.
 Combat/ProjectilePattern.cs,Combat,25,ProjectilePattern,여러 발 투사체 모양(순수 C# — status_tests). 회전 탄막 · 부채꼴 물방울 · 딸기 포물선.
 Combat/SkillDefinition.cs,Combat,146,CoinEffect SkillAttribute SkillMotif IllustrationSubject AreaShape SkillVfx ProjectileKind SkillAttributes SkillDefinition,스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임.
-Combat/SkillExecutor.cs,Combat,177,SkillPhase SkillExecutor,"스킬 실행과 공격 순서(명세 v2 5장). <b>코인 하나 = 공격 한 번</b>: 3코인 스킬은 공격 애니메이션 3번, 각 타격 순간에 코인 판정."
+Combat/SkillExecutor.cs,Combat,180,SkillPhase SkillExecutor,"스킬 실행과 공격 순서(명세 v2 5장). <b>코인 하나 = 공격 한 번</b>: 3코인 스킬은 공격 애니메이션 3번, 각 타격 순간에 코인 판정."
 Combat/SkillLibrary.cs,Combat,366,SkillLibrary,"기본 스킬 값(코드). 메뉴 Moomin ▸ ""스킬 데이터 에셋 만들기"" 가 이 값으로 Assets/Data/Skills/*.asset 을 만들고 플레이어·적에 연결함."
 Combat/WeaponKit.cs,Combat,40,WeaponPassive WeaponKit WeaponKits,"무기 한 종류의 전투 묶음: 좌클릭 3타 · Q · E · R 스킬 id · 방어 코인(기본·코인 위력, 보통/완벽 감소율) · 방어 자세 애니메이션 · 고유 효과."
 CombatResources/EnergyManager.cs,CombatResources,34,EnergyManager,"캐릭터별 에너지(플레이어·적 공용, 0~maxEnergy). 실제 전투 사건에서만 증가:"
@@ -34,11 +34,12 @@ Crafting/DebugStageMath.cs,Crafting,77,DebugStageMath Stage,"테스트용 이야
 Crafting/EmperorDuckMath.cs,Crafting,171,StormEvent EmperorDuckMath OriStageHits,뇌운(雷雲) 게이지가 바뀌는 전투 사건.
 Crafting/FishMath.cs,Crafting,43,FishMath,선착장 낚시 규칙(순수 C# — tools/status_tests 로 검증).
 Crafting/FlightMath.cs,Crafting,48,FlightMath,"「민미 날개」 비행 규칙(Player/WingFlight 가 씀, 순수 C# — status_tests). 베타 클리어 보상."
-Crafting/ForgeMath.cs,Crafting,171,ForgeMath Recipe,"대장간 계산(순수 C# — UnityEngine 없음, tools/status_tests 로 검증): 강화 수치 + 3 × 3 작업대 제작법 맞추기."
+Crafting/ForgeMath.cs,Crafting,173,ForgeMath Recipe,"대장간 계산(순수 C# — UnityEngine 없음, tools/status_tests 로 검증): 강화 수치 + 3 × 3 작업대 제작법 맞추기."
 Crafting/FrostGeneralMath.cs,Crafting,32,FrostEvent FrostGeneralMath,서릿발 장군의 얼음 갑옷이 바뀌는 사건.
 Crafting/GoSunsinMath.cs,Crafting,36,DrumEvent GoSunsinMath,수군 북소리(기세)가 오르내리는 사건.
 Crafting/ItemCooldownMath.cs,Crafting,41,ItemCooldownMath ItemCooldowns,"소모품 재사용 대기시간(2026-12, 사용자 선택 ""보통"": 작은 회복 3~5초 · 큰 회복 10~15초 · 특수 30초). 순수 C# — status_tests."
 Crafting/MineMath.cs,Crafting,34,MineMath,지하 광산 노역장 규칙(순수 C# — tools/status_tests 로 검증).
+Crafting/PanicMath.cs,Crafting,33,PanicMath,"정신력 패닉 규칙(2026-12, 사용자 지정 — 민미 전용). 순수 C# — status_tests."
 Crafting/RebellionMath.cs,Crafting,99,RebellionMath Ally RebelEvent RebellionFlow,"서릿발의 반란 — 고래 석방에 반대한 반란 하프와 탈출한 고래들의 난전 규칙(순수 C#, status_tests)."
 Defense/DefenseController.cs,Defense,83,DefenseController,가드와 회피(플레이어·적 공용). CombatResolver.ApplyHit 이 공격 코인 하나마다 대상별로 호출:
 Defense/DefenseRules.cs,Defense,46,EvadeState DefenseRules,"회피 상태(순수 로직). 회피를 시작할 때 코인을 <b>한 번만</b> 굴려 회피 위력을 정하고,"
@@ -61,11 +62,12 @@ Enemy/TelegraphIndicator.cs,Enemy,56,TelegraphIndicator,"적 공격 예고: 바�
 Enemy/WhaleKing.cs,Enemy,202,WhaleKing KingAfterLines,"용궁의 보스 「고래고래 임금님」(고래고래 프리팹 + 금관 · 망토 — Resources/Boss/KingCrown · KingCape, blender/build_whale_king.py)."
 Inventory/EquipmentVisuals.cs,Inventory,103,EquipmentVisuals BoneAttach NpcAccessory,"낀 장비의 3D 모양(ItemDef.model, Resources 경로)을 캐릭터 뼈(ItemDef.attachBone)에 붙임 — 머리띠는 머리 뼈를 따라 움직임."
 Inventory/Inventory.cs,Inventory,298,Inventory Slot State Loadout,"플레이어 인벤토리: 30칸 슬롯, 겹치기(스택), 금화, 퀵슬롯 4칸(1~4 키), 사용/장착/버리기, 저장·불러오기."
-Inventory/ItemDef.cs,Inventory,189,ItemType IconKind ItemDef ItemDatabase,아이템 정의(데이터). 새 아이템은 ItemDatabase 목록에 한 줄 추가하면 됨.
+Inventory/ItemDef.cs,Inventory,191,ItemType IconKind ItemDef ItemDatabase,아이템 정의(데이터). 새 아이템은 ItemDatabase 목록에 한 줄 추가하면 됨.
 Inventory/ItemIcons.cs,Inventory,68,ItemIcons,이미지 파일 없이 아이콘을 코드로 그림(부호 있는 거리 함수 + 부드러운 가장자리). 아이템 id별로 캐시.
 Inventory/ItemPickup.cs,Inventory,54,ItemPickup,"바닥에 떨어진 아이템(빛나는 구슬). 가까이 가면 끌려와서 자동으로 줍는다. 금화는 id = ""gold""."
 Player/Experience.cs,Player,41,Experience,플레이어 레벨·경험치. 적을 쓰러뜨리면 EnemyCombatController.expReward 만큼 얻음.
-Player/PlayerController.cs,Player,87,PlayerController,"카메라 기준 이동·달리기, <b>Space 회피</b>(구르기: 스태미나 소모, 무적 0.05~0.40초, 공격 회복 구간에서 취소 가능), 타깃 고정 시 적을 바라봄."
+Player/PanicController.cs,Player,119,PanicController,"민미 패닉(2026-12, 사용자 지정 — 규칙 Crafting/PanicMath):"
+Player/PlayerController.cs,Player,90,PlayerController,"카메라 기준 이동·달리기, <b>Space 회피</b>(구르기: 스태미나 소모, 무적 0.05~0.40초, 공격 회복 구간에서 취소 가능), 타깃 고정 시 적을 바라봄."
 Player/PlayerSwim.cs,Player,168,PlayerSwim Mode,"헤엄 · 잠수(바다 = Ocean). PlayerController 는 이 컴포넌트가 Active 인 동안 멈추고, 이동은 여기서."
 Player/Stamina.cs,Player,19,Stamina,"스태미나: 구르기·공격·달리기가 소모하고, 잠깐 쉬면 빠르게 차오름."
 Player/ThirdPersonCamera.cs,Player,63,ThirdPersonCamera,"3인칭 궤도 카메라. 마우스/오른쪽 스틱으로 회전(설정의 감도·상하 반전), Tab 조준 중에는 대상이 화면에 들어오도록 자동 회전, 메뉴 중 정지, 벽에 가려지면 당김."
@@ -101,7 +103,7 @@ Story/RainbowLegend.cs,Story,75,RainbowLegend Line Chapter,"🌈 레인보우 �
 Story/RebellionStory.cs,Story,68,RebellionStory,「서릿발의 반란」 대사 — 여왕의 승전 대화(열쇠를 바침 → 고래 석방) · 간수의 패배 대화(다시 싸우기 / 물러나기).
 Story/SmithStory.cs,Story,39,SmithStory,"풍선고래 대장장이와의 대화(초상화 balloon_normal). 말투는 둥실둥실 느긋하고, 제 실력에 자부심이 가득하다."
 Story/ThunderDuckStory.cs,Story,41,ThunderDuckStory,"천상국 영주 콰르릉 대공(천둥번개 오리) — 말끝마다 ""꽥"", 화나면 ""콰르릉!"". 초상화 duck_normal."
-Title/TitleCamera.cs,Title,49,TitleCamera,"타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
+Title/TitleCamera.cs,Title,51,TitleCamera,"타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
 Title/TitleScreen.cs,Title,146,TitleScreen Entry,"타이틀 화면(Title 씬): 뒤는 실제 맵(TitleCamera 가 성·산맥을 천천히 비춤), 왼쪽에 파랑·갈색·하양의 제목 ""민미의 모험""과 메뉴."
 UI/BarArt.cs,UI,35,BarArt,체력·경험치 바 그림: Resources/UI/Bars/*.png(tools/bar_art.py 로 생성)를 불러 스프라이트로. 없으면 UITheme 기본 스프라이트.
 UI/BetaEnding.cs,UI,299,BetaEnding,"베타 테스트 완결 엔딩(사용자 요청): 고래들을 바다로 돌려보낸 뒤 배웅 대화가 닫히면 한 번(Quests.Log ""beta_clear"")."
@@ -111,7 +113,7 @@ UI/CharacterSheet.cs,UI,387,CharacterSheet,캐릭터 시트(I 가방 · C 장비
 UI/ClashStage.cs,UI,110,ClashStage,합 연출 HUD: 화면을 살짝 어둡게 하고 위쪽 가운데에 내 스킬 패널(왼쪽)과 적 스킬 패널(오른쪽)을 나란히 띄움(캐릭터가 싸우는 화면 가운데는 비워 둠).
 UI/CodexPage.cs,UI,170,CodexPage Entry,"도감(K · 캐릭터 시트의 ""도감"" 버튼). 사용자 참고: 탭 + 분류 아이콘 + 세로로 긴 카드 격자 | 오른쪽 큰 그림 + 이름 · 종류 · 대표 수치 · 별 · 설명 인용."
 UI/CoinDisplay.cs,UI,84,CoinDisplay Look,"현재 스킬의 코인 표시(명세 v2 4-2 예시와 같은 정보): 공격마다 코인(대기·앞면·뒷면·중단)과 그 공격의 위력, 합계, 기본 위력·코인 위력·기대값."
-UI/CombatHUD.cs,UI,246,CombatHUD SlotUI,"전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
+UI/CombatHUD.cs,UI,249,CombatHUD SlotUI,"전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
 UI/CraftBench.cs,UI,278,CraftBench,"대장간 작업대(3 × 3) — 대장간 화면(SmithPage)의 ""제작"" 쪽."
 UI/DebugPanel.cs,UI,244,DebugPanel,테스트 도구(사용자 요청 — backup/TEST_GUIDE.md §7). **에디터 · 개발 빌드에서만** GameManager 가 만듦(정식 빌드엔 없음).
 UI/DialogueBox.cs,UI,233,DialogueBox,"NPC 대화창(사용자 참고 이미지 구성) — 그림: tools/dialogue_art.py → Resources/UI/Dialogue, 미리보기: tools/dialogue_mock.py → previews/dialogue_mock.png"

@@ -6,6 +6,7 @@ craft_spin,spin_blades,"[""S.S"", ""DFD"", ""S.S""]",S=shard_star D=dust_fire F=
 craft_pillow,pillow_shield,"[""SFS"", ""SFS""]",S=shard_star F=feather_silver,,,별 조각 사이에 은빛 깃털을 세로로 두 줄.
 craft_headband,headband_blue,"[""SFS""]",S=shard_star F=feather_silver,,,별 조각 · 은빛 깃털 · 별 조각을 한 줄로.
 craft_pearl_ring,ring_pearl,"["".S."", ""SPS"", "".S.""]",S=shard_star P=rainbow_pearl,,,무지개 진주를 별 조각 네 개로 감싼다.
+craft_lucky_ring,lucky_whale_ring,"["".S."", ""SDS"", "".S.""]",S=ore_silver D=dolphin_stone,,,돌고래스톤을 은 광석 네 개로 감싼다. 스킬을 맞히면 정신력이 돌아오는 고래반지.
 craft_core_charm,charm_tremor,"[""D"", ""M"", ""D""]",D=dust_fire M=mandu_core,,,맨두의 진동 코어 위아래로 불씨 가루.
 craft_thunder_sword,sword_thunder,"[""C.C"", "".T."", ""C.C""]",C=thunder_crystal T=trident_shard,,True,"금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다."
 craft_frost_sword,sword_rime,"["".F."", ""FIF"", "".F.""]",F=frost_shard I=ore_iron,,,"서릿발 조각 넷을 십자로, 가운데 철 광석. 칼날에 서리가 앉는다."

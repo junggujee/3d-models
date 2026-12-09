@@ -19,6 +19,8 @@ namespace MoominAction
         {
             cc = GetComponent<CharacterController>(); health = GetComponent<CharacterStats>(); defense = GetComponent<DefenseController>(); stamina = GetComponent<Stamina>(); cm = GetComponent<CombatManager>(); skills = GetComponent<SkillExecutor>(); lockOn = GetComponent<LockOnSystem>(); if (swim == null) swim = GetComponent<PlayerSwim>();
             health.invulnerableTime = 0.05f;   // 적의 코인 연타가 각각 들어가도록 짧게
+            var sx = GetComponent<SkillExecutor>(); if (sx != null) sx.sanityDebt = true;   // 정신력 빚 · 패닉(Crafting/PanicMath)
+            if (!TryGetComponent<PanicController>(out _)) gameObject.AddComponent<PanicController>();   // 떨어진 의욕 연출 · -30 몸부림
             if (!animator) animator = GetComponentInChildren<Animator>(); if (!cam && Camera.main) cam = Camera.main.transform;
         }
 
@@ -33,7 +35,8 @@ namespace MoominAction
         {
             if (UIState.Paused) return;
             if (swim != null && swim.Active) { if (Rolling) EndRoll(); return; }
-            if (WingFlight.Active) { if (Rolling) EndRoll(); return; }   // 민미 날개로 나는 중(Player/WingFlight 가 움직임)
+            if (WingFlight.Active) { if (Rolling) EndRoll(); return; }
+            if (PanicController.Active) { if (Rolling) EndRoll(); return; }   // 몸부림 5초(Player/PanicController)   // 민미 날개로 나는 중(Player/WingFlight 가 움직임)
             if (Fishing.Active) { if (Rolling) EndRoll(); return; }   // 낚시 중(World/Fishing)   // 헤엄·잠수·배 타기는 PlayerSwim / Boat 가 움직임
             Vector2 mv = Locked ? Vector2.zero : InputAdapter.Move(); lastInput = mv; Vector3 dir = InputDir(mv);
             if (Rolling) { UpdateRoll(); return; }

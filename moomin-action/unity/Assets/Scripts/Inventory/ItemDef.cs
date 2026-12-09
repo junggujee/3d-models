@@ -62,6 +62,8 @@ namespace MoominAction
             Add(new ItemDef { id = "ring_pearl", name = "용궁 진주 반지", type = ItemType.Artifact, grade = "A", icon = IconKind.Artifact, color = new Color(0.86f, 0.92f, 0.98f), maxStack = 1, value = 300,
                               stats = new EquipStats { finalPower = 1, health = 20f },
                               description = "용궁의 진주를 박은 반지. 끼고 있으면 마음이 가라앉아 코인이 야무지게 떨어진다." });
+            Add(new ItemDef { id = "lucky_whale_ring", name = "행운의 고래반지", type = ItemType.Artifact, grade = "A", icon = IconKind.Artifact, color = new Color(0.4f, 0.7f, 1f), maxStack = 1, value = 450,
+                              stats = new EquipStats { health = 10f }, description = "은 고리에 파란 아기 고래가 앉아 있다. 스킬을 적에게 맞히면 준 피해만큼 정신력이 조금 돌아온다(피해 15 당 1, 한 번에 최대 4). 기본 공격은 해당 없음." });
             Add(new ItemDef { id = "charm_tremor", name = "진동 부적", type = ItemType.Artifact, grade = "A", icon = IconKind.Artifact, color = new Color(0.98f, 0.72f, 0.25f), maxStack = 1, value = 280,
                               stats = new EquipStats { attack = 2.5f, evadePower = 1 },
                               description = "맨두의 진동 코어를 깎아 만든 부적. 쥐고 있으면 손끝이 찌릿찌릿, 때릴 때마다 울림이 더 멀리 간다." });

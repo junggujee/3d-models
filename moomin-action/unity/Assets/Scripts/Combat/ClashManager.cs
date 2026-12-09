@@ -193,7 +193,7 @@ namespace MoominAction
             Vector3 mid = Mid(p, e);
             if (win != null)
             {
-                win.owner.stats.ChangeSanity(CharacterStats.ClashWin, "클래시 승리");
+                win.owner.stats.ChangeSanity(PanicMath.ClashWinGain(CharacterStats.ClashWin, win.skill != null ? win.skill.sanityCost : 0), "클래시 승리");   // 쓴 정신력보다 많이(2026-12)
                 if (win.owner.energy != null) win.owner.energy.Gain(win.owner.energy.onClashWinGain, "클래시 승리");
                 lose.owner.stats.ChangeSanity(CharacterStats.ClashLose, "클래시 패배");
                 lose.cancelled = true;

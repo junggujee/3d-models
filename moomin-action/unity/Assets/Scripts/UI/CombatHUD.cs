@@ -184,8 +184,8 @@ namespace MoominAction.UI
             {
                 if (u.skill == null) continue;
                 int aff = tAttr.HasValue ? SkillAttributes.Affinity(u.skill.attribute, tAttr.Value) : 0;
-                u.affinity.text = aff == SkillAttributes.Opposite ? "◆ 상극 ×2" : aff > 0 ? "▲ 유리" : aff < 0 ? "▼ 불리" : ""; u.affinity.color = aff == SkillAttributes.Opposite ? new Color(1f, .9f, .6f) : aff > 0 ? new Color(.5f, 1f, .5f) : new Color(1f, .45f, .45f); float cd = ex.CooldownLeft(u.skill), k = u.skill.cooldown > 0 ? cd / u.skill.cooldown : 0f; bool lacking = stats.currentSanity < u.skill.sanityCost || !ex.HasEnergyFor(u.skill) || (u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full));
-                string why = u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full) ? "고조 부족" : stats.currentSanity < u.skill.sanityCost ? "정신력 부족" : !ex.HasEnergyFor(u.skill) ? "에너지 부족" : "";
+                u.affinity.text = aff == SkillAttributes.Opposite ? "◆ 상극 ×2" : aff > 0 ? "▲ 유리" : aff < 0 ? "▼ 불리" : ""; u.affinity.color = aff == SkillAttributes.Opposite ? new Color(1f, .9f, .6f) : aff > 0 ? new Color(.5f, 1f, .5f) : new Color(1f, .45f, .45f); float cd = ex.CooldownLeft(u.skill), k = u.skill.cooldown > 0 ? cd / u.skill.cooldown : 0f; bool lacking = !PanicMath.CanAfford(stats.currentSanity, u.skill.sanityCost, ex.sanityDebt) || !ex.HasEnergyFor(u.skill) || (u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full));
+                string why = u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full) ? "고조 부족" : !PanicMath.CanAfford(stats.currentSanity, u.skill.sanityCost, ex.sanityDebt) ? "정신력 부족" : !ex.HasEnergyFor(u.skill) ? "에너지 부족" : "";
                 u.cd.Set(cd, u.skill.cooldown, lacking, dt); u.reason.text = cd <= 0f && lacking ? why : "";   // 쓰면 어두워짐 → 남은 시간 → 시계 방향으로 밝게(CooldownView)
                 u.cost.color = lacking ? new Color(.95f, .4f, .4f) : u.skill.energyCost > 0 ? new Color(.55f, .9f, 1f) : new Color(.6f, .7f, 1f);
                 bool using_ = ex.CurrentSkill == u.skill || (u == slots[0] && ex.CurrentSkill != null && ex.CurrentSkill.skillId.StartsWith("BASIC"));
@@ -196,6 +196,9 @@ namespace MoominAction.UI
             if (energy != null) Vitals?.SetEnergy(energy.Current, energy.Max, energy.Ratio);
             string ps = playerSe != null ? playerSe.Summary() : "";
             if (stats.IsStaggerBroken) ps = "<color=#F2D27F>경직!</color>  " + ps; else if (stats.StaggerGauge.Current > 0) ps = $"<color=#C9B27A>경직 {Mathf.RoundToInt(stats.StaggerGauge.Ratio * 100)}%</color>  " + ps;
+            int sv = stats.currentSanity;   // 패닉(2026-12): 0 미만 · -10 떨어진 의욕 · 몸부림
+            if (PanicController.Active) ps = "<color=#C9A8FF>몸부림!</color>  " + ps;
+            else if (PanicMath.Panic(sv)) ps = $"<color=#FF7A6A>패닉</color>{(PanicMath.CoinPenalty(sv) < 0 ? $" 코인 위력 {PanicMath.CoinPenalty(sv)}" : "")}{(PanicMath.Demoralized(sv) ? "  <color=#E05050>▼ 떨어진 의욕</color>" : "")}  <color=#9A8F80>(-30 이면 몸부림)</color>  " + ps;
             playerStatus.text = ps; statusBack.gameObject.SetActive(ps.Length > 0);
             // 클래시
             if (clash != null)

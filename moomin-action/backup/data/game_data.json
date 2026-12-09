@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-09 15:49",
+ "generated": "2026-12-09 16:10",
  "source": "unity/Assets/Scripts (tools/export_game_data.py)",
  "counts": {
-  "items": 64,
+  "items": 65,
   "skills": 92,
   "quests": 9,
   "hunts": 4,
-  "recipes": 10,
+  "recipes": 11,
   "monsters_built": 9,
   "enemy_prefabs": 12,
-  "scripts": 184
+  "scripts": 186
  },
  "items": [
   {
@@ -248,6 +248,24 @@
     "health": 20.0
    },
    "description": "용궁의 진주를 박은 반지. 끼고 있으면 마음이 가라앉아 코인이 야무지게 떨어진다."
+  },
+  {
+   "id": "lucky_whale_ring",
+   "name": "행운의 고래반지",
+   "type": "Artifact",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.4,
+    0.7,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 450,
+   "stats": {
+    "health": 10.0
+   },
+   "description": "은 고리에 파란 아기 고래가 앉아 있다. 스킬을 적에게 맞히면 준 피해만큼 정신력이 조금 돌아온다(피해 15 당 1, 한 번에 최대 4). 기본 공격은 해당 없음."
   },
   {
    "id": "charm_tremor",
@@ -5047,6 +5065,17 @@
    "keys": "S=shard_star P=rainbow_pearl"
   },
   {
+   "id": "craft_lucky_ring",
+   "result": "lucky_whale_ring",
+   "note": "돌고래스톤을 은 광석 네 개로 감싼다. 스킬을 맞히면 정신력이 돌아오는 고래반지.",
+   "pattern": [
+    ".S.",
+    "SDS",
+    ".S."
+   ],
+   "keys": "S=ore_silver D=dolphin_stone"
+  },
+  {
    "id": "craft_core_charm",
    "result": "charm_tremor",
    "note": "맨두의 진동 코어 위아래로 불씨 가루.",
@@ -5589,6 +5618,17 @@
      "keys": "S=shard_star P=rainbow_pearl"
     },
     {
+     "id": "craft_lucky_ring",
+     "result": "lucky_whale_ring",
+     "note": "돌고래스톤을 은 광석 네 개로 감싼다. 스킬을 맞히면 정신력이 돌아오는 고래반지.",
+     "pattern": [
+      ".S.",
+      "SDS",
+      ".S."
+     ],
+     "keys": "S=ore_silver D=dolphin_stone"
+    },
+    {
      "id": "craft_core_charm",
      "result": "charm_tremor",
      "note": "맨두의 진동 코어 위아래로 불씨 가루.",
@@ -5689,6 +5729,14 @@
      0.02
     ]
    ]
+  },
+  "Crafting/PanicMath.cs": {
+   "DemoralizedAt": -10,
+   "BreakdownAt": -30,
+   "BreakdownSeconds": 5.0,
+   "RingId": "lucky_whale_ring",
+   "RingDamagePerPoint": 15.0,
+   "RingMaxPerHit": 4
   },
   "Crafting/RebellionMath.cs": {
    "WhaleTotal": 20,
@@ -6027,7 +6075,7 @@
   {
    "file": "Combat/AttackContext.cs",
    "folder": "Combat",
-   "lines": 30,
+   "lines": 32,
    "types": "AttackContext",
    "summary": "공격 하나(= 코인 하나)의 결과(명세 v2 4-2). 코인을 던지는 순간 만들어지고, 같은 공격의 피해·클래시 계산은 모두 이 값을 씀."
   },
@@ -6048,7 +6096,7 @@
   {
    "file": "Combat/CombatResolver.cs",
    "folder": "Combat",
-   "lines": 184,
+   "lines": 186,
    "types": "CombatResolver",
    "summary": "공격 대상 탐색과 피해 처리. <b>코인 판정(SkillExecutor, 공격마다 1번 → AttackContext)과 대상별 피해 판정(여기)을 분리.</b>"
   },
@@ -6083,7 +6131,7 @@
   {
    "file": "Combat/SkillExecutor.cs",
    "folder": "Combat",
-   "lines": 177,
+   "lines": 180,
    "types": "SkillPhase SkillExecutor",
    "summary": "스킬 실행과 공격 순서(명세 v2 5장). <b>코인 하나 = 공격 한 번</b>: 3코인 스킬은 공격 애니메이션 3번, 각 타격 순간에 코인 판정."
   },
@@ -6251,7 +6299,7 @@
   {
    "file": "Crafting/ForgeMath.cs",
    "folder": "Crafting",
-   "lines": 171,
+   "lines": 173,
    "types": "ForgeMath Recipe",
    "summary": "대장간 계산(순수 C# — UnityEngine 없음, tools/status_tests 로 검증): 강화 수치 + 3 × 3 작업대 제작법 맞추기."
   },
@@ -6282,6 +6330,13 @@
    "lines": 34,
    "types": "MineMath",
    "summary": "지하 광산 노역장 규칙(순수 C# — tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Crafting/PanicMath.cs",
+   "folder": "Crafting",
+   "lines": 33,
+   "types": "PanicMath",
+   "summary": "정신력 패닉 규칙(2026-12, 사용자 지정 — 민미 전용). 순수 C# — status_tests."
   },
   {
    "file": "Crafting/RebellionMath.cs",
@@ -6440,7 +6495,7 @@
   {
    "file": "Inventory/ItemDef.cs",
    "folder": "Inventory",
-   "lines": 189,
+   "lines": 191,
    "types": "ItemType IconKind ItemDef ItemDatabase",
    "summary": "아이템 정의(데이터). 새 아이템은 ItemDatabase 목록에 한 줄 추가하면 됨."
   },
@@ -6466,9 +6521,16 @@
    "summary": "플레이어 레벨·경험치. 적을 쓰러뜨리면 EnemyCombatController.expReward 만큼 얻음."
   },
   {
+   "file": "Player/PanicController.cs",
+   "folder": "Player",
+   "lines": 119,
+   "types": "PanicController",
+   "summary": "민미 패닉(2026-12, 사용자 지정 — 규칙 Crafting/PanicMath):"
+  },
+  {
    "file": "Player/PlayerController.cs",
    "folder": "Player",
-   "lines": 87,
+   "lines": 90,
    "types": "PlayerController",
    "summary": "카메라 기준 이동·달리기, <b>Space 회피</b>(구르기: 스태미나 소모, 무적 0.05~0.40초, 공격 회복 구간에서 취소 가능), 타깃 고정 시 적을 바라봄."
   },
@@ -6720,7 +6782,7 @@
   {
    "file": "Title/TitleCamera.cs",
    "folder": "Title",
-   "lines": 49,
+   "lines": 51,
    "types": "TitleCamera",
    "summary": "타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
   },
@@ -6790,7 +6852,7 @@
   {
    "file": "UI/CombatHUD.cs",
    "folder": "UI",
-   "lines": 246,
+   "lines": 249,
    "types": "CombatHUD SlotUI",
    "summary": "전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
   },

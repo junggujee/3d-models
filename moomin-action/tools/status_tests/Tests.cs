@@ -420,6 +420,13 @@ static class Tests
         Eq(EmperorDuckMath.KJBeak < EmperorDuckMath.KJBeakImpact && EmperorDuckMath.KJBeakImpact < EmperorDuckMath.KJBolts, true, "부리는 0.8~1.5초 사이에 박음");
         Eq(EmperorDuckMath.KJStrike < EmperorDuckMath.KJStrikeImpact && EmperorDuckMath.KJStrikeImpact < EmperorDuckMath.KJEnd, true, "삼지창은 8~9초 사이에 꿰뚫음");
 
+        // 패닉(2026-12, 사용자 지정)
+        Eq(PanicMath.CoinPenalty(-1), 0, "-1~-9 코인 위력 보정 없음"); Eq(PanicMath.CoinPenalty(-9), 0, "-9 없음"); Eq(PanicMath.CoinPenalty(-10), -1, "-10 부터 -1");
+        Eq(PanicMath.CoinPenalty(-19), -1, "-19 = -1"); Eq(PanicMath.CoinPenalty(-20), -2, "-20 부터 -2"); Eq(PanicMath.CoinPenalty(-29), -2, "-29 = -2"); Eq(PanicMath.CoinPenalty(5), 0, "양수 없음");
+        Eq(PanicMath.Panic(-1), true, "0 미만 패닉"); Eq(PanicMath.Panic(0), false, "0 은 패닉 아님"); Eq(PanicMath.Demoralized(-10), true, "-10 떨어진 의욕"); Eq(PanicMath.Breakdown(-30), true, "-30 몸부림"); Eq(PanicMath.Breakdown(-29), false, "-29 아직");
+        Eq(PanicMath.CanAfford(-20, 0, false), true, "기본 공격(소모 0)은 정신력과 무관"); Eq(PanicMath.CanAfford(-5, 8, true), true, "민미는 빚 허용"); Eq(PanicMath.CanAfford(3, 8, false), false, "적은 모자라면 못 씀");
+        for (int c = 0; c <= 20; c += 4) Eq(PanicMath.ClashWinGain(5, c) > c, true, $"합 승리 정신력 > 소모 {c}");
+        Eq(PanicMath.RingSanity(0f), 0, "반지: 피해 0 → 0"); Eq(PanicMath.RingSanity(5f), 1, "반지: 작은 피해도 1"); Eq(PanicMath.RingSanity(46f), 3, "반지: 46 → 3"); Eq(PanicMath.RingSanity(500f), 4, "반지: 최대 4");
         // 쿨타임 글자(사용자 참고: 39 · 1:09 · 3분)
         Eq(NumberFormat.Cooldown(0f), "", "쿨 끝 = 빈 글자"); Eq(NumberFormat.Cooldown(0.2f), "1", "1초 미만은 1"); Eq(NumberFormat.Cooldown(38.4f), "39", "39초");
         Eq(NumberFormat.Cooldown(60f), "1:00", "1분"); Eq(NumberFormat.Cooldown(69f), "1:09", "1:09"); Eq(NumberFormat.Cooldown(178.2f), "2:59", "2:59");
