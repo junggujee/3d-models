@@ -12,8 +12,8 @@ namespace MoominAction.UI
     public class HUD
     {
         UIRoot ui; GameObject hudRoot, coreRoot; CombatHUD combat; CharacterStats hp; Stamina st; Inventory inv;
-        Gauge stBar; VitalBars vitals; Text objective, scoreText, goldText, weaponText;
-        Image[] qIcon = new Image[4]; Text[] qCount = new Text[4]; Image flash;
+        VitalBars vitals; Text goldText, weaponText, hint; float hintT = 45f;
+        Image[] qIcon = new Image[4]; Text[] qCount = new Text[4]; CooldownView[] qCd = new CooldownView[4]; Image flash;
         Text banner, bannerSub; Image bannerLine; float bannerT, bannerDur; Color bannerCol; GameOverScreen gameOver; PetHUD pet; QuestTracker quests; LevelUpPopup levelUp; BreathMeter breath;
         class Toast { public RectTransform rt; public Text text; public Image icon; public CanvasGroup cg; public float t; }
         readonly List<Toast> toasts = new(); readonly List<Toast> pool = new(); Transform toastParent;
@@ -24,28 +24,25 @@ namespace MoominAction.UI
             hudRoot = NewRect("HUD", canvas).gameObject; Stretch((RectTransform)hudRoot.transform);
             var core = NewRect("Core", hudRoot.transform); Stretch(core); coreRoot = core.gameObject;
             var tl = new Vector2(0, 1);
-            vitals = new VitalBars(); vitals.Build(core.transform, hp, ui.player.GetComponent<Experience>());   // 체력바 + 경험치바
-            stBar = MakeGauge(core.transform, "ST", UITheme.Green, new Vector2(380, 12), false, false); Set(stBar.root, tl, tl, tl, new Vector2(44, -124), new Vector2(380, 12));
-            // 목표
-            var diamond = Img(core.transform, "ObjIcon", UITheme.Slot, Color.white, true); Set(diamond.rectTransform, tl, tl, new Vector2(.5f, .5f), new Vector2(62, -236), new Vector2(34, 34)); diamond.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            var dot = Box(diamond.transform, "Dot", UITheme.Gold); Set(dot.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(14, 14));
-            objective = Txt(core.transform, "", 30, UITheme.Cream); Set(objective.rectTransform, tl, tl, new Vector2(0, .5f), new Vector2(92, -236), new Vector2(700, 44));
-            scoreText = Txt(core.transform, "", 24, UITheme.Muted); Set(scoreText.rectTransform, tl, tl, new Vector2(0, .5f), new Vector2(92, -274), new Vector2(700, 36));
-            // 퀵슬롯(우하단, 다이아몬드)
+            vitals = new VitalBars(); vitals.Build(core.transform, hp, ui.player.GetComponent<Experience>());   // 왼쪽 위 정보 판(체력 · 스태미나 · 정신력 · 에너지 · 경험치)
+            // 퀵슬롯(우하단): 금박 칸 · 단축키 방패 · 수량 · 재사용 대기(CooldownView — 스킬 칸과 같은 표시)
             var br = new Vector2(1, 0);
-            weaponText = Txt(core.transform, "", 22, UITheme.GoldDim, TextAnchor.MiddleRight); Set(weaponText.rectTransform, br, br, br, new Vector2(-40, 176), new Vector2(560, 34));
             for (int i = 0; i < 4; i++)
             {
-                var slot = NewRect("Quick" + i, core.transform); Set(slot, br, br, new Vector2(.5f, .5f), new Vector2(-380 + i * 112, 92), new Vector2(96, 96));
-                var dia = Img(slot, "Diamond", UITheme.Slot, Color.white, true); Set(dia.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(70, 70)); dia.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-                qIcon[i] = Img(slot, "Icon", null, Color.white, false); Set(qIcon[i].rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(60, 60));
-                var key = Txt(slot, (i + 1).ToString(), 26, UITheme.Gold, TextAnchor.MiddleCenter, FontStyle.Bold); Set(key.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(.5f, 1), new Vector2(0, -2), new Vector2(40, 32));
-                qCount[i] = Txt(slot, "", 22, UITheme.Cream, TextAnchor.LowerRight, FontStyle.Bold); Set(qCount[i].rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(2, 2), new Vector2(50, 30));
+                var slot = Img(core.transform, "Quick" + i, HudArt.ItemSlot, Color.white, false); Set(slot.rectTransform, br, br, new Vector2(.5f, .5f), new Vector2(-374 + i * 108, 74), new Vector2(98, 98));
+                var win = NewRect("Window", slot.transform); Stretch(win, 13);
+                qIcon[i] = Img(win, "Icon", null, Color.white, false); Stretch(qIcon[i].rectTransform, 4); qIcon[i].preserveAspect = true;
+                qCd[i] = new CooldownView(win, 26);
+                var kb = Img(slot.transform, "Key", HudArt.KeyBadge, Color.white, false); Set(kb.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(.5f, .5f), new Vector2(12, -12), new Vector2(30, 30));
+                var key = Txt(kb.transform, (i + 1).ToString(), 18, UITheme.GoldBright, TextAnchor.MiddleCenter, FontStyle.Bold); Set(key.rectTransform, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), new Vector2(0, 2), Vector2.zero);
+                qCount[i] = Txt(slot.transform, "", 20, UITheme.Cream, TextAnchor.LowerRight, FontStyle.Bold); Set(qCount[i].rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 10), new Vector2(50, 26));
+                var oc = qCount[i].gameObject.AddComponent<Outline>(); oc.effectColor = new Color(0, 0, 0, .95f); oc.effectDistance = new Vector2(1.5f, -1.5f);
             }
-            // 좌하단
+            weaponText = StyleHeading(Txt(core.transform, "", 20, UITheme.GoldBright, TextAnchor.MiddleRight)); Set(weaponText.rectTransform, br, br, br, new Vector2(-34, 160), new Vector2(560, 28)); Outlined(weaponText);
+            goldText = Txt(core.transform, "", 20, UITheme.GoldBright, TextAnchor.MiddleRight, FontStyle.Bold); Set(goldText.rectTransform, br, br, br, new Vector2(-34, 186), new Vector2(400, 26)); Outlined(goldText);
+            // 조작 안내(좌하단): 처음 45초만 보이고 사라짐(Esc → 조작법에서 언제든)
             var bl = new Vector2(0, 0);
-            goldText = Txt(core.transform, "", 28, UITheme.GoldBright); Set(goldText.rectTransform, bl, bl, bl, new Vector2(44, 70), new Vector2(400, 40));
-            var hint = Txt(core.transform, "Space 회피   좌클릭 공격   우클릭 방어   Q·E·R 스킬   Tab 조준   I·C 캐릭터   K 도감   F 상호작용   G 펫   M 지도   1~4   Esc 휴식", 21, UITheme.Muted); Set(hint.rectTransform, bl, bl, bl, new Vector2(44, 28), new Vector2(1100, 34));
+            hint = Txt(core.transform, "Space 회피   좌클릭 공격   우클릭 방어   Q·E·R 스킬   Tab 조준\nI·C 캐릭터   K 도감   F 상호작용   G 펫   M 지도   L 퀘스트   1~4 아이템   Esc 휴식", 17, UITheme.Cream, TextAnchor.LowerLeft); Set(hint.rectTransform, bl, bl, bl, new Vector2(24, 14), new Vector2(560, 50)); Outlined(hint);
             // 획득 알림(우상단)
             var tp = NewRect("Toasts", hudRoot.transform); Stretch(tp); toastParent = tp;
             // 중앙 배너·피격 번쩍임·쓰러짐
@@ -58,7 +55,7 @@ namespace MoominAction.UI
             if (inv != null) { inv.Picked += OnPicked; inv.Message += m => Toast_Text(m); }
             var gm = GameManager.Instance; if (gm != null) { gm.WaveStarted += w => Banner("웨이브 " + w, UITheme.Gold, 2.4f); gm.WaveCleared += w => Banner("적을 쓰러뜨렸다", new Color(1f, .86f, .5f), 2.6f); }
             var xp = ui.player.GetComponent<Experience>(); levelUp = new LevelUpPopup(); levelUp.Build(hudRoot.transform, xp);   // 레벨업: LEVEL UP + 오른 능력치(월드 연출은 Effects/LevelUpFx)
-            combat = new CombatHUD(); combat.Build(ui, hudRoot.transform, core);
+            combat = new CombatHUD { Vitals = vitals }; combat.Build(ui, hudRoot.transform, core);
             gameOver = new GameOverScreen(); gameOver.Build(hudRoot.transform, hp);   // 쓰러짐 띠 → 결과 화면(맨 위에 그려지게 마지막에)
             hp.Died += gameOver.Show;
             SaveSystem.Saved += OnSaved;
@@ -67,6 +64,7 @@ namespace MoominAction.UI
             var pex = ui.player.GetComponent<SkillExecutor>(); if (pex != null) pex.SkillStarted += sk => { if (sk != null && sk.requiresDuelHeat) Banner(sk.skillName, new Color(1f, .55f, .5f), 2.2f, "결투 고조 해방"); };   // 궁극 컷인
         }
 
+        static void Outlined(Text t) { var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, .9f); o.effectDistance = new Vector2(1.5f, -1.5f); }
         void OnPicked(ItemDef d, int n) { if (d == null) Toast_Item(null, "금화  +" + n); else Toast_Item(d, d.name + (n > 1 ? "  ×" + n : "")); }
         void Toast_Text(string m) => Toast_Item(null, m);
         void Banner(string t, Color c, float dur, string sub = "") { banner.text = t; bannerSub.text = sub; bannerCol = c; bannerT = bannerDur = dur; }
@@ -95,12 +93,14 @@ namespace MoominAction.UI
             float dt = Time.unscaledDeltaTime;
             coreRoot.SetActive(GameSettings.ShowHud); combat?.Update(dt);
             vitals.Update(dt);
-            stBar.SetFill(st.Current / st.max);
-            var gm = GameManager.Instance; if (gm != null) { objective.text = gm.Wave == 0 ? "그림자들이 몰려온다" : "웨이브 " + gm.Wave + "  —  남은 그림자 " + gm.EnemiesAlive + "마리"; scoreText.text = "처치 점수  " + gm.Score; }
+            vitals.SetStamina(st.Current, st.max);
+            var gm = GameManager.Instance; if (gm != null) quests.SetObjective(gm.Wave == 0 ? "⚔  그림자들이 몰려온다" : "⚔  웨이브 " + gm.Wave + "  ·  남은 그림자 " + gm.EnemiesAlive + "마리", "처치 점수  " + gm.Score);
+            if (hintT > 0f) { hintT -= dt; hint.color = new Color(UITheme.Cream.r, UITheme.Cream.g, UITheme.Cream.b, Mathf.Clamp01(hintT / 3f) * .85f); hint.gameObject.SetActive(hintT > 0f); }
             if (inv != null)
             {
                 goldText.text = "금화  " + inv.gold.ToString("N0"); var w = ItemDatabase.Get(inv.equippedWeapon); weaponText.text = w != null ? w.name : "";
-                for (int i = 0; i < 4; i++) { var d = ItemDatabase.Get(inv.quick[i]); int c = d != null ? inv.Count(d.id) : 0; qIcon[i].enabled = d != null; qIcon[i].sprite = d != null ? ItemIcons.Get(d) : null; qIcon[i].color = c > 0 ? Color.white : new Color(1, 1, 1, .3f); qCount[i].text = d != null ? c.ToString() : ""; }
+                for (int i = 0; i < 4; i++) { var d = ItemDatabase.Get(inv.quick[i]); int c = d != null ? inv.Count(d.id) : 0; qIcon[i].enabled = d != null; qIcon[i].sprite = d != null ? ItemIcons.Get(d) : null; qIcon[i].color = c > 0 ? Color.white : new Color(.5f, .5f, .5f, .45f); qCount[i].text = d != null ? c.ToString() : "";
+                    float left = d != null ? inv.Cooldowns.Left(d.id, Time.time) : 0f, rk = d != null ? inv.Cooldowns.Ratio(d.id, Time.time) : 0f; qCd[i].Set(left, rk > 0f ? left / rk : 0f, d != null && c <= 0, dt); }   // 재사용 대기: 어둡게 → 시계 방향으로 밝게
             }
             // 알림 위치·페이드
             for (int i = toasts.Count - 1; i >= 0; i--) { var t = toasts[i]; t.t -= dt; if (t.t <= 0) { t.rt.gameObject.SetActive(false); toasts.RemoveAt(i); pool.Add(t); continue; } t.cg.alpha = Mathf.Clamp01(t.t / 0.6f); }

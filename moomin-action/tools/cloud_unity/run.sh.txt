@@ -1,0 +1,12 @@
+#!/bin/bash
+# 사용: run.sh play <장면> <초> | run.sh setup
+cd /root/unity-work; P=/root/unity-work/Moomin; U=/root/Unity/Hub/Editor/6000.6.12f1/Editor/Unity
+cp -a /home/user/3d-models/moomin-action/unity/Assets/. $P/Assets/
+cp CloudTest.cs $P/Assets/Editor/CloudTest/
+pkill -9 -f "Editor/Unity" 2>/dev/null; rm -f $P/Temp/UnityLockfile run.done; sleep 1
+if [ "$1" = setup ]; then
+  timeout 2400 xvfb-run -a $U -batchmode -projectPath $P -executeMethod CloudTest.Setup -logFile setup.log >/dev/null 2>&1; echo "exit=$?" > run.done
+else
+  timeout 1200 xvfb-run -a -s "-screen 0 1600x900x24" $U -batchmode -force-glcore -projectPath $P -executeMethod CloudTest.Play -scene ${2:-Assets/Scenes/Main.unity} -seconds ${3:-25} ${4} -logFile play.log >/dev/null 2>&1; echo "exit=$?" > run.done
+fi
+grep -c "error CS" ${1:-play}.log 2>/dev/null

@@ -420,6 +420,19 @@ static class Tests
         Eq(EmperorDuckMath.KJBeak < EmperorDuckMath.KJBeakImpact && EmperorDuckMath.KJBeakImpact < EmperorDuckMath.KJBolts, true, "부리는 0.8~1.5초 사이에 박음");
         Eq(EmperorDuckMath.KJStrike < EmperorDuckMath.KJStrikeImpact && EmperorDuckMath.KJStrikeImpact < EmperorDuckMath.KJEnd, true, "삼지창은 8~9초 사이에 꿰뚫음");
 
+        // 쿨타임 글자(사용자 참고: 39 · 1:09 · 3분)
+        Eq(NumberFormat.Cooldown(0f), "", "쿨 끝 = 빈 글자"); Eq(NumberFormat.Cooldown(0.2f), "1", "1초 미만은 1"); Eq(NumberFormat.Cooldown(38.4f), "39", "39초");
+        Eq(NumberFormat.Cooldown(60f), "1:00", "1분"); Eq(NumberFormat.Cooldown(69f), "1:09", "1:09"); Eq(NumberFormat.Cooldown(178.2f), "2:59", "2:59");
+        Eq(NumberFormat.Cooldown(119.2f), "2:00", "올림 2:00"); Eq(NumberFormat.Cooldown(181f), "4분", "3분 넘으면 분(올림)"); Eq(NumberFormat.Cooldown(180f), "3분", "정확히 3분");
+        // 아이템 재사용 대기시간(보통 기준 · 식사 묶음 공유)
+        var icd = new ItemCooldowns();
+        Eq(icd.Ready("potion_red", 0f), true, "처음엔 바로 사용");
+        icd.Start("potion_red", 10f); Eq(icd.Left("potion_red", 12f), 6f, "붉은 약병 8초 중 6초 남음", 1e-4f); Eq(icd.Ready("potion_red", 18f), true, "8초 뒤 다시 사용");
+        Eq(icd.Ready("potion_blue", 12f), true, "다른 묶음(바람병)은 따로");
+        icd.Start("fish_salmon", 0f); Eq(icd.Ready("bread", 5f), false, "연어 먹은 뒤 빵도 대기(식사 묶음)"); Eq(icd.Ratio("bread", 7.5f), 0.5f, "식사 묶음 비율 = 연어 15초 기준", 1e-4f);
+        Eq(ItemCooldownMath.Seconds("unknown_item"), ItemCooldownMath.Default, "표에 없는 소모품 = 기본 5초", 1e-4f);
+        bool cdOk = true; foreach (var kv in ItemCooldownMath.Table) if (kv.Value.sec < 3f || kv.Value.sec > 30f) cdOk = false; Eq(cdOk, true, "모든 쿨타임 3~30초(보통 기준)");
+
 
         Console.WriteLine(fail == 0 ? $"✔ 전투 로직 테스트 {pass}개 통과" : $"✘ {fail}개 실패 / {pass}개 통과");
         return fail == 0 ? 0 : 1;

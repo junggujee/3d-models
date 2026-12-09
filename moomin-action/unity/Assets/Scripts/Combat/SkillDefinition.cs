@@ -5,7 +5,7 @@ namespace MoominAction
 {
     public enum CoinEffect { None, StaggerOnAllHeads, SanityOnAllHeads }
     /// <summary>스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임.</summary>
-    public enum SkillAttribute { Red, Blue, Yellow, Green, Orange, Purple, Black }
+    public enum SkillAttribute { Red, Blue, Yellow, Green, Orange, Purple, Black, White }   // White 는 뒤에 추가(직렬화 번호 유지)
     /// <summary>일러스트를 따로 넣지 않았을 때 코드로 그리는 스케치의 동작 종류.</summary>
     public enum SkillMotif { Slash, Thrust, Smash, Rush, Flurry, Beam, Leap, Spout, Throw, Barrage, Bomb, Bubbles }
     /// <summary>일러스트 주인공 실루엣: 사람(민미·곰 등) / 고래고래.</summary>
@@ -19,31 +19,43 @@ namespace MoominAction
 
     public static class SkillAttributes
     {
-        public static readonly string[] Names = { "빨강", "파랑", "노랑", "초록", "주황", "보라", "검정" };
+        public static readonly string[] Names = { "빨강", "파랑", "노랑", "초록", "주황", "보라", "검정", "하양" };
         public static Color ColorOf(SkillAttribute a) => a switch
         {
             SkillAttribute.Red => new Color(0.86f, 0.16f, 0.2f), SkillAttribute.Blue => new Color(0.2f, 0.45f, 0.95f), SkillAttribute.Yellow => new Color(0.95f, 0.78f, 0.15f),
             SkillAttribute.Green => new Color(0.3f, 0.75f, 0.3f), SkillAttribute.Orange => new Color(0.98f, 0.5f, 0.12f), SkillAttribute.Purple => new Color(0.6f, 0.3f, 0.9f),
+            SkillAttribute.White => new Color(0.96f, 0.91f, 0.78f),   // 바닐라색
             _ => new Color(0.32f, 0.3f, 0.34f),
         };
 
-        // ── 상성: 색상환 순서로 다음 색을 이김(빨강 > 주황 > 노랑 > 초록 > 파랑 > 보라 > 빨강). 검정은 상성 없음.
-        public const float AdvantageDamage = 1.25f, DisadvantageDamage = 0.8f; public const int AdvantageClashBonus = 2;
+        // ── 상성: 색상환(무지개) 순서로 다음 색을 이김(빨강 > 주황 > 노랑 > 초록 > 파랑 > 보라 > 빨강).
+        //    검정 ↔ 하양 = 서로 상극(사용자 지정): 어느 쪽이 때려도 피해 ×2, 합 보너스는 양쪽 같으니 없음. 검정·하양은 무지개 색과는 상성 없음.
+        public const float AdvantageDamage = 1.25f, DisadvantageDamage = 0.8f, OppositeDamage = 2f; public const int AdvantageClashBonus = 2;
+        /// <summary>Affinity 결과: 흑백 상극(양쪽 모두 ×2).</summary>
+        public const int Opposite = 2;
+        static bool Mono(SkillAttribute a) => a == SkillAttribute.Black || a == SkillAttribute.White;
         static readonly SkillAttribute[] Wheel = { SkillAttribute.Red, SkillAttribute.Orange, SkillAttribute.Yellow, SkillAttribute.Green, SkillAttribute.Blue, SkillAttribute.Purple };
         static int WheelIndex(SkillAttribute a) => System.Array.IndexOf(Wheel, a);
         /// <summary>a 가 이기는 속성(검정이면 null).</summary>
-        public static SkillAttribute? Beats(SkillAttribute a) { int i = WheelIndex(a); return i < 0 ? null : Wheel[(i + 1) % Wheel.Length]; }
+        public static SkillAttribute? Beats(SkillAttribute a) { if (Mono(a)) return a == SkillAttribute.Black ? SkillAttribute.White : SkillAttribute.Black; int i = WheelIndex(a); return i < 0 ? null : Wheel[(i + 1) % Wheel.Length]; }
         /// <summary>a 에게 지는 속성 = a 의 약점(검정이면 null).</summary>
-        public static SkillAttribute? WeakTo(SkillAttribute a) { int i = WheelIndex(a); return i < 0 ? null : Wheel[(i + Wheel.Length - 1) % Wheel.Length]; }
-        /// <summary>공격 속성 vs 방어 속성: +1 유리, -1 불리, 0 보통.</summary>
-        public static int Affinity(SkillAttribute attacker, SkillAttribute defender) => Beats(attacker) == defender ? 1 : Beats(defender) == attacker ? -1 : 0;
-        public static float DamageMultiplier(int affinity) => affinity > 0 ? AdvantageDamage : affinity < 0 ? DisadvantageDamage : 1f;
+        public static SkillAttribute? WeakTo(SkillAttribute a) { if (Mono(a)) return a == SkillAttribute.Black ? SkillAttribute.White : SkillAttribute.Black; int i = WheelIndex(a); return i < 0 ? null : Wheel[(i + Wheel.Length - 1) % Wheel.Length]; }
+        /// <summary>공격 속성 vs 방어 속성: +1 유리, -1 불리, 0 보통, Opposite(2) 흑백 상극.</summary>
+        public static int Affinity(SkillAttribute attacker, SkillAttribute defender)
+        {
+            if (Mono(attacker) || Mono(defender)) return Mono(attacker) && Mono(defender) && attacker != defender ? Opposite : 0;
+            return Beats(attacker) == defender ? 1 : Beats(defender) == attacker ? -1 : 0;
+        }
+        public static float DamageMultiplier(int affinity) => affinity == Opposite ? OppositeDamage : affinity > 0 ? AdvantageDamage : affinity < 0 ? DisadvantageDamage : 1f;
+        /// <summary>합 보너스: 공격 쪽(mine) · 상대 쪽(theirs). 흑백 상극은 양쪽 같으므로 0.</summary>
+        public static int ClashBonusMine(int affinity) => affinity == 1 ? AdvantageClashBonus : 0;
+        public static int ClashBonusTheirs(int affinity) => affinity == -1 ? AdvantageClashBonus : 0;
         /// <summary>방어 쪽 속성: 공격 중이면 그 스킬의 속성, 아니면 몸 속성.</summary>
         public static SkillAttribute DefenderAttribute(CharacterStats target)
         {
             var ex = target.GetComponent<SkillExecutor>(); return ex != null && ex.IsExecuting && ex.CurrentSkill != null ? ex.CurrentSkill.attribute : target.attribute;
         }
-        public static string WeaknessText(SkillAttribute a) { var w = WeakTo(a); return w.HasValue ? Names[(int)w.Value] + "에 약함" : "상성 없음"; }
+        public static string WeaknessText(SkillAttribute a) { var w = WeakTo(a); return w.HasValue ? Names[(int)w.Value] + (Mono(a) ? "과 상극(×2)" : "에 약함") : "상성 없음"; }
     }
 
     /// <summary>

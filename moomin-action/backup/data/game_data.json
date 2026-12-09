@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 03:10",
+ "generated": "2026-12-09 15:49",
  "source": "unity/Assets/Scripts (tools/export_game_data.py)",
  "counts": {
   "items": 64,
@@ -9,7 +9,7 @@
   "recipes": 10,
   "monsters_built": 9,
   "enemy_prefabs": 12,
-  "scripts": 179
+  "scripts": 184
  },
  "items": [
   {
@@ -5649,6 +5649,18 @@
    "Phase2At": 0.5,
    "ResolveAt": 0.25
   },
+  "Crafting/ItemCooldownMath.cs": {
+   "Default": 5.0,
+   "Table": [
+    "{ \"potion_red\",    (8f,  \"heal_potion\") }",
+    "{ \"potion_blue\",   (5f,  \"stamina_potion\") }",
+    "{ \"bread\",         (3f,  \"meal\") }",
+    "{ \"fish_mackerel\", (4f,  \"meal\") }",
+    "{ \"fish_snapper\",  (10f, \"meal\") }",
+    "{ \"bear_honey\",    (12f, \"meal\") }",
+    "{ \"fish_salmon\",   (15f, \"meal\") }"
+   ]
+  },
   "Crafting/MineMath.cs": {
    "HitsPerRock": 3,
    "Quota": 12,
@@ -6064,7 +6076,7 @@
   {
    "file": "Combat/SkillDefinition.cs",
    "folder": "Combat",
-   "lines": 134,
+   "lines": 146,
    "types": "CoinEffect SkillAttribute SkillMotif IllustrationSubject AreaShape SkillVfx ProjectileKind SkillAttributes SkillDefinition",
    "summary": "스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임."
   },
@@ -6127,7 +6139,7 @@
   {
    "file": "Core/GameManager.cs",
    "folder": "Core",
-   "lines": 154,
+   "lines": 156,
    "types": "GameManager",
    "summary": "웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함."
   },
@@ -6141,7 +6153,7 @@
   {
    "file": "Core/InputAdapter.cs",
    "folder": "Core",
-   "lines": 111,
+   "lines": 117,
    "types": "InputAdapter",
    "summary": "새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침."
   },
@@ -6204,7 +6216,7 @@
   {
    "file": "Core/VitalsMath.cs",
    "folder": "Core",
-   "lines": 74,
+   "lines": 83,
    "types": "DamageChunk ExpCurve NumberFormat",
    "summary": "체력바의 '피해 조각'(순수 로직). 체력이 줄면 줄어든 만큼(이전 값 ~ 현재 값)을 빨갛게 남겨 두었다가"
   },
@@ -6256,6 +6268,13 @@
    "lines": 36,
    "types": "DrumEvent GoSunsinMath",
    "summary": "수군 북소리(기세)가 오르내리는 사건."
+  },
+  {
+   "file": "Crafting/ItemCooldownMath.cs",
+   "folder": "Crafting",
+   "lines": 41,
+   "types": "ItemCooldownMath ItemCooldowns",
+   "summary": "소모품 재사용 대기시간(2026-12, 사용자 선택 \"보통\": 작은 회복 3~5초 · 큰 회복 10~15초 · 특수 30초). 순수 C# — status_tests."
   },
   {
    "file": "Crafting/MineMath.cs",
@@ -6312,6 +6331,13 @@
    "lines": 44,
    "types": "LightningFx",
    "summary": "낙뢰 한 줄기(황제오리 — 뇌정 강림 · 폭풍의 황제 낙뢰 · 천벌): 하늘에서 땅까지 꺾인 빛줄기(LineRenderer 두 겹: 하늘색 겉 + 흰 심) + 번쩍이는 점광원 + 불티."
+  },
+  {
+   "file": "Effects/SceneLook.cs",
+   "folder": "Effects",
+   "lines": 70,
+   "types": "SceneLook",
+   "summary": "야외 화면 톤 한 곳(그래픽 개선 Phase 2): 해 · 환경광(하늘/지평선/땅 3색) · 그림자 거리·해상도 · 대기 원근 안개 · 카메라 HDR + 톤 보정 후처리."
   },
   {
    "file": "Effects/SkillVfxPlayer.cs",
@@ -6407,7 +6433,7 @@
   {
    "file": "Inventory/Inventory.cs",
    "folder": "Inventory",
-   "lines": 295,
+   "lines": 298,
    "types": "Inventory Slot State Loadout",
    "summary": "플레이어 인벤토리: 30칸 슬롯, 겹치기(스택), 금화, 퀵슬롯 4칸(1~4 키), 사용/장착/버리기, 저장·불러오기."
   },
@@ -6694,7 +6720,7 @@
   {
    "file": "Title/TitleCamera.cs",
    "folder": "Title",
-   "lines": 48,
+   "lines": 49,
    "types": "TitleCamera",
    "summary": "타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
   },
@@ -6764,7 +6790,7 @@
   {
    "file": "UI/CombatHUD.cs",
    "folder": "UI",
-   "lines": 239,
+   "lines": 246,
    "types": "CombatHUD SlotUI",
    "summary": "전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
   },
@@ -6811,6 +6837,13 @@
    "summary": "전투 화면 HUD: 좌상단 체력(잔상)·스태미나 게이지, 목표 문구, 우하단 다이아몬드 퀵슬롯(1~4), 좌하단 금화·조작 안내,"
   },
   {
+   "file": "UI/HudArt.cs",
+   "folder": "UI",
+   "lines": 145,
+   "types": "HudArt Tier DamaskTiler CooldownView SkillIcon",
+   "summary": "HUD 장식 그림 v2(귀족풍 금박 — tools/hud_art.py → Resources/UI/Hud/*.png, 2배 해상도 · pixelsPerUnit 200)."
+  },
+  {
    "file": "UI/LegendScroll.cs",
    "folder": "UI",
    "lines": 266,
@@ -6848,9 +6881,9 @@
   {
    "file": "UI/QuestTracker.cs",
    "folder": "UI",
-   "lines": 50,
-   "types": "QuestTracker",
-   "summary": "퀘스트 추적(왼쪽, 펫 카드 아래 — 펫이 없으면 그 자리로 올라감): ◆ 퀘스트 제목(Heading 글꼴) + 진행(\"땅콩빵 조각 1/2\", 다 모으면 \"조랭이에게 돌아가자\" 금색)."
+   "lines": 78,
+   "types": "QuestTracker Row",
+   "summary": "퀘스트 판 v2(2026-12 그래픽 개선 — 귀족풍 금박 판, 펫 카드 아래 · 펫이 없으면 그 자리로 올라감):"
   },
   {
    "file": "UI/SaveSlotPage.cs",
@@ -6932,9 +6965,9 @@
   {
    "file": "UI/VitalBars.cs",
    "folder": "UI",
-   "lines": 89,
+   "lines": 112,
    "types": "VitalBars",
-   "summary": "왼쪽 위 체력바 + 경험치바(중세 판타지 틀 · 꼰 끈 장식)."
+   "summary": "왼쪽 위 플레이어 정보 판 v2(2026-12 그래픽 개선 — 귀족풍 금박 판 하나에 모음, 글자는 판 위라 배경에 묻히지 않음):"
   },
   {
    "file": "UI/WorldMapView.cs",
@@ -6974,7 +7007,7 @@
   {
    "file": "World/BearCave.cs",
    "folder": "World",
-   "lines": 256,
+   "lines": 258,
    "types": "BearCave EscapePortal SpikeTrap",
    "summary": "곰곰이의 동굴(거대한 곰의 동지 — 사용자 그림: 숲속 만화풍 동굴 입구 + 단면 설계도). blender/build_bear_cave.py →"
   },
@@ -7002,9 +7035,16 @@
   {
    "file": "World/CastleInterior.cs",
    "folder": "World",
-   "lines": 405,
+   "lines": 408,
    "types": "CastleInterior",
    "summary": "하프물범 여왕의 성 — 성 안(blender/build_castle_hall.py → Resources/World/CastleHall.fbx, 맵 좌표 그대로)."
+  },
+  {
+   "file": "World/CastleTextures.cs",
+   "folder": "World",
+   "lines": 101,
+   "types": "CastleTextures Rule",
+   "summary": "성 안 질감(docs/TEXTURES.md): 알현실 = 대리석 + 금박 카펫 · 도서관 = 짙은 나무 + 양피지 · 지하감옥 = 젖은 돌 + 녹슨 쇠."
   },
   {
    "file": "World/DolphinPrisoner.cs",
@@ -7026,6 +7066,13 @@
    "lines": 356,
    "types": "EmperorJudgment Halo Overlay",
    "summary": "황제오리 필살기 「끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!」(EMP_KIRUK — 반드시 합 · 파란 코인 1) 컷신. 사용자 명세(타임라인 = EmperorDuckMath.KJ*):"
+  },
+  {
+   "file": "World/FieldDressing.cs",
+   "folder": "World",
+   "lines": 343,
+   "types": "FieldDressing Anchor Builder BlobShadow",
+   "summary": "들판 꾸미기(그래픽 개선 Phase 2, 사용자 선택 \"적당히\"): 맵 구조는 그대로 두고 잔디 바닥 위에만 얹음."
   },
   {
    "file": "World/Fishing.cs",
@@ -7121,14 +7168,14 @@
   {
    "file": "World/OribeonStorm.cs",
    "folder": "World",
-   "lines": 196,
+   "lines": 197,
    "types": "OribeonStorm",
    "summary": "「\"오\"번\"리\"개\"오\"공\"리\"격」 — 황제오리의 천둥 심판 연출 + 판정 한 판(EmperorDuck 이 시전 때 Begin, 코인마다 Strike, 스킬이 끝나면 End)."
   },
   {
    "file": "World/Palace.cs",
    "folder": "World",
-   "lines": 212,
+   "lines": 213,
    "types": "Palace",
    "summary": "바다 밑 용궁(blender/build_palace.py → Resources/World/Palace.fbx, 맵 좌표 그대로). 선착장 끝에서 바다 쪽 165m, 바다 밑 분지(-42m)에 있음."
   },
@@ -7170,7 +7217,7 @@
   {
    "file": "World/Seaside.cs",
    "folder": "World",
-   "lines": 134,
+   "lines": 135,
    "types": "Seaside",
    "summary": "남쪽 바다 · 선착장(blender/build_seaside.py → Resources/World/Seaside.fbx, 맵과 같은 좌표라 원점에 그대로 놓으면 맞음)."
   },
@@ -7184,7 +7231,7 @@
   {
    "file": "World/SkyKingdom.cs",
    "folder": "World",
-   "lines": 136,
+   "lines": 137,
    "types": "SkyKingdom",
    "summary": "천상국(구름 위에 뜬 섬 + 금빛 아르데코/바로크 성 — 사용자 참고 그림 docs/refs/sky_kingdom, 영주 = 천둥번개 오리 콰르릉 대공)."
   },
@@ -7198,7 +7245,7 @@
   {
    "file": "World/Smithy.cs",
    "folder": "World",
-   "lines": 105,
+   "lines": 106,
    "types": "Smithy",
    "summary": "마을 대장간(blender/build_smithy.py → Resources/World/Smithy.fbx, 맵 좌표 그대로)."
   },
@@ -7219,7 +7266,7 @@
   {
    "file": "World/TurtleShipEncounter.cs",
    "folder": "World",
-   "lines": 226,
+   "lines": 227,
    "types": "TurtleShipEncounter Phase",
    "summary": "먼바다 경계 — 고래바다왕국 전투 함선 거북선(Resources/World/TurtleShip.fbx, blender/build_turtle_ship.py)."
   },

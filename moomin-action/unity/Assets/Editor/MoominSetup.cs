@@ -689,7 +689,7 @@ namespace MoominAction.EditorTools
         static Vector3 PlaceWorld(out GameObject ground)
         {
             Vector3 spawn = new Vector3(0, 0.1f, 0);
-            var sun = new GameObject("Sun").AddComponent<Light>(); sun.type = LightType.Directional; sun.intensity = 1.2f; sun.shadows = LightShadows.Soft; sun.transform.rotation = Quaternion.Euler(50, -30, 0);
+            var sun = new GameObject("Sun").AddComponent<Light>(); sun.type = LightType.Directional; sun.intensity = 1.05f; sun.color = new Color(1f, 0.96f, 0.88f); sun.shadows = LightShadows.Soft; sun.shadowStrength = 0.72f; sun.transform.rotation = Quaternion.Euler(42, -32, 0); RenderSettings.sun = sun;   // 실행 중 값은 Effects/SceneLook
             ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.name = "Ground"; ground.transform.localScale = new Vector3(40, 1, 40);
             // 도시 배경(Assets/City 의 City.fbx 등): 보이는 메시 + 보이지 않는 충돌 메시(City_Collision) + 시작 위치(PlayerSpawn)
             // 맵: Assets/City 의 City_*.fbx(최적화 맵, 분류별 파일)를 World 아래에 모으고 소품 자리를 만든 뒤 MapTools 규칙 적용. 예전 한 덩어리 City.fbx 도 지원.
@@ -738,12 +738,19 @@ namespace MoominAction.EditorTools
             EditorBuildSettings.scenes = list.ToArray();
         }
 
+        static void BakeFieldScatter()
+        {
+            var bytes = FieldDressing.BakeScatter(); var path = "Assets/Resources/World/Field/Scatter.bytes";
+            System.IO.Directory.CreateDirectory("Assets/Resources/World/Field"); System.IO.File.WriteAllBytes(path, bytes); AssetDatabase.ImportAsset(path);
+        }
+
         [MenuItem("Moomin/4. 메인 씬 만들기")]
         public static void BuildScene()
         {
             System.IO.Directory.CreateDirectory(Scenes);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var spawn = PlaceWorld(out _);
+            BakeFieldScatter();   // 들판 꾸미기 자리(실행 중엔 맵 메시가 정적 배칭돼 못 읽으므로 여기서 미리)
             var player = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Player.prefab")); player.transform.position = spawn;
             var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)); camGo.tag = "MainCamera"; var cam = camGo.AddComponent<ThirdPersonCamera>(); cam.target = player.transform;
             player.GetComponent<PlayerController>().cam = camGo.transform;

@@ -256,7 +256,7 @@ namespace MoominAction
                 if (!skill.canBeClashed || !o.skill.canBeClashed) continue;   // 합 불가 탄막(임금님 회전 탄막 · 버블)은 공중 합도 없음 — 보고 피하기
                 float rr = skill.projectileRadius + o.skill.projectileRadius; if ((o.transform.position - transform.position).sqrMagnitude > rr * rr) continue;
                 int aff = SkillAttributes.Affinity(skill.attribute, o.skill.attribute);
-                int mine = attack.power + (aff > 0 ? SkillAttributes.AdvantageClashBonus : 0), theirs = o.attack.power + (aff < 0 ? SkillAttributes.AdvantageClashBonus : 0);
+                int mine = attack.power + SkillAttributes.ClashBonusMine(aff), theirs = o.attack.power + SkillAttributes.ClashBonusTheirs(aff);
                 Vector3 mid = (transform.position + o.transform.position) * 0.5f;
                 SparkBurst.Spawn(mid, Vector3.up, 36, 6f, SparkBurst.Gold); SparkBurst.Spawn(mid, -vel.normalized, 18, 5f, SparkBurst.Yellow);
                 attack.clashed = o.attack.clashed = true;

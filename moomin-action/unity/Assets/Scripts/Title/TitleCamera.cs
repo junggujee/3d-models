@@ -22,6 +22,7 @@ namespace MoominAction
             var cam = GetComponent<Camera>();
             cam.usePhysicalProperties = true; cam.sensorSize = new Vector2(36f, 20.25f); cam.focalLength = 26f; cam.gateFit = Camera.GateFitMode.Horizontal;
             cam.lensShift = new Vector2(lensShiftX, 0); cam.farClipPlane = 3000f; cam.nearClipPlane = 0.5f;
+            SceneLook.Ensure(cam);   // 게임과 같은 조명·톤(Effects/SceneLook)
             bool hasCastle = MapPlaces.TryWorldPosition("castle", out var castle), hasHigh = MapPlaces.TryWorldPosition("highland", out var high), hasPlaza = MapPlaces.TryWorldPosition("plaza", out var plaza);
             if (!hasCastle)
             {   // 데이터가 없으면 "Castle" 분류의 렌더러 중심

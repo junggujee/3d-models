@@ -9,7 +9,7 @@ Combat/CombatResolver.cs,Combat,184,CombatResolver,"공격 대상 탐색과 피�
 Combat/LockOnSystem.cs,Combat,36,LockOnSystem,"Tab 타깃 고정: 화면 가운데에 가까운 적을 조준, 다시 누르면 해제. 대상이 죽거나 멀어지면 다음 적으로 넘어감."
 Combat/Projectile.cs,Combat,328,Projectile,원거리 투사체(SkillDefinition.isProjectile). 코인이 판정되면 CombatResolver.ResolveAttack 이 Launch → 이미 정해진 AttackContext(위력·앞뒷면)를 싣고 날아감.
 Combat/ProjectilePattern.cs,Combat,25,ProjectilePattern,여러 발 투사체 모양(순수 C# — status_tests). 회전 탄막 · 부채꼴 물방울 · 딸기 포물선.
-Combat/SkillDefinition.cs,Combat,134,CoinEffect SkillAttribute SkillMotif IllustrationSubject AreaShape SkillVfx ProjectileKind SkillAttributes SkillDefinition,스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임.
+Combat/SkillDefinition.cs,Combat,146,CoinEffect SkillAttribute SkillMotif IllustrationSubject AreaShape SkillVfx ProjectileKind SkillAttributes SkillDefinition,스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임.
 Combat/SkillExecutor.cs,Combat,177,SkillPhase SkillExecutor,"스킬 실행과 공격 순서(명세 v2 5장). <b>코인 하나 = 공격 한 번</b>: 3코인 스킬은 공격 애니메이션 3번, 각 타격 순간에 코인 판정."
 Combat/SkillLibrary.cs,Combat,366,SkillLibrary,"기본 스킬 값(코드). 메뉴 Moomin ▸ ""스킬 데이터 에셋 만들기"" 가 이 값으로 Assets/Data/Skills/*.asset 을 만들고 플레이어·적에 연결함."
 Combat/WeaponKit.cs,Combat,40,WeaponPassive WeaponKit WeaponKits,"무기 한 종류의 전투 묶음: 좌클릭 3타 · Q · E · R 스킬 id · 방어 코인(기본·코인 위력, 보통/완벽 감소율) · 방어 자세 애니메이션 · 고유 효과."
@@ -18,9 +18,9 @@ CombatResources/EnergyPool.cs,CombatResources,15,EnergyPool,"에너지 수치(�
 Core/CombatManager.cs,Core,110,CombatManager,"플레이어의 전투 입력 관리(명세 v2 2-1): 좌클릭 일반 공격(3연타), Q/E/R 스킬, 우클릭 방어(누른 직후 0.2초 패링) → SkillExecutor."
 Core/DebugCheats.cs,Core,23,DebugCheats,테스트용 치트 켜짐 상태(저장 안 됨 — 게임을 다시 켜면 모두 꺼짐). 켜는 곳은 UI/DebugPanel 하나(에디터·개발 빌드만).
 Core/EquipmentMath.cs,Core,87,EquipSlot EquipStats EquipmentMath,장비 칸. 무기 1 · 방어구 4(머리·가슴·다리·발) · 마법 아티팩트 3.
-Core/GameManager.cs,Core,154,GameManager,웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함.
+Core/GameManager.cs,Core,156,GameManager,웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함.
 Core/GameSettings.cs,Core,29,GameSettings Data,"설정값(PlayerPrefs 저장). 설정 메뉴가 바꾸고, 카메라 등이 읽음."
-Core/InputAdapter.cs,Core,111,InputAdapter,새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침.
+Core/InputAdapter.cs,Core,117,InputAdapter,새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침.
 Core/LevelMath.cs,Core,51,LevelMath,레벨 규칙(순수 C# — tools/status_tests 로 검증).
 Core/MapPlaces.cs,Core,106,MapPlaces Landmark Ground MapData,맵의 주요 장소(성·마을 광장·산지·동쪽/서쪽 마을). 월드맵 데이터(Resources/UI/WorldMap/WorldMapData.json)의 Blender 좌표를 게임 좌표와 맞춤.
 Core/NavMeshBaker.cs,Core,50,NavMeshBaker,실행 시 NavMesh 를 구움(추가 패키지 없이 UnityEngine.AI 만 사용). 바닥·도시의 콜라이더를 모아 적이 걸어 다닐 길을 만든다.
@@ -29,7 +29,7 @@ Core/SaveFormat.cs,Core,85,SaveFormat,"저장 슬롯 표시용 글자 만들기(
 Core/SaveSystem.cs,Core,202,SaveData PetData SaveSystem,저장 파일 하나(JSON). 필드를 더할 때는 기본값을 두고 version 을 올릴 것(예전 파일도 읽힘).
 Core/SceneFader.cs,Core,66,SceneFader,장면 바꾸기 + 검은 화면으로 서서히 어두워졌다 밝아짐(타이틀 ↔ 게임). 처음 부를 때 스스로 만들어지고 장면이 바뀌어도 남음.
 Core/UIState.cs,Core,19,UIState,메뉴가 열려 있는지(=게임 일시정지). 플레이어·카메라·전투 입력이 이 값을 확인해 멈춤.
-Core/VitalsMath.cs,Core,74,DamageChunk ExpCurve NumberFormat,체력바의 '피해 조각'(순수 로직). 체력이 줄면 줄어든 만큼(이전 값 ~ 현재 값)을 빨갛게 남겨 두었다가
+Core/VitalsMath.cs,Core,83,DamageChunk ExpCurve NumberFormat,체력바의 '피해 조각'(순수 로직). 체력이 줄면 줄어든 만큼(이전 값 ~ 현재 값)을 빨갛게 남겨 두었다가
 Crafting/DebugStageMath.cs,Crafting,77,DebugStageMath Stage,"테스트용 이야기 단계 건너뛰기(순수 C# — UnityEngine 없음, status_tests). UI/DebugPanel 이 씀(에디터·개발 빌드만)."
 Crafting/EmperorDuckMath.cs,Crafting,171,StormEvent EmperorDuckMath OriStageHits,뇌운(雷雲) 게이지가 바뀌는 전투 사건.
 Crafting/FishMath.cs,Crafting,43,FishMath,선착장 낚시 규칙(순수 C# — tools/status_tests 로 검증).
@@ -37,6 +37,7 @@ Crafting/FlightMath.cs,Crafting,48,FlightMath,"「민미 날개」 비행 규칙
 Crafting/ForgeMath.cs,Crafting,171,ForgeMath Recipe,"대장간 계산(순수 C# — UnityEngine 없음, tools/status_tests 로 검증): 강화 수치 + 3 × 3 작업대 제작법 맞추기."
 Crafting/FrostGeneralMath.cs,Crafting,32,FrostEvent FrostGeneralMath,서릿발 장군의 얼음 갑옷이 바뀌는 사건.
 Crafting/GoSunsinMath.cs,Crafting,36,DrumEvent GoSunsinMath,수군 북소리(기세)가 오르내리는 사건.
+Crafting/ItemCooldownMath.cs,Crafting,41,ItemCooldownMath ItemCooldowns,"소모품 재사용 대기시간(2026-12, 사용자 선택 ""보통"": 작은 회복 3~5초 · 큰 회복 10~15초 · 특수 30초). 순수 C# — status_tests."
 Crafting/MineMath.cs,Crafting,34,MineMath,지하 광산 노역장 규칙(순수 C# — tools/status_tests 로 검증).
 Crafting/RebellionMath.cs,Crafting,99,RebellionMath Ally RebelEvent RebellionFlow,"서릿발의 반란 — 고래 석방에 반대한 반란 하프와 탈출한 고래들의 난전 규칙(순수 C#, status_tests)."
 Defense/DefenseController.cs,Defense,83,DefenseController,가드와 회피(플레이어·적 공용). CombatResolver.ApplyHit 이 공격 코인 하나마다 대상별로 호출:
@@ -45,6 +46,7 @@ Effects/ClashFlash.cs,Effects,22,ClashFlash,"순간 섬광(점광원이 짧게 �
 Effects/ForgeFx.cs,Effects,38,ForgeFx,"대장간 연출: 망치가 내려칠 때 불똥 + 화면 흔들림, 끝났을 때 금빛(성공) / 잿빛(실패) 터짐."
 Effects/LevelUpFx.cs,Effects,66,LevelUpFx,레벨업 연출(월드): 발밑에서 솟는 금빛 기둥(카메라를 향하는 세로 빛) + 바닥에 퍼지는 고리 두 겹 + 위로 오르는 금빛 불꽃 + 금빛 점광원.
 Effects/LightningFx.cs,Effects,44,LightningFx,낙뢰 한 줄기(황제오리 — 뇌정 강림 · 폭풍의 황제 낙뢰 · 천벌): 하늘에서 땅까지 꺾인 빛줄기(LineRenderer 두 겹: 하늘색 겉 + 흰 심) + 번쩍이는 점광원 + 불티.
+Effects/SceneLook.cs,Effects,70,SceneLook,야외 화면 톤 한 곳(그래픽 개선 Phase 2): 해 · 환경광(하늘/지평선/땅 3색) · 그림자 거리·해상도 · 대기 원근 안개 · 카메라 HDR + 톤 보정 후처리.
 Effects/SkillVfxPlayer.cs,Effects,89,SkillVfxPlayer Kind,"코인 판정 순간의 특수 연출(프리팹 없이 코드로): 고래빔(입에서 앞으로 뻗는 빛기둥 + 흰 심 + 물보라), 충격파(바닥에 퍼지는 고리), 물기둥(숨구멍에서 솟는 물 + 고리)."
 Effects/SparkBurst.cs,Effects,61,SparkBurst,"불꽃 파티클(프리팹 없이 코드로). 기본은 노랑→주황→빨강, tint 를 주면 그 색으로(앞면 = 금색 섬광)."
 Effects/StormCloudFx.cs,Effects,130,StormCloudFx SunbeamFx,"먹구름(황제오리 — ""오""번""리""개""오""공""리""격 · 끼룩 천벌): 납작한 구 여러 개가 부풀어 오르며 뭉치고(불투명 짙은 보라 먹빛), 안에서 번개가 번쩍임(점광원 + 덩이 밝아짐)."
@@ -58,7 +60,7 @@ Enemy/EnemyDecisionSystem.cs,Enemy,78,EnemyAction EnemySituation EnemyPersonalit
 Enemy/TelegraphIndicator.cs,Enemy,56,TelegraphIndicator,"적 공격 예고: 바닥에 원형 경고(가장자리 고리 + 안쪽이 시간에 따라 차오름), 빔은 앞으로 뻗은 직사각형(앞쪽으로 차오름). 빨강 = 일반, 파랑 = 합 불가, 보라 = 방어 불가."
 Enemy/WhaleKing.cs,Enemy,202,WhaleKing KingAfterLines,"용궁의 보스 「고래고래 임금님」(고래고래 프리팹 + 금관 · 망토 — Resources/Boss/KingCrown · KingCape, blender/build_whale_king.py)."
 Inventory/EquipmentVisuals.cs,Inventory,103,EquipmentVisuals BoneAttach NpcAccessory,"낀 장비의 3D 모양(ItemDef.model, Resources 경로)을 캐릭터 뼈(ItemDef.attachBone)에 붙임 — 머리띠는 머리 뼈를 따라 움직임."
-Inventory/Inventory.cs,Inventory,295,Inventory Slot State Loadout,"플레이어 인벤토리: 30칸 슬롯, 겹치기(스택), 금화, 퀵슬롯 4칸(1~4 키), 사용/장착/버리기, 저장·불러오기."
+Inventory/Inventory.cs,Inventory,298,Inventory Slot State Loadout,"플레이어 인벤토리: 30칸 슬롯, 겹치기(스택), 금화, 퀵슬롯 4칸(1~4 키), 사용/장착/버리기, 저장·불러오기."
 Inventory/ItemDef.cs,Inventory,189,ItemType IconKind ItemDef ItemDatabase,아이템 정의(데이터). 새 아이템은 ItemDatabase 목록에 한 줄 추가하면 됨.
 Inventory/ItemIcons.cs,Inventory,68,ItemIcons,이미지 파일 없이 아이콘을 코드로 그림(부호 있는 거리 함수 + 부드러운 가장자리). 아이템 id별로 캐시.
 Inventory/ItemPickup.cs,Inventory,54,ItemPickup,"바닥에 떨어진 아이템(빛나는 구슬). 가까이 가면 끌려와서 자동으로 줍는다. 금화는 id = ""gold""."
@@ -99,7 +101,7 @@ Story/RainbowLegend.cs,Story,75,RainbowLegend Line Chapter,"🌈 레인보우 �
 Story/RebellionStory.cs,Story,68,RebellionStory,「서릿발의 반란」 대사 — 여왕의 승전 대화(열쇠를 바침 → 고래 석방) · 간수의 패배 대화(다시 싸우기 / 물러나기).
 Story/SmithStory.cs,Story,39,SmithStory,"풍선고래 대장장이와의 대화(초상화 balloon_normal). 말투는 둥실둥실 느긋하고, 제 실력에 자부심이 가득하다."
 Story/ThunderDuckStory.cs,Story,41,ThunderDuckStory,"천상국 영주 콰르릉 대공(천둥번개 오리) — 말끝마다 ""꽥"", 화나면 ""콰르릉!"". 초상화 duck_normal."
-Title/TitleCamera.cs,Title,48,TitleCamera,"타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
+Title/TitleCamera.cs,Title,49,TitleCamera,"타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
 Title/TitleScreen.cs,Title,146,TitleScreen Entry,"타이틀 화면(Title 씬): 뒤는 실제 맵(TitleCamera 가 성·산맥을 천천히 비춤), 왼쪽에 파랑·갈색·하양의 제목 ""민미의 모험""과 메뉴."
 UI/BarArt.cs,UI,35,BarArt,체력·경험치 바 그림: Resources/UI/Bars/*.png(tools/bar_art.py 로 생성)를 불러 스프라이트로. 없으면 UITheme 기본 스프라이트.
 UI/BetaEnding.cs,UI,299,BetaEnding,"베타 테스트 완결 엔딩(사용자 요청): 고래들을 바다로 돌려보낸 뒤 배웅 대화가 닫히면 한 번(Quests.Log ""beta_clear"")."
@@ -109,19 +111,20 @@ UI/CharacterSheet.cs,UI,387,CharacterSheet,캐릭터 시트(I 가방 · C 장비
 UI/ClashStage.cs,UI,110,ClashStage,합 연출 HUD: 화면을 살짝 어둡게 하고 위쪽 가운데에 내 스킬 패널(왼쪽)과 적 스킬 패널(오른쪽)을 나란히 띄움(캐릭터가 싸우는 화면 가운데는 비워 둠).
 UI/CodexPage.cs,UI,170,CodexPage Entry,"도감(K · 캐릭터 시트의 ""도감"" 버튼). 사용자 참고: 탭 + 분류 아이콘 + 세로로 긴 카드 격자 | 오른쪽 큰 그림 + 이름 · 종류 · 대표 수치 · 별 · 설명 인용."
 UI/CoinDisplay.cs,UI,84,CoinDisplay Look,"현재 스킬의 코인 표시(명세 v2 4-2 예시와 같은 정보): 공격마다 코인(대기·앞면·뒷면·중단)과 그 공격의 위력, 합계, 기본 위력·코인 위력·기대값."
-UI/CombatHUD.cs,UI,239,CombatHUD SlotUI,"전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
+UI/CombatHUD.cs,UI,246,CombatHUD SlotUI,"전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
 UI/CraftBench.cs,UI,278,CraftBench,"대장간 작업대(3 × 3) — 대장간 화면(SmithPage)의 ""제작"" 쪽."
 UI/DebugPanel.cs,UI,244,DebugPanel,테스트 도구(사용자 요청 — backup/TEST_GUIDE.md §7). **에디터 · 개발 빌드에서만** GameManager 가 만듦(정식 빌드엔 없음).
 UI/DialogueBox.cs,UI,233,DialogueBox,"NPC 대화창(사용자 참고 이미지 구성) — 그림: tools/dialogue_art.py → Resources/UI/Dialogue, 미리보기: tools/dialogue_mock.py → previews/dialogue_mock.png"
 UI/EquipmentPreview.cs,UI,42,EquipmentPreview,캐릭터 시트의 3D 모습(아치 틀 안): 멈춘 게임 속 실제 민미(장비 모양 포함)를 앞에서 비추는 카메라 → RenderTexture.
 UI/GameOverScreen.cs,UI,143,GameOverScreen Choice,"쓰러졌을 때: ① 화면이 조금 어두워지며 붉은 ""패배...."" 띠 + 눈이 ×× 인 민미 얼굴(천천히 줄어들며 또렷해짐, 약 3초)"
 UI/HUD.cs,UI,116,HUD Toast,"전투 화면 HUD: 좌상단 체력(잔상)·스태미나 게이지, 목표 문구, 우하단 다이아몬드 퀵슬롯(1~4), 좌하단 금화·조작 안내,"
+UI/HudArt.cs,UI,145,HudArt Tier DamaskTiler CooldownView SkillIcon,"HUD 장식 그림 v2(귀족풍 금박 — tools/hud_art.py → Resources/UI/Hud/*.png, 2배 해상도 · pixelsPerUnit 200)."
 UI/LegendScroll.cs,UI,266,LegendScroll Row,"「레인보우 딸기의 전설」 두루마리 연출(사용자 추천): 오래된 양피지 위에 금빛 글자가 한 줄씩 나타나고, 바다·대지·하늘의 세 왕국 그림이 차례로 비침."
 UI/LevelUpPopup.cs,UI,53,LevelUpPopup,"레벨업 화면 알림(HUD 가 만듦): 위쪽 가운데에 금빛으로 빛나는 ""LEVEL UP"" → ""Lv.7 → Lv.8"" → 장식선 → 오른 능력치가 한 줄씩(0.18초 간격)"
 UI/MenuPage.cs,UI,30,IMenuHost MenuPage,"메뉴를 열고 닫는 쪽(게임 안 = UIRoot, 타이틀 = TitleScreen). 페이지는 이것만 알면 어디서나 쓸 수 있음."
 UI/PauseMenu.cs,UI,68,PauseMenu Entry InfoPage,"일시정지 메뉴: 대화 선택지처럼 » 표시와 금색 선택 막대. W/S·화살표·마우스, Enter/E 선택, Esc 닫기."
 UI/PetHUD.cs,UI,46,PetHUD,펫 HUD: 왼쪽(목표 아래) 펫 카드 — 하프물범 그림 · 이름 Lv · 따라오는 중/기다리는 중/기절 n초 · 체력 막대 · 친밀도 하트 5개 · 경험치 실선.
-UI/QuestTracker.cs,UI,50,QuestTracker,"퀘스트 추적(왼쪽, 펫 카드 아래 — 펫이 없으면 그 자리로 올라감): ◆ 퀘스트 제목(Heading 글꼴) + 진행(""땅콩빵 조각 1/2"", 다 모으면 ""조랭이에게 돌아가자"" 금색)."
+UI/QuestTracker.cs,UI,78,QuestTracker Row,"퀘스트 판 v2(2026-12 그래픽 개선 — 귀족풍 금박 판, 펫 카드 아래 · 펫이 없으면 그 자리로 올라감):"
 UI/SaveSlotPage.cs,UI,132,SaveSlotPage Mode Row,"저장 슬롯 화면(남기기 / 불러오기). 한 줄 = 화면 사진 · 기록 이름 · ""Lv.12 · 마을 광장 · 웨이브 7"" · 플레이 시간 · 날짜(몇 분 전)."
 UI/SettingsMenu.cs,UI,82,SettingsMenu Row,"설정창: 음량·마우스 감도(막대), 시점 반전·화면 모드·품질·수직 동기화·인터페이스 표시(선택). ←/→ 또는 ◀▶ 클릭으로 조절, 즉시 적용·저장."
 UI/SkillIllustration.cs,UI,672,SkillIllustration WhalePose CubePose EmpPose,"스킬 일러스트 v3(흑백 먹선풍): 인물 실루엣 + 마른 붓결 빛 획 + 연기·먹 얼룩 바탕 + 흰 먹 튀김 + 하프톤 + 비네트, 속성색은 아주 조금."
@@ -133,20 +136,22 @@ UI/TextFx.cs,UI,59,UIGradient TextGlow,세로 그라데이션(위 top → 아래
 UI/UIFactory.cs,UI,115,UIFactory Gauge,uGUI 조립 도우미(프리팹 없이 코드로 UI를 만든다).
 UI/UIRoot.cs,UI,106,UIRoot,"UI 총괄: 캔버스·EventSystem 생성, HUD와 메뉴(휴식·가방·기록 남기기/불러오기·설정·조작법) 관리, Esc/I/1~4 입력 라우팅."
 UI/UITheme.cs,UI,141,UITheme Palette,"중세 판타지 + 엘든링풍 UI 테마: 어두운 양피지 바탕, 금박 이중 테두리와 모서리 장식, 크림색 명조체 글씨. 이미지 파일 없이 코드로 스프라이트를 생성."
-UI/VitalBars.cs,UI,89,VitalBars,왼쪽 위 체력바 + 경험치바(중세 판타지 틀 · 꼰 끈 장식).
+UI/VitalBars.cs,UI,112,VitalBars,"왼쪽 위 플레이어 정보 판 v2(2026-12 그래픽 개선 — 귀족풍 금박 판 하나에 모음, 글자는 판 위라 배경에 묻히지 않음):"
 UI/WorldMapView.cs,UI,189,WorldMapView Ground Landmark MapData State,월드맵(M): 게임 맵을 비스듬히 내려다본 입체 일러스트 지도(tools/world_map_art.py → Resources/UI/WorldMap).
 Weapons/SaberTrail.cs,Weapons,70,SaberTrail,레이저 블레이더의 푸른 광선 잔상 + 빛 파티클.
 Weapons/WeaponPassives.cs,Weapons,131,ShieldBarrier DuelHeat WeaponSpin,"베개 방패 고유 효과 '포근한 보호막': 내가 합에서 이기면 최대 체력의 8% 보호막(최대 25%, 8초 — 다시 얻으면 갱신)."
 World/AirDome.cs,World,69,AirDome BubbleTrap,"바다 밑 공기방울 돔(용궁): 공 모양 안은 물이 없음 — 헤엄이 끝나 걷고 싸우고, 숨이 다시 참, 물속 안개가 꺼짐."
 World/BalloonSmith.cs,World,61,BalloonSmith,풍선고래 대장장이(blender/build_balloon_whale.py → Models/BalloonWhale.fbx).
-World/BearCave.cs,World,256,BearCave EscapePortal SpikeTrap,곰곰이의 동굴(거대한 곰의 동지 — 사용자 그림: 숲속 만화풍 동굴 입구 + 단면 설계도). blender/build_bear_cave.py →
+World/BearCave.cs,World,258,BearCave EscapePortal SpikeTrap,곰곰이의 동굴(거대한 곰의 동지 — 사용자 그림: 숲속 만화풍 동굴 입구 + 단면 설계도). blender/build_bear_cave.py →
 World/BearSleeper.cs,World,145,BearSleeper,곰곰이의 동굴 마지막 방의 곰곰이(SleepyBear + EnemyCombatController.ConfigureBearBoss — 중간 보스).
 World/Boat.cs,World,155,Boat,통통배(blender/build_boat.py → Resources/World/Boat). 선착장 끝 오른쪽에 매여 있음(Seaside 가 만듦).
 World/CastleGuard.cs,World,266,CastleGate ManduGuard,"성문 지기 「맨두」(왕실근위대 엘리트 하프물범, blender/build_mandu.py → Models/Mandu.fbx, 프리팹 Mandu — GameManager.enemyPrefabs, 웨이브엔 안 나옴)."
-World/CastleInterior.cs,World,405,CastleInterior,"하프물범 여왕의 성 — 성 안(blender/build_castle_hall.py → Resources/World/CastleHall.fbx, 맵 좌표 그대로)."
+World/CastleInterior.cs,World,408,CastleInterior,"하프물범 여왕의 성 — 성 안(blender/build_castle_hall.py → Resources/World/CastleHall.fbx, 맵 좌표 그대로)."
+World/CastleTextures.cs,World,101,CastleTextures Rule,성 안 질감(docs/TEXTURES.md): 알현실 = 대리석 + 금박 카펫 · 도서관 = 짙은 나무 + 양피지 · 지하감옥 = 젖은 돌 + 녹슨 쇠.
 World/DolphinPrisoner.cs,World,101,DolphinPrisoner Mode,구래성 노역장의 돌고래 죄수(억울하게 잡혀 온 돌고래들). 고래고래 모델 × 0.4(GameManager.dolphinPrefab — MoominSetup) + 곡괭이 + 흑백 죄수 띠.
 World/EmperorDuck.cs,World,390,EmperorDuck,"천상국 황제 「황제오리 콰과광」(뇌황 — 콰르릉 대공의 형, blender/build_emperor_duck.py → Models/EmperorDuck.fbx, 프리팹 EmperorDuck = enemyPrefabs 이름으로)."
 World/EmperorJudgment.cs,World,356,EmperorJudgment Halo Overlay,"황제오리 필살기 「끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!」(EMP_KIRUK — 반드시 합 · 파란 코인 1) 컷신. 사용자 명세(타임라인 = EmperorDuckMath.KJ*):"
+World/FieldDressing.cs,World,343,FieldDressing Anchor Builder BlobShadow,"들판 꾸미기(그래픽 개선 Phase 2, 사용자 선택 ""적당히""): 맵 구조는 그대로 두고 잔디 바닥 위에만 얹음."
 World/Fishing.cs,World,248,FishingSpot Fishing S WhaleSplash,남쪽 선착장 낚시터 자리(다리 왼쪽 난간 3곳 + 다리 끝 넓은 판 1곳). Seaside.Start 가 Build.
 World/FrostGeneral.cs,World,199,FrostGeneral,"구래성 광산 감독관 「서릿발 장군」 — 고래 석방을 막아서는 하프물범 강경파 보스(조랭하프 몸 × 1.5 + 얼음 투구·흉갑·남색 망토·얼음 창, Models/FrostGeneral.fbx · 프리팹 FrostGeneral)."
 World/GoSunsinBoss.cs,World,194,GoSunsinBoss,"거북선 격투장 보스 「고순신」(고래바다왕국 수군 대장 — 파란 고래 얼굴 · 남색 두정갑 · 파란 장검 · 각궁, Models/GoSunsin.fbx, 프리팹 GoSunsin)."
@@ -160,21 +165,21 @@ World/Npc.cs,World,160,Npc,"마을 NPC — 조랭하프족(blender/build_joraeng
 World/Ocean.cs,World,228,Ocean,바다(장면에 하나 — Seaside 가 붙이고 Setup). 물결 계산은 OceanMath(셰이더와 같은 식).
 World/OceanMath.cs,World,71,OceanWave OceanMath,"파도 하나(게르스트너): 진행 방향(dirX, dirZ 단위벡터) · 파수 k = 2π/파장 · 각속도 ω = √(g·k) · 진폭(m) = 가파름 / k."
 World/OreNodeSpawner.cs,World,53,OreNodeSpawner,"산·숲의 광석 바위(Resources/World/OreRock.fbx — 곰곰이 동굴과 같은 모양, MineRock 노역장 아님 · 맨손 4번 · 광석 1개 · 캐면 사라짐)."
-World/OribeonStorm.cs,World,196,OribeonStorm,"「""오""번""리""개""오""공""리""격」 — 황제오리의 천둥 심판 연출 + 판정 한 판(EmperorDuck 이 시전 때 Begin, 코인마다 Strike, 스킬이 끝나면 End)."
-World/Palace.cs,World,212,Palace,"바다 밑 용궁(blender/build_palace.py → Resources/World/Palace.fbx, 맵 좌표 그대로). 선착장 끝에서 바다 쪽 165m, 바다 밑 분지(-42m)에 있음."
+World/OribeonStorm.cs,World,197,OribeonStorm,"「""오""번""리""개""오""공""리""격」 — 황제오리의 천둥 심판 연출 + 판정 한 판(EmperorDuck 이 시전 때 Begin, 코인마다 Strike, 스킬이 끝나면 End)."
+World/Palace.cs,World,213,Palace,"바다 밑 용궁(blender/build_palace.py → Resources/World/Palace.fbx, 맵 좌표 그대로). 선착장 끝에서 바다 쪽 165m, 바다 밑 분지(-42m)에 있음."
 World/PartyGuest.cs,World,18,PartyGuest,생일 파티 손님(조랭하프족 Npc 에 붙음): 몇 초마다 웃기 · 손 흔들기 · 끄덕이기(대화 중이 아닐 때).
 World/PetSeal.cs,World,269,PetCommand PetSeal,"펫 하프물범(blender/build_seal.py). 자연(초록 구역)에 야생으로 나타나고, 땅콩빵 조각을 3번 건네면(F) 길들여짐(한 마리만)."
 World/RebellionBattle.cs,World,389,RebellionBattle,「서릿발의 반란」 난전 — 여왕의 허락으로 감방이 열리자 고래 석방에 반대한 반란 하프들이 들이닥침. 탈출한 고래들 · 간수 · 여왕 근위병 ↔ 반란 하프 · 서릿발 장군.
 World/ResourceNode.cs,World,83,ResourceNode,자원 오브젝트 — 땅콩빵(blender/build_peanut.py). 공격으로 부숴 자원(땅콩빵 조각)을 얻음.
 World/SeaGate.cs,World,75,SeaGate Toast,"바닷길 문(마을 남쪽 성벽 안쪽 ↔ 선착장). 문 앞에서 ""F …"" → 화면이 어두워졌다 밝아지며 건너편 문 앞으로(펫도 함께, 카메라는 뒤에서)."
-World/Seaside.cs,World,134,Seaside,"남쪽 바다 · 선착장(blender/build_seaside.py → Resources/World/Seaside.fbx, 맵과 같은 좌표라 원점에 그대로 놓으면 맞음)."
+World/Seaside.cs,World,135,Seaside,"남쪽 바다 · 선착장(blender/build_seaside.py → Resources/World/Seaside.fbx, 맵과 같은 좌표라 원점에 그대로 놓으면 맞음)."
 World/SkirmishAlly.cs,World,184,SkirmishAlly,서릿발의 반란 난전의 아군(World/RebellionBattle 이 만듦): 탈출한 돌고래 · 간수 하프 · 여왕 근위병.
-World/SkyKingdom.cs,World,136,SkyKingdom,"천상국(구름 위에 뜬 섬 + 금빛 아르데코/바로크 성 — 사용자 참고 그림 docs/refs/sky_kingdom, 영주 = 천둥번개 오리 콰르릉 대공)."
+World/SkyKingdom.cs,World,137,SkyKingdom,"천상국(구름 위에 뜬 섬 + 금빛 아르데코/바로크 성 — 사용자 참고 그림 docs/refs/sky_kingdom, 영주 = 천둥번개 오리 콰르릉 대공)."
 World/SkyMural.cs,World,78,SkyMural,천상국 메인홀 벽화 4점(사용자 그림 Resources/World/Murals/mural_N — 레인보우 딸기 전설). 정문과 대계단 사이 양쪽 벽에 둘씩(사용자 지정).
-World/Smithy.cs,World,105,Smithy,"마을 대장간(blender/build_smithy.py → Resources/World/Smithy.fbx, 맵 좌표 그대로)."
+World/Smithy.cs,World,106,Smithy,"마을 대장간(blender/build_smithy.py → Resources/World/Smithy.fbx, 맵 좌표 그대로)."
 World/StunFx.cs,World,74,StunFx,"경직(경직 게이지가 가득 차 깨짐) 효과 — 적이든 민미든 몸 위에 주황 폭발 + 둥근 굵은 ""기절"" 글자(사용자 참고 이미지, '흐트러짐' 대신 '기절')."
 World/ThunderDuckLord.cs,World,56,ThunderDuckLord,"천상국 영주 「콰르릉 대공」(천둥번개 오리 — blender/build_thunder_duck.py → Models/ThunderDuck.fbx, 프리팹 Resources/Npc/ThunderDuck)."
-World/TurtleShipEncounter.cs,World,226,TurtleShipEncounter Phase,"먼바다 경계 — 고래바다왕국 전투 함선 거북선(Resources/World/TurtleShip.fbx, blender/build_turtle_ship.py)."
+World/TurtleShipEncounter.cs,World,227,TurtleShipEncounter Phase,"먼바다 경계 — 고래바다왕국 전투 함선 거북선(Resources/World/TurtleShip.fbx, blender/build_turtle_ship.py)."
 World/VillageSpawner.cs,World,66,VillageSpawner,조랭하프족 마을 사람들(GameManager 가 NavMesh 를 구운 뒤 붙임).
 World/WhaleBalloonRide.cs,World,206,WhaleBalloonRide,풍선고래 열기구(Resources/World/WhaleBalloon.fbx — blender/build_whale_balloon.py)로 마을 ↔ 천상국 오가기(사용자 지정).
 World/WhaleSeaRelease.cs,World,259,WhaleSeaRelease,「서릿발의 반란」을 끝내고 여왕이 석방을 선포한 뒤 — 감방에서 풀려난 고래족이 남쪽 선착장 다리를 따라 통통 뛰어가 다리 끝에서 바다로 첨벙첨벙.

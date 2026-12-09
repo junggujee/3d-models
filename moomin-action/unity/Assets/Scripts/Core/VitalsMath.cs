@@ -68,6 +68,15 @@ namespace MoominAction
             if (a < 1_000_000_000) return s + Trim(a / 1e6) + "M";
             return s + Trim(a / 1e9) + "B";
         }
+        /// <summary>쿨타임 글자(사용자 참고 그림): 60초 미만 "39" · 3분 미만 "1:09" · 그 이상 "3분". 0 이하면 "".</summary>
+        public static string Cooldown(float sec)
+        {
+            if (sec <= 0f) return "";
+            int s = (int)Math.Ceiling(sec - 1e-4);
+            if (s < 60) return s.ToString();
+            if (s < 180) return (s / 60) + ":" + (s % 60).ToString("00");
+            return (int)Math.Ceiling(s / 60.0) + "분";
+        }
         static string Trim(double x) => (Math.Floor(x * 100) / 100).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

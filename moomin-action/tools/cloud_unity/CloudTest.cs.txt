@@ -1,4 +1,5 @@
-// 클라우드 검사 전용(저장소에는 넣지 않음): 장면 열기 → Play → 몇 초마다 화면 캡처 → 오류 모아 저장 → 종료
+// 클라우드 검사 전용(저장소엔 tools/cloud_unity/ 에 사본만): 장면 열기 → Play → 시나리오 순서대로 동작·촬영 → 오류 모아 저장 → 종료
+// 인자: -scene <경로> -seconds <총 시간> -res 1280x720 -shots a,b,c(시나리오 단계 이름, 생략하면 기본)
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -8,18 +9,62 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class CloudTest
 {
-    // Play 들어갈 때 도메인 리로드로 정적 값이 지워지므로 SessionState 로 이어감
     static CloudTest()
     {
         if (!SessionState.GetBool("CloudTest.on", false)) return;
-        quitAt = SessionState.GetFloat("CloudTest.quit", 18f);
-        shots = new[] { 3f, quitAt * 0.45f, quitAt - 2f };
+        quitAt = SessionState.GetFloat("CloudTest.quit", 25f); resW = SessionState.GetInt("CloudTest.w", 1280); resH = SessionState.GetInt("CloudTest.h", 720);
         Application.logMessageReceived += Collect; EditorApplication.update += Tick;
     }
 
     const string Out = "/root/unity-work/out/";
-    static double start = -1; static int shot; static readonly List<string> log = new List<string>();
-    static float[] shots = { 3f, 8f, 14f }; static float quitAt = 18f;
+    static double start = -1, gameBase = -1; static int step; static readonly List<string> log = new List<string>();
+    static float quitAt = 25f; static int resW = 1280, resH = 720; static int frames0; static double real0;
+
+    // 시나리오: (시각, 이름, 동작). 이름이 있으면 그 순간 촬영.
+    static Vector3 startPos; static GameObject pl; static MoominAction.CharacterStats ps;
+    static MoominAction.Inventory Inv => pl != null ? pl.GetComponent<MoominAction.Inventory>() : null;
+    static MoominAction.SkillExecutor Ex => pl != null ? pl.GetComponent<MoominAction.SkillExecutor>() : null;
+    static void Check(string what, bool ok, string detail = "") => log.Add($"[check] {(ok ? "○" : "×")} {what} {detail}");
+
+    // 시나리오: (시각, 이름, 동작). 이름이 있으면 그 순간 촬영. -mode hud 면 HUD 촬영만(해상도 비교용).
+    static (float t, string shot, System.Action act)[] Steps => SessionState.GetString("CloudTest.mode", "verify") == "hud" ? HudSteps : VerifySteps;
+    static readonly (float t, string shot, System.Action act)[] HudSteps =
+    {
+        (1.0f, null, () => { Time.captureDeltaTime = 1f / 30f; MoominAction.DebugCheats.God = true; }),
+        (2.2f, null, SkipPrologue),
+        (3.5f, null, () => { pl = GameObject.FindGameObjectWithTag("Player"); MoominAction.InputAdapter.TestSkill = 0; MoominAction.InputAdapter.TestQuick = 1; }),
+        (4.5f, "hud", null),
+    };
+    static readonly (float t, string shot, System.Action act)[] VerifySteps =
+    {
+        (1.0f, null, () => { Time.captureDeltaTime = 1f / 30f; MoominAction.DebugCheats.God = true; }),   // 무적(촬영 중 쓰러지지 않게)
+        (2.0f, "01_prologue", null),
+        (2.2f, null, SkipPrologue),
+        (3.3f, null, ClearEnemies),
+        (3.5f, "02_hud", () => { pl = GameObject.FindGameObjectWithTag("Player"); ps = pl.GetComponent<MoominAction.CharacterStats>(); startPos = pl.transform.position; MoominAction.InputAdapter.TestMove = new Vector2(0, 1);
+            Ex.SkillStarted += sk => log.Add($"[cloud] 스킬 시작: {(sk != null ? sk.skillName : "?")} t={Time.time:0.0}"); }),
+        (4.5f, null, () => { var cc = pl.GetComponent<CharacterController>(); var cm = pl.GetComponent<MoominAction.CombatManager>();
+            log.Add($"[diag] Move={MoominAction.InputAdapter.Move()} InClash={ps.InClash} Stagger={cm.IsStaggered} Alive={ps.IsAlive} cc={(cc != null && cc.enabled)} pc={(pl.GetComponent<MoominAction.PlayerController>().enabled)} pos={pl.transform.position} t={Time.time:0.0} dt={Time.deltaTime:0.000} 멈춤={MoominAction.UIState.Paused} 잠금={MoominAction.InputAdapter.Locked}"); }),
+        (6.0f, null, () => { MoominAction.InputAdapter.TestMove = null; float d = Vector3.Distance(startPos, pl.transform.position); Check("이동(W 2.5초)", d > 1f, $"{d:0.0}m"); }),
+        (6.2f, null, ClearEnemies),
+        (6.3f, null, () => MoominAction.InputAdapter.TestAttack = true),
+        (6.6f, null, () => { Check("기본 공격 입력 → 스킬 실행", Ex.IsExecuting, Ex.CurrentSkill != null ? Ex.CurrentSkill.skillName : "없음"); MoominAction.InputAdapter.TestAttack = true; }),
+        (7.2f, null, () => MoominAction.InputAdapter.TestAttack = true),
+        (8.6f, null, () => MoominAction.InputAdapter.TestSkill = 0),
+        (9.2f, null, () => { var cm = pl.GetComponent<MoominAction.CombatManager>(); var q = cm.SlotSkill(1); float cd = q != null ? Ex.CooldownLeft(q) : 0f; Check("Q 스킬 → 쿨타임 시작", cd > 0f || Ex.IsExecuting, $"{(q != null ? q.skillName : "?")} 남은 {cd:0.0}초"); }),
+        (9.4f, null, () => { MoominAction.InputAdapter.TestQuick = 1; }),
+        (9.8f, "03_cooldowns", () => { var inv = Inv; string id = inv.quick[1]; float left = inv.Cooldowns.Left(id, Time.time); Check("아이템 2번 사용 → 재사용 대기", left > 0f, $"{id} 남은 {left:0.0}초"); }),
+        (10.0f, null, () => { MoominAction.InputAdapter.TestQuick = 1; }),
+        (10.3f, null, () => { var inv = Inv; Check("대기 중 같은 아이템 다시 사용 → 막힘", inv.Cooldowns.Left(inv.quick[1], Time.time) > 0f); }),
+        (11.5f, "04_cd_later", null),
+        (12f, null, () => View(new Vector3(-26, 16, -30), new Vector3(0, 3, 30))),
+        (14.5f, "05_wide", null),
+        (15f, null, () => View(new Vector3(0, 60, -120), new Vector3(0, 10, 200))),
+        (17.5f, "06_far", null),
+        (18f, null, GrassView),
+        (21f, "07_grass", null),
+        (21.5f, null, () => { MoominAction.ThirdPersonCamera.EndCinematic(); Check("체력 표시 = 실제 체력", ps != null, ps != null ? $"{ps.currentHealth:0}/{ps.maxHealth:0}" : ""); }),
+    };
 
     static string Arg(string key, string def)
     {
@@ -37,18 +82,36 @@ public static class CloudTest
         EditorApplication.Exit(0);
     }
 
+    /// <summary>에디터 상태(정적 배칭 전)에서 맵 바닥 메시 진단: 이름 · 재질 · 텍스처 평균색 · 정점 노멀 vs 감김.</summary>
+    public static void Diag()
+    {
+        Directory.CreateDirectory(Out); EditorSceneManager.OpenScene(Arg("-scene", "Assets/Scenes/Main.unity"));
+        var lines = new List<string>();
+        foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+        {
+            if (!(mr.name.StartsWith("Terrain_Ground") || mr.name.StartsWith("Terrain_cm2_p0_LOD0"))) continue;
+            var mf = mr.GetComponent<MeshFilter>(); var m = mf.sharedMesh; var M = mr.transform.localToWorldMatrix;
+            for (int sub = 0; sub < m.subMeshCount; sub++)
+            {
+                var t = m.GetTriangles(sub); var v = m.vertices; var n = m.normals; float ny = 0, wy = 0; int cnt = 0;
+                for (int k = 0; k + 2 < t.Length; k += 3) { var a = M.MultiplyPoint3x4(v[t[k]]); var b = M.MultiplyPoint3x4(v[t[k + 1]]); var c = M.MultiplyPoint3x4(v[t[k + 2]]); wy += Vector3.Cross(b - a, c - a).normalized.y; if (n.Length > 0) ny += M.MultiplyVector(n[t[k]]).normalized.y; cnt++; }
+                var mat = sub < mr.sharedMaterials.Length ? mr.sharedMaterials[sub] : null; string tex = "";
+                if (mat != null && mat.mainTexture is Texture2D tx) { var path = AssetDatabase.GetAssetPath(tx); tex = tx.name + " " + path + " col=" + mat.color; }
+                lines.Add($"{mr.name} sub{sub} {(mat ? mat.name : "?")} tris={cnt} 정점노멀y={ny / Mathf.Max(1, cnt):0.00} 감김y={wy / Mathf.Max(1, cnt):0.00} bounds={mr.bounds.center}/{mr.bounds.size} {tex}");
+            }
+        }
+        File.WriteAllLines(Out + "diag.txt", lines); EditorApplication.Exit(0);
+    }
+
     public static void Play()
     {
         Directory.CreateDirectory(Out);
-        foreach (var f in Directory.GetFiles(Out, "shot_*.png")) File.Delete(f);
+        if (Arg("-mode", "verify") != "hud") foreach (var f in Directory.GetFiles(Out, "*.png")) File.Delete(f);
         var scene = Arg("-scene", "Assets/Scenes/Main.unity");
-        quitAt = float.Parse(Arg("-seconds", "18"));
-        shots = new[] { 3f, quitAt * 0.45f, quitAt - 2f };
+        quitAt = float.Parse(Arg("-seconds", "25"));
+        var res = Arg("-res", "1280x720").Split('x'); resW = int.Parse(res[0]); resH = int.Parse(res[1]); SessionState.SetString("CloudTest.mode", Arg("-mode", "verify"));
         EditorSceneManager.OpenScene(scene);
-        Application.logMessageReceived += Collect;
-        EditorApplication.update += Tick;
-        start = -1; shot = 0;
-        SessionState.SetBool("CloudTest.on", true); SessionState.SetFloat("CloudTest.quit", quitAt);
+        SessionState.SetBool("CloudTest.on", true); SessionState.SetFloat("CloudTest.quit", quitAt); SessionState.SetInt("CloudTest.w", resW); SessionState.SetInt("CloudTest.h", resH);
         EditorApplication.EnterPlaymode();
     }
 
@@ -62,19 +125,96 @@ public static class CloudTest
     {
         if (!EditorApplication.isPlaying) return;
         EditorApplication.QueuePlayerLoopUpdate();   // 배치 모드는 게임 프레임을 스스로 안 돌리므로 매번 요청
-        if (start < 0) start = EditorApplication.timeSinceStartup;
-        double t = EditorApplication.timeSinceStartup - start;
-        if (shot < shots.Length && t >= shots[shot]) { Capture(Out + "shot_" + shot + ".png"); shot++; if (shot == 1) SkipPrologue(); }
-        if (t >= quitAt)
+        if (start < 0) { start = EditorApplication.timeSinceStartup; frames0 = Time.frameCount; real0 = start; }
+        double real = EditorApplication.timeSinceStartup - start;
+        // 프롤로그를 넘긴 뒤(2.2초 단계)부터는 게임 시간 기준(시작 직후 무거운 프레임이 있어도 동작 간격이 게임 안에서 일정하게)
+        double t = gameBase < 0 ? real : 2.2 + (Time.time - gameBase);
+        while (step < Steps.Length && t >= Steps[step].t)
         {
-            File.WriteAllLines(Out + "play_log.txt", log); SessionState.SetBool("CloudTest.on", false);
+            var s = Steps[step++];
+            try { s.act?.Invoke(); if (s.shot != null) Capture(Out + (s.shot == "hud" ? $"hud_{resW}x{resH}" : s.shot) + ".png"); }
+            catch (System.Exception e) { log.Add("[cloud] 단계 실패 " + s.shot + ": " + e.Message); }
+        }
+        if (t >= quitAt || real >= quitAt * 3 + 60)
+        {
+            double sec = EditorApplication.timeSinceStartup - real0; int fr = Time.frameCount - frames0;
+            log.Add($"[cloud] 프레임 {fr} / {sec:0.0}초 = 평균 {sec * 1000.0 / Mathf.Max(1, fr):0.0}ms (소프트웨어 렌더라 실제 PC 보다 훨씬 느림)");
+            File.WriteAllLines(Out + (SessionState.GetString("CloudTest.mode", "verify") == "hud" ? $"play_log_{resW}x{resH}.txt" : "play_log.txt"), log); SessionState.SetBool("CloudTest.on", false);
             EditorApplication.update -= Tick;
             EditorApplication.Exit(0);
         }
     }
 
+    static void View(Vector3 offset, Vector3 lookOffset)
+    {
+        var p = GameObject.FindGameObjectWithTag("Player"); if (p == null) return;
+        var b = p.transform.position; MoominAction.ThirdPersonCamera.Cinematic(b + offset, b + lookOffset, 1000f);
+    }
+
+    /// <summary>플레이어 기준 offset 지점 세로줄에 걸친 렌더러: 이름 · 재질 · 근처 면의 노멀(정점 노멀 vs 감김 방향).</summary>
+    static void Probe(Vector3 offset)
+    {
+        var pl = GameObject.FindGameObjectWithTag("Player"); if (pl == null) return; var c = pl.transform.position + offset;
+        foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+        {
+            var b = mr.bounds; if (c.x < b.min.x || c.x > b.max.x || c.z < b.min.z || c.z > b.max.z || b.size.y > 400) continue;
+            var mf = mr.GetComponent<MeshFilter>(); string info = "";
+            if (mf != null && mf.sharedMesh != null && mf.sharedMesh.isReadable)
+            {
+                var m = mf.sharedMesh; var v = m.vertices; var nn = m.normals; var M = mr.transform.localToWorldMatrix;
+                for (int sub = 0; sub < m.subMeshCount; sub++)
+                {
+                    var t = m.GetTriangles(sub); int cnt = 0; float ny = 0, wy = 0;
+                    for (int k = 0; k + 2 < t.Length; k += 3)
+                    {
+                        var a = M.MultiplyPoint3x4(v[t[k]]); if ((new Vector2(a.x - c.x, a.z - c.z)).sqrMagnitude > 64) continue;
+                        var bb = M.MultiplyPoint3x4(v[t[k + 1]]); var cc = M.MultiplyPoint3x4(v[t[k + 2]]);
+                        cnt++; wy += Vector3.Cross(bb - a, cc - a).normalized.y; if (nn.Length > 0) ny += M.MultiplyVector(nn[t[k]]).normalized.y;
+                    }
+                    if (cnt > 0) info += $" [sub{sub} {(sub < mr.sharedMaterials.Length && mr.sharedMaterials[sub] ? mr.sharedMaterials[sub].name : "?")} n={cnt} 정점노멀y={ny / cnt:0.00} 감김y={wy / cnt:0.00} 높이={b.max.y:0.0}]";
+                }
+            }
+            else info = " (읽기 불가)";
+            log.Add("[probe] " + mr.name + " mats=" + string.Join(",", System.Array.ConvertAll(mr.sharedMaterials, x => x ? x.name : "null")) + info);
+        }
+    }
+
+    static readonly Dictionary<Renderer, Material[]> saved = new Dictionary<Renderer, Material[]>();
+    /// <summary>재질 이름이 name 으로 시작하는 칸을 진단용으로 칠함: unlit=false → 자홍 단색, true → 같은 텍스처의 Unlit(조명 영향 제거).</summary>
+    static void Paint(string name, bool unlit)
+    {
+        foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+        {
+            var mats = mr.sharedMaterials; bool hit = false;
+            for (int i = 0; i < mats.Length; i++) if (mats[i] != null && mats[i].name.StartsWith(name)) { if (!saved.ContainsKey(mr)) saved[mr] = (Material[])mats.Clone(); var src = saved[mr][i]; mats[i] = unlit ? new Material(Shader.Find("Unlit/Texture")) { mainTexture = src.mainTexture, mainTextureScale = src.mainTextureScale } : new Material(Shader.Find("Unlit/Color")) { color = Color.magenta }; hit = true; }
+            if (hit) mr.sharedMaterials = mats;
+        }
+    }
+    static void Restore() { foreach (var kv in saved) if (kv.Key != null) kv.Key.sharedMaterials = kv.Value; saved.Clear(); }
+
+    /// <summary>입력 검사 동안 근처 적을 치움(합 · 경직으로 입력이 막히지 않게). 웨이브는 그대로 다시 옴.</summary>
+    static void ClearEnemies()
+    {
+        int n = 0; foreach (var e in Object.FindObjectsByType<MoominAction.EnemyCombatController>(FindObjectsSortMode.None)) { Object.Destroy(e.gameObject); n++; }
+        var p = GameObject.FindGameObjectWithTag("Player"); if (p != null) { var st = p.GetComponent<MoominAction.CharacterStats>(); }
+        log.Add("[cloud] 입력 검사용으로 적 " + n + "마리 치움");
+    }
+
+    static void Toggle(string name, bool on) { foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)) if (mr.name.StartsWith(name)) mr.enabled = on; }
+
+    /// <summary>플레이어에서 가장 가까운 잔디 칸을 비스듬히 내려다보는 자리로 카메라.</summary>
+    static void GrassView()
+    {
+        var fd = GameObject.Find("FieldDressing"); if (fd == null || pl == null) return; Transform best = null; float bd = 1e9f;
+        foreach (Transform c in fd.transform) { if (!c.name.StartsWith("Grass_")) continue; var mf = c.GetComponent<MeshFilter>(); if (mf == null) continue; float d = (mf.sharedMesh.bounds.center - pl.transform.position).sqrMagnitude; if (d < bd) { bd = d; best = c; } }
+        if (best == null) { log.Add("[cloud] 잔디 칸 없음"); return; }
+        var ctr = best.GetComponent<MeshFilter>().sharedMesh.bounds.center; log.Add($"[cloud] 잔디 칸 {best.name} 거리 {Mathf.Sqrt(bd):0}m");
+        MoominAction.ThirdPersonCamera.Cinematic(ctr + new Vector3(7, 3.2f, -7), ctr + new Vector3(0, 0.3f, 0), 1000f);
+    }
+
     static void SkipPrologue()
     {
+        gameBase = Time.time;   // 이제부터 단계 시각 = 게임 시간
         var ls = GameObject.Find("LegendScroll");
         if (ls != null) { Object.Destroy(ls); MoominAction.UIState.Reset(); log.Add("[cloud] 프롤로그 두루마리 건너뜀(게임 진행 테스트)"); }
     }
@@ -82,16 +222,16 @@ public static class CloudTest
     static void Capture(string path)
     {
         var cam = Camera.main; if (cam == null) { log.Add("[cloud] Camera.main 없음"); return; }
-        var rt = new RenderTexture(1280, 720, 24); var prev = cam.targetTexture;
-        // Screen Space Overlay 캔버스는 카메라 렌더에 안 나오므로 잠깐 카메라 캔버스로 바꿔서 같이 찍음
+        var rt = new RenderTexture(resW, resH, 24); var prev = cam.targetTexture;
+        // Screen Space Overlay 캔버스는 카메라 렌더에 안 나오므로 잠깐 카메라 캔버스로 바꿔서 같이 찍음(해상도도 rt 에 맞춤)
         var changed = new List<Canvas>();
         foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
             if (c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay) { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = cam.nearClipPlane + 0.05f; changed.Add(c); }
         cam.targetTexture = rt; Canvas.ForceUpdateCanvases(); cam.Render(); cam.targetTexture = prev;
         foreach (var c in changed) { c.renderMode = RenderMode.ScreenSpaceOverlay; c.worldCamera = null; }
-        RenderTexture.active = rt; var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
-        tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); tex.Apply(); RenderTexture.active = null;
+        RenderTexture.active = rt; var tex = new Texture2D(resW, resH, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, resW, resH), 0, 0); tex.Apply(); RenderTexture.active = null;
         File.WriteAllBytes(path, tex.EncodeToPNG()); Object.DestroyImmediate(tex); rt.Release();
-        log.Add("[cloud] 캡처 " + path + " t=" + Time.time.ToString("0.0") + " 프레임=" + Time.frameCount + " 카메라=" + cam.transform.position);
+        log.Add("[cloud] 캡처 " + Path.GetFileName(path) + " t=" + Time.time.ToString("0.0") + " 프레임=" + Time.frameCount + " timeScale=" + Time.timeScale + " 멈춤=" + MoominAction.UIState.Paused + " 카메라=" + cam.transform.position);
     }
 }

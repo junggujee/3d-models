@@ -24,7 +24,7 @@ namespace MoominAction.UI
         public void Build(Transform hudRoot, Transform playerTf)
         {
             player = playerTf; var bc = new Vector2(.5f, 0);
-            root = NewRect("BossBar", hudRoot); Set(root, bc, bc, new Vector2(.5f, 0), new Vector2(0, 178), new Vector2(1040, 100)); group = root.gameObject.AddComponent<CanvasGroup>(); group.blocksRaycasts = false;
+            root = NewRect("BossBar", hudRoot); Set(root, bc, bc, new Vector2(.5f, 0), new Vector2(0, 248), new Vector2(1040, 100));   // 스킬 칸(2026-12, 높이 182 + 상성 글자 · 결투 고조 막대) 위 group = root.gameObject.AddComponent<CanvasGroup>(); group.blocksRaycasts = false;
             var bar = NewRect("Bar", root); Set(bar, Vector2.zero, new Vector2(1, 0), new Vector2(.5f, 0), new Vector2(30, 18), new Vector2(-120, 40));
             var back = Img(bar, "Back", BarArt.Back, new Color(.6f, .6f, .7f, 1f), false); Stretch(back.rectTransform, 7);
             var inner = NewRect("Inner", bar); Stretch(inner, 7);

@@ -57,7 +57,7 @@ namespace MoominAction
                 {
                     attack = canAttack ? 20 : 0; guard = 60; dodge = s.distance < 2.5f ? 90 : 30;
                     int aff = canAttack ? SkillAttributes.Affinity(chosen.attribute, s.playerAttribute) : 0;
-                    if (canAttack && chosen.ExpectedPower(s.sanity) + (aff > 0 ? SkillAttributes.AdvantageClashBonus : 0) >= s.playerAttackPower + (aff < 0 ? SkillAttributes.AdvantageClashBonus : 0) + 2f) attack += 50;   // 이길 만하면(상성 포함) 맞받아쳐 클래시
+                    if (canAttack && chosen.ExpectedPower(s.sanity) + SkillAttributes.ClashBonusMine(aff) >= s.playerAttackPower + SkillAttributes.ClashBonusTheirs(aff) + 2f) attack += 50;   // 이길 만하면(상성 포함) 맞받아쳐 클래시
                 }
                 if (s.healthRatio < 0.2f) { attack = Mathf.Min(attack, 20); guard = 90; dodge = 70; }
                 if (s.playerHealthRatio < 0.3f && canAttack) attack += 25;      // 마무리

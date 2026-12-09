@@ -101,6 +101,8 @@ namespace MoominAction
         }
 
         /// <summary>슬롯 사용: 소모품은 효과 적용, 무기는 장착. 성공 여부 반환.</summary>
+        /// <summary>소모품 재사용 대기시간(묶음별). HUD 퀵슬롯이 Ratio/Left 로 그림.</summary>
+        public readonly ItemCooldowns Cooldowns = new ItemCooldowns();
         public bool UseSlot(int index) { var s = slots[index]; return s.Empty ? false : UseItem(s.id); }
 
         public bool UseItem(string id)
@@ -113,9 +115,10 @@ namespace MoominAction
                     if (IsEquipped(id)) { UnequipItem(id); return true; }
                     return EquipTo(id, d.Slot, -1);
                 case ItemType.Consumable:
+                    if (!Cooldowns.Ready(id, Time.time)) { Message?.Invoke($"{d.name}: {Mathf.CeilToInt(Cooldowns.Left(id, Time.time))}초 뒤에 다시 쓸 수 있다"); return false; }   // 재사용 대기(Crafting/ItemCooldownMath)
                     if (d.heal > 0 && health != null) { if (health.currentHealth >= health.maxHealth && d.stamina <= 0) { Message?.Invoke("체력이 가득 찼다"); return false; } health.Heal(d.heal); }
                     if (d.stamina > 0 && stamina != null) stamina.Restore(d.stamina);
-                    Remove(id, 1); Message?.Invoke(d.name + " 사용"); return true;
+                    Remove(id, 1); Cooldowns.Start(id, Time.time); Message?.Invoke(d.name + " 사용"); return true;
                 default: Message?.Invoke("지금은 쓸 수 없다"); return false;
             }
         }

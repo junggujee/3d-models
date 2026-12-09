@@ -15,14 +15,14 @@ namespace MoominAction.UI
         public void Build(Transform core, Transform overlay)
         {
             var tl = new Vector2(0, 1);
-            card = Img(core, "PetCard", UITheme.Slot, new Color(1, 1, 1, .92f), true).rectTransform; Set(card, tl, tl, tl, new Vector2(44, -300), new Vector2(380, 96));
-            var face = Img(card, "Face", null, Color.white, false); Set(face.rectTransform, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(10, 0), new Vector2(76, 76));
+            card = HudArt.MakePanel(core, "PetCard", 0f); Set(card, tl, tl, tl, new Vector2(18, -318), new Vector2(420, 102));   // 정보 판 · 상태 줄 아래(2026-12)
+            var face = Img(card, "Face", null, Color.white, false); Set(face.rectTransform, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(24, 0), new Vector2(72, 72));
             var tex = Resources.Load<Texture2D>("ItemIcons/pet_seal"); if (tex != null) face.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(.5f, .5f));
-            title = StyleHeading(Txt(card, "", 25, UITheme.GoldBright, TextAnchor.MiddleLeft, FontStyle.Normal)); Set(title.rectTransform, tl, tl, tl, new Vector2(96, -6), new Vector2(270, 30));
-            mode = Txt(card, "", 18, UITheme.Muted, TextAnchor.MiddleRight); Set(mode.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-10, -8), new Vector2(200, 26));
-            hp = MakeGauge(card, "PetHP", new Color(.55f, .85f, 1f), new Vector2(270, 14), true, false); Set(hp.root, tl, tl, tl, new Vector2(96, -42), new Vector2(270, 14));
-            hearts = Txt(card, "", 22, new Color(1f, .5f, .68f), TextAnchor.MiddleLeft); Set(hearts.rectTransform, tl, tl, tl, new Vector2(96, -60), new Vector2(170, 30));
-            expLine = Box(card, "Exp", new Color(1f, .86f, .5f, .8f)); Set(expLine.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0), new Vector2(96, 8), new Vector2(0, 3));
+            title = StyleHeading(Txt(card, "", 25, UITheme.GoldBright, TextAnchor.MiddleLeft, FontStyle.Normal)); Set(title.rectTransform, tl, tl, tl, new Vector2(108, -10), new Vector2(270, 30));
+            mode = Txt(card, "", 18, UITheme.Muted, TextAnchor.MiddleRight); Set(mode.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -12), new Vector2(200, 26));
+            hp = MakeGauge(card, "PetHP", new Color(.55f, .85f, 1f), new Vector2(270, 14), true, false); Set(hp.root, tl, tl, tl, new Vector2(108, -44), new Vector2(280, 14));
+            hearts = Txt(card, "", 22, new Color(1f, .5f, .68f), TextAnchor.MiddleLeft); Set(hearts.rectTransform, tl, tl, tl, new Vector2(108, -62), new Vector2(170, 30));
+            expLine = Box(card, "Exp", new Color(1f, .86f, .5f, .8f)); Set(expLine.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 0), new Vector2(108, 14), new Vector2(0, 3));
             card.gameObject.SetActive(false);
             prompt = Txt(overlay, "", 28, UITheme.Cream, TextAnchor.MiddleCenter, FontStyle.Bold, "PetPrompt"); At(prompt.rectTransform, new Vector2(.5f, .24f), Vector2.zero, new Vector2(1100, 44));
             prompt.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, .85f); promptG = prompt.gameObject.AddComponent<CanvasGroup>(); promptG.alpha = 0;

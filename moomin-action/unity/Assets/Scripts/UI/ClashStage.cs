@@ -77,7 +77,7 @@ namespace MoominAction.UI
             if (win) { left.Punch(0.18f); right.AlphaMul = .45f; } else if (lose) { right.Punch(0.18f); left.AlphaMul = .45f; }
         }
 
-        static string Affinity(ClashOutcome o) => o.playerAffinity > 0 ? "\n<size=22><color=#80FF80>상성 유리 +2</color></size>" : o.playerAffinity < 0 ? "\n<size=22><color=#FF7070>상성 불리</color></size>" : "";
+        static string Affinity(ClashOutcome o) => o.playerAffinity == SkillAttributes.Opposite ? "\n<size=22><color=#E8DDC0>흑백 상극 · 피해 ×2</color></size>" : o.playerAffinity > 0 ? "\n<size=22><color=#80FF80>상성 유리 +2</color></size>" : o.playerAffinity < 0 ? "\n<size=22><color=#FF7070>상성 불리</color></size>" : "";
 
         public void Update(float dt)
         {

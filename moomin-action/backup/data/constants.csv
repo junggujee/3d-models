@@ -86,6 +86,8 @@ Crafting/GoSunsinMath.cs,CounterGuard,1.0
 Crafting/GoSunsinMath.cs,BowCooldown,3.0
 Crafting/GoSunsinMath.cs,Phase2At,0.5
 Crafting/GoSunsinMath.cs,ResolveAt,0.25
+Crafting/ItemCooldownMath.cs,Default,5.0
+Crafting/ItemCooldownMath.cs,Table,"[""{ \""potion_red\"",    (8f,  \""heal_potion\"") }"", ""{ \""potion_blue\"",   (5f,  \""stamina_potion\"") }"", ""{ \""bread\"",         (3f,  \""meal\"") }"", ""{ \""fish_mackerel\"", (4f,  \""meal\"") }"", ""{ \""fish_snapper\"",  (10f, \""meal\"") }"", ""{ \""bear_honey\"",    (12f, \""meal\"") }"", ""{ \""fish_salmon\"",   (15f, \""meal\"") }""]"
 Crafting/MineMath.cs,HitsPerRock,3
 Crafting/MineMath.cs,Quota,12
 Crafting/MineMath.cs,RespawnSeconds,25.0

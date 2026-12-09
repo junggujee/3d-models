@@ -11,15 +11,17 @@ namespace MoominAction.UI
     /// </summary>
     public class CombatHUD
     {
-        class SlotUI { public SkillDefinition skill; public Text name, cd, cost, affinity; public RectTransform cdFill; public Image frame; public readonly List<Image> pips = new(); }
+        class SlotUI { public SkillDefinition skill; public Text name, cost, affinity, reason; public Image frame, tint, glow, active; public RawImage art; public Color artBase = Color.white; public CooldownView cd; public readonly List<Image> pips = new(); }
+        /// <summary>왼쪽 위 정보 판(HUD 가 만들어 넘김) — 정신력 · 에너지 줄을 여기에 그림.</summary>
+        public VitalBars Vitals;
         System.Action<DefenseController, bool, int, int> onGuard; RectTransform heatRoot; Image heatFill; Text heatText;
         UIRoot ui; CharacterStats stats; SkillExecutor ex; CombatManager cm; LockOnSystem lockOn;
-        RectTransform sanityPos, sanityNeg, canvasRect; Text sanityLabel; readonly List<SlotUI> slots = new(); EnemySkillPanels enemyPanels; SkillPanel playerPanel; Text playerStatus; RectTransform canvasForPanels;
+        RectTransform canvasRect; readonly List<SlotUI> slots = new(); EnemySkillPanels enemyPanels; SkillPanel playerPanel; Text playerStatus; RectTransform canvasForPanels;
         GameObject clashPanel; CanvasGroup clashGroup; Text clashTitle, clashRows, clashResult; ClashOutcome clash; float clashT;
         GameObject targetPanel; Text targetName, targetIntent, targetCoins; Gauge targetHp; float targetTrail = 1f; Image lockMarker; EnemyCombatController lastTarget;
         readonly List<string> enemyCoins = new(); float enemyCoinT; Text popup; float popupT;
         // 에너지 · 상태이상 · 경직
-        RectTransform energyFill; Text energyLabel; EnergyManager energy; StatusEffectManager playerSe;
+        EnergyManager energy; StatusEffectManager playerSe; Image statusBack;
         Gauge targetStagger; Text targetStaggerLabel; readonly Image[] tIcons = new Image[StatusInfo.All.Length]; readonly Text[] tIconNums = new Text[StatusInfo.All.Length]; readonly float[] tFlash = new float[StatusInfo.All.Length]; float staggerFlash;
         System.Action<DefenseController, bool, int, int> onEvade; DefenseController playerDef;
         System.Action<AttackContext, CharacterStats, int, bool> onTremor; System.Action<StatusEffectManager, StatusType, int> onStatus;
@@ -30,44 +32,44 @@ namespace MoominAction.UI
         {
             this.ui = ui; var p = ui.player.gameObject; stats = ui.player; ex = p.GetComponent<SkillExecutor>(); cm = p.GetComponent<CombatManager>(); lockOn = p.GetComponent<LockOnSystem>();
             canvasRect = (RectTransform)hudRoot.GetComponentInParent<Canvas>().transform; var tl = new Vector2(0, 1);
-            // 정신력
-            var sg = Img(core, "Sanity", UITheme.Bar, Color.white); Set(sg.rectTransform, tl, tl, tl, new Vector2(44, -142), new Vector2(380, 14));
-            var inner = NewRect("Inner", sg.transform); Stretch(inner, 3);
-            sanityNeg = Box(inner, "Neg", new Color(.35f, .5f, .95f)).rectTransform; sanityPos = Box(inner, "Pos", UITheme.Gold).rectTransform;
-            foreach (var r in new[] { sanityNeg, sanityPos }) { r.offsetMin = r.offsetMax = Vector2.zero; r.anchorMin = new Vector2(.5f, 0); r.anchorMax = new Vector2(.5f, 1); }
-            var mid = Box(inner, "Mid", UITheme.Cream); Set(mid.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 1), new Vector2(.5f, .5f), Vector2.zero, new Vector2(2, 4));
-            sanityLabel = Txt(core, "", 22, UITheme.Cream); Set(sanityLabel.rectTransform, tl, tl, new Vector2(0, .5f), new Vector2(436, -149), new Vector2(560, 30));
-            // 스킬 슬롯
+            // 스킬 칸(하단 가운데, 2026-12): 등급 테두리(좌클릭 브론즈 · Q 실버 · E 골드 · R 다이아 · 초필살기 무지개) + 속성색 아이콘(일러스트) + 쿨타임(CooldownView)
             var bc = new Vector2(.5f, 0); string[] keys = { "좌클릭", "Q", "E", "R" };
             for (int i = 0; i < 4; i++)
             {
                 var u = new SlotUI { skill = cm != null ? cm.SlotSkill(i) : null };
-                u.frame = Img(core, "Skill" + i, UITheme.Slot, Color.white, true); Set(u.frame.rectTransform, bc, bc, bc, new Vector2(-189 + i * 126, 30), new Vector2(114, 114));
-                var key = Txt(u.frame.transform, keys[i], i == 0 ? 18 : 28, UITheme.Gold, TextAnchor.UpperLeft, FontStyle.Bold); Set(key.rectTransform, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), new Vector2(8, -4), Vector2.zero);
-                u.name = StyleSkill(Txt(u.frame.transform, u.skill != null ? u.skill.skillName : "", 21, UITheme.Cream, TextAnchor.LowerCenter), new Color(1f, .85f, .5f)); u.name.GetComponent<TextGlow>().radius = 2.5f; Set(u.name.rectTransform, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), new Vector2(0, 8), new Vector2(-8, 0));
-                u.cost = Txt(u.frame.transform, u.skill == null ? "" : u.skill.energyCost > 0 ? "에너지 " + u.skill.energyCost : u.skill.sanityCost > 0 ? "정신 " + u.skill.sanityCost : "", 16, new Color(.6f, .7f, 1f), TextAnchor.UpperRight); Set(u.cost.rectTransform, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), new Vector2(-8, -6), Vector2.zero);
-                for (int c = 0; c < 6; c++) { var pip = Img(u.frame.transform, "Pip", CoinDisplay.Coin(CoinDisplay.Look.Heads), Color.white, false); Set(pip.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(16, 16)); u.pips.Add(pip); }
-                var ov = Box(u.frame.transform, "Cooldown", new Color(0, 0, 0, .7f)); u.cdFill = ov.rectTransform; Set(u.cdFill, Vector2.zero, new Vector2(1, 0), new Vector2(.5f, 0), Vector2.zero, Vector2.zero);
-                u.cd = Txt(u.frame.transform, "", 30, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold); Stretch(u.cd.rectTransform);
-                u.affinity = Txt(u.frame.transform, "", 18, Color.white, TextAnchor.LowerCenter, FontStyle.Bold); Set(u.affinity.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(0, 24)); slots.Add(u);   // 조준 대상과의 상성
+                var holder = NewRect("Skill" + i, core); Set(holder, bc, bc, new Vector2(.5f, 0), new Vector2(-228 + i * 152, 46), new Vector2(136, 136));
+                u.active = Img(holder, "Active", UITheme.SoftCircle, new Color(1f, .85f, .45f, 0f), false); Stretch(u.active.rectTransform, -18);   // 쓰는 중 빛
+                var win = NewRect("Window", holder); Stretch(win, 23);
+                u.tint = Box(win, "Tint", Color.black); Stretch(u.tint.rectTransform);
+                u.glow = Img(win, "Glow", UITheme.SoftCircle, Color.white, false); Stretch(u.glow.rectTransform, -6);
+                var artGo = new GameObject("Art", typeof(RectTransform), typeof(RawImage)); artGo.transform.SetParent(win, false); u.art = artGo.GetComponent<RawImage>(); u.art.raycastTarget = false; Stretch((RectTransform)artGo.transform);
+                for (int c = 0; c < 6; c++) { var pip = Img(win, "Pip", CoinDisplay.Coin(CoinDisplay.Look.Heads), Color.white, false); Set(pip.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(.5f, .5f), Vector2.zero, new Vector2(14, 14)); u.pips.Add(pip); }
+                u.cd = new CooldownView(win, 30);
+                u.frame = Img(holder, "Frame", HudArt.SkillFrame(HudArt.Tier.Bronze), Color.white, false); Stretch(u.frame.rectTransform);
+                var kb = Img(holder, "Key", HudArt.KeyBadge, Color.white, false); Set(kb.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(.5f, .5f), new Vector2(i == 0 ? 26 : 22, -22), i == 0 ? new Vector2(52, 32) : new Vector2(34, 34));
+                if (i == 0) kb.sprite = UITheme.Slot;
+                var key = Txt(kb.transform, keys[i], i == 0 ? 14 : 20, UITheme.GoldBright, TextAnchor.MiddleCenter, FontStyle.Bold); Set(key.rectTransform, Vector2.zero, Vector2.one, new Vector2(.5f, .5f), new Vector2(0, i == 0 ? 0 : 2), Vector2.zero);
+                u.name = StyleSkill(Txt(holder, "", 19, UITheme.Cream, TextAnchor.MiddleCenter), new Color(1f, .85f, .5f)); u.name.GetComponent<TextGlow>().radius = 2.5f; Set(u.name.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(.5f, 1), new Vector2(0, 2), new Vector2(170, 24));
+                u.cost = Txt(holder, "", 15, new Color(.6f, .7f, 1f), TextAnchor.MiddleCenter, FontStyle.Bold); Set(u.cost.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(.5f, 1), new Vector2(0, -20), new Vector2(170, 20));
+                u.reason = Txt(win, "", 14, new Color(1f, .55f, .5f), TextAnchor.LowerCenter, FontStyle.Bold); Stretch(u.reason.rectTransform, 2);
+                u.affinity = Txt(holder, "", 16, Color.white, TextAnchor.LowerCenter, FontStyle.Bold); Set(u.affinity.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(.5f, 0), new Vector2(0, 4), new Vector2(0, 22));
+                foreach (var t in new[] { u.cost, u.reason, u.affinity, key }) { var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, .95f); o.effectDistance = new Vector2(1.5f, -1.5f); }
+                slots.Add(u);
             }
             RefreshSlots();
             // 결투 고조(회전 쌍검일 때만): 스킬 칸 위 붉은 막대 + 스택
-            heatRoot = NewRect("DuelHeat", core); Set(heatRoot, bc, bc, bc, new Vector2(0, 156), new Vector2(500, 30));
+            heatRoot = NewRect("DuelHeat", core); Set(heatRoot, bc, bc, bc, new Vector2(0, 214), new Vector2(560, 30));
             var hb = Img(heatRoot, "Frame", UITheme.Bar, Color.white, true); Set(hb.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(.5f, 0), Vector2.zero, new Vector2(0, 12));
             var hin = NewRect("Inner", hb.transform); Stretch(hin, 3); heatFill = Box(hin, "Fill", new Color(.95f, .3f, .25f)); Stretch(heatFill.rectTransform); heatFill.rectTransform.anchorMax = new Vector2(0, 1);
             heatText = StyleSkill(Txt(heatRoot, "", 18, Color.white, TextAnchor.LowerCenter), new Color(1f, .35f, .3f)); Set(heatText.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(.5f, 0), new Vector2(0, 14), new Vector2(0, 24));
             enemyPanels = new EnemySkillPanels(); enemyPanels.Build(hudRoot);   // 적 스킬 패널(머리 위)
             playerPanel = new SkillPanel(); playerPanel.Build(hudRoot); playerPanel.Pin(new Vector2(0, 0), new Vector2(30, 120)); playerPanel.FixedScale = 0.55f; playerPanel.Bind(ex);   // 내 스킬 패널(왼쪽 아래)
             canvasForPanels = canvasRect;
-            // 에너지 게이지(정신력 아래)
+            // 에너지 · 내 상태(정보 판 아래 줄 — 배경에 묻히지 않게 어두운 띠)
             energy = p.GetComponent<EnergyManager>(); playerSe = p.GetComponent<StatusEffectManager>();
-            var eg = Img(core, "Energy", UITheme.Bar, Color.white); Set(eg.rectTransform, tl, tl, tl, new Vector2(44, -166), new Vector2(380, 12));
-            var ein = NewRect("Inner", eg.transform); Stretch(ein, 3); energyFill = Box(ein, "Fill", new Color(.3f, .85f, .95f)).rectTransform; Stretch(energyFill); energyFill.anchorMax = new Vector2(0, 1);
-            energyLabel = Txt(core, "", 20, new Color(.55f, .9f, 1f)); Set(energyLabel.rectTransform, tl, tl, new Vector2(0, .5f), new Vector2(462, -172), new Vector2(300, 26));
-            var eIcon = SkillPanelArt.EnergyIcon; if (eIcon != null) { var ei = Img(core, "EnergyIcon", eIcon, Color.white, false); Set(ei.rectTransform, tl, tl, new Vector2(.5f, .5f), new Vector2(446, -172), new Vector2(34, 34)); }
-            else energyLabel.rectTransform.anchoredPosition = new Vector2(436, -172);
-            playerStatus = Txt(core, "", 20, UITheme.Cream); Set(playerStatus.rectTransform, tl, tl, new Vector2(0, .5f), new Vector2(44, -196), new Vector2(640, 26));   // 내 상태이상·경직
+            statusBack = Img(core, "StatusBack", HudArt.Back, new Color(1, 1, 1, .85f), true); Set(statusBack.rectTransform, tl, tl, tl, new Vector2(18, -280), new Vector2(600, 32));
+            playerStatus = Txt(statusBack.transform, "", 18, UITheme.Cream, TextAnchor.MiddleLeft, FontStyle.Bold); Stretch(playerStatus.rectTransform); playerStatus.rectTransform.offsetMin = new Vector2(14, 0);   // 내 상태이상 · 경직
+            var so = playerStatus.gameObject.AddComponent<Outline>(); so.effectColor = new Color(0, 0, 0, .9f);
             // 클래시
             var kp = Img(hudRoot, "ClashPanel", UITheme.Frame, Color.white); clashPanel = kp.gameObject; clashGroup = clashPanel.AddComponent<CanvasGroup>(); At(kp.rectTransform, new Vector2(.5f, .7f), Vector2.zero, new Vector2(620, 240));
             clashTitle = StyleHeading(Txt(kp.transform, "클래시", 34, UITheme.Gold, TextAnchor.MiddleCenter, FontStyle.Normal)); Set(clashTitle.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(.5f, 1), new Vector2(0, -12), new Vector2(-40, 44));
@@ -149,9 +151,11 @@ namespace MoominAction.UI
             for (int i = 0; i < slots.Count; i++)
             {
                 var u = slots[i]; u.skill = cm != null ? cm.SlotSkill(i) : null;
-                u.name.text = u.skill != null ? u.skill.skillName : ""; u.cost.text = u.skill == null ? "" : u.skill.energyCost > 0 ? "에너지 " + u.skill.energyCost : u.skill.sanityCost > 0 ? "정신 " + u.skill.sanityCost : u.skill.requiresDuelHeat ? "고조 MAX" : "";
+                u.name.text = u.skill != null ? u.skill.skillName : ""; u.cost.text = u.skill == null ? "" : u.skill.energyCost > 0 ? "에너지 " + u.skill.energyCost : u.skill.sanityCost > 0 ? "정신력 " + u.skill.sanityCost : u.skill.requiresDuelHeat ? "결투 고조 MAX" : "";
+                var tier = u.skill != null && (u.skill.requiresDuelHeat || u.skill.mustClash) ? HudArt.Tier.Rainbow : (HudArt.Tier)Mathf.Clamp(i, 0, 3);   // 초필살기 = 무지개
+                u.frame.sprite = HudArt.SkillFrame(tier); SkillIcon.Apply(u.art, u.tint, u.glow, u.skill); u.artBase = u.art.color;
                 int n = u.skill != null ? Mathf.Min(u.skill.coinCount, u.pips.Count) : 0; var look = u.skill != null && u.skill.unbreakableCoins ? CoinDisplay.Look.Unbreakable : CoinDisplay.Look.Heads;
-                for (int c = 0; c < u.pips.Count; c++) { bool on = c < n; u.pips[c].gameObject.SetActive(on); if (!on) continue; u.pips[c].sprite = CoinDisplay.Coin(look); u.pips[c].rectTransform.anchoredPosition = new Vector2((c - (n - 1) * .5f) * 16, 8); }
+                for (int c = 0; c < u.pips.Count; c++) { bool on = c < n; u.pips[c].gameObject.SetActive(on); if (!on) continue; u.pips[c].sprite = CoinDisplay.Coin(look); u.pips[c].rectTransform.anchoredPosition = new Vector2((c - (n - 1) * .5f) * 14, 10); }
             }
         }
 
@@ -172,24 +176,27 @@ namespace MoominAction.UI
                 heatFill.color = heat.Full ? Color.Lerp(new Color(1f, .3f, .25f), new Color(1f, .85f, .5f), .5f + .5f * Mathf.Sin(Time.unscaledTime * 10f)) : new Color(.95f, .3f, .25f);
                 heatText.text = heat.Full ? "결투 고조 MAX  —  R  궁극 - 회절원참격" : $"결투 고조  {heat.Stacks}/{DuelHeat.MaxStacks}   피해 +{heat.Stacks * DuelHeat.PerStack * 100:0}%";
             }
-            float v = stats.currentSanity / 45f; sanityPos.anchorMax = new Vector2(.5f + Mathf.Max(0, v) * .5f, 1); sanityNeg.anchorMin = new Vector2(.5f + Mathf.Min(0, v) * .5f, 0);
-            var st = stats.Sanity; sanityLabel.text = $"정신력 {(stats.currentSanity >= 0 ? "+" : "")}{stats.currentSanity}  ·  {CharacterStats.SanityLabel(st)}  ·  앞면 {Mathf.RoundToInt(stats.GetCoinProbability() * 100)}%";
-            sanityLabel.color = st == SanityState.Focus ? UITheme.GoldBright : st == SanityState.Stable ? UITheme.Cream : st == SanityState.Unstable ? new Color(.6f, .7f, 1f) : new Color(.95f, .35f, .35f);
+            { float v = stats.currentSanity / 45f; var st = stats.Sanity;   // 정신력 → 왼쪽 위 정보 판
+              Color sc = st == SanityState.Focus ? UITheme.GoldBright : st == SanityState.Stable ? UITheme.Cream : st == SanityState.Unstable ? new Color(.6f, .7f, 1f) : new Color(.95f, .35f, .35f);
+              Vitals?.SetSanity(v, $"정신력 {(stats.currentSanity >= 0 ? "+" : "")}{stats.currentSanity}  ·  {CharacterStats.SanityLabel(st)}  ·  앞면 {Mathf.RoundToInt(stats.GetCoinProbability() * 100)}%", sc); }
             var lockT = lockOn != null ? lockOn.Target : null; SkillAttribute? tAttr = lockT != null ? SkillAttributes.DefenderAttribute(lockT.Stats) : (SkillAttribute?)null;
             foreach (var u in slots)
             {
                 if (u.skill == null) continue;
                 int aff = tAttr.HasValue ? SkillAttributes.Affinity(u.skill.attribute, tAttr.Value) : 0;
-                u.affinity.text = aff > 0 ? "▲ 유리" : aff < 0 ? "▼ 불리" : ""; u.affinity.color = aff > 0 ? new Color(.5f, 1f, .5f) : new Color(1f, .45f, .45f); float cd = ex.CooldownLeft(u.skill), k = u.skill.cooldown > 0 ? cd / u.skill.cooldown : 0f; bool lacking = stats.currentSanity < u.skill.sanityCost || !ex.HasEnergyFor(u.skill) || (u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full));
-                u.cdFill.anchorMax = new Vector2(1, lacking ? 1 : k); u.cd.text = cd > 0 ? Mathf.CeilToInt(cd).ToString() : ""; u.cost.color = lacking ? new Color(.95f, .4f, .4f) : u.skill.energyCost > 0 ? new Color(.55f, .9f, 1f) : new Color(.6f, .7f, 1f);
-                u.frame.color = ex.CurrentSkill == u.skill || (u == slots[0] && ex.CurrentSkill != null && ex.CurrentSkill.skillId.StartsWith("BASIC")) ? UITheme.GoldBright : Color.Lerp(Color.white, SkillAttributes.ColorOf(u.skill.attribute), 0.55f);
+                u.affinity.text = aff == SkillAttributes.Opposite ? "◆ 상극 ×2" : aff > 0 ? "▲ 유리" : aff < 0 ? "▼ 불리" : ""; u.affinity.color = aff == SkillAttributes.Opposite ? new Color(1f, .9f, .6f) : aff > 0 ? new Color(.5f, 1f, .5f) : new Color(1f, .45f, .45f); float cd = ex.CooldownLeft(u.skill), k = u.skill.cooldown > 0 ? cd / u.skill.cooldown : 0f; bool lacking = stats.currentSanity < u.skill.sanityCost || !ex.HasEnergyFor(u.skill) || (u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full));
+                string why = u.skill.requiresDuelHeat && (DuelHeat.Player == null || !DuelHeat.Player.Full) ? "고조 부족" : stats.currentSanity < u.skill.sanityCost ? "정신력 부족" : !ex.HasEnergyFor(u.skill) ? "에너지 부족" : "";
+                u.cd.Set(cd, u.skill.cooldown, lacking, dt); u.reason.text = cd <= 0f && lacking ? why : "";   // 쓰면 어두워짐 → 남은 시간 → 시계 방향으로 밝게(CooldownView)
+                u.cost.color = lacking ? new Color(.95f, .4f, .4f) : u.skill.energyCost > 0 ? new Color(.55f, .9f, 1f) : new Color(.6f, .7f, 1f);
+                bool using_ = ex.CurrentSkill == u.skill || (u == slots[0] && ex.CurrentSkill != null && ex.CurrentSkill.skillId.StartsWith("BASIC"));
+                u.active.color = new Color(1f, .85f, .45f, Mathf.MoveTowards(u.active.color.a, using_ ? .75f : 0f, dt * 4f)); u.art.color = lacking && cd <= 0f ? new Color(u.artBase.r * .62f, u.artBase.g * .62f, u.artBase.b * .62f, 1f) : u.artBase;   // 못 쓰면 어둡게
             }
             if (ClashStage.OnStage.Contains(ex)) playerPanel.Hide(); else playerPanel.Tick(Camera.main, canvasForPanels, dt);
             enemyPanels.Update(dt); stage.Update(dt); bossBar.Update(dt);
-            if (energy != null) { energyFill.anchorMax = new Vector2(energy.Ratio, 1); energyLabel.text = $"에너지 {energy.Current}/{energy.Max}"; }
+            if (energy != null) Vitals?.SetEnergy(energy.Current, energy.Max, energy.Ratio);
             string ps = playerSe != null ? playerSe.Summary() : "";
             if (stats.IsStaggerBroken) ps = "<color=#F2D27F>경직!</color>  " + ps; else if (stats.StaggerGauge.Current > 0) ps = $"<color=#C9B27A>경직 {Mathf.RoundToInt(stats.StaggerGauge.Ratio * 100)}%</color>  " + ps;
-            playerStatus.text = ps;
+            playerStatus.text = ps; statusBack.gameObject.SetActive(ps.Length > 0);
             // 클래시
             if (clash != null)
             {

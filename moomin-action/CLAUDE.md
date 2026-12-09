@@ -41,7 +41,7 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 새 적 유형 추가: build_*.py(모델·애니메이션) → SkillLibrary 에 기술 → MoominSetup 에 프리팹(BuildPrefabs) → GameManager.enemyPrefabs.
 
 ## 속성·상성·스킬 패널
-- 속성 7색(SkillDefinition.attribute) + 몸 속성(CharacterStats.attribute). 상성 = 색상환 다음 색을 이김(빨>주>노>초>파>보>빨), 검정 중립. 수치·판정은 `SkillAttributes`(SkillDefinition.cs) 한 곳: 유리 피해 ×1.25·클래시 +2, 불리 ×0.8.
+- 속성 7색(SkillDefinition.attribute) + 몸 속성(CharacterStats.attribute). 상성 = 색상환 다음 색을 이김(빨>주>노>초>파>보>빨). **검정 ↔ 하양(바닐라, 2026-12 추가) = 서로 상극: 어느 쪽이 때려도 피해 ×2 · 합 보너스 없음**(`SkillAttributes.Opposite`), 흑백은 무지개 색과는 상성 없음. 하양 스킬은 아직 없음. 수치·판정은 `SkillAttributes`(SkillDefinition.cs) 한 곳: 유리 피해 ×1.25·클래시 +2, 불리 ×0.8.
 - 스킬 패널 v3 `UI/SkillPanel.cs`(적 머리 위 `EnemySkillPanels` + 플레이어 왼쪽 아래 + 클래시 때 가운데 `UI/ClashStage.cs`: 두 패널 나란히·화면 어둡게·모서리 붉은 긁힘). 위쪽 3칸 = 주인의 힘/위력 감소/마비(실시간). 거친 금박선 `UI/SkillPanelArt.cs`(Frame·BannerInk·Slashes 는 해시로 획 배치), 흑백 먹선 일러스트 `UI/SkillIllustration.cs`. **Python 쌍둥이**: `tools/illustration_preview.py`(일러스트)·`tools/skill_panel_mock.py`(패널 좌표·스프라이트) — C# 를 바꾸면 같이 고치고 `previews/skill_panel_v3_mock.png` 재생성.
 - 상태이상·경직·에너지(상세: docs/STATUS_ENERGY.md): `StatusEffects/`(출혈·화상·침잠·진동, 강도/횟수 분리) + `StatusEffectManager`, 경직 게이지 `CharacterStats.AddStagger`, 에너지 `CombatResources/EnergyManager`. 발동은 전투 사건에서만, 같은 `AttackContext.id` 로는 한 번만. 화상만 시간(누적 후 간격마다). 상태이상 피해는 `CharacterStats.LoseHealth`(경직·회피 없음).
 - 상태이상·에너지 아이콘: `tools/status_icons.py` → `Assets/Resources/StatusIcons/*.png`(SkillPanelArt 가 Resources.Load, 없으면 SDF 대체 아이콘). 진동=황금빛 주황, 침잠=짙은 남색.
@@ -240,3 +240,10 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 데이터본 재생성 + 아이디 상호 참조 점검: `python3 tools/export_game_data.py` → `backup/data/integrity_report.md`(문제 0 유지). 큰 기능을 추가하면 GAME_SYSTEMS.md 도 같이
 - 스냅샷 = 커밋 `2d3bbd3`(원격은 태그 push 가 막혀 있음)
 - 테스트 도구(사용자 요청, 에디터·개발 빌드만): `UI/DebugPanel.cs`(F12/` 패널 · F9 무적 · F10 한 방 — 키는 `InputAdapter.Debug*Pressed`) · 치트 상태 `Core/DebugCheats.cs`(CharacterStats.TakeDamage/LoseHealth 맨 앞 `Adjust`) · 이야기 단계 `Crafting/DebugStageMath.cs`(누적 · 앞으로만 · status_tests — **이야기 퀘스트나 기록 아이디를 바꾸면 단계표도 같이**, export_game_data 가 아이디 오타를 잡음). 단계 이동 = 기록 변경 → `SaveSystem.Capture` → `Pending` → 장면 다시 열기(파일 저장 없음). 쓰면 기록 `debug_used`
+
+## 그래픽 · HUD 개선 (2026-12, 상세: docs/GRAPHICS_UI.md)
+- 조명·톤 `Effects/SceneLook.cs`(해·Trilight 환경광·그림자 85m·안개 70~950m + 후처리 `Resources/Shaders/MoominGrade.shader` ACES) — GameManager.Start · TitleCamera 에서 한 번만(매 프레임 덮어쓰지 않음 — Ocean 물속 안개와 공존)
+- 들판 `World/FieldDressing.cs`(잔디 재질 = `Map_8`·`Mountain_Grass` 에만 얼룩 Detail + 잔디·꽃·바위·꽃가루·BlobShadow). **자리는 설정에서 굽는다**(MoominSetup.BuildScene → Resources/World/Field/Scatter.bytes) — 실행 중엔 정적 배칭으로 맵 메시를 못 읽음
+- HUD 그림 `tools/hud_art.py` → Resources/UI/Hud (9분할 BORDER = `UI/HudArt.cs`). 정보 판 `VitalBars`(스태미나·정신력·에너지도 여기 — Set*) · 퀘스트 판 `QuestTracker`(L 키 자세히) · 스킬 칸 등급(좌클릭 브론즈/Q 실버/E 골드/R 다이아/초필살기 무지개) + 속성색 아이콘 `SkillIcon` · 쿨타임 `CooldownView`(어둡게 → 가운데 시간 `NumberFormat.Cooldown` → 12시부터 시계 방향으로 밝게) — 스킬·아이템 공용
+- 규칙 변경(사용자 지정): 하양 속성 + 흑백 상극 ×2(`SkillAttributes.Opposite`) · 아이템 재사용 대기(`Crafting/ItemCooldownMath.cs`, 보통 기준, 식사 묶음 공유)
+- 클라우드 Unity 검증: `tools/cloud_unity/CloudTest.cs.txt`(Setup · Play 시나리오 [check] · `-mode hud -res WxH`) + `InputAdapter.Test*` 주입

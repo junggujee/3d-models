@@ -34,6 +34,7 @@ namespace MoominAction
         static bool InteractPressed_Raw() => K(Key.F) || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
         static bool PetCommandPressed_Raw() => K(Key.G);
         public static bool MapPressed() => K(Key.M);
+        public static bool QuestDetailPressed() => K(Key.L);   // 퀘스트 판 자세히/간단히(2026-12)
         public static bool CodexPressed() => K(Key.K);
         static int QuickPressed_Raw() { Key[] ks = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
         // ── 메뉴 조작
@@ -70,6 +71,7 @@ namespace MoominAction
         static bool InteractPressed_Raw() => K(KeyCode.F);
         static bool PetCommandPressed_Raw() => K(KeyCode.G);
         public static bool MapPressed() => K(KeyCode.M);
+        public static bool QuestDetailPressed() => K(KeyCode.L);
         public static bool CodexPressed() => K(KeyCode.K);
         static int QuickPressed_Raw() { KeyCode[] ks = { KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 }; for (int i = 0; i < 4; i++) if (K(ks[i])) return i; return -1; }
         public static Vector2Int NavPressed() => new Vector2Int((K(KeyCode.D) || K(KeyCode.RightArrow) ? 1 : 0) - (K(KeyCode.A) || K(KeyCode.LeftArrow) ? 1 : 0), (K(KeyCode.W) || K(KeyCode.UpArrow) ? 1 : 0) - (K(KeyCode.S) || K(KeyCode.DownArrow) ? 1 : 0));
@@ -88,13 +90,17 @@ namespace MoominAction
 #endif
         /// <summary>연출 중(거북선 등장 등) 게임플레이 입력 잠금 — 이동·시점·공격·회피·스킬·상호작용·헤엄이 모두 멈춤(메뉴 입력은 그대로).</summary>
         public static bool Locked;
-        public static Vector2 Move() => Locked ? Vector2.zero : Move_Raw();
+        /// <summary>자동 테스트 주입(클라우드 Unity 검증 · tools/cloud_unity): 이동은 값이 있는 동안, 누름은 한 번 쓰면 사라짐. 평소엔 비어 있어 기존 입력과 같음.</summary>
+        public static Vector2? TestMove; public static bool TestAttack; public static int TestSkill = -1, TestQuick = -1;
+        static bool Take(ref bool b) { bool r = b; b = false; return r; }
+        static int Take(ref int v) { int r = v; v = -1; return r; }
+        public static Vector2 Move() => Locked ? Vector2.zero : TestMove ?? Move_Raw();
         public static Vector2 Look() => Locked ? Vector2.zero : Look_Raw();
-        public static bool AttackPressed() => Locked ? false : AttackPressed_Raw();
+        public static bool AttackPressed() => Locked ? false : Take(ref TestAttack) || AttackPressed_Raw();
         public static bool SprintHeld() => Locked ? false : SprintHeld_Raw();
         public static bool DodgePressed() => Locked ? false : DodgePressed_Raw();
         public static bool GuardHeld() => Locked ? false : GuardHeld_Raw();
-        public static int SkillPressed() => Locked ? -1 : SkillPressed_Raw();
+        public static int SkillPressed() { if (Locked) return -1; int t = Take(ref TestSkill); return t >= 0 ? t : SkillPressed_Raw(); }
         public static bool InteractPressed() => Locked ? false : InteractPressed_Raw();
         public static bool DiveTogglePressed() => Locked ? false : DiveTogglePressed_Raw();
         public static bool SwimUpHeld() => Locked ? false : SwimUpHeld_Raw();
@@ -102,7 +108,7 @@ namespace MoominAction
         public static bool FlyTogglePressed() => Locked ? false : FlyTogglePressed_Raw();
         public static bool SwimDownHeld() => Locked ? false : SwimDownHeld_Raw();
         public static bool LockOnPressed() => Locked ? false : LockOnPressed_Raw();
-        public static int QuickPressed() => Locked ? -1 : QuickPressed_Raw();
+        public static int QuickPressed() { if (Locked) return -1; int t = Take(ref TestQuick); return t >= 0 ? t : QuickPressed_Raw(); }
         public static bool PetCommandPressed() => Locked ? false : PetCommandPressed_Raw();
         /// <summary>연출 넘기기(전설 두루마리 등 — 메뉴 입력이라 Locked 와 무관): 확인 키 · 좌클릭 · F.</summary>
         public static bool AdvancePressed() => ConfirmPressed() || AttackPressed_Raw() || InteractPressed_Raw();

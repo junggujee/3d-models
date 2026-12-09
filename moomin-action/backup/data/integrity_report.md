@@ -1,4 +1,4 @@
-# 데이터 참조 점검 (2026-12-09 03:10)
+# 데이터 참조 점검 (2026-12-09 15:49)
 
 `python3 tools/export_game_data.py` 가 만든 보고서. 코드끼리 서로 가리키는 아이디가 실제로 있는지 봄(Unity 없이 할 수 있는 안전한 점검).
 
@@ -11,7 +11,7 @@
 | recipes | 10 |
 | monsters_built | 9 |
 | enemy_prefabs | 12 |
-| scripts | 179 |
+| scripts | 184 |
 
 ## 문제 0건
 - ✔ 없음

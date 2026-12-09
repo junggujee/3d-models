@@ -61,7 +61,7 @@ namespace MoominAction
             var o = new ClashOutcome { playerName = p.owner.stats.displayName, enemyName = e.owner.stats.displayName, mode = mode, playerAttack = p, enemyAttack = e };
             // 속성 상성: 유리한 쪽 클래시 위력 +2
             o.playerAffinity = SkillAttributes.Affinity(p.skill.attribute, e.skill.attribute);
-            int pb = o.playerAffinity > 0 ? SkillAttributes.AdvantageClashBonus : 0, eb = o.playerAffinity < 0 ? SkillAttributes.AdvantageClashBonus : 0;
+            int pb = SkillAttributes.ClashBonusMine(o.playerAffinity), eb = SkillAttributes.ClashBonusTheirs(o.playerAffinity);
             if (mode == ClashMode.StageCompare)
             {
                 o.playerPower = p.power + pb; o.enemyPower = e.power + eb; o.result = ComparePower(o.playerPower, o.enemyPower); o.rounds.Add((o.playerPower, o.enemyPower, 1, 1));

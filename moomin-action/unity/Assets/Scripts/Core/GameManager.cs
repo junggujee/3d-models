@@ -45,6 +45,8 @@ namespace MoominAction
         {
             if (!player) { var p = GameObject.FindGameObjectWithTag("Player"); if (p) player = p.GetComponent<CharacterStats>(); }
             RunStats.Hook(); StunFx.Hook(); Hunts.Hook(); SaveSystem.ApplyPending(this);
+            SceneLook.Ensure(Camera.main);   // 조명 · 그림자 · 대기 원근 · 톤 보정(Effects/SceneLook)
+            FieldDressing.Ensure();          // 들판 꾸미기: 바닥 얼룩 · 잔디 · 꽃 · 바위 · 꽃가루 · 발밑 그림자(World/FieldDressing)
             Seaside.Ensure();   // 남쪽 바다·선착장(충돌·바다·선착장 NavMesh 자리) — NavMesh 굽기 전에
             Palace.Ensure();    // 바다 밑 용궁(공기방울 돔 · 결투장 · 고래고래 임금님)
             TurtleShipEncounter.Ensure(this);   // 먼바다 경계 — 고래바다왕국 거북선 등장 연출
