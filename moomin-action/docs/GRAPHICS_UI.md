@@ -42,7 +42,7 @@
 - `World/FieldDressing.cs`(+ `Resources/Shaders/MoominGrass.shader`, 그림 `tools/field_art.py`)
   - 잔디 바닥 재질 `Map_8`(넓은 바닥 · 마을 잔디)과 `Mountain_Grass`에 큰 얼룩을 넣는다(Standard Detail ×2, 약 70m 한 장, 평균 1이라 전체 밝기는 그대로).
   - 잔디 무리 3600(무리당 3~7 다발) · 들꽃 무리 700 · 작은 바위 420. 32m 칸마다 메시 하나로 묶고, 가까운 칸만 켠다(잔디 115m · 꽃 135m · 바위 230m). 충돌이 없어서 이동 · 전투 · NavMesh에 영향이 없다.
-  - **자리는 설정 단계에서 굽는다**(`MoominSetup.BuildScene` → `Resources/World/Field/Scatter.bytes`). 실행 중에는 맵 메시가 정적 배칭돼서 읽을 수 없기 때문이다. 지붕 · 다리 아래 자리는 위에서 광선을 쏴서 걸러 낸다.
+  - **자리는 설정 단계에서 굽는다** — 구운 파일 `Scatter.bytes` 는 저장소에도 넣어 둠(맵이 같으면 같은 결과, 설정을 다시 안 돌려도 잔디가 나옴)(`MoominSetup.BuildScene` → `Resources/World/Field/Scatter.bytes`). 실행 중에는 맵 메시가 정적 배칭돼서 읽을 수 없기 때문이다. 지붕 · 다리 아래 자리는 위에서 광선을 쏴서 걸러 낸다.
   - 꽃가루: 카메라 주변에 파티클 하나(최대 90개). 바깥 들판 높이에서만 켠다.
   - 발밑 접지 그림자 `BlobShadow`: 캐릭터마다 부드러운 원 하나. 2초마다 새 캐릭터에 붙인다.
 
@@ -80,3 +80,6 @@
   - `Play`: 시나리오 촬영과 [check] 기록. `-mode hud -res 2560x1080`이면 해상도 비교용 HUD만 찍는다.
   - `Diag`: 맵 바닥 메시 진단
 - 소프트웨어 렌더(GPU 없음)라 프레임 시간이 실제 PC보다 훨씬 길다. 성능 수치는 참고만 한다.
+
+## 모델 읽기 가능(2026-12)
+- `Editor/ReadableModels.cs`(AssetPostprocessor): `Assets/Resources/World/` · `Assets/City/` 모델을 임포트할 때 자동으로 읽기 가능 → 메뉴를 다시 돌리지 않아도 "does not allow read access" 오류가 사라짐(처음 한 번 해당 모델 재임포트).
