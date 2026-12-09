@@ -16,6 +16,8 @@ namespace MoominAction
         [HideInInspector] public Transform home; [HideInInspector] public float leash;
         /// <summary>싸우지 않을 때(사거리 밖) 멈추지 않음 — 다른 컴포넌트(용궁 임금님의 순찰)가 움직임.</summary>
         [HideInInspector] public bool externalIdle;
+        /// <summary>난전(World/RebellionBattle): 플레이어 대신 싸울 상대를 고름(고래 · 간수 · 근위병 · 민미). null 을 주면 플레이어.</summary>
+        public System.Func<Transform> pickTarget;
         readonly EnemyDecisionSystem decision = new(); SkillExecutor playerSkills; float nextDecisionTime;
 
         void Awake() { if (!stats) stats = GetComponent<CharacterStats>(); if (!combat) combat = GetComponent<EnemyCombatController>(); }
@@ -26,7 +28,15 @@ namespace MoominAction
             if (UIState.Paused || !stats.IsAlive || player == null || playerStats == null || !playerStats.IsAlive) { if (combat) combat.Hold(); return; }
             if (Time.time < nextDecisionTime || combat.Busy) return;
             nextDecisionTime = Time.time + decisionInterval;
-            float distance = Vector3.Distance(transform.position, player.position);
+            Transform foe = player; CharacterStats foeStats = playerStats;
+            if (pickTarget != null)
+            {
+                var t = pickTarget(); var ts = t != null ? t.GetComponentInParent<CharacterStats>() : null;
+                if (t == null || ts == null || !ts.IsAlive) { combat.Hold(); return; }
+                foe = t; foeStats = ts;
+            }
+            bool foeIsPlayer = foe == player;
+            float distance = Vector3.Distance(transform.position, foe.position);
             if (home != null && leash > 0f)
             {
                 Vector3 ph = player.position - home.position, sh = transform.position - home.position; ph.y = 0; sh.y = 0;
@@ -34,22 +44,22 @@ namespace MoominAction
             }
             if (distance > aggroRange) { if (!externalIdle) combat.Hold(); return; }
 
-            bool playerAttacking = playerSkills != null && playerSkills.IsExecuting && playerSkills.Phase != SkillPhase.Recovery;
+            bool playerAttacking = foeIsPlayer && playerSkills != null && playerSkills.IsExecuting && playerSkills.Phase != SkillPhase.Recovery;
             var situation = new EnemySituation
             {
-                distance = distance, healthRatio = stats.HealthRatio, playerHealthRatio = playerStats.HealthRatio, playerAttacking = playerAttacking, playerGuarding = playerStats.Guarding,
+                distance = distance, healthRatio = stats.HealthRatio, playerHealthRatio = foeStats.HealthRatio, playerAttacking = playerAttacking, playerGuarding = foeStats.Guarding,
                 attackAvailable = combat.CanAttack(), sanity = stats.currentSanity,
                 playerAttackPower = playerAttacking && playerSkills.CurrentSkill != null ? playerSkills.CurrentSkill.ExpectedPower(playerStats.currentSanity) : 0f,
-                playerAttribute = SkillAttributes.DefenderAttribute(playerStats)
+                playerAttribute = SkillAttributes.DefenderAttribute(foeStats)
             };
             var action = decision.Decide(situation, personality, combat.skills, combat.Executor, out var skill);
             LastAction = action;
             switch (action)
             {
-                case EnemyAction.Approach: combat.Approach(player); break;
-                case EnemyAction.Attack: combat.Attack(skill, player); break;
-                case EnemyAction.Guard: combat.Guard(player, 0.9f); break;
-                case EnemyAction.Dodge: combat.Dodge(player); break;
+                case EnemyAction.Approach: combat.Approach(foe); break;
+                case EnemyAction.Attack: combat.Attack(skill, foe); break;
+                case EnemyAction.Guard: combat.Guard(foe, 0.9f); break;
+                case EnemyAction.Dodge: combat.Dodge(foe); break;
                 default: combat.Hold(); break;
             }
         }

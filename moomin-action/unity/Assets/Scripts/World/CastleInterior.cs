@@ -244,11 +244,11 @@ namespace MoominAction
             jailer = npc;
         }
         // ── 서릿발 장군(고래 석방 반대파 보스) · 노역장 방문 · 고래 석방
-        /// <summary>「서릿발 장군의 열쇠」 진행 중이면 싸울 장군, 이미 꺾었으면 삐진 장군을 노역장 가운데(간수 반대쪽)에 세움. 둘 다 아니면 아무것도 안 함.</summary>
+        /// <summary>이미 꺾은 서릿발 장군을 삐진 NPC 로 노역장 가운데(간수 반대쪽)에 세움(F 대화 · 재대결). 처음 싸움은 반란 난전(RebellionBattle) 2막 알현실에서.</summary>
         public void SpawnFrostGeneral()
         {
-            var gm = GameManager.Instance; if (dungeon == null || gm == null || FrostGeneral.Current != null) return;
-            bool active = Quests.Log.IsActive(Quests.FrostKey), beaten = FrostGeneral.EverDefeated; if (!active && !beaten) return;
+            var gm = GameManager.Instance; if (dungeon == null || gm == null || FrostGeneral.Current != null || RebellionBattle.Running) return;
+            bool active = Quests.Log.IsActive(Quests.FrostKey), beaten = FrostGeneral.EverDefeated; if (!beaten) return;
             GameObject pf = null; foreach (var e in gm.enemyPrefabs) if (e != null && e.name == "FrostGeneral") { pf = e; break; }
             if (pf == null) { Debug.Log("[성 안] 서릿발 장군 프리팹 없음 — blender/build_joraeng.py --frost + Moomin 메뉴"); return; }
             Vector3 dc = Mark("Mark_DungeonCenter", dungeon.transform.position), jl = Mark("Mark_Jailer", dc + Vector3.left * 6f);
@@ -257,10 +257,20 @@ namespace MoominAction
             if (frostHome == null) { frostHome = new GameObject("FrostArena").transform; frostHome.SetParent(dungeon.transform, true); }
             frostHome.position = at;
             var go = Instantiate(pf, at, Quaternion.LookRotation(-away.normalized), dungeon.transform); go.name = "서릿발 장군";
-            go.AddComponent<FrostGeneral>().Setup(frostHome, sulk: beaten && !active || beaten && EmperorDuck.HasItem("frost_key"));
-            if (!beaten) SparkBurst.Spawn(at + Vector3.up * 1.2f, Vector3.up, 50, 6f, new Color(0.7f, 0.92f, 1f));
+            go.AddComponent<FrostGeneral>().Setup(frostHome, sulk: true);
+            if (active) SparkBurst.Spawn(at + Vector3.up * 1.2f, Vector3.up, 20, 3f, new Color(0.7f, 0.92f, 1f));
         }
         Transform frostHome;
+        // ── 서릿발의 반란(World/RebellionBattle)이 쓰는 손잡이
+        public GameObject Dungeon => dungeon;
+        /// <summary>감방 문 · 출구 쇠창살을 모두 엶.</summary>
+        public void OpenGates() { doorTarget = 1f; gateTarget = 1f; Imprisoned = false; }
+        /// <summary>돌고래 죄수를 모두 치움(난전의 아군 돌고래로 바뀜).</summary>
+        public void ClearPrisoners() { if (dungeon == null) return; foreach (var dp in dungeon.GetComponentsInChildren<DolphinPrisoner>(true)) Destroy(dp.gameObject); }
+        /// <summary>반란을 막지 못하고 물러났을 때 — 돌고래들이 다시 노역장에(감방 문은 열린 채).</summary>
+        public void RespawnPrisoners() { if (dungeon != null && dungeon.GetComponentInChildren<DolphinPrisoner>() == null && !Quests.Log.IsDone(Quests.WhalesFreed)) SpawnDolphins(); }
+        /// <summary>진짜 간수 NPC 를 숨기거나(난전 동안은 아군 간수가 대신 싸움) 다시 보임.</summary>
+        public void ShowJailer(bool on) { if (jailer != null) jailer.gameObject.SetActive(on); }
         /// <summary>여왕의 허락으로 노역장에 "손님으로" 내려감 — 갇히지 않음(출구 쇠창살도 열려 있음).</summary>
         public void VisitDungeon()
         {
@@ -350,6 +360,7 @@ namespace MoominAction
             if (UIState.Paused) return;
             if (pendingDungeon) { pendingDungeon = false; SendToDungeon(); }
             if (pendingVisit) { pendingVisit = false; VisitDungeon(); }
+            if (RebellionBattle.PendingStart) { RebellionBattle.PendingStart = false; RebellionBattle.Begin(); }
             var cam = Camera.main;
             if (cam != null) foreach (var sh in shafts) if (sh != null) { Vector3 f = sh.position - cam.transform.position; f.y = 0; if (f.sqrMagnitude > 0.01f) sh.rotation = Quaternion.LookRotation(f) * Quaternion.Euler(0, 0, 18f); }
             float t = Time.time;

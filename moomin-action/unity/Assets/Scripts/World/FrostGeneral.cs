@@ -22,6 +22,13 @@ namespace MoominAction
         bool introDone, talking, pendingFight, fighting, defeated, phase2, usedGlacier, hitThisSkill, sulking; float glacierAt = -1f, nextLine, nextRegen, nextMelt, nextMope;
         int armor = FrostGeneralMath.MaxArmor, chill; SkillDefinition icicle;
         public bool Fighting => fighting && !defeated;
+        /// <summary>반란 난전(World/RebellionBattle) 2막의 장군 — 등장 대화 없이 바로 싸우고, 고래·간수·근위병도 노림. 쓰러지면 Defeated(열쇠는 전투가 직접 줌).</summary>
+        public bool BattleMode { get; private set; }
+        public event System.Action Defeated; System.Func<Transform> pickTarget;
+        public void SetupBattle(Transform homeT, System.Func<Transform> picker)
+        {
+            Setup(homeT, false); introDone = true; BattleMode = true; pickTarget = picker; RequestFight();
+        }
         public int Armor => armor; public int Chill => chill;
         static readonly string[] Lines =
         {
@@ -100,8 +107,9 @@ namespace MoominAction
         {
             pendingFight = false; fighting = true; stats.team = Team.Enemy; ec.showBossBar = true; armor = FrostGeneralMath.MaxArmor; chill = 0; RefreshArmor();
             stats.currentHealth = stats.maxHealth;
-            if (brain != null) { brain.personality = EnemyPersonality.Boss; brain.aggroRange = 30f; brain.externalIdle = false; brain.home = home; brain.leash = 16f; }
-            Quests.AnnounceNow("❄  구래성 광산 감독관 서릿발 장군  ❄", "고래는 한 마리도 못 내보낸다!");
+            if (brain != null) { brain.personality = EnemyPersonality.Boss; brain.aggroRange = 30f; brain.externalIdle = false; brain.home = BattleMode ? null : home; brain.leash = BattleMode ? 0f : 16f; brain.pickTarget = pickTarget; }
+            if (BattleMode) Quests.AnnounceNow("❄  반란군 대장 서릿발 장군  ❄", "\"여왕님, 고래를 놓아주시려거든 이 서릿발을 먼저 꺾으십시오!\"");
+            else Quests.AnnounceNow("❄  구래성 광산 감독관 서릿발 장군  ❄", "고래는 한 마리도 못 내보낸다!");
             ThirdPersonCamera.Shake(0.35f, 0.8f); SparkBurst.Spawn(transform.position + Vector3.up * 1.4f, Vector3.up, 45, 6f, new Color(0.6f, 0.88f, 1f));
             nextLine = Time.time + 9f; nextRegen = Time.time + FrostGeneralMath.RegenInterval(false);
         }
@@ -164,10 +172,11 @@ namespace MoominAction
         {
             defeated = true; fighting = false; ec.showBossBar = false;
             Vector3 p = transform.position + Vector3.up * 0.8f; bool first = !EverDefeated;
-            if (Quests.Log.IsActive(Quests.FrostKey) && !EmperorDuck.HasItem("frost_key")) ItemPickup.Spawn("frost_key", 1, p);
+            if (!BattleMode && Quests.Log.IsActive(Quests.FrostKey) && !EmperorDuck.HasItem("frost_key")) ItemPickup.Spawn("frost_key", 1, p);
             ItemPickup.Spawn("frost_shard", first ? 3 : Random.Range(1, 3), p);
             if (first) ItemPickup.Spawn("potion_blue", 2, p);
             EmperorDuck.Mark(Quests.FrostDefeated);
+            if (BattleMode) { Defeated?.Invoke(); return; }
             Quests.AnnounceNow("서릿발 장군을 꺾었다!", Quests.Log.IsActive(Quests.FrostKey) ? "서릿발 열쇠를 간수 하프에게" : "얼음 갑옷이 산산이 깨졌다");
             var ci = CastleInterior.Instance; if (ci != null) ci.StartCoroutine(Afterwards(ci));
         }

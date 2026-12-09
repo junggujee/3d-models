@@ -56,7 +56,8 @@ namespace MoominAction
             var wr0 = Quests.Get(Quests.WhaleRelease); var tp0 = Quests.Get(Quests.TriplePact);
             if (tp0 != null && Quests.CanTurnIn(tp0)) hello = "그 금테 두루마리… 번개 봉인과 물방울 도장이 나란히?! 민미, 설마…!";
             else if (tp0 != null && Quests.Log.IsActive(tp0.id)) hello = "고래들이 바다로 돌아갔다고 들었다. 황제에게 소식은 전했느냐?";
-            else if (Quests.Log.IsActive(Quests.FrostKey)) hello = "서릿발 장군이 명령서를 막아섰다고…? 그 고집쟁이. 짐의 대신 중 가장 오래된 이니라.";
+            else if (Quests.Log.IsActive(Quests.FrostKey) && EmperorDuck.HasItem("frost_key")) hello = "그 얼음 열쇠는… 서릿발의 것이로구나. 반란을 잠재웠느냐?";
+            else if (Quests.Log.IsActive(Quests.FrostKey)) hello = "서릿발이 반란을…! 짐의 가장 오래된 대신이 창을 들다니. 민미, 고래들을 지켜 다오.";
             else if (wr0 != null && Quests.Log.IsActive(wr0.id)) hello = "명령서는 간수에게 전했느냐? 노역장으로 내려가려면 짐에게 말하거라.";
             d.Say(ready ? "surprised" : "normal", ready ? "Surprised" : "Talk", hello);
             var choices = new List<DialogueChoice>
@@ -79,10 +80,14 @@ namespace MoominAction
             if (wr != null && wstate == QuestState.Active && !EmperorDuck.HasItem("release_order")) choices.Insert(0, new DialogueChoice { text = "명령서를… 잃어버렸어요 민미", next = "orderlost" });
             if (wstate == QuestState.Active || Quests.Log.IsActive(Quests.FrostKey)) choices.Insert(0, new DialogueChoice { text = "지하 노역장으로 보내 주세요 민미", next = "visit", primary = true });
             if (tp != null && Quests.CanTurnIn(tp)) choices.Insert(0, new DialogueChoice { text = "삼국 동맹 서약서를 바친다", next = "pact", primary = true });
+            var fkq = Quests.Get(Quests.FrostKey);
+            if (fkq != null && Quests.CanTurnIn(fkq) && !RebellionBattle.Running)                          // 난전 뒤 바로 못 바쳤을 때(저장·불러오기)
+                choices.Insert(0, new DialogueChoice { text = "서릿발 열쇠를 바친다", next = "done", primary = true, act = RebellionBattle.Conclude, failNext = "menu" });
             choices.Add(new DialogueChoice { text = "물러날게요 민미", next = "bye" });
             d.Say("normal", "Idle", "무슨 일로 왔느냐, 민미?").Label("menu").Choose(choices.ToArray());
             if (wr != null) Release(d, wr);
             if (tp != null) Pact(d, tp);
+            if (fkq != null) RebellionStory.Ending(d);
 
             // ① 왕국 소개
             d.Say("normal", "Talk", "하프프 왕국은 아주 먼 옛날, 얼음 바다에서 올라온 하프물범들이 세운 나라란다.").Label("lore");

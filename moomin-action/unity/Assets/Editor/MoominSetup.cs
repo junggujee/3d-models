@@ -98,6 +98,14 @@ namespace MoominAction.EditorTools
                 foreach (var c in fclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Talk" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 fgi.clipAnimations = fclips; fgi.SaveAndReimport();
             }
+            // 반란 하프 병사(서릿발 장군 모델의 병사판 — 같은 클립)
+            if (AssetImporter.GetAtPath(Models + "FrostRebel.fbx") is ModelImporter fri)
+            {
+                fri.animationType = ModelImporterAnimationType.Generic; fri.importAnimation = true; fri.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+                var rclips = fri.defaultClipAnimations;
+                foreach (var c in rclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Talk" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
+                fri.clipAnimations = rclips; fri.SaveAndReimport();
+            }
             // 천상국 황제오리 콰과광(루프 = Idle·Walk·Talk·Guard)
             if (AssetImporter.GetAtPath(Models + "EmperorDuck.fbx") is ModelImporter emi)
             {
@@ -266,6 +274,10 @@ namespace MoominAction.EditorTools
                 MakeController("FrostGeneral.fbx", Anims + "FrostGeneral.controller",
                                new[] { "Windup", "Attack1", "Attack2", "Attack3", "Shout", "Guard", "Dodge", "Hit", "Death", "Talk", "Yes", "No", "Sad", "Surprised", "Laugh" },
                                new[] { "Attack1", "Attack2", "Attack3", "Shout", "Dodge", "Hit", "Yes", "No", "Sad", "Surprised", "Laugh" });
+            if (AssetImporter.GetAtPath(Models + "FrostRebel.fbx") != null)   // 반란 하프 병사(난전 — 장군과 같은 몸짓)
+                MakeController("FrostRebel.fbx", Anims + "FrostRebel.controller",
+                               new[] { "Windup", "Attack1", "Attack2", "Attack3", "Shout", "Guard", "Dodge", "Hit", "Death", "Talk", "Yes", "No", "Sad", "Surprised" },
+                               new[] { "Attack1", "Attack2", "Attack3", "Shout", "Dodge", "Hit", "Yes", "No", "Sad", "Surprised" });
             if (AssetImporter.GetAtPath(Models + "Seal.fbx") != null)   // 펫: 전투 상태 + 먹기·기뻐하기·자기(Death = 기절)
                 MakeController("Seal.fbx", Anims + "Seal.controller", new[] { "Windup", "Attack1", "Attack2", "Guard", "Dodge", "Hit", "Death", "Happy", "Eat", "Sleep" }, new[] { "Attack1", "Attack2", "Dodge", "Hit", "Happy", "Eat" });
         }
@@ -475,6 +487,18 @@ namespace MoominAction.EditorTools
                 var fs = new Material(Shader.Find("Standard")) { name = "Frost_Steel", color = new Color(0.7f, 0.78f, 0.88f) }; fs.SetFloat("_Metallic", 0.85f); fs.SetFloat("_Glossiness", 0.72f); ApplyMaterial(frost, "Frost_Steel", SaveMat(fs, "Frost_Steel"));
                 Save(frost, "FrostGeneral");
             }
+            // ── 반란 하프 병사 — 웨이브엔 안 나옴. World/RebellionBattle 이 노역장·알현실 난전에 세움(고래·간수·근위병과 싸움)
+            var rebel = BuildMonster("FrostRebel", "반란 하프 병사", SkillAttribute.Blue, 150f, 70f, 3.6f, 0.32f, 0.8f, 45, 30, 999, 0, playerMask,
+                                     new[] { "REBEL_THRUST", "REBEL_SWEEP" });
+            if (rebel != null)
+            {
+                rebel.transform.localScale = Vector3.one * 1.1f; rebel.GetComponent<EnemyBrain>().personality = EnemyPersonality.Grunt;
+                ApplyMaterial(rebel, "Joraeng_Fur", NormalMapped("Joraeng_Fur", new Color(0.97f, 0.95f, 0.9f), "Fur_Normal", 9f, 0.12f, 1.0f));
+                ApplyMaterial(rebel, "Joraeng_Scarf", NormalMapped("Rebel_Scarf", new Color(0.55f, 0.08f, 0.08f), "Fur_Normal", 6f, 0.1f, 0.7f));
+                var re = AssetDatabase.LoadAssetAtPath<Material>(Mats + "Frost_IceGlow.mat"); if (re != null) ApplyMaterial(rebel, "Frost_IceGlow", re);
+                var rs = AssetDatabase.LoadAssetAtPath<Material>(Mats + "Frost_Steel.mat"); if (rs != null) ApplyMaterial(rebel, "Frost_Steel", rs);
+                Save(rebel, "FrostRebel");
+            }
             // ── 자원: 땅콩빵(부수면 땅콩빵 조각) — 적 레이어 · 팀 Enemy 라 플레이어 공격이 맞음, 조준·웨이브에는 안 들어감
             var peanutModel = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "PeanutBread.fbx");
             if (peanutModel != null)
@@ -661,7 +685,7 @@ namespace MoominAction.EditorTools
             gm.thunderDuckPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/ThunderDuck.prefab");   // 천상국 영주
             gm.dolphinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/DolphinPrisoner.prefab");   // 구래성 노역장 돌고래 죄수   // 마을 대장간의 풍선고래
             gm.npcPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Joraeng.prefab");   // 마을: 조랭이(퀘스트) · 몽글이 · 포실이
-            foreach (var n in new[] { "ShadowBlob", "SleepyBear", "Goraegorae", "PinkCube", "GreenBlock", "Mandu", "GoSunsin", "FlyWhale", "MiniDuck", "EmperorDuck", "FrostGeneral" }) { var e = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + n + ".prefab"); if (e != null) gm.enemyPrefabs.Add(e); }
+            foreach (var n in new[] { "ShadowBlob", "SleepyBear", "Goraegorae", "PinkCube", "GreenBlock", "Mandu", "GoSunsin", "FlyWhale", "MiniDuck", "EmperorDuck", "FrostGeneral", "FrostRebel" }) { var e = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + n + ".prefab"); if (e != null) gm.enemyPrefabs.Add(e); }
             EditorSceneManager.SaveScene(scene, Scenes + "Main.unity");
             RegisterScenes();
         }

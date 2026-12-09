@@ -209,7 +209,7 @@ A["QuestComplete"] = anim("QuestComplete", 50, {"yaw": [(1, 0), (24, 2 * math.pi
                                                 "fl": [(1, 0), (6, 1.4)] + beats([24, 30, 34, 38, 42], 1.4, 2.2) + [(50, 0)], "fr": [(1, 0), (6, 1.4)] + beats([24, 30, 34, 38, 42], 1.4, 2.2) + [(50, 0)],
                                                 "eye": [(1, 1), (5, 0.12), (45, 0.12), (50, 1)], "hp": [(1, 0), (30, -0.15), (45, -0.1), (50, 0)], "sq": osc(50, 0.06, 4), "fin": osc(50, 0.5, 3)}, loop=False)
 
-if "--frost" in sys.argv:
+if "--frost" in sys.argv or "--rebel" in sys.argv:
     # 전투 클립(서릿발 장군 — 오른 지느러미 flip.R 에 얼음 창을 세워 쥠: frs + = 창끝이 앞으로 눕힘, fr + = 옆으로 들기).
     # 타격 프레임: Attack1(찌르기)·Attack2(휘두르기) 11 = 0.35초 · Attack3(뛰어 내려찍기) 13 = 0.43초 · Shout(호령) 14 — SkillLibrary FROST_* hitTime 과 같게.
     A["Run"] = anim("Run", 17, {"z": [(1, 0), (5, 0.05), (9, 0), (13, 0.05), (17, 0)], "roll": osc(17, 0.14), "lean": [(1, 0.16), (17, 0.16)],
@@ -250,7 +250,8 @@ if "--preview" in sys.argv:
 FISHER = "--fisher" in sys.argv   # 항구 어부(노란 어부 모자) — 모자 FBX + fisher_<표정> 초상화만 만듦(Joraeng.fbx 는 그대로)
 QUEEN = "--queen" in sys.argv     # 하프물범 여왕(왕관 · 망토 · 보석 지팡이) — 장신구 FBX 3개 + queen_<표정> 초상화 원본만 만듦
 JAILER = "--jailer" in sys.argv   # 지하 노역장 간수 하프(쇠 투구 · 열쇠 꾸러미 · 가죽 띠) — JailerHelmet/JailerKeys FBX + jailer_<표정> 초상화 원본
-FROST = "--frost" in sys.argv     # 광산 감독관 서릿발 장군(보스) — 전투 클립 + 얼음 투구·흉갑·망토·얼음 창을 붙인 Models/FrostGeneral.fbx + frost_<표정> 초상화 원본
+REBEL = "--rebel" in sys.argv     # 반란 하프 병사(서릿발 장군 휘하) — 작은 쇠 투구 + 붉은 반란 띠 · 흉갑 · 얼음 창(망토·얼음 날개 없음) → Models/FrostRebel.fbx + rebel_<표정> 초상화 원본
+FROST = "--frost" in sys.argv or REBEL     # 광산 감독관 서릿발 장군(보스) — 전투 클립 + 얼음 투구·흉갑·망토·얼음 창을 붙인 Models/FrostGeneral.fbx + frost_<표정> 초상화 원본
 LIBRARIAN = "--librarian" in sys.argv   # 왕궁 도서관 사서 책갈피(둥근 금테 안경 · 안경줄 · 초록 베레모 + 깃펜 · 품에 안은 가죽 책 + 초록 리본 책갈피) — LibrarianSpecs/LibrarianBook FBX + librarian_<표정> 초상화 원본
 if not FISHER and not QUEEN and not JAILER and not LIBRARIAN and not FROST:
     glb, fbx = export_all("Joraeng", OUT, [arm, npc, scarf])
@@ -512,7 +513,8 @@ if FROST:
     FS = M_("Frost_Steel", (0.6, 0.68, 0.78), rough=0.3, metal=0.9); FI = mat("Frost_IceGlow", (0.55, 0.88, 1.0), rough=0.05, emit=(0.4, 0.8, 1.0), emit_strength=1.2)
     FN = M_("Frost_Navy", (0.08, 0.12, 0.28), rough=0.85, sheen=0.6); FW = M_("Frost_Fur", (0.95, 0.97, 1.0), rough=1.0, sheen=1.0)
     FL = M_("Frost_Leather", (0.2, 0.16, 0.2), rough=0.7); FD = M_("Frost_Dark", (0.18, 0.22, 0.3), rough=0.4, metal=0.8)
-    FM = [FS, FI, FN, FW, FL, FD]; S_, I_, N_, W_, L_, D_ = range(6)
+    FR = M_("Rebel_Red", (0.72, 0.08, 0.08), rough=0.85, sheen=0.5)
+    FM = [FS, FI, FN, FW, FL, FD, FR]; S_, I_, N_, W_, L_, D_, R_ = range(7)
     def put(bm_, other):
         me_ = bpy.data.meshes.new("t"); other.to_mesh(me_); other.free(); bm_.from_mesh(me_); bpy.data.meshes.remove(me_)
     def spike(bm_, a, b, r0, mi):
@@ -524,8 +526,11 @@ if FROST:
     put(hb, tube([Vector((0.318 * math.cos(2 * math.pi * k / 40), 0.288 * math.sin(2 * math.pi * k / 40), 0.81)) for k in range(41)], lambda t: 0.02, sides=6, mat_idx=D_)[0])     # 아래 테
     put(hb, tube([Vector((0.316 * math.cos(2 * math.pi * k / 40), 0.286 * math.sin(2 * math.pi * k / 40), 0.86)) for k in range(41)], lambda t: 0.01, sides=6, mat_idx=I_)[0])     # 얼음빛 띠
     put(hb, tube([Vector((0, -0.29, 0.82)), Vector((0, -0.22, 0.98)), Vector((0, 0.0, 1.055)), Vector((0, 0.22, 0.98)), Vector((0, 0.29, 0.82))], lambda t: 0.016, sides=6, mat_idx=D_)[0])   # 능선
-    for x_, h_ in ((0.0, 0.3), (-0.09, 0.19), (0.09, 0.19)): spike(hb, Vector((x_, -0.04, 1.03)), Vector((x_ * 1.6, -0.02, 1.03 + h_)), 0.042 if x_ == 0 else 0.032, I_)   # 고드름 볏
-    for s in (1, -1):                                                                                   # 얼음 날개(뒤로 젖힌 고드름 셋)
+    for x_, h_ in (((0.0, 0.14),) if REBEL else ((0.0, 0.3), (-0.09, 0.19), (0.09, 0.19))): spike(hb, Vector((x_, -0.04, 1.03)), Vector((x_ * 1.6, -0.02, 1.03 + h_)), 0.042 if x_ == 0 else 0.032, I_)   # 고드름 볏(병사는 하나)
+    if REBEL:                                                                                           # 반란 띠: 투구 아래 붉은 천 띠 + 뒤로 날리는 두 가닥
+        put(hb, tube([Vector((0.322 * math.cos(2 * math.pi * k / 40), 0.292 * math.sin(2 * math.pi * k / 40), 0.835)) for k in range(41)], lambda t: 0.022, sides=6, mat_idx=R_)[0])
+        for sx_ in (1, -1): put(hb, tube([Vector((0.06 * sx_, 0.29, 0.835)), Vector((0.1 * sx_, 0.38, 0.8)), Vector((0.16 * sx_, 0.45, 0.72))], lambda t: 0.016 * (1 - 0.4 * t), sides=5, mat_idx=R_)[0])
+    for s in (() if REBEL else (1, -1)):                                                                 # 얼음 날개(뒤로 젖힌 고드름 셋)
         for k, (dz, ln) in enumerate(((0.0, 0.2), (0.05, 0.16), (-0.045, 0.13))):
             a = Vector((0.3 * s, 0.02, 0.88 + dz)); spike(hb, a, a + Vector((0.12 * s, 0.09 + 0.03 * k, 0.12 + dz)) * (ln / 0.2), 0.026, I_)
     put(hb, ell(Vector((0, -0.296, 0.865)), (0.03, 0.014, 0.036), None, I_, 12, 8))                    # 이마 보석
@@ -548,19 +553,21 @@ if FROST:
     for s in (1, -1):                                                                                   # 어깨 판 + 가시
         c_ = Vector((0.27 * s, 0.0, 0.535)); rot_ = Matrix.Rotation(-0.55 * s, 3, "Y")
         put(ab, ell(c_, (0.115, 0.135, 0.06), rot_, S_, 20, 10)); put(ab, ell(c_ + rot_ @ Vector((0, 0, -0.03)), (0.125, 0.145, 0.03), rot_, D_, 20, 8))
-        spike(ab, c_ + rot_ @ Vector((0.02 * s, 0, 0.04)), c_ + rot_ @ Vector((0.05 * s, 0, 0.17)), 0.028, I_)
+        if not REBEL: spike(ab, c_ + rot_ @ Vector((0.02 * s, 0, 0.04)), c_ + rot_ @ Vector((0.05 * s, 0, 0.17)), 0.028, I_)
     put(ab, tube([Vector(((r_at(0.2) + 0.022) * math.cos(2 * math.pi * k / 48), (r_at(0.2) + 0.022) * DEPTH * math.sin(2 * math.pi * k / 48), 0.2)) for k in range(49)], lambda t: 0.026, sides=8, mat_idx=L_)[0])   # 허리띠
     bc, bn_ = surf(0, 0.2, 0.05); put(ab, ell(bc, (0.05, 0.015, 0.04), facing(bn_), D_, 12, 8))
     # 망토(등 뒤 반원통이 아래로 퍼짐) + 흰 털 깃
     NA_, NZc = 16, 12; rows_ = []
-    for j in range(NZc + 1):
+    for j in range(0 if REBEL else NZc + 1):
         z_ = 0.57 - 0.55 * j / NZc; rr_ = r_at(min(z_, 0.56)) + 0.035 + (0.57 - z_) * 0.2
         rows_.append([ab.verts.new(Vector((rr_ * math.cos(a_), rr_ * DEPTH * math.sin(a_) + 0.02 * j / NZc, z_))) for a_ in [math.pi * (-0.06 + 1.12 * i / NA_) for i in range(NA_ + 1)]])
     cape_f = []
-    for j in range(NZc):
+    for j in range(0 if REBEL else NZc):
         for i in range(NA_): f = ab.faces.new((rows_[j][i], rows_[j + 1][i], rows_[j + 1][i + 1], rows_[j][i + 1])); f.material_index = N_; f.smooth = True; cape_f.append(f)
-    bmesh.ops.solidify(ab, geom=cape_f, thickness=0.012)
-    put(ab, tube([Vector(((r_at(0.56) + 0.04) * math.cos(a_), (r_at(0.56) + 0.04) * DEPTH * math.sin(a_), 0.57)) for a_ in [math.pi * (-0.08 + 1.16 * i / 24) for i in range(25)]], lambda t: 0.04, sides=10, mat_idx=W_)[0])
+    if cape_f: bmesh.ops.solidify(ab, geom=cape_f, thickness=0.012)
+    if not REBEL: put(ab, tube([Vector(((r_at(0.56) + 0.04) * math.cos(a_), (r_at(0.56) + 0.04) * DEPTH * math.sin(a_), 0.57)) for a_ in [math.pi * (-0.08 + 1.16 * i / 24) for i in range(25)]], lambda t: 0.04, sides=10, mat_idx=W_)[0])
+    if REBEL:                                                                                           # 어깨에서 허리로 붉은 반란 어깨띠
+        put(ab, tube([surf(0.24, 0.5, 0.036)[0], surf(0.06, 0.38, 0.04)[0], surf(-0.14, 0.27, 0.04)[0], surf(-0.25, 0.21, 0.036)[0]], lambda t: 0.024, sides=6, mat_idx=R_)[0])
     bmesh.ops.recalc_face_normals(ab, faces=ab.faces[:]); armor = to_object("FrostArmor", ab, FM, "body")
     # 얼음 창
     sb = bmesh.new(); tip = FLIPJ["R"][1]; g_ = tip + Vector((-0.015, -0.03, 0.02))
@@ -573,11 +580,16 @@ if FROST:
     for s in (1, -1): spike(sb, Vector((g_.x, g_.y, 1.27)), Vector((g_.x + 0.13 * s, g_.y, 1.38)), 0.022, I_)
     bmesh.ops.recalc_face_normals(sb, faces=sb.faces[:]); spear = to_object("FrostSpear", sb, FM, "flip.R")
     for o_ in (helm, armor, spear): bind(o_, arm)
-    SCARF.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.1, 0.16, 0.36, 1); SCARF.diffuse_color = (0.1, 0.16, 0.36, 1)
-    glb, fbx = export_all("FrostGeneral", OUT, [arm, npc, scarf, helm, armor, spear])
-    os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "FrostGeneral.fbx")); print("EXPORTED", fbx)
+    sc_col = (0.5, 0.06, 0.06, 1) if REBEL else (0.1, 0.16, 0.36, 1)
+    SCARF.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = sc_col; SCARF.diffuse_color = sc_col
+    NAME_ = "FrostRebel" if REBEL else "FrostGeneral"
+    glb, fbx = export_all(NAME_, OUT, [arm, npc, scarf, helm, armor, spear])
+    os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, NAME_ + ".fbx")); print("EXPORTED", fbx)
     if "--preview" in sys.argv:
         os.makedirs(PRE, exist_ok=True); c_ = Vector((0, 0, 0.7))
+        if REBEL: preview(os.path.join(PRE, "frost_rebel_front.png"), Vector((0.9, -3.0, 1.1)), c_, arm_ob=arm, action=A["Idle"], frame=1, size=560)
+        if REBEL: preview(os.path.join(PRE, "frost_rebel_attack1.png"), Vector((2.4, -2.4, 1.2)), c_, arm_ob=arm, action=A["Attack1"], frame=12, size=400)
+    if "--preview" in sys.argv and not REBEL:
         preview(os.path.join(PRE, "frost_general_front.png"), Vector((0.9, -3.0, 1.1)), c_, arm_ob=arm, action=A["Idle"], frame=1, size=640)
         preview(os.path.join(PRE, "frost_general_back.png"), Vector((-1.6, 2.6, 1.2)), c_, arm_ob=arm, action=A["Idle"], frame=1, size=480)
         for nm, fr in (("Windup", 18), ("Attack1", 12), ("Attack2", 11), ("Attack3", 9), ("Attack3", 14), ("Guard", 6), ("Shout", 16), ("Death", 36)):
@@ -645,5 +657,5 @@ for key_, (act_name, fr, show) in EXPR.items():
     arm.animation_data.action = A[act_name]; sc.frame_set(fr)
     for nm, o in extras.items(): o.hide_render = not ((nm.startswith("shine") and key_ != "happy") or nm in show)
     for flat, tag in ((True, "flat"), (False, "shade")):
-        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'librarian' if LIBRARIAN else 'frost' if FROST else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
+        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'librarian' if LIBRARIAN else 'rebel' if REBEL else 'frost' if FROST else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
     print("✔ portrait raw", key_)

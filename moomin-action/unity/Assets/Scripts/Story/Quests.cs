@@ -99,8 +99,8 @@ namespace MoominAction
             });
             Add(new QuestDef
             {
-                id = FrostKey, title = "서릿발 장군의 열쇠", giver = "간수 하프",
-                summary = "석방 명령서를 보자마자 광산 감독관 서릿발 장군이 막아섰다. \"고래는 한 마리도 못 내보낸다!\" 노역장 안쪽 얼음 단상에서 장군을 꺾고, 감방을 여는 서릿발 열쇠를 간수에게 가져가자.",
+                id = FrostKey, title = "서릿발의 반란", giver = "하프물범 여왕",
+                summary = "여왕의 허락으로 감방이 열리자, 고래 석방에 반대한 서릿발 장군의 반란 하프들이 노역장으로 들이닥쳤다! 탈출한 고래들 편에 서서 반란군을 막고(고래가 3마리 이하로 줄면 실패), 알현실까지 쳐들어온 서릿발 장군을 꺾어 장군의 서릿발 열쇠를 여왕에게 바치자.",
                 itemId = "frost_key", itemName = "서릿발 열쇠", itemCount = 1, rewardExp = 3400, rewardGold = 1500, rewardItems = new[] { ("potion_red", 3), ("potion_blue", 2), ("frost_shard", 2) },
             });
             Add(new QuestDef
@@ -152,6 +152,7 @@ namespace MoominAction
         public static List<(string title, string progress, bool ready)> Tracker()
         {
             var l = new List<(string, string, bool)>();
+            if (RebellionBattle.TrackerLine(out var rb)) l.Add(("⚔ 서릿발의 반란", rb, false));   // 난전 진행(고래 · 반란군 수)
             foreach (var id in Log.Active()) { var q = Get(id); if (q == null) continue; bool ready = CanTurnIn(q); l.Add((q.title, ready ? $"{q.giver}에게 돌아가자  ({ProgressLine(q)})" : ProgressLine(q), ready)); }
             Hunts.AddTrackerLines(l);   // 토벌 퀘스트
             return l;

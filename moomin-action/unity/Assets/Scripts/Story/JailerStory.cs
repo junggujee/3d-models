@@ -4,7 +4,7 @@ namespace MoominAction
     /// 지하 노역장 간수 하프(초상화 jailer_*). 무뚝뚝하지만 속은 여린 말투 — "~다" · "흠흠".
     /// 갇힌 동안: 할당량 안내 → 다 채웠으면 "돌덩이를 낸다" → 곡괭이를 돌려받고 출구 쇠창살을 올려 줌.
     /// 풀려난 뒤: 다시 고래 말을 하면 또 온다고 잔소리.
-    /// 석방 사슬: 고래 석방 명령서(WhaleRelease) → 서릿발 장군 등장(FrostKey) → 서릿발 열쇠로 감방을 모두 엶(CastleInterior.FreeWhales) → 「세 나라의 약속」.
+    /// 석방 사슬: 고래 석방 명령서(WhaleRelease) → 감방이 열리자 서릿발의 반란(FrostKey · World/RebellionBattle 난전 2막) → 장군의 서릿발 열쇠를 여왕에게 → 고래 석방 · 「세 나라의 약속」.
     /// </summary>
     public static class JailerStory
     {
@@ -17,30 +17,37 @@ namespace MoominAction
             {
                 var wr = Quests.Get(Quests.WhaleRelease); var fk = Quests.Get(Quests.FrostKey);
                 if (Quests.CanTurnIn(wr))
-                {   // 「바다로 돌아가는 길」 — 석방 명령서를 받음 → 서릿발 장군이 막아섬
+                {   // 「바다로 돌아가는 길」 — 여왕의 석방 명령서 → 감방이 열리자 서릿발 장군의 반란(World/RebellionBattle)
                     d.Say("surprised", "Surprised", "이건… 여왕님의 옥새?! \"구래성 지하에 붙잡힌 고래족을 모두 바다로 돌려보내라\"…");
                     d.Say("happy", "Laugh", "흠흠… 흠흠흠! 이 날이 올 줄 알았다. 사실 나도 저 녀석들 곡괭이 소리가 너무 슬펐다.")
                      .Choose(new DialogueChoice { text = "감방을 열어 주세요!", next = "open", primary = true,
-                                                  act = () => { if (!Quests.TurnIn(wr)) return false; Quests.Accept(fk); if (ci != null) ci.SpawnFrostGeneral(); return true; } });
-                    d.Say("troubled", "No", "그런데… 감방 열쇠는 내게 없다. 광산 감독관 서릿발 장군이 목에 걸고 다닌다.").Label("open");
-                    d.Say("sad", "Sad", "장군은 끼룩 전쟁 때 일로 고래라면 질색을 한다. 흠흠… 저기, 벌써 냉기가 느껴지는군.");
-                    d.Say("normal", "Talk", "장군을 꺾고 서릿발 열쇠를 가져와라. 나는… 여기서 응원하겠다. 흠흠.").End();
+                                                  act = () => { if (!Quests.TurnIn(wr)) return false; Quests.Accept(fk); return true; } });
+                    d.Say("happy", "QuestComplete", "철컹! 철컹! 철컹! 감방 문이 열린다 — 들리냐, 저 끼룩 소리가!").Label("open");
+                    d.Say("surprised", "Surprised", "…잠깐. 계단 위에서 저 발소리는? 붉은 띠를 맨 하프들… 서릿발 장군의 부하들이다!");
+                    d.Say("troubled", "No", "장군이 석방에 반대해 반란을 일으켰다! 고래들과 함께 반란군을 막아라. 고래가 셋만 남으면 다시 붙잡히고 끝장이다!")
+                     .OnShow(() => RebellionBattle.PendingStart = true);
+                    d.Say("normal", "Talk", "나도 곡괭이 자루로 거들겠다. 흠흠… 간수 인생 처음으로 죄수 편이다.").End();
                     return d;
                 }
                 if (Quests.Log.IsActive(Quests.FrostKey))
                 {
-                    if (Quests.CanTurnIn(fk))
+                    if (RebellionBattle.Running)
                     {
-                        d.Say("surprised", "Surprised", "서릿발 열쇠! 장군을 정말로 꺾었단 말이냐…!")
-                         .Choose(new DialogueChoice { text = "감방을 전부 열어요!", next = "free", primary = true,
-                                                      act = () => { if (!Quests.TurnIn(fk)) return false; if (ci != null) ci.FreeWhales(); Quests.Accept(Quests.Get(Quests.TriplePact)); return true; } });
-                        d.Say("happy", "QuestComplete", "철컹! 철컹! 철컹! 흠흠… 다 열렸다. 들리냐, 저 끼룩 소리가.").Label("free");
-                        d.Say("happy", "Laugh", "돌고래들은 출구 계단으로 해서 선착장까지 내가 데려다주겠다. 바다 냄새를 맡으면 금방 기운을 차리겠지.");
-                        d.Say("normal", "QuestAccept", "구름 위 천상국 황제에게 이 소식을 전해라. 동맹 이야기는… 이제 여왕님과 황제의 몫이다. 흠흠.").End();
+                        d.Say("troubled", "No", "말할 틈 없다! 고래들을 지켜라! 흠흠!").End();
                         return d;
                     }
-                    d.Say("troubled", "No", "장군은 노역장 가운데에 버티고 있다. 얼음 갑옷이 세 겹이라더군.");
-                    d.Say("normal", "Talk", "합에서 이기면 갑옷이 깨지고, 휘청이게 만들면 몽땅 깨진다고 들었다. 냉기가 차오르면 몸이 얼어붙으니 조심해라.").End();
+                    if (Quests.CanTurnIn(fk))
+                    {
+                        d.Say("surprised", "Surprised", "서릿발 열쇠! 장군을 정말로 꺾었단 말이냐…!");
+                        d.Say("normal", "Talk", "그 열쇠는 여왕님께 바쳐라. 고래들을 내보내는 건 여왕님의 명이어야 한다. 알현실로 가라.").End();
+                        return d;
+                    }
+                    d.Say("troubled", "No", "흠흠… 반란군이 노역장을 차지하고 고래들을 다시 가둬 버렸다.");
+                    d.Say("normal", "Talk", "다시 감방을 열고 반란군을 막겠느냐? 이번엔 고래들을 한데 모아 싸워라.")
+                     .Choose(new DialogueChoice { text = "다시 막자! 민미", next = "again", primary = true, act = () => { RebellionBattle.PendingStart = true; return true; } },
+                             new DialogueChoice { text = "조금 쉬었다 올게요", next = "rest" });
+                    d.Say("happy", "QuestComplete", "철컹! 간다, 고래들아!").Label("again").End();
+                    d.Say("normal", "Talk", "그래. 준비되면 말해라. 흠흠.").Label("rest").End();
                     return d;
                 }
                 if (Quests.Log.IsDone(Quests.WhalesFreed))

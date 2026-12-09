@@ -308,6 +308,13 @@ namespace MoominAction
             St("FROST_SHOUT", StatusType.Sinking, 2, 2); St("FROST_SHOUT", StatusType.PowerDown, 1, 1); St("FROST_BLIZZARD", StatusType.Sinking, 1, 1); St("FROST_RAIN", StatusType.Sinking, 1, 2);
             St("FROST_GLACIER", StatusType.Sinking, 6, 3, 4, 2);
             Energy("FROST_SLAM", 0, 6, false); Energy("FROST_GLACIER", 0, 10, false);
+            // 반란 하프 병사(서릿발 장군 휘하) — 난전용 가벼운 창술 둘
+            Add(S("REBEL_THRUST", "반란 창 찌르기", 7, 3, 2, 0.9f, 4f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 2.8f, 60, 5f, windup: 0.4f, lunge: 2f,
+                  desc: "\"고래를 놓아주는 여왕은 여왕이 아니다!\" 짧은 얼음 창으로 두 번 찌른다. 합 가능."));
+            Add(S("REBEL_SWEEP", "반란 창 휘두르기", 8, 3, 1, 0.95f, 7f, 0, 0.5f, 0.37f, 0.6f, new[] { "Attack2" }, 3.0f, 160, 7f, windup: 0.5f,
+                  desc: "창을 옆으로 크게 휘둘러 앞을 쓸어낸다. 맞으면 몸이 조금 무거워진다(침잠). 합 가능."));
+            Look("REBEL_THRUST", SkillAttribute.Blue, SkillMotif.Thrust); Look("REBEL_SWEEP", SkillAttribute.Blue, SkillMotif.Slash);
+            St("REBEL_SWEEP", StatusType.Sinking, 1, 1);
             Add(S("FLYWHALE_RAM", "윙윙 박치기", 8, 3, 2, 1.0f, 4f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 2.4f, 100, 6f, windup: 0.4f, lunge: 7f,
                   desc: "잠자리 날개를 윙윙 떨며 머리부터 들이받는다. 두 번."));
             Add(S("FLYWHALE_SPIT", "물방울 침", 7, 3, 2, 0.9f, 6f, 0, 0.6f, 0.37f, 0.5f, new[] { "Attack2", "Attack2" }, 12f, 30, 2f, windup: 0.45f,

@@ -299,6 +299,17 @@ static class Tests
         Eq(FrostGeneralMath.Phase2(50f, 100f), true, "50% → 2단계"); Eq(FrostGeneralMath.GlacierReady(30f, 100f), false, "30% 는 필살기 아직");
         Eq(FrostGeneralMath.ArmorGauge(2), "◆◆◇", "갑옷 게이지"); Eq(FrostGeneralMath.ChillGauge(1), "❄····", "냉기 게이지");
 
+        // ── 서릿발의 반란(난전)
+        Eq(RebellionMath.RebelsTotal, 16, "반란군 합계 16"); Eq(RebellionMath.RebelsInAct(0), 8, "1막 6 + 증원 2"); Eq(RebellionMath.RebelsInAct(1), 8, "2막 5 + 증원 3");
+        Eq(RebellionMath.Lost(3), true, "고래 3 = 패배"); Eq(RebellionMath.Lost(4), false, "고래 4 는 아직");
+        Eq(RebellionMath.ShouldReinforce(2, false), true, "반란군 2 → 증원"); Eq(RebellionMath.ShouldReinforce(3, false), false, "3 이면 아직"); Eq(RebellionMath.ShouldReinforce(0, true), false, "증원은 한 번");
+        Eq(RebellionMath.GeneralArrives(1, true, false), true, "2막 증원 뒤 장군"); Eq(RebellionMath.GeneralArrives(0, true, false), false, "1막엔 장군 없음"); Eq(RebellionMath.GeneralArrives(1, false, false), false, "증원 전엔 없음");
+        Eq(RebellionMath.ActWon(0, true, 0, false), true, "1막 = 증원까지 전멸"); Eq(RebellionMath.ActWon(0, false, 0, false), false, "증원 전 전멸은 아직");
+        Eq(RebellionMath.ActWon(1, true, 4, true), true, "2막 = 장군 격파(병사 항복)"); Eq(RebellionMath.ActWon(1, true, 0, false), false, "장군이 남으면 아직");
+        Eq(RebellionMath.RetryWhales(0, 9), 20, "1막 재도전 = 20"); Eq(RebellionMath.RetryWhales(1, 15), 15, "2막 재도전 = 시작 때 수"); Eq(RebellionMath.RetryWhales(1, 6), 12, "2막 재도전 최소 12");
+        Eq(RebellionMath.TargetScore(10f, true) < RebellionMath.TargetScore(9f, false), true, "민미를 조금 더 노림");
+        Eq(RebellionMath.Tracker(14, 5), "고래 14/20 · 반란군 5", "추적 줄");
+
         // ── 황제오리 뇌운
         Eq(EmperorDuckMath.Storm(0, StormEvent.PlayerShocked, false), 2, "감전 실패 +2"); Eq(EmperorDuckMath.Storm(5, StormEvent.Hit, false), 6, "적중 +1");
         Eq(EmperorDuckMath.Storm(6, StormEvent.ClashWin, false), 6, "최대 6"); Eq(EmperorDuckMath.Storm(0, StormEvent.ClashLose, false), 0, "0 아래 없음");
