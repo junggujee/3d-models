@@ -53,6 +53,7 @@ namespace MoominAction
             SkyKingdom.Ensure();       // 구름 위 천상국(섬 · 성 · 실내) — 풍선고래 열기구로 오감
             BearCave.Ensure(this);     // 숲속 곰곰이의 동굴(입구 · 채석장 · 하강 · 종간 · 보스의 방) — 곰곰이는 NavMesh 뒤(Start)
             if (player && !player.TryGetComponent<PlayerSwim>(out _)) player.gameObject.AddComponent<PlayerSwim>();   // 헤엄·잠수(예전 프리팹에도)
+            if (player && !player.TryGetComponent<WingFlight>(out _)) player.gameObject.AddComponent<WingFlight>();   // 민미 날개(베타 클리어 보상)
             var baker = GetComponent<NavMeshBaker>(); if (baker == null) baker = gameObject.AddComponent<NavMeshBaker>(); baker.Build();
             CastleGate.Ensure(this);   // 성문 지기 맨두(NavMesh 구운 뒤 — 성 둘레 단 위)
             OreNodeSpawner.Ensure(this);   // 산·숲에 드물게 광석 바위(최대 6)
@@ -68,6 +69,7 @@ namespace MoominAction
             if (enemyPrefabs.Count > 0 && !TryGetComponent<HuntZoneSpawner>(out _)) gameObject.AddComponent<HuntZoneSpawner>().prefabs = enemyPrefabs;   // 토벌 구역(NavMesh 를 구운 뒤)
             if (!TryGetComponent<InteractionRunner>(out _)) gameObject.AddComponent<InteractionRunner>();   // F 상호작용(펫·NPC) 정리
             if (SaveSystem.StartedNew && !Quests.Log.IsDone(PrologueId)) StartCoroutine(Prologue());
+            if (Quests.Log.IsDone(Quests.WhalesFreed) && !UI.BetaEnding.Cleared && !WhaleSeaRelease.Playing) UI.BetaEnding.Play();   // 엔딩 전에 저장한 파일: 불러오면 베타 완결 엔딩 · 날개
         }
 
         /// <summary>새 게임 프롤로그: 레인보우 딸기의 전설 전문(UI/LegendScroll — 사용자 지정). 한 번만(Quests.Log 기록 → 저장에 포함).</summary>

@@ -34,7 +34,7 @@ namespace MoominAction.UI
             inventory = player.GetComponent<Inventory>(); if (inventory == null) inventory = player.gameObject.AddComponent<Inventory>();
             hud = new HUD(); hud.Build(this, canvas.transform);
             pausePage = new PauseMenu(); settingsPage = new SettingsMenu(); sheet = new CharacterSheet(); codexPage = new CodexPage();
-            controlsPage = new InfoPage("조작법", new[] { "W A S D / Shift", "Space", "좌클릭", "우클릭", "Q / E / R", "Tab", "I  ·  C  ·  K", "1~4", "F  ·  G", "M", "Esc" }, new[] { "이동 / 달리기", "회피 — 회피 코인으로 판정", "일반 공격 (코인 1~2개, 3연타)", "방어 — 피해 감소, 누른 직후는 패링", "연속 베기 · 불꽃 찌르기 · 별빛 난무", "타깃 고정 / 해제", "캐릭터 시트(가방 · 장비 · 스킬) · 도감", "퀵슬롯 사용", "상호작용(대화 · 물범 길들이기 · 쓰다듬기) · 펫 기다려/따라와", "지도 펼치기 · 접기", "휴식 메뉴" });
+            controlsPage = new InfoPage("조작법", new[] { "W A S D / Shift", "Space", "좌클릭", "우클릭", "Q / E / R", "Tab", "I  ·  C  ·  K", "1~4", "F  ·  G", "V", "M", "Esc" }, new[] { "이동 / 달리기", "회피 — 회피 코인으로 판정", "일반 공격 (코인 1~2개, 3연타)", "방어 — 피해 감소, 누른 직후는 패링", "연속 베기 · 불꽃 찌르기 · 별빛 난무", "타깃 고정 / 해제", "캐릭터 시트(가방 · 장비 · 스킬) · 도감", "퀵슬롯 사용", "상호작용(대화 · 물범 길들이기 · 쓰다듬기) · 펫 기다려/따라와", "날기 / 내려앉기 (민미 날개 — Space 위 · Ctrl 아래)", "지도 펼치기 · 접기", "휴식 메뉴" });
             savePage = new SaveSlotPage(SaveSlotPage.Mode.Save, UITheme.InGame, false); loadPage = new SaveSlotPage(SaveSlotPage.Mode.Load, UITheme.InGame, true);
             dialoguePage = new DialogueBox();
             foreach (var pg in new MenuPage[] { pausePage, settingsPage, sheet, codexPage, controlsPage, savePage, loadPage, dialoguePage }) pg.Build(this, canvas.transform);
@@ -57,7 +57,7 @@ namespace MoominAction.UI
             if (hud == null) return;
             hud.Update();
             if (SceneFader.Busy) return;   // 장면을 바꾸는 중에는 입력 무시
-            if (LegendScroll.Showing) return;   // 전설 두루마리 연출 중엔 메뉴 입력 막음(두루마리가 직접 받음)
+            if (LegendScroll.Showing || BetaEnding.Showing) return;   // 전설 두루마리 연출 중엔 메뉴 입력 막음(두루마리가 직접 받음)
             var gm = GameManager.Instance; if (gm != null && gm.IsOver) { if (Current != null) CloseAll(); if (worldMap.IsOpen) worldMap.Close(); worldMap.Update(); return; }
             worldMap.Update();
             if (worldMap.IsOpen) { if (InputAdapter.MapPressed() || InputAdapter.CancelPressed()) worldMap.Close(); return; }   // 지도가 열린 동안 다른 입력 막음

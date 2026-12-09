@@ -43,7 +43,7 @@ namespace MoominAction
 
         void Update()
         {
-            if (UIState.Paused || OnBoat) return;
+            if (UIState.Paused || OnBoat || WingFlight.Active) return;   // 나는 중엔 물에 안 들어감(WingFlight 가 수면 위로 막음)
             if (stats != null && !stats.IsAlive) { if (InWater) Exit(false); return; }
             if (!Ocean.Exists) { if (InWater) Exit(false); return; }
             if (AirDome.Inside(transform.position + Vector3.up * 0.6f)) { if (InWater) { Exit(false); Toast.Show("공기방울 안이다! 숨을 쉴 수 있어"); } Regen(); return; }   // 용궁 돔 안 = 물 없음

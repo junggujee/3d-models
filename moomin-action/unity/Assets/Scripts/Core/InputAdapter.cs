@@ -46,6 +46,7 @@ namespace MoominAction
         /// <summary>잠수 켜고 끄기(Z · 패드 A).</summary>
         static bool DiveTogglePressed_Raw() => K(Key.Z) || (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
         /// <summary>물속에서 위로(Space · 패드 십자 위) / 아래로(왼쪽 Ctrl · 패드 십자 아래).</summary>
+        static bool FlyTogglePressed_Raw() => K(Key.V) || (Gamepad.current != null && Gamepad.current.dpad.left.wasPressedThisFrame);
         static bool SwimUpHeld_Raw() => KH(Key.Space) || (Gamepad.current != null && Gamepad.current.dpad.up.isPressed);
         static bool SwimDownHeld_Raw() => KH(Key.LeftCtrl) || (Gamepad.current != null && Gamepad.current.dpad.down.isPressed);
 #else
@@ -74,6 +75,7 @@ namespace MoominAction
         public static bool SortPressed() => K(KeyCode.R);
         public static bool TabNext() => K(KeyCode.PageDown) || K(KeyCode.RightBracket); public static bool TabPrev() => K(KeyCode.PageUp) || K(KeyCode.LeftBracket);
         static bool DiveTogglePressed_Raw() => K(KeyCode.Z);
+        static bool FlyTogglePressed_Raw() => K(KeyCode.V);
         static bool SwimUpHeld_Raw() => Input.GetKey(KeyCode.Space);
         static bool SwimDownHeld_Raw() => Input.GetKey(KeyCode.LeftControl);
 #endif
@@ -89,6 +91,8 @@ namespace MoominAction
         public static bool InteractPressed() => Locked ? false : InteractPressed_Raw();
         public static bool DiveTogglePressed() => Locked ? false : DiveTogglePressed_Raw();
         public static bool SwimUpHeld() => Locked ? false : SwimUpHeld_Raw();
+        /// <summary>민미 날개: 날아오르기 / 내려앉기(V).</summary>
+        public static bool FlyTogglePressed() => Locked ? false : FlyTogglePressed_Raw();
         public static bool SwimDownHeld() => Locked ? false : SwimDownHeld_Raw();
         public static bool LockOnPressed() => Locked ? false : LockOnPressed_Raw();
         public static int QuickPressed() => Locked ? -1 : QuickPressed_Raw();

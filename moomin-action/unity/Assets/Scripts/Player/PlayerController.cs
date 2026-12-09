@@ -33,6 +33,7 @@ namespace MoominAction
         {
             if (UIState.Paused) return;
             if (swim != null && swim.Active) { if (Rolling) EndRoll(); return; }
+            if (WingFlight.Active) { if (Rolling) EndRoll(); return; }   // 민미 날개로 나는 중(Player/WingFlight 가 움직임)
             if (Fishing.Active) { if (Rolling) EndRoll(); return; }   // 낚시 중(World/Fishing)   // 헤엄·잠수·배 타기는 PlayerSwim / Boat 가 움직임
             Vector2 mv = Locked ? Vector2.zero : InputAdapter.Move(); lastInput = mv; Vector3 dir = InputDir(mv);
             if (Rolling) { UpdateRoll(); return; }

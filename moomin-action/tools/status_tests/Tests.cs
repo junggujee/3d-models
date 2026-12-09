@@ -306,6 +306,17 @@ static class Tests
         Eq(RebellionMath.GeneralArrives(1, true, false), true, "2막 증원 뒤 장군"); Eq(RebellionMath.GeneralArrives(0, true, false), false, "1막엔 장군 없음"); Eq(RebellionMath.GeneralArrives(1, false, false), false, "증원 전엔 없음");
         Eq(RebellionMath.ActWon(0, true, 0, false), true, "1막 = 증원까지 전멸"); Eq(RebellionMath.ActWon(0, false, 0, false), false, "증원 전 전멸은 아직");
         Eq(RebellionMath.ActWon(1, true, 4, true), true, "2막 = 장군 격파(병사 항복)"); Eq(RebellionMath.ActWon(1, true, 0, false), false, "장군이 남으면 아직");
+        // 민미 날개(비행) · 베타 엔딩 크레딧
+        Eq(FlightMath.Ceiling(10f, float.NaN, 30f), 70f, "땅 + 60m", 0.001f); Eq(FlightMath.Ceiling(float.NaN, -0.8f, 5f), 59.2f, "바다 + 60m", 0.001f);
+        Eq(FlightMath.Ceiling(float.NaN, float.NaN, 123f), 123f, "아무것도 없으면 그대로", 0.001f);
+        Eq(FlightMath.ClampVertical(69.9f, 5f, 0.1f, 10f, float.NaN) <= 1.0001f, true, "천장에서 더 못 올라감");
+        Eq(0.3f + FlightMath.ClampVertical(0.3f, -5f, 0.1f, float.NaN, -0.8f) * 0.1f >= -0.0001f, true, "바다 위 수면 + 0.8 아래로 못 내려감");
+        Eq(FlightMath.ClampVertical(5f, -5f, 0.1f, 2f, -0.8f), -5f, "땅 위에서는 땅이 막음(제한 없음)", 0.001f);
+        Eq(FlightMath.FlapAngle(0f, false, 0f), -10f, "땅에선 살짝 접힘", 0.001f); Eq(FlightMath.FlapAngle(0.1f, true, 1f) > 10f, true, "날 때 퍼덕");
+        Eq(BetaEndingText.Staff[0].role, "게임 디렉터", "크레딧 맨 위 = 게임 디렉터"); Eq(BetaEndingText.Staff[0].names[0], "이선우", "게임 디렉터 이선우");
+        bool allClaude = true; for (int i = 1; i < BetaEndingText.Staff.Length; i++) foreach (var nm in BetaEndingText.Staff[i].names) if (nm != BetaEndingText.Claude) allClaude = false;
+        Eq(allClaude, true, "디렉터 밖 모든 역할 = 클로드"); Eq(BetaEndingText.Inspirations.Length, 4, "영감을 준 게임 4");
+        Eq(BetaEndingText.RewardItem, "minmi_wings", "베타 클리어 보상 = 민미 날개");
         Eq(RebellionMath.LeapHeight(0f, 0.45f, -0.8f, 2.5f), 0.45f, "도약 시작 = 다리 높이", 0.001f); Eq(RebellionMath.LeapHeight(1f, 0.45f, -0.8f, 2.5f), -0.8f, "도약 끝 = 바다", 0.001f);
         Eq(RebellionMath.LeapHeight(0.5f, 0.45f, -0.8f, 2.5f), (0.45f - 0.8f) / 2f + 2.5f, "도약 가운데 = 평균 + peak", 0.001f);
         Eq(RebellionMath.LeapSlope(0f, 0.45f, -0.8f, 2.5f) > 0f, true, "도약 처음엔 위로"); Eq(RebellionMath.LeapSlope(1f, 0.45f, -0.8f, 2.5f) < 0f, true, "도약 끝엔 아래로");

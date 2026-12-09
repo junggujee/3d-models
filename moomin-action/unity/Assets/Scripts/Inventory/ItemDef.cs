@@ -138,6 +138,9 @@ namespace MoominAction
             Add(new ItemDef { id = "thunder_crown", name = "뇌황의 작은 금관", type = ItemType.Armor, slot = EquipSlot.Head, grade = "S", icon = IconKind.Artifact, color = new Color(1f, 0.78f, 0.3f), maxStack = 1, value = 800,
                               stats = new EquipStats { finalPower = 1, health = 20, guard = 0.05f }, model = "Equipment/ThunderCrown", attachBone = "head",
                               description = "황제오리가 \"짐의 어린 시절 금관이오리\" 하며 내어 준 작은 금관. 가운데 장식에 작은 번개가 새겨져 있고 하늘빛 보석이 박혀 있다. 코인 위력 +1." });
+            Add(new ItemDef { id = "minmi_wings", name = "민미 날개", type = ItemType.Artifact, grade = "S", icon = IconKind.Artifact, color = new Color(0.86f, 0.93f, 1f), maxStack = 1, value = 0,
+                              stats = new EquipStats { moveSpeed = 0.05f, evadePower = 1 }, model = "Equipment/MinmiWings@hips",
+                              description = "베타 테스트를 끝까지 마친 민미에게 세 나라가 함께 보낸 선물. 하프의 털실 · 오리의 깃 · 고래의 물방울 빛으로 엮은 하얀 날개. 장신구 칸에 끼우면 V 로 하늘을 날 수 있다(Space 위로 · Ctrl 아래로 · Shift 빨리 · V 내려앉기)." });
             Add(new ItemDef { id = "storm_cape", name = "폭풍 망토", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "S", icon = IconKind.Artifact, color = new Color(0.12f, 0.18f, 0.5f), maxStack = 1, value = 950,
                               stats = new EquipStats { health = 50, damageReduction = 0.12f, moveSpeed = 0.06f }, model = "Equipment/StormCape@hips",
                               description = "천상국 황실의 짙은 남색 망토. 흰 담비털 깃과 등의 금 번개 자수가 빛난다. 삼국의 맹약을 이룬 자에게 황제오리가 손수 둘러 준다. 바람을 타듯 발걸음이 가볍다." });

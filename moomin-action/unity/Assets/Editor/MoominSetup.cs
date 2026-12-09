@@ -336,7 +336,7 @@ namespace MoominAction.EditorTools
             var ex = player.AddComponent<SkillExecutor>(); ex.useAnimationEvents = true; ex.animator = anim;
             var cm = player.AddComponent<CombatManager>();
             cm.basic1 = SkillAsset("BASIC_1"); cm.basic2 = SkillAsset("BASIC_2"); cm.basic3 = SkillAsset("BASIC_3"); cm.skill1 = SkillAsset("SKILL_001"); cm.skill2 = SkillAsset("SKILL_002"); cm.ultimate = SkillAsset("SKILL_003"); SkillAsset("SKILL_004");   // 충격파(광역 테스트) 에셋도 생성
-            player.AddComponent<Inventory>(); player.AddComponent<LockOnSystem>(); player.AddComponent<PlayerController>(); player.AddComponent<PlayerSwim>();   // 헤엄·잠수
+            player.AddComponent<Inventory>(); player.AddComponent<LockOnSystem>(); player.AddComponent<PlayerController>(); player.AddComponent<PlayerSwim>(); player.AddComponent<WingFlight>();   // 헤엄·잠수 · 민미 날개
             var hand = Find(player.transform, "hand.R");
             if (hand != null)
             {

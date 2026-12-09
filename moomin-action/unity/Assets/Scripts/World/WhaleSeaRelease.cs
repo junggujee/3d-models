@@ -59,6 +59,7 @@ namespace MoominAction
             {
                 if (battle != null) battle.Shutdown();
                 Quests.AnnounceNow("고래들이 바다로 돌아갔다!", "다음 — 「세 나라의 약속」: 구름 위의 황제에게 소식을 전하자");
+                UI.BetaEnding.PlayIfFirst();
                 Playing = false; Destroy(gameObject); yield break;
             }
             origin = sea.Harbor; Vector3 d = sea.HarborSea - sea.Harbor; d.y = 0f; unit = Mathf.Max(0.01f, d.magnitude / 60f);
@@ -248,7 +249,8 @@ namespace MoominAction
             SynthSfx.Play(SynthSfx.Kind.Shine, 0.45f, 1.1f);
             Quests.AnnounceNow("고래들이 바다로 돌아갔다!", "다음 — 「세 나라의 약속」: 풍선고래 열기구를 타고 구름 위의 황제에게");
             yield return Wait(2.2f);
-            var ui = UI.UIRoot.Instance; if (ui != null) ui.StartDialogue(RebellionStory.Farewell());
+            var ui = UI.UIRoot.Instance; var bye = RebellionStory.Farewell(); bye.onEnd = () => UI.BetaEnding.PlayIfFirst();   // 배웅 대화가 닫히면 베타 테스트 완결 엔딩(처음 한 번)
+            if (ui == null || !ui.StartDialogue(bye)) UI.BetaEnding.PlayIfFirst();
             if (jailer != null) Destroy(jailer, 25f);                                                     // 간수는 조금 더 머물다(대화 중엔 시간이 멈춤) 사라짐
             Destroy(gameObject);
         }
