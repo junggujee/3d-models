@@ -1,0 +1,97 @@
+// 클라우드 검사 전용(저장소에는 넣지 않음): 장면 열기 → Play → 몇 초마다 화면 캡처 → 오류 모아 저장 → 종료
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class CloudTest
+{
+    // Play 들어갈 때 도메인 리로드로 정적 값이 지워지므로 SessionState 로 이어감
+    static CloudTest()
+    {
+        if (!SessionState.GetBool("CloudTest.on", false)) return;
+        quitAt = SessionState.GetFloat("CloudTest.quit", 18f);
+        shots = new[] { 3f, quitAt * 0.45f, quitAt - 2f };
+        Application.logMessageReceived += Collect; EditorApplication.update += Tick;
+    }
+
+    const string Out = "/root/unity-work/out/";
+    static double start = -1; static int shot; static readonly List<string> log = new List<string>();
+    static float[] shots = { 3f, 8f, 14f }; static float quitAt = 18f;
+
+    static string Arg(string key, string def)
+    {
+        var a = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i < a.Length - 1; i++) if (a[i] == key) return a[i + 1];
+        return def;
+    }
+
+    public static void Setup()
+    {
+        Directory.CreateDirectory(Out);
+        Application.logMessageReceived += Collect;
+        MoominAction.EditorTools.MoominSetup.All();
+        File.WriteAllLines(Out + "setup_log.txt", log);
+        EditorApplication.Exit(0);
+    }
+
+    public static void Play()
+    {
+        Directory.CreateDirectory(Out);
+        foreach (var f in Directory.GetFiles(Out, "shot_*.png")) File.Delete(f);
+        var scene = Arg("-scene", "Assets/Scenes/Main.unity");
+        quitAt = float.Parse(Arg("-seconds", "18"));
+        shots = new[] { 3f, quitAt * 0.45f, quitAt - 2f };
+        EditorSceneManager.OpenScene(scene);
+        Application.logMessageReceived += Collect;
+        EditorApplication.update += Tick;
+        start = -1; shot = 0;
+        SessionState.SetBool("CloudTest.on", true); SessionState.SetFloat("CloudTest.quit", quitAt);
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Collect(string msg, string stack, LogType t)
+    {
+        if (t == LogType.Log) { log.Add("[log] " + msg); return; }
+        log.Add("[" + t + "] " + msg + (t == LogType.Warning ? "" : "\n" + stack));
+    }
+
+    static void Tick()
+    {
+        if (!EditorApplication.isPlaying) return;
+        EditorApplication.QueuePlayerLoopUpdate();   // 배치 모드는 게임 프레임을 스스로 안 돌리므로 매번 요청
+        if (start < 0) start = EditorApplication.timeSinceStartup;
+        double t = EditorApplication.timeSinceStartup - start;
+        if (shot < shots.Length && t >= shots[shot]) { Capture(Out + "shot_" + shot + ".png"); shot++; if (shot == 1) SkipPrologue(); }
+        if (t >= quitAt)
+        {
+            File.WriteAllLines(Out + "play_log.txt", log); SessionState.SetBool("CloudTest.on", false);
+            EditorApplication.update -= Tick;
+            EditorApplication.Exit(0);
+        }
+    }
+
+    static void SkipPrologue()
+    {
+        var ls = GameObject.Find("LegendScroll");
+        if (ls != null) { Object.Destroy(ls); MoominAction.UIState.Reset(); log.Add("[cloud] 프롤로그 두루마리 건너뜀(게임 진행 테스트)"); }
+    }
+
+    static void Capture(string path)
+    {
+        var cam = Camera.main; if (cam == null) { log.Add("[cloud] Camera.main 없음"); return; }
+        var rt = new RenderTexture(1280, 720, 24); var prev = cam.targetTexture;
+        // Screen Space Overlay 캔버스는 카메라 렌더에 안 나오므로 잠깐 카메라 캔버스로 바꿔서 같이 찍음
+        var changed = new List<Canvas>();
+        foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
+            if (c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay) { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = cam.nearClipPlane + 0.05f; changed.Add(c); }
+        cam.targetTexture = rt; Canvas.ForceUpdateCanvases(); cam.Render(); cam.targetTexture = prev;
+        foreach (var c in changed) { c.renderMode = RenderMode.ScreenSpaceOverlay; c.worldCamera = null; }
+        RenderTexture.active = rt; var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); tex.Apply(); RenderTexture.active = null;
+        File.WriteAllBytes(path, tex.EncodeToPNG()); Object.DestroyImmediate(tex); rt.Release();
+        log.Add("[cloud] 캡처 " + path + " t=" + Time.time.ToString("0.0") + " 프레임=" + Time.frameCount + " 카메라=" + cam.transform.position);
+    }
+}
