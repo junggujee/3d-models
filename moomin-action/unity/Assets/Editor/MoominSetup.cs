@@ -179,6 +179,9 @@ namespace MoominAction.EditorTools
                     seaImp.preserveHierarchy = true; seaImp.importAnimation = false; seaImp.importCameras = false; seaImp.importLights = false; seaImp.isReadable = true;
                     seaImp.materialImportMode = ModelImporterMaterialImportMode.ImportStandard; seaImp.meshOptimizationFlags = MeshOptimizationFlags.Everything; seaImp.SaveAndReimport();
                 }
+            // Resources/World 의 나머지 모델(대장간·도서관·성 안 등): 충돌 메시를 런타임 NavMesh 에 쓰므로 읽기 가능으로(빌드에서도 동작)
+            foreach (var g in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Resources/World" }))
+                if (AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) is ModelImporter wi && !wi.isReadable) { wi.isReadable = true; wi.SaveAndReimport(); }
             foreach (var n in new[] { "StarSparkSword.fbx", "ShadowBlob.fbx" }) { var m = AssetImporter.GetAtPath(Models + n) as ModelImporter; if (m != null) { m.materialImportMode = ModelImporterMaterialImportMode.ImportStandard; m.SaveAndReimport(); } }
         }
 
