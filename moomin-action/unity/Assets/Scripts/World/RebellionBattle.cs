@@ -24,7 +24,8 @@ namespace MoominAction
         /// <summary>퀘스트 추적 줄(Quests.Tracker) — 진행 중일 때만.</summary>
         public static bool TrackerLine(out string line) { line = trackerLine; return Current != null && !string.IsNullOrEmpty(trackerLine); }
 
-        int act, whalesAtActStart, lastWhales = -1, lastRebels = -1; bool live, reinforced, generalOut, generalDown, jailerUp = true, pendingRetry, pendingQuit, transitioning;
+        readonly RebellionFlow flow = new(); int act => flow.Act;
+        int lastWhales = -1, lastRebels = -1; bool live, jailerUp = true, pendingRetry, pendingQuit;
         readonly List<SkirmishAlly> allies = new(); readonly List<CharacterStats> rebels = new();
         FrostGeneral general; GameObject rebelPf, generalPf; Transform player, home; CharacterStats playerStats; CastleInterior ci;
 
@@ -53,7 +54,7 @@ namespace MoominAction
         // ── 막 시작 · 유닛 만들기
         void StartAct(int a, int whales, float rebelDelay)
         {
-            act = a; whalesAtActStart = whales; reinforced = generalOut = generalDown = false; live = true; lastWhales = lastRebels = -1;
+            flow.StartAct(a, whales); live = true; lastWhales = lastRebels = -1;
             Vector3 front, foeGate; Transform parent = ci.Dungeon != null ? ci.Dungeon.transform : ci.transform;
             if (act == 0)
             {
@@ -79,6 +80,8 @@ namespace MoominAction
             UpdateTracker(true);
         }
         static Vector3 Side(Vector3 front, Vector3 gate) { Vector3 f = front - gate; f.y = 0; return f.sqrMagnitude > 0.01f ? Vector3.Cross(Vector3.up, f.normalized) : Vector3.right; }
+        /// <summary>아군 레벨 = 민미 레벨(레벨 1 이면 반란군이 3레벨마다 코인 위력 +1, 최대 +3 을 얻어 고래가 녹아내림 — LevelMath.CoinBonus).</summary>
+        static int PlayerLevel => Experience.Instance != null ? Experience.Instance.level : 1;
         static Vector3 OnNav(Vector3 p) => UnityEngine.AI.NavMesh.SamplePosition(p, out var h, 3f, UnityEngine.AI.NavMesh.AllAreas) ? h.position : p;
 
         void SpawnDolphin(int no, Vector3 at, Transform parent)
@@ -87,7 +90,7 @@ namespace MoominAction
             Vector3 look = home.position - at; look.y = 0;
             var go = Instantiate(gm.dolphinPrefab, OnNav(at), look.sqrMagnitude > 0.01f ? Quaternion.LookRotation(-look) : Quaternion.identity, parent); go.name = "AllyDolphin_" + no;
             NpcAccessory.Attach(go, "Npc/DolphinPickaxe", "flipper.R"); NpcAccessory.Attach(go, "Npc/DolphinStripes", "body");
-            var a = go.AddComponent<SkirmishAlly>(); a.Setup(RebellionMath.Ally.Dolphin, $"돌고래 {no}번"); a.Fell += OnAllyFell; allies.Add(a);
+            var a = go.AddComponent<SkirmishAlly>(); a.Setup(RebellionMath.Ally.Dolphin, $"돌고래 {no}번", PlayerLevel); a.Fell += OnAllyFell; allies.Add(a);
         }
         void SpawnHarp(RebellionMath.Ally kind, Vector3 at, Transform parent)
         {
@@ -99,7 +102,7 @@ namespace MoominAction
                 npc.scarfColor = kind == RebellionMath.Ally.Jailer ? new Color(0.86f, 0.3f, 0.27f) : new Color(0.22f, 0.32f, 0.78f); npc.ApplyLook(); npc.enabled = false;
             }
             NpcAccessory.Attach(go, "Npc/JailerHelmet", "head"); if (kind == RebellionMath.Ally.Jailer) NpcAccessory.Attach(go, "Npc/JailerKeys", "body");
-            var a = go.AddComponent<SkirmishAlly>(); a.Setup(kind, kind == RebellionMath.Ally.Jailer ? "간수 하프" : "여왕 근위병"); a.Fell += OnAllyFell; allies.Add(a);
+            var a = go.AddComponent<SkirmishAlly>(); a.Setup(kind, kind == RebellionMath.Ally.Jailer ? "간수 하프" : "여왕 근위병", PlayerLevel); a.Fell += OnAllyFell; allies.Add(a);
         }
         IEnumerator RebelsArrive(int n, Vector3 gate, Vector3 front, float delay)
         {
@@ -108,7 +111,7 @@ namespace MoominAction
             Vector3 f = front - gate; f.y = 0; f = f.sqrMagnitude > 0.01f ? f.normalized : Vector3.forward; Vector3 side = Vector3.Cross(Vector3.up, f);
             for (int i = 0; i < n; i++)
             {
-                SpawnRebel(gate + f * (2.5f + (i / 3) * 1.6f) + side * ((i % 3) - 1) * 1.8f, f);
+                SpawnRebel(gate + f * (2.5f + (i / 3) * 1.6f) + side * ((i % 3) - 1) * 1.8f, f); flow.Spawned();   // 프리팹이 없어도 흐름은 진행
                 t = 0f; while (t < 0.35f) { if (!UIState.Paused) t += Time.deltaTime; yield return null; }
             }
         }
@@ -119,32 +122,39 @@ namespace MoominAction
             var st = go.GetComponent<CharacterStats>(); st.epithet = "서릿발 반란군"; st.team = Team.Enemy;
             if (go.TryGetComponent<EnemyCombatController>(out var ec))
             {
-                ec.kind = "FrostRebel"; int pl = Experience.Instance != null ? Experience.Instance.level : 1; ec.SetLevel(Mathf.Max(8, pl));
+                ec.kind = "FrostRebel"; ec.SetLevel(RebellionMath.RebelLevel(PlayerLevel));
             }
             if (go.TryGetComponent<EnemyBrain>(out var br)) { var me = go.transform; br.aggroRange = 80f; br.pickTarget = () => Pick(me.position); }
             rebels.Add(st);
             SparkBurst.Spawn(p + Vector3.up * 0.8f, Vector3.up, 12, 3f, new Color(0.85f, 0.25f, 0.2f));
         }
+        IEnumerator GeneralEntrance()
+        {
+            Toast.Show("서릿발 장군: 비켜라! 이 반란은 내가 끝낸다!");
+            Quests.AnnounceNow("서릿발 장군 등장!", "고래들은 장군을 무서워한다 — 장군은 민미가, 남은 병사는 고래들이");
+            float t = 0f; while (t < 2f) { if (!UIState.Paused) t += Time.deltaTime; yield return null; }
+            if (live) SpawnGeneral();
+        }
         void SpawnGeneral()
         {
-            generalOut = true; if (generalPf == null) { generalDown = true; return; }
+            if (generalPf == null) { flow.GeneralDefeated(); return; }
             Vector3 gate = ci.Mark("Mark_ExitDoor", home.position + Vector3.back * 12f), f = home.position - gate; f.y = 0; f = f.sqrMagnitude > 0.01f ? f.normalized : Vector3.forward;
             Vector3 p = OnNav(gate + f * 3f);
             var go = Instantiate(generalPf, p, Quaternion.LookRotation(f)); go.name = "서릿발 장군";
-            general = go.AddComponent<FrostGeneral>(); var me = go.transform; general.SetupBattle(home, () => Pick(me.position));
+            general = go.AddComponent<FrostGeneral>(); var me = go.transform; general.SetupBattle(home, () => Pick(me.position, true));
             general.Defeated += OnGeneralDown;
             SparkBurst.Spawn(p + Vector3.up * 1.4f, Vector3.up, 50, 6f, new Color(0.7f, 0.92f, 1f)); ThirdPersonCamera.Shake(0.35f, 1f);
         }
 
         // ── 상대 고르기
-        Transform Pick(Vector3 from)
+        Transform Pick(Vector3 from, bool general = false)
         {
             Transform best = null; float bs = float.MaxValue;
-            if (player != null && playerStats != null && playerStats.IsAlive) { bs = RebellionMath.TargetScore(Vector3.Distance(from, player.position), true); best = player; }
+            if (player != null && playerStats != null && playerStats.IsAlive) { bs = RebellionMath.TargetScore(Vector3.Distance(from, player.position), true, general); best = player; }
             foreach (var a in allies)
             {
                 if (a == null || a.Down || a.Stats == null || !a.Stats.IsAlive) continue;
-                float s = RebellionMath.TargetScore(Vector3.Distance(from, a.transform.position), false); if (s < bs) { bs = s; best = a.transform; }
+                float s = RebellionMath.TargetScore(Vector3.Distance(from, a.transform.position), false, general); if (s < bs) { bs = s; best = a.transform; }
             }
             return best;
         }
@@ -152,7 +162,6 @@ namespace MoominAction
         {
             CharacterStats best = null; float bd = float.MaxValue;
             foreach (var r in rebels) { if (r == null || !r.IsAlive || r.team != Team.Enemy) continue; float d = (r.transform.position - from).sqrMagnitude; if (d < bd) { bd = d; best = r; } }
-            if (general != null && general.Fighting) { var gs = general.GetComponent<CharacterStats>(); float d = (gs.transform.position - from).sqrMagnitude; if (gs.IsAlive && d < bd) best = gs; }
             return best;
         }
         int WhalesAlive() { int n = 0; foreach (var a in allies) if (a != null && !a.Down && a.kind == RebellionMath.Ally.Dolphin) n++; return n; }
@@ -161,10 +170,10 @@ namespace MoominAction
 
         void UpdateTracker(bool force)
         {
-            int w = WhalesAlive(), r = RebelsAlive() + (generalOut && !generalDown ? 1 : 0); if (!force && w == lastWhales && r == lastRebels) return;
+            int w = WhalesAlive(), r = RebelsAlive() + flow.Pending + (flow.GeneralOut && !flow.GeneralDown ? 1 : 0); if (!force && w == lastWhales && r == lastRebels) return;
             if (lastWhales > 0 && w < lastWhales && w <= RebellionMath.LoseAt + 3 && w > RebellionMath.LoseAt) Toast.Show($"고래가 {w}마리 남았다! 더 잃으면 안 돼!");
             lastWhales = w; lastRebels = r;
-            trackerLine = (act == 0 ? "1막 노역장 · " : generalOut ? "2막 알현실 · 장군을 꺾어라 · " : "2막 알현실 · ") + RebellionMath.Tracker(w, r);
+            trackerLine = (act == 0 ? "1막 노역장 · " : flow.GeneralOut ? "2막 알현실 · 장군을 꺾어라 · " : "2막 알현실 · ") + RebellionMath.Tracker(w, r);
             Quests.Refresh();
         }
 
@@ -176,29 +185,22 @@ namespace MoominAction
             if (!live) return;
             allies.RemoveAll(a => a == null); rebels.RemoveAll(r => r == null);
             UpdateTracker(false);
-            if (RebellionMath.Lost(WhalesAlive())) { Lose(); return; }
-            int alive = RebelsAlive();
-            if (RebellionMath.ShouldReinforce(alive, reinforced) && !Arriving)
+            switch (flow.Step(WhalesAlive(), RebelsAlive()))
             {
-                reinforced = true; Vector3 gate = act == 0 ? ci.Mark("Mark_ExitGate", home.position) : ci.Mark("Mark_ExitDoor", home.position);
-                Quests.AnnounceNow("반란군 증원!", act == 0 ? "계단 위에서 반란 하프들이 더 내려온다!" : "정문으로 반란군 본대가 밀려든다!");
-                StartCoroutine(Reinforcements(gate));
+                case RebelEvent.Lost: Lose(); break;
+                case RebelEvent.Reinforce:
+                    Vector3 gate = act == 0 ? ci.Mark("Mark_ExitGate", home.position) : ci.Mark("Mark_ExitDoor", home.position);
+                    Quests.AnnounceNow("반란군 증원!", act == 0 ? "계단 위에서 반란 하프들이 더 내려온다!" : "정문으로 반란군 본대가 밀려든다!");
+                    StartCoroutine(RebelsArrive(RebellionMath.Reinforce[act], gate, home.position, 1.2f)); break;
+                case RebelEvent.GeneralArrives: StartCoroutine(GeneralEntrance()); break;
+                case RebelEvent.ActWon: if (act == 0) StartCoroutine(ToHall()); else Win(); break;
             }
-            if (RebellionMath.GeneralArrives(act, reinforced && !Arriving, generalOut)) SpawnGeneral();
-            if (RebellionMath.ActWon(act, reinforced && !Arriving, alive, generalDown)) { if (act == 0) StartCoroutine(ToHall()); else Win(); }
-        }
-        bool Arriving => arriving > 0; int arriving;
-        IEnumerator Reinforcements(Vector3 gate)
-        {
-            arriving++; yield return RebelsArrive(RebellionMath.Reinforce[act], gate, home.position, 1.2f);
-            if (act == 1) { Toast.Show("서릿발 장군: 비켜라! 이 반란은 내가 끝낸다!"); float t = 0f; while (t < 2f) { if (!UIState.Paused) t += Time.deltaTime; yield return null; } }
-            arriving--;
         }
 
         // ── 1막 → 2막
         IEnumerator ToHall()
         {
-            live = false; transitioning = true; int whales = WhalesAlive();
+            live = false; int whales = WhalesAlive();
             Quests.AnnounceNow("1막 승리!", "반란군 본대가 알현실로 향한다 — 여왕님이 위험하다!");
             Toast.Show("간수 하프: 흠흠! 본대는 정문 쪽이다! 고래들아, 계단으로! 여왕님을 지켜라!");
             float t = 0f; while (t < 3f) { if (!UIState.Paused) t += Time.deltaTime; yield return null; }
@@ -207,7 +209,7 @@ namespace MoominAction
                 ClearUnits();
                 Vector3 hc = ci.Mark("Mark_HallCenter", ci.transform.position), throne = ci.Mark("Mark_Throne", hc + Vector3.forward * 12f), door = ci.Mark("Mark_ExitDoor", hc - (throne - hc));
                 Vector3 front = Vector3.Lerp(hc, throne, 0.35f); Warp(Vector3.Lerp(front, throne, 0.15f), door);
-                StartAct(1, whales, 3f); transitioning = false;
+                StartAct(1, whales, 3f);
                 Quests.AnnounceNow("2막 — 알현실 공방전", "정문을 지켜라! 증원이 끝나면 서릿발 장군이 나선다");
             });
         }
@@ -222,7 +224,7 @@ namespace MoominAction
         }
         void ClearUnits()
         {
-            StopAllCoroutines(); arriving = 0;
+            StopAllCoroutines();
             foreach (var a in allies) if (a != null) Destroy(a.gameObject);
             foreach (var r in rebels) if (r != null) Destroy(r.gameObject);
             allies.Clear(); rebels.Clear();
@@ -230,7 +232,7 @@ namespace MoominAction
         }
 
         // ── 승리
-        void OnGeneralDown() { generalDown = true; }
+        void OnGeneralDown() { flow.GeneralDefeated(); }
         void Win()
         {
             live = false; trackerLine = null; Quests.Refresh();
@@ -303,7 +305,7 @@ namespace MoominAction
             {
                 ClearUnits(); jailerUp = true;
                 if (playerStats != null) { playerStats.Heal(playerStats.maxHealth); playerStats.StaggerGauge.Reset(); }
-                int w = RebellionMath.RetryWhales(act, whalesAtActStart);
+                int w = flow.RetryWhales;
                 if (act == 0) { Vector3 dc = ci.Mark("Mark_DungeonCenter", ci.transform.position); Warp(dc, ci.Mark("Mark_ExitGate", dc + Vector3.forward)); }
                 else { Vector3 hc = ci.Mark("Mark_HallCenter", ci.transform.position), throne = ci.Mark("Mark_Throne", hc + Vector3.forward * 12f); Warp(Vector3.Lerp(hc, throne, 0.3f), ci.Mark("Mark_ExitDoor", hc)); }
                 StartAct(act, w, 3f);

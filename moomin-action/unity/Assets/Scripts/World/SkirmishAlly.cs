@@ -20,23 +20,26 @@ namespace MoominAction
         public bool Down { get; private set; }
         public event System.Action<SkirmishAlly> Fell;
         Animator anim; CharacterStats foe; float nextLook, nextAttack, strikeAt = -1f, hopPhase, speed, reach, squash, leaveUntil = -1f;
-        Vector3 baseScale, exit; bool hopper, leaving; int groundMask;
+        Vector3 baseScale, exit, home; bool hopper, leaving; int groundMask; float nextCheer;
 
-        public void Setup(RebellionMath.Ally k, string name)
+        public void Setup(RebellionMath.Ally k, string name, int level)
         {
-            kind = k; hopper = k == RebellionMath.Ally.Dolphin; baseScale = transform.localScale;
+            kind = k; home = transform.position; hopper = k == RebellionMath.Ally.Dolphin; baseScale = transform.localScale;
             anim = GetComponentInChildren<Animator>(); speed = hopper ? 2.4f : 2.8f; reach = hopper ? 1.25f : 1.35f;
             nextAttack = Time.time + Random.Range(0.3f, 1.5f);
             groundMask = ~0; foreach (var n in new[] { "Player", "Enemy", "Pet" }) { int l = LayerMask.NameToLayer(n); if (l >= 0) groundMask &= ~(1 << l); }
             int pet = LayerMask.NameToLayer("Pet");
             if (pet >= 0) foreach (var t in GetComponentsInChildren<Transform>(true)) t.gameObject.layer = pet;
-            foreach (var c in GetComponentsInChildren<Collider>(true)) if (!(c is CapsuleCollider)) c.enabled = false;
-            var cap = GetComponent<CapsuleCollider>(); if (cap == null) cap = gameObject.AddComponent<CapsuleCollider>();
-            float s = Mathf.Max(0.01f, transform.lossyScale.y); cap.height = 1.0f / s; cap.radius = 0.32f / s; cap.center = Vector3.up * 0.5f / s;
+            foreach (var c in GetComponentsInChildren<Collider>(true)) if (!(c is CapsuleCollider)) c.enabled = false;   // NPC 의 CharacterController 등(우리가 직접 움직임)
+            if (GetComponent<CapsuleCollider>() == null)                                                    // 돌고래 프리팹은 몸길이 캡슐이 이미 있음 — 그대로
+            {
+                var cap = gameObject.AddComponent<CapsuleCollider>(); float s = Mathf.Max(0.01f, transform.lossyScale.y);
+                cap.height = 1.0f / s; cap.radius = 0.32f / s; cap.center = Vector3.up * 0.5f / s;
+            }
             var rb = GetComponent<Rigidbody>(); if (rb == null) rb = gameObject.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.useGravity = false;
             Stats = GetComponent<CharacterStats>(); if (Stats == null) Stats = gameObject.AddComponent<CharacterStats>();
             Stats.team = Team.Player; Stats.displayName = name; Stats.hasSanity = false; Stats.attribute = SkillAttribute.Black;
-            Stats.maxHealth = RebellionMath.AllyHealth(k); Stats.currentHealth = Stats.maxHealth; Stats.invulnerableTime = 0.2f;
+            Stats.level = Mathf.Max(1, level); Stats.maxHealth = RebellionMath.AllyHealth(k, Stats.level); Stats.currentHealth = Stats.maxHealth; Stats.invulnerableTime = 0.2f;
             Stats.Damaged += OnHurt; Stats.Died += OnDied;
         }
         void OnEnable() { All.Add(this); }
@@ -44,7 +47,16 @@ namespace MoominAction
 
         void Play(string s, float fade = 0.1f) { if (anim != null && anim.runtimeAnimatorController != null && anim.HasState(0, Animator.StringToHash(s))) anim.CrossFadeInFixedTime(s, fade); }
         string moving;
-        void Loop(string s) { if (moving == s) return; moving = s; Play(s, 0.15f); if (anim != null) anim.speed = s == "Walk" ? 1.6f : 1f; }
+        /// <summary>걷기/서기: 조랭하프·고래 애니메이터는 Idle/Walk 상태 대신 Speed 로 섞는 Locomotion 블렌드 트리(MoominSetup) — 그 밖(Laugh 등)은 상태 이름.</summary>
+        void Loop(string s)
+        {
+            if (moving == s) return; moving = s; if (anim == null) return;
+            bool loco = s == "Walk" || s == "Idle";
+            if (HasParam("Speed")) anim.SetFloat("Speed", s == "Walk" ? 1f : 0f);
+            if (loco) Play("Locomotion", 0.15f); else Play(s, 0.15f);
+            anim.speed = s == "Walk" ? 1.5f : 1f;
+        }
+        bool HasParam(string n) { if (anim == null || anim.runtimeAnimatorController == null) return false; foreach (var p in anim.parameters) if (p.name == n) return true; return false; }
 
         void Update()
         {
@@ -55,7 +67,7 @@ namespace MoominAction
             if (leaving) { Leaving(); return; }
             if (strikeAt > 0f && Time.time >= strikeAt) Strike();
             if (Time.time >= nextLook || foe == null || !foe.IsAlive) { nextLook = Time.time + 0.5f; foe = FindFoe != null ? FindFoe(transform.position) : null; }
-            if (foe == null || !foe.IsAlive) { Idle(); return; }
+            if (foe == null || !foe.IsAlive) { Cheer(); return; }
             Vector3 to = foe.transform.position - transform.position; to.y = 0; float d = to.magnitude;
             float want = reach + (foe.TryGetComponent<CharacterController>(out var fc) ? fc.radius : 0.35f) * foe.transform.lossyScale.x;
             if (d > want) MoveToward(foe.transform.position, speed);
@@ -75,9 +87,18 @@ namespace MoominAction
             strikeAt = -1f; if (foe == null || !foe.IsAlive) return;
             Vector3 to = foe.transform.position - transform.position; to.y = 0; if (to.magnitude > reach + 1.2f) return;
             Vector3 hit = foe.transform.position + Vector3.up * 0.7f - to.normalized * 0.3f;
-            foe.TakeDamage(RebellionMath.AllyDamage(kind), hit, to.normalized * 1.5f); foe.AddStagger(RebellionMath.AllyDamage(kind) * 0.6f);
+            float dmg = RebellionMath.AllyDamage(kind, Stats.level);
+            foe.LoseHealth(dmg, "고래 박치기"); foe.AddStagger(dmg * RebellionMath.AllyStaggerRatio);   // 피해만 — 반란군은 박치기에 움찔하지 않음(움찔하면 고래 떼에 꼼짝 못 함)
             transform.position += to.normalized * 0.15f; squash = 1f;
             SparkBurst.Spawn(hit, -to.normalized + Vector3.up, 6, 3f, hopper ? new Color(0.55f, 0.82f, 1f) : new Color(1f, 0.85f, 0.5f));
+        }
+        /// <summary>노릴 병사가 없음(장군만 남음) — 제자리로 물러나 민미를 응원(돌고래 = 콩콩, 하프 = 웃음).</summary>
+        void Cheer()
+        {
+            Vector3 d = home - transform.position; d.y = 0;
+            if (d.magnitude > 1.2f) { MoveToward(home, speed); Separate(); return; }
+            if (Time.time >= nextCheer) { nextCheer = Time.time + Random.Range(2.5f, 5f); moving = null; Play(hopper ? "Spout" : "Laugh"); }
+            Idle();
         }
         void Idle()
         {

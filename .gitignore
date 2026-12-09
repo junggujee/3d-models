@@ -5,4 +5,6 @@ node_modules/
 moomin-action/exports/City.*
 moomin-action/tools/status_tests/bin/
 moomin-action/tools/status_tests/obj/
+moomin-action/tools/rebellion_sim/bin/
+moomin-action/tools/rebellion_sim/obj/
 __pycache__/

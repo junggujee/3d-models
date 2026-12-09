@@ -310,6 +310,42 @@ static class Tests
         Eq(RebellionMath.TargetScore(10f, true) < RebellionMath.TargetScore(9f, false), true, "민미를 조금 더 노림");
         Eq(RebellionMath.Tracker(14, 5), "고래 14/20 · 반란군 5", "추적 줄");
 
+        // ── 난전 균형 규칙(tools/rebellion_sim 으로 맞춘 값)
+        Eq(RebellionMath.RebelLevel(3), 8, "반란군 최소 8레벨"); Eq(RebellionMath.RebelLevel(20), 20, "반란군 = 민미 레벨");
+        foreach (int plv in new[] { 8, 15, 25, 40 })
+        {   // 레벨이 올라도 "찌르기 몇 번에 고래가 쓰러지나" · "박치기 몇 번에 병사가 쓰러지나" 가 같음
+            int rl = RebellionMath.RebelLevel(plv); float atk = 10f + LevelMath.EnemyAttackBonus(rl), rebelHp = 150f * LevelMath.EnemyHealthScale(rl);
+            Eq(RebellionMath.AllyHealth(RebellionMath.Ally.Dolphin, plv) / atk, RebellionMath.AllyBaseHealth(RebellionMath.Ally.Dolphin) / 10f, $"Lv{plv} 고래 체력 ∝ 반란군 공격력", 1e-3f);
+            Eq(rebelHp / RebellionMath.AllyDamage(RebellionMath.Ally.Dolphin, plv), 150f / RebellionMath.AllyBaseDamage(RebellionMath.Ally.Dolphin), $"Lv{plv} 병사를 쓰러뜨리는 박치기 수 일정", 1e-2f);
+        }
+        Eq(RebellionMath.AllyTargets(true), false, "아군은 장군을 노리지 않음"); Eq(RebellionMath.AllyTargets(false), true, "병사는 노림");
+        Eq(RebellionMath.TargetScore(10f, true, true) < RebellionMath.TargetScore(4f, false, true), true, "장군은 10m 민미 > 4m 고래");
+        Eq(RebellionMath.TargetScore(10f, true) < RebellionMath.TargetScore(4f, false), false, "병사는 가까운 고래 먼저");
+        Eq(RebellionMath.AllyAreaTaken < 0.5f, true, "광역은 아군에게 약하게");
+
+        // ── 난전 흐름(RebellionFlow) 시나리오
+        {
+            var f = new RebellionFlow(); f.StartAct(0, 20);
+            Eq(f.Step(20, 0), RebelEvent.None, "첫 무리가 걸어오는 동안(살아 있는 0)엔 증원 없음 — 회귀");
+            for (int i = 0; i < 6; i++) { f.Spawned(); }
+            Eq(f.Step(20, 6), RebelEvent.None, "6명 싸우는 중"); Eq(f.Step(19, 3), RebelEvent.None, "3명 남음");
+            Eq(f.Step(18, 2), RebelEvent.Reinforce, "2명 → 증원"); Eq(f.Pending, 2, "증원 2 대기");
+            Eq(f.Step(18, 0), RebelEvent.None, "증원이 오는 동안 전멸 판정 없음");
+            f.Spawned(); f.Spawned(); Eq(f.Step(18, 2), RebelEvent.None, "증원 도착 — 다시 증원 없음");
+            Eq(f.Step(17, 0), RebelEvent.ActWon, "1막 승리"); Eq(f.Step(17, 0), RebelEvent.None, "끝난 막은 조용");
+            f.StartAct(1, 17); for (int i = 0; i < 5; i++) f.Spawned();
+            Eq(f.Step(17, 2), RebelEvent.Reinforce, "2막 증원");
+            Eq(f.Step(17, 2), RebelEvent.None, "증원이 다 오기 전엔 장군 안 나옴 — 회귀");
+            f.Spawned(); f.Spawned(); f.Spawned();
+            Eq(f.Step(16, 5), RebelEvent.GeneralArrives, "증원이 끝나면 장군"); Eq(f.Step(16, 5), RebelEvent.None, "장군은 한 번");
+            Eq(f.Step(15, 0), RebelEvent.None, "병사 전멸해도 장군이 남으면 아직");
+            f.GeneralDefeated(); Eq(f.Step(15, 3), RebelEvent.ActWon, "장군 격파 = 승리(병사 남아도)");
+            var rf = new RebellionFlow(); rf.StartAct(1, 9); for (int i = 0; i < 5; i++) rf.Spawned();
+            Eq(rf.Step(3, 5), RebelEvent.Lost, "고래 3 = 패배"); Eq(rf.RetryWhales, 12, "2막 재도전 최소 12");
+            rf.StartAct(0, 4); Eq(rf.Pending, 6, "다시 시작하면 첫 무리 6 대기"); Eq(rf.Over, false, "다시 시작 = 진행");
+            var h = new RebellionFlow(); h.StartAct(0, 20); Eq(h.Step(2, 0), RebelEvent.Lost, "대기 중이라도 고래가 줄면 패배");
+        }
+
         // ── 황제오리 뇌운
         Eq(EmperorDuckMath.Storm(0, StormEvent.PlayerShocked, false), 2, "감전 실패 +2"); Eq(EmperorDuckMath.Storm(5, StormEvent.Hit, false), 6, "적중 +1");
         Eq(EmperorDuckMath.Storm(6, StormEvent.ClashWin, false), 6, "최대 6"); Eq(EmperorDuckMath.Storm(0, StormEvent.ClashLose, false), 0, "0 아래 없음");

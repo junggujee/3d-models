@@ -119,6 +119,7 @@ namespace MoominAction
                 SparkBurst.Spawn(hitPoint, -to.normalized + Vector3.up, 14, 4f, new Color(0.75f, 0.9f, 1f)); Evaded?.Invoke(attack, target); return;
             }
             float r = target.DamageTakenMultiplier;
+            if (skill.isAreaAttack && target.TryGetComponent<SkirmishAlly>(out _)) r *= RebellionMath.AllyAreaTaken;   // 난전 아군: 뭉친 고래 떼가 광역 한 번에 사라지지 않게
             // ② 가드: 위력 비교 없이 피해 감소율만큼 줄임(가드 시작 직후면 패링 — DefenseController.parryEnabled)
             bool facing = Vector3.Angle(target.transform.forward, -to) <= 70f;
             if (target.Guarding && skill.canBeGuarded && (def == null || !def.guardRequiresFacing || facing))

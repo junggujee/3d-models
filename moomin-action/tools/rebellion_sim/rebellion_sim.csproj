@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 서릿발의 반란 난전 시뮬레이션(Unity 없이): 실제 RebellionMath(흐름·규칙) · LevelMath(레벨 보정) · EquipmentMath(피해 공식)를 그대로 씀. 실행: dotnet run (tools/rebellion_sim 에서) -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings><LangVersion>9.0</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../unity/Assets/Scripts/Crafting/RebellionMath.cs;../../unity/Assets/Scripts/Core/LevelMath.cs;../../unity/Assets/Scripts/Core/EquipmentMath.cs" />
+  </ItemGroup>
+</Project>
