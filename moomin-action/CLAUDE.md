@@ -238,4 +238,4 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 ## 백업 · 전체 테스트 (backup/)
 - `backup/TEST_GUIDE.md`(층별 테스트 L0~L5 · 안전 규칙 · 체크리스트 · 버그 양식) · `GAME_SYSTEMS.md`(시스템 설명 원본) · `data/`(코드에서 자동 추출 — 손으로 고치지 말 것)
 - 데이터본 재생성 + 아이디 상호 참조 점검: `python3 tools/export_game_data.py` → `backup/data/integrity_report.md`(문제 0 유지). 큰 기능을 추가하면 GAME_SYSTEMS.md 도 같이
-- 스냅샷 태그 `backup-before-full-test`
+- 스냅샷 = 커밋 `2d3bbd3`(원격은 태그 push 가 막혀 있음)

@@ -13,7 +13,7 @@
 |---|---|---|
 | S1 | **저장 폴더 백업**: `Application.persistentDataPath/saves/` 를 통째로 복사합니다(slot0~2.json · auto.json · jpg). Windows는 `%USERPROFILE%\AppData\LocalLow\<회사>\<제품>\saves`, macOS는 `~/Library/Application Support/<회사>/<제품>/saves` 입니다. | 테스트 중 덮어써도 되돌릴 수 있습니다 |
 | S2 | **테스트는 빈 슬롯(예: 3번째 수동 슬롯)** 에서만 하고, 원래 플레이 저장은 건드리지 않습니다. | 진행 기록 보호 |
-| S3 | **코드 스냅샷**: `git tag backup-before-full-test` 가 이미 있습니다. 문제가 생기면 `git checkout backup-before-full-test` 로 돌아갑니다. | 고치다 꼬여도 되돌릴 수 있습니다 |
+| S3 | **코드 스냅샷**: 백업 시점 커밋은 `2d3bbd3` 입니다. 문제가 생기면 `git checkout 2d3bbd3` 으로 그때 코드를 볼 수 있습니다(원격 저장소엔 태그를 올릴 수 없어 커밋 번호로 기록). | 고치다 꼬여도 되돌릴 수 있습니다 |
 | S4 | Unity 프로젝트를 **복사본이나 새 브랜치**에서 엽니다. 처음 임포트하면 Library·메타 파일이 많이 생깁니다. | 원본 저장소가 더러워지지 않습니다 |
 | S5 | **한 세션에 한 시스템**만 보고, 끝나면 결과를 기록합니다(아래 §6 양식). | 원인이 섞이지 않습니다 |
 | S6 | 문제를 찾으면 **고치기 전에 기록부터** 합니다. 고친 뒤에는 같은 체크 항목만 다시 봅니다. | 회귀 확인 |

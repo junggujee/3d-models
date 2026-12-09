@@ -17,7 +17,7 @@ python3 tools/export_game_data.py
 데이터본은 **C# 코드에서 자동으로 뽑습니다**. 손으로 고치지 말고 코드를 고친 뒤 다시 실행하세요. 텍스트 원본(GAME_SYSTEMS.md)은 사람이 쓴 글이라, 큰 시스템이 바뀌면 같이 고칩니다.
 
 ## 되돌리기
-- 코드 스냅샷: git 태그 `backup-before-full-test`
+- 코드 스냅샷: 커밋 `2d3bbd3`(`git checkout 2d3bbd3`)
 - 저장 파일: 테스트 전에 `persistentDataPath/saves/` 를 직접 복사(TEST_GUIDE §0)
 
 알려진 한계: `static readonly int[] X = {..}` 같은 배열 상수 일부는 constants 에 빠질 수 있습니다(값은 코드가 기준).
