@@ -234,3 +234,8 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 ## 베타 테스트 완결 엔딩 · 민미 날개 (상세: docs/BETA_ENDING.md)
 - 고래 방류 배웅 대화가 닫히면 한 번 `UI/BetaEnding`: 세 나라의 앞날 5장면 → 제목 카드 → 흑막(정체 미정 — 다음 이야기에서 사용자와 정할 것) → 크레딧(게임 디렉터 이선우 · 나머지 클로드 · 영감을 준 게임 4) → 보상 카드. 글은 `Story/BetaEndingText.cs`(순수 C#), 그림은 `tools/ending_art.py` → Resources/UI/Ending(사용자 그림으로 바꿔도 됨), 미리보기 `tools/beta_ending_mock.py`. 기록 `beta_clear`
 - 보상 「민미 날개」(`minmi_wings` 장신구 · `blender/build_minmi_wings.py`, Wing_L/R 원점 = 경첩) → `Player/WingFlight.cs`(V 날기/내려앉기 · Space/Ctrl 위아래 · Shift 빨리 · 땅/바다 + 60m 제한, 규칙 `Crafting/FlightMath.cs`). 나는 동안 `WingFlight.Active` 로 PlayerController · CombatManager · PlayerSwim 멈춤
+
+## 백업 · 전체 테스트 (backup/)
+- `backup/TEST_GUIDE.md`(층별 테스트 L0~L5 · 안전 규칙 · 체크리스트 · 버그 양식) · `GAME_SYSTEMS.md`(시스템 설명 원본) · `data/`(코드에서 자동 추출 — 손으로 고치지 말 것)
+- 데이터본 재생성 + 아이디 상호 참조 점검: `python3 tools/export_game_data.py` → `backup/data/integrity_report.md`(문제 0 유지). 큰 기능을 추가하면 GAME_SYSTEMS.md 도 같이
+- 스냅샷 태그 `backup-before-full-test`

@@ -1,0 +1,10 @@
+﻿model,displayName,attribute,health,stagger,speed,exp,score,minWave,maxPerWave,skills
+PinkCube,핑크큐브말랑이,Red,40.0,70.0,2.8,35,10,1,0,"[""CUBE_BOUNCE"", ""CUBE_STRETCH"", ""CUBE_TRIPLE""]"
+GreenBlock,그린볼런,Green,85.0,140.0,1.5,60,18,2,2,"[""BLOCK_GEAR"", ""BLOCK_RAM""]"
+Mandu,맨두,Yellow,900.0,320.0,3.8,320,150,999,0,"[""MANDU_BEAT"", ""MANDU_HOMERUN"", ""MANDU_CHARGE"", ""MANDU_CHOMP""]"
+FlyWhale,날파리 고래,Blue,80.0,60.0,4.2,45,25,999,0,"[""FLYWHALE_RAM"", ""FLYWHALE_SPIT""]"
+MiniDuck,미니 오리 정찰병,Yellow,65.0,50.0,4.6,40,25,999,0,"[""MINIDUCK_PECK"", ""MINIDUCK_FEATHER""]"
+GoSunsin,고순신,Blue,1500.0,460.0,3.6,650,400,999,0,"[""GOSUN_CRANE"", ""GOSUN_SWEEP"", ""GOSUN_CLEAVE"", ""GOSUN_RUSH"", ""GOSUN_ARROW"", ""GOSUN_RAIN""]"
+EmperorDuck,황제오리 콰과광,Yellow,1700.0,480.0,3.4,700,400,999,0,"[""EMP_THRUST"", ""EMP_SWEEP"", ""EMP_HAMMER"", ""EMP_BOLT""]"
+FrostGeneral,서릿발 장군,Blue,1300.0,420.0,3.5,560,350,999,0,"[""FROST_THRUST"", ""FROST_SWEEP"", ""FROST_SLAM"", ""FROST_ICICLE""]"
+FrostRebel,반란 하프 병사,Blue,150.0,70.0,3.6,45,30,999,0,"[""REBEL_THRUST"", ""REBEL_SWEEP""]"

@@ -1,0 +1,134 @@
+﻿file,name,value
+Crafting/EmperorDuckMath.cs,MaxStorm,6
+Crafting/EmperorDuckMath.cs,OverchargeKeep,2
+Crafting/EmperorDuckMath.cs,Phase2Floor,1
+Crafting/EmperorDuckMath.cs,Phase2At,0.5
+Crafting/EmperorDuckMath.cs,JudgmentAt,0.25
+Crafting/EmperorDuckMath.cs,StrikeInterval,7.0
+Crafting/EmperorDuckMath.cs,StrikeDelay,1.1
+Crafting/EmperorDuckMath.cs,StrikeRadius,2.2
+Crafting/EmperorDuckMath.cs,StrikeRing,3.2
+Crafting/EmperorDuckMath.cs,StrikeCount,3
+Crafting/EmperorDuckMath.cs,GuardRange,4.0
+Crafting/EmperorDuckMath.cs,GuardCooldown,9.0
+Crafting/EmperorDuckMath.cs,GuardSeconds,0.9
+Crafting/EmperorDuckMath.cs,BoltRange,10.0
+Crafting/EmperorDuckMath.cs,BoltCooldown,6.0
+Crafting/EmperorDuckMath.cs,JudgmentShockCap,3
+Crafting/EmperorDuckMath.cs,PatternReach,8.4
+Crafting/EmperorDuckMath.cs,PatternWidth,2.2
+Crafting/EmperorDuckMath.cs,PatternStarRadius,7.2
+Crafting/EmperorDuckMath.cs,PatternBoltSpacing,1.8
+Crafting/EmperorDuckMath.cs,OriStages,3
+Crafting/EmperorDuckMath.cs,OriDiagStep,0.13
+Crafting/EmperorDuckMath.cs,KirukCooldown,30.0
+Crafting/EmperorDuckMath.cs,KirukFirstAt,14.0
+Crafting/EmperorDuckMath.cs,KirukRange,7.0
+Crafting/EmperorDuckMath.cs,KirukWindow,1.8
+Crafting/EmperorDuckMath.cs,KirukBolts,7
+Crafting/EmperorDuckMath.cs,KirukBoltShare,0.55
+Crafting/EmperorDuckMath.cs,KirukForceLead,0.6
+Crafting/EmperorDuckMath.cs,KirukForceGrace,1.4
+Crafting/EmperorDuckMath.cs,KJCloud,0.0
+Crafting/EmperorDuckMath.cs,KJBeak,0.8
+Crafting/EmperorDuckMath.cs,KJBolts,1.5
+Crafting/EmperorDuckMath.cs,KJSun,5.5
+Crafting/EmperorDuckMath.cs,KJDescend,6.5
+Crafting/EmperorDuckMath.cs,KJStrike,8.0
+Crafting/EmperorDuckMath.cs,KJEnd,9.0
+Crafting/EmperorDuckMath.cs,KJStagger,1.0
+Crafting/EmperorDuckMath.cs,KJBeakImpact,1.3
+Crafting/EmperorDuckMath.cs,KJStrikeImpact,8.35
+Crafting/EmperorDuckMath.cs,KirukMinGap,0.28
+Crafting/FishMath.cs,Rod,fishing_rod
+Crafting/FishMath.cs,Whale,whale
+Crafting/FishMath.cs,Best,squid
+Crafting/FishMath.cs,WaitMin,3.0
+Crafting/FishMath.cs,WaitMax,9.0
+Crafting/FishMath.cs,BiteWindow,0.7
+Crafting/FishMath.cs,ReelSeconds,6.0
+Crafting/FishMath.cs,Decay,0.18
+Crafting/FishMath.cs,Table,"[[""fish_anchovy"", 0.28, ""C"", 8], [""fish_mackerel"", 0.22, ""B"", 11], [""fish_flounder"", 0.16, ""B"", 12], [""fish_snapper"", 0.12, ""A"", 15], [""fish_salmon"", 0.08, ""S"", 19], [""squid"", 0.04, ""SS"", 24], [""whale"", 0.1, ""?"", 14]]"
+Crafting/FlightMath.cs,WingsId,minmi_wings
+Crafting/FlightMath.cs,Speed,7.0
+Crafting/FlightMath.cs,FastSpeed,12.0
+Crafting/FlightMath.cs,FastDrain,6.0
+Crafting/FlightMath.cs,ClimbSpeed,5.0
+Crafting/FlightMath.cs,LandSpeed,7.0
+Crafting/FlightMath.cs,TakeoffLift,2.2
+Crafting/FlightMath.cs,MaxAboveGround,60.0
+Crafting/FlightMath.cs,MinAboveWater,0.8
+Crafting/ForgeMath.cs,MaxLevel,5
+Crafting/ForgeMath.cs,GridSize,3
+Crafting/ForgeMath.cs,GridCells,9
+Crafting/ForgeMath.cs,Recipes,"[{""id"": ""craft_laser"", ""result"": ""laser_blader"", ""showcase"": true, ""note"": ""방망이 조각을 대각선으로, 반대 대각선엔 사골곰뼈, 한가운데 무지개 진주. 푸른 광선검이 깨어난다."", ""pattern"": [""A.B"", "".C."", ""B.A""], ""keys"": ""A=bat_alloy B=bear_bone C=rainbow_pearl""}, {""id"": ""craft_peanut"", ""result"": ""peanut_bread"", ""note"": ""땅콩빵 조각 9개로 작업대를 꽉 채우면 동그란 땅콩빵이 된다."", ""pattern"": [""PPP"", ""PPP"", ""PPP""], ""keys"": ""P=peanut_piece""}, {""id"": ""craft_honey"", ""result"": ""honey_peanut_bread"", ""note"": ""땅콩빵 + 꿀. 어디에 놓아도 된다. 성문 지기 맨두가 제일 좋아하는 빵."", ""shapeless"": [""peanut_bread"", ""honey""]}, {""id"": ""craft_spin"", ""result"": ""spin_blades"", ""note"": ""네 귀퉁이에 별 조각, 가운데 줄에 불씨 가루 · 은빛 깃털 · 불씨 가루."", ""pattern"": [""S.S"", ""DFD"", ""S.S""], ""keys"": ""S=shard_star D=dust_fire F=feather_silver""}, {""id"": ""craft_pillow"", ""result"": ""pillow_shield"", ""note"": ""별 조각 사이에 은빛 깃털을 세로로 두 줄."", ""pattern"": [""SFS"", ""SFS""], ""keys"": ""S=shard_star F=feather_silver""}, {""id"": ""craft_headband"", ""result"": ""headband_blue"", ""note"": ""별 조각 · 은빛 깃털 · 별 조각을 한 줄로."", ""pattern"": [""SFS""], ""keys"": ""S=shard_star F=feather_silver""}, {""id"": ""craft_pearl_ring"", ""result"": ""ring_pearl"", ""note"": ""무지개 진주를 별 조각 네 개로 감싼다."", ""pattern"": ["".S."", ""SPS"", "".S.""], ""keys"": ""S=shard_star P=rainbow_pearl""}, {""id"": ""craft_core_charm"", ""result"": ""charm_tremor"", ""note"": ""맨두의 진동 코어 위아래로 불씨 가루."", ""pattern"": [""D"", ""M"", ""D""], ""keys"": ""D=dust_fire M=mandu_core""}, {""id"": ""craft_thunder_sword"", ""result"": ""sword_thunder"", ""showcase"": true, ""note"": ""금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다."", ""pattern"": [""C.C"", "".T."", ""C.C""], ""keys"": ""C=thunder_crystal T=trident_shard""}, {""id"": ""craft_frost_sword"", ""result"": ""sword_rime"", ""note"": ""서릿발 조각 넷을 십자로, 가운데 철 광석. 칼날에 서리가 앉는다."", ""pattern"": ["".F."", ""FIF"", "".F.""], ""keys"": ""F=frost_shard I=ore_iron""}]"
+Crafting/FrostGeneralMath.cs,MaxArmor,3
+Crafting/FrostGeneralMath.cs,MaxChill,5
+Crafting/FrostGeneralMath.cs,IcicleRainChill,2
+Crafting/FrostGeneralMath.cs,ArmorCut,0.15
+Crafting/FrostGeneralMath.cs,RegenSeconds,14.0
+Crafting/FrostGeneralMath.cs,RegenSecondsPhase2,10.0
+Crafting/FrostGeneralMath.cs,Phase2At,0.5
+Crafting/FrostGeneralMath.cs,GlacierAt,0.25
+Crafting/FrostGeneralMath.cs,FreezeSeconds,1.6
+Crafting/FrostGeneralMath.cs,ChillMeltSeconds,6.0
+Crafting/GoSunsinMath.cs,MaxDrum,5
+Crafting/GoSunsinMath.cs,Phase2Floor,2
+Crafting/GoSunsinMath.cs,VolleyKeep,2
+Crafting/GoSunsinMath.cs,CraneClashBonusCoins,2
+Crafting/GoSunsinMath.cs,BowRange,9.0
+Crafting/GoSunsinMath.cs,CounterRange,4.0
+Crafting/GoSunsinMath.cs,CounterCooldown,8.0
+Crafting/GoSunsinMath.cs,CounterGuard,1.0
+Crafting/GoSunsinMath.cs,BowCooldown,3.0
+Crafting/GoSunsinMath.cs,Phase2At,0.5
+Crafting/GoSunsinMath.cs,ResolveAt,0.25
+Crafting/MineMath.cs,HitsPerRock,3
+Crafting/MineMath.cs,Quota,12
+Crafting/MineMath.cs,RespawnSeconds,25.0
+Crafting/MineMath.cs,Rubble,stone_rubble
+Crafting/MineMath.cs,Pickaxe,prison_pickaxe
+Crafting/MineMath.cs,Ores,"[[""ore_copper"", 0.56], [""ore_iron"", 0.2], [""ore_silver"", 0.16], [""honey"", 0.06], [""dolphin_stone"", 0.02]]"
+Crafting/RebellionMath.cs,WhaleTotal,20
+Crafting/RebellionMath.cs,LoseAt,3
+Crafting/RebellionMath.cs,ReinforceAt,2
+Crafting/RebellionMath.cs,RetryFloor,12
+Crafting/RebellionMath.cs,GuardCount,3
+Crafting/RebellionMath.cs,GeneralPlayerBias,0.35
+Crafting/RebellionMath.cs,AllyAreaTaken,0.35
+Crafting/RebellionMath.cs,AllyStaggerRatio,0.4
+Crafting/RebellionMath.cs,ReleaseCount,60
+Crafting/RebellionMath.cs,FirstWave,"[6, 5]"
+Core/LevelMath.cs,HealthPerLevel,12.0
+Core/LevelMath.cs,AttackPerLevel,0.6
+Core/LevelMath.cs,LevelsPerCoin,3
+Core/LevelMath.cs,MaxCoinBonus,3
+Core/LevelMath.cs,BossLevelBonus,3
+Core/LevelMath.cs,EnemyHealthPerLevel,0.06
+Core/LevelMath.cs,EnemyAttackPerLevel,0.5
+Core/LevelMath.cs,ExpPerLevelDiff,0.1
+Core/EquipmentMath.cs,ReferencePower,10.0
+Core/EquipmentMath.cs,BaseAttack,10.0
+Core/VitalsMath.cs,Base,100
+Core/VitalsMath.cs,Exponent,1.6
+Core/SaveFormat.cs,ManualSlots,3
+Core/SaveFormat.cs,AutoSlot,3
+Core/SaveFormat.cs,SlotCount,4
+World/OceanMath.cs,G,9.81
+World/OceanMath.cs,Spec,"[[0.0, 22.0, 0.1], [28.0, 13.0, 0.09], [-35.0, 8.5, 0.08], [70.0, 5.0, 0.06]]"
+Story/BetaEndingText.cs,GameTitle,민미의 모험
+Story/BetaEndingText.cs,BetaTitle,— 베타 테스트 완결 —
+Story/BetaEndingText.cs,ClearId,beta_clear
+Story/BetaEndingText.cs,ShadowName,??? — 정체를 알 수 없는 그림자
+Story/BetaEndingText.cs,NextTitle,다음 이야기 — 세 친구가 처음 만난 바다
+Story/BetaEndingText.cs,Director,이선우
+Story/BetaEndingText.cs,Claude,클로드 (Claude)
+Story/BetaEndingText.cs,Thanks,끝까지 함께해 준 당신
+Story/BetaEndingText.cs,RewardTitle,베타 클리어 보상
+Story/BetaEndingText.cs,RewardItem,WingsId
+Story/BetaEndingText.cs,RewardLine,「민미 날개」 — 장신구 칸에 끼우고 V 로 날아오르기 · Space 위로 · Ctrl 아래로 · V 다시 = 내려앉기
+Story/BetaEndingText.cs,AfterLine,"베타 테스트는 여기까지지만, 모험은 계속됩니다. 하늘을 날아 세 나라를 마음껏 둘러보세요!"
+Story/BetaEndingText.cs,Story,"[""new Page(\""dawn\"", \""그 후의 이야기\"", false,\n                \""서릿발의 반란이 잠든 밤, 구래성의 감방은 모두 비었다.\"",\n                \""예순 마리 고래가 바다로 돌아가던 날, 선착장의 파도는 유난히 높고 따뜻했다.\"")"", ""new Page(\""harpp\"", \""하프프 — 땅의 왕국\"", false,\n                \""여왕 하프리나는 끼룩 전쟁의 마지막 감옥을 허물고, 그 자리를 꽃이 피는 노역장으로 바꾸었다.\"",\n                \""서릿발 장군은 벌로 꽃밭을 가꾼다. 투덜거리면서도, 얼음 대신 물을 주는 손길은 날마다 부드러워졌다.\"",\n                \""도서관에는 다섯 권의 책이 다시 꽂혔다. 아이들은 이제 세 친구의 이야기를 전쟁이 아니라 약속으로 배운다.\"")"", ""new Page(\""sky\"", \""천상국 — 하늘의 왕국\"", false,\n                \""황제오리 콰과광은 정찰대의 창을 거두고, 구름길을 모두에게 열었다오리.\"",\n                \""풍선고래 열기구가 하루에도 몇 번씩 하늘과 땅을 오간다.\"",\n                \""콰르릉 대공은 손님맞이 축포를 너무 크게 쏘아 올려, 오늘도 형님에게 혼이 났다꽥.\"")"", ""new Page(\""sea\"", \""고래바다왕국 — 바다의 왕국\"", false,\n                \""돌아온 고래들은 가장 먼저, 반쯤 무너진 산호 도시를 다시 쌓아 올렸다.\"",\n                \""고순신의 거북선은 더 이상 바다를 가로막지 않는다. 길 잃은 배를 항구까지 데려다주는 떠다니는 등대가 되었다.\"",\n                \""용궁에서는 고래고래 임금님의 생일 파티가 밤새 이어진다. 올해 케이크의 딸기는, 다행히 아무도 먹지 않았다.\"")"", ""new Page(\""mural_1\"", \""세 나라의 약속\"", false,\n                \""그리고 봄. 남쪽 선착장에서 처음으로 「세 나라 바다 축제」가 열렸다.\"",\n                \""하프의 노래, 오리의 번개 불꽃, 고래의 물기둥이 한 하늘 아래 어우러졌다.\"",\n                \""아주 먼 옛날, 한 바다에서 함께 웃던 세 친구처럼.\"",\n                \""그 한가운데에는 언제나 — 하얀 털복숭이, 민미가 있었다.\"")""]"
+Story/BetaEndingText.cs,Staff,"[[""게임 디렉터"", [""Director""]], [""기획 · 시나리오"", [""Claude""]], [""프로그래밍"", [""Claude""]], [""3D 모델링 · 애니메이션"", [""Claude""]], [""UI · 그래픽 · 일러스트"", [""Claude""]], [""사운드"", [""Claude""]], [""레벨 디자인 · 전투 밸런스"", [""Claude""]], [""테스트 · 디버깅"", [""Claude""]]]"
+Story/BetaEndingText.cs,Inspirations,"[""림버스 컴퍼니"", ""라이브러리 오브 루이나"", ""환장 RPG"", ""준우정우""]"
+Story/BetaEndingText.cs,Fonts,"[""빛의 계승자체"", ""나눔명조""]"

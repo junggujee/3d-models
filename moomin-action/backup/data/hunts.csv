@@ -1,0 +1,5 @@
+﻿id,title,giver,zoneName,monsterKind,monsterName,need,baseExp,baseGold,minLevel,maxAlive
+hunt_pinkcube,말랑이가 빨래를 깔고 앉았어요,몽글이,말랑말랑 풀밭,PinkCube,핑크큐브말랑이,5,150,60,1,4
+hunt_shadow,꼬물이는 그림자가 무서워,꼬물이,어둑어둑 뒷골목,ShadowBlob,그림자,6,130,50,2,5
+hunt_bear,낮잠 도둑 잠꾸러기 곰,포실이,꾸벅꾸벅 숲,SleepyBear,잠꾸러기 곰,3,220,90,3,3
+hunt_green,톱니가 날아오는 땅콩밭,똘똘이,와글와글 돌무더기,GreenBlock,그린볼런,4,260,110,4,3

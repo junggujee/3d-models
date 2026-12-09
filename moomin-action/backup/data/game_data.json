@@ -1,0 +1,7096 @@
+{
+ "generated": "2026-12-09 02:52",
+ "source": "unity/Assets/Scripts (tools/export_game_data.py)",
+ "counts": {
+  "items": 64,
+  "skills": 92,
+  "quests": 9,
+  "hunts": 4,
+  "recipes": 10,
+  "monsters_built": 9,
+  "enemy_prefabs": 12,
+  "scripts": 176
+ },
+ "items": [
+  {
+   "id": "potion_red",
+   "name": "붉은 약병",
+   "type": "Consumable",
+   "icon": "Potion",
+   "color": [
+    0.85,
+    0.15,
+    0.2
+   ],
+   "heal": 50,
+   "maxStack": 20,
+   "value": 30,
+   "description": "따뜻한 열매즙을 졸여 만든 약. 마시면 체력이 크게 회복된다."
+  },
+  {
+   "id": "potion_blue",
+   "name": "푸른 바람병",
+   "type": "Consumable",
+   "icon": "Potion",
+   "color": [
+    0.2,
+    0.55,
+    0.95
+   ],
+   "stamina": 100,
+   "maxStack": 20,
+   "value": 25,
+   "description": "마시면 숨이 트이고 몸이 가벼워져 스태미나가 가득 찬다."
+  },
+  {
+   "id": "bread",
+   "name": "달콤한 빵",
+   "type": "Consumable",
+   "icon": "Bread",
+   "color": [
+    0.86,
+    0.62,
+    0.3
+   ],
+   "heal": 20,
+   "maxStack": 30,
+   "value": 8,
+   "description": "갓 구운 빵. 폭신하고 달콤해서 기운이 조금 난다."
+  },
+  {
+   "id": "dust_fire",
+   "name": "불꽃 가루",
+   "type": "Material",
+   "icon": "Dust",
+   "color": [
+    1.0,
+    0.55,
+    0.1
+   ],
+   "value": 12,
+   "description": "스파크 검에서 튀어 나온 불꽃이 굳은 가루. 대장장이가 좋아한다."
+  },
+  {
+   "id": "shard_star",
+   "name": "별조각",
+   "type": "Material",
+   "icon": "Shard",
+   "color": [
+    1.0,
+    0.9,
+    0.4
+   ],
+   "value": 40,
+   "description": "밤하늘에서 떨어진 작은 조각. 검을 담금질하는 데 쓰인다."
+  },
+  {
+   "id": "feather_silver",
+   "name": "은빛 깃털",
+   "type": "Material",
+   "icon": "Feather",
+   "color": [
+    0.78,
+    0.84,
+    0.92
+   ],
+   "value": 55,
+   "description": "달빛 아래서만 보이는 희귀한 깃털."
+  },
+  {
+   "id": "rainbow_pearl",
+   "name": "무지개 진주",
+   "type": "Material",
+   "grade": "S",
+   "icon": "Shard",
+   "color": [
+    0.95,
+    0.82,
+    1.0
+   ],
+   "maxStack": 5,
+   "value": 400,
+   "description": "고래고래 임금님을 이기면 받는 진주. 빛을 비추면 일곱 빛깔로 일렁인다. 레이저 블레이더의 한가운데에 박힌다."
+  },
+  {
+   "id": "bear_bone",
+   "name": "사골곰뼈",
+   "type": "Material",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.96,
+    0.92,
+    0.82
+   ],
+   "maxStack": 10,
+   "value": 150,
+   "description": "곰곰이 보스가 아끼던 커다란 뼈. 오래 우려도 단단하다. 레이저 블레이더의 손잡이 심으로 쓴다."
+  },
+  {
+   "id": "bear_oil",
+   "name": "곰기름",
+   "type": "Material",
+   "grade": "B",
+   "icon": "Potion",
+   "color": [
+    0.95,
+    0.72,
+    0.3
+   ],
+   "maxStack": 20,
+   "value": 80,
+   "description": "곰곰이가 겨울잠을 위해 모아 둔 진한 기름. 노랗게 반짝이고 고소한 냄새가 난다. 누군가 꼭 필요로 할 것 같다(퀘스트 재료)."
+  },
+  {
+   "id": "prison_pickaxe",
+   "name": "노역용 곡괭이",
+   "type": "Key",
+   "icon": "Sword",
+   "color": [
+    0.55,
+    0.5,
+    0.45
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "간수 하프가 빌려준 낡은 곡괭이. 손잡이에 '노역장 비품 — 꼭 돌려줄 것'이라고 새겨져 있다."
+  },
+  {
+   "id": "stone_rubble",
+   "name": "돌덩이",
+   "type": "Material",
+   "grade": "D",
+   "icon": "Shard",
+   "color": [
+    0.6,
+    0.5,
+    0.42
+   ],
+   "maxStack": 99,
+   "value": 1,
+   "description": "바위를 캐면 나오는 돌덩이. 노역 할당량은 이걸로 센다. 간수 하프에게 12개를 내면 풀려난다."
+  },
+  {
+   "id": "ore_copper",
+   "name": "구리 광석",
+   "type": "Material",
+   "grade": "C",
+   "icon": "Shard",
+   "color": [
+    0.85,
+    0.45,
+    0.2
+   ],
+   "maxStack": 99,
+   "value": 12,
+   "description": "붉은 구릿빛 광석. 노역장 바위에서 흔히 나온다."
+  },
+  {
+   "id": "ore_iron",
+   "name": "철 광석",
+   "type": "Material",
+   "grade": "B",
+   "icon": "Shard",
+   "color": [
+    0.45,
+    0.45,
+    0.5
+   ],
+   "maxStack": 99,
+   "value": 30,
+   "description": "묵직한 잿빛 광석. 대장장이들이 좋아한다."
+  },
+  {
+   "id": "dolphin_stone",
+   "name": "돌고래스톤",
+   "type": "Material",
+   "grade": "SS",
+   "icon": "Shard",
+   "color": [
+    0.35,
+    0.7,
+    1.0
+   ],
+   "maxStack": 20,
+   "value": 600,
+   "description": "돌고래 모양으로 굳은 푸른 보석. 구래성 노역장 깊은 곳에서 아주 드물게 나온다. 귀에 대면 끼룩끼룩 바닷소리가 난다는 소문."
+  },
+  {
+   "id": "ore_silver",
+   "name": "은 광석",
+   "type": "Material",
+   "grade": "A",
+   "icon": "Shard",
+   "color": [
+    0.85,
+    0.88,
+    0.94
+   ],
+   "maxStack": 99,
+   "value": 80,
+   "description": "달빛처럼 하얗게 빛나는 광석."
+  },
+  {
+   "id": "ring_pearl",
+   "name": "용궁 진주 반지",
+   "type": "Artifact",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.86,
+    0.92,
+    0.98
+   ],
+   "maxStack": 1,
+   "value": 300,
+   "stats": {
+    "finalPower": 1,
+    "health": 20.0
+   },
+   "description": "용궁의 진주를 박은 반지. 끼고 있으면 마음이 가라앉아 코인이 야무지게 떨어진다."
+  },
+  {
+   "id": "charm_tremor",
+   "name": "진동 부적",
+   "type": "Artifact",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.98,
+    0.72,
+    0.25
+   ],
+   "maxStack": 1,
+   "value": 280,
+   "stats": {
+    "attack": 2.5,
+    "evadePower": 1
+   },
+   "description": "맨두의 진동 코어를 깎아 만든 부적. 쥐고 있으면 손끝이 찌릿찌릿, 때릴 때마다 울림이 더 멀리 간다."
+  },
+  {
+   "id": "mandu_core",
+   "name": "맨두의 진동 코어",
+   "type": "Material",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.95,
+    0.8,
+    0.2
+   ],
+   "maxStack": 5,
+   "value": 500,
+   "description": "맨두를 쓰러뜨리면 모자 속에서 데구루루 굴러 나오는 노란 결정. 쥐고 있으면 손이 찌릿찌릿 떨린다. 레이저 블레이더의 심장이 된다."
+  },
+  {
+   "id": "bat_alloy",
+   "name": "파란 방망이 조각",
+   "type": "Material",
+   "grade": "A",
+   "icon": "Shard",
+   "color": [
+    0.25,
+    0.6,
+    0.95
+   ],
+   "maxStack": 20,
+   "value": 90,
+   "description": "맨두의 파란 야구방망이에서 떨어져 나온 조각. 가볍고 단단해서 광선검의 자루로 쓰기 좋다. 레이저 블레이더 제작 재료."
+  },
+  {
+   "id": "peanut_bread",
+   "name": "땅콩빵",
+   "type": "Material",
+   "icon": "Peanut",
+   "color": [
+    0.86,
+    0.66,
+    0.38
+   ],
+   "maxStack": 10,
+   "value": 60,
+   "description": "땅콩빵 조각 9개를 꾹꾹 뭉쳐 구운 동그란 땅콩빵. 고소한 냄새가 솔솔."
+  },
+  {
+   "id": "fishing_rod",
+   "name": "철썩이의 낚싯대",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.6,
+    0.4,
+    0.2
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "어부 철썩이가 빌려준 대나무 낚싯대. 선착장 다리의 낚시터에서 F 로 던진다. 찌가 쏙 들어가며 느낌표가 뜨면 재빨리 클릭, 그다음엔 마구 연타!"
+  },
+  {
+   "id": "fish_anchovy",
+   "name": "멸치",
+   "type": "Material",
+   "grade": "C",
+   "icon": "Shard",
+   "color": [
+    0.7,
+    0.78,
+    0.85
+   ],
+   "maxStack": 50,
+   "value": 5,
+   "description": "은빛으로 반짝이는 작은 멸치. 한 마리로는 배가 안 차지만 국물 맛을 내는 데는 최고다(재료)."
+  },
+  {
+   "id": "fish_mackerel",
+   "name": "고등어",
+   "type": "Consumable",
+   "grade": "B",
+   "icon": "Bread",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "heal": 35,
+   "maxStack": 20,
+   "value": 18,
+   "description": "등이 푸른 고등어. 구워 먹으면 고소하다. 먹으면 체력이 조금 회복된다."
+  },
+  {
+   "id": "fish_flounder",
+   "name": "넙치",
+   "type": "Material",
+   "grade": "B",
+   "icon": "Shard",
+   "color": [
+    0.62,
+    0.52,
+    0.4
+   ],
+   "maxStack": 20,
+   "value": 25,
+   "description": "납작한 넙치. 두 눈이 한쪽에 몰려 있다. 어부 철썩이가 넙치 요리를 하고 싶어 한다(퀘스트 재료)."
+  },
+  {
+   "id": "fish_snapper",
+   "name": "도미",
+   "type": "Consumable",
+   "grade": "A",
+   "icon": "Bread",
+   "color": [
+    0.95,
+    0.45,
+    0.45
+   ],
+   "heal": 70,
+   "maxStack": 20,
+   "value": 45,
+   "description": "분홍빛 도미. 잔칫상에 오르는 귀한 생선이다. 먹으면 체력이 많이 회복된다."
+  },
+  {
+   "id": "fish_salmon",
+   "name": "연어",
+   "type": "Consumable",
+   "grade": "S",
+   "icon": "Bread",
+   "color": [
+    1.0,
+    0.55,
+    0.35
+   ],
+   "heal": 120,
+   "maxStack": 10,
+   "value": 90,
+   "description": "통통하게 살 오른 연어. 곰곰이가 잠꼬대로 찾던 바로 그것. 먹으면 체력이 아주 많이 회복된다."
+  },
+  {
+   "id": "squid",
+   "name": "오징어",
+   "type": "Material",
+   "grade": "SS",
+   "icon": "Artifact",
+   "color": [
+    0.95,
+    0.8,
+    0.85
+   ],
+   "maxStack": 10,
+   "value": 300,
+   "description": "선착장 낚시의 최고 등급(4%). 열 개의 다리를 꿈틀대는 커다란 오징어. 먹물이 반짝인다 — 귀한 재료."
+  },
+  {
+   "id": "bear_honey",
+   "name": "곰꿀",
+   "type": "Consumable",
+   "grade": "A",
+   "icon": "Potion",
+   "color": [
+    1.0,
+    0.6,
+    0.15
+   ],
+   "heal": 80,
+   "maxStack": 10,
+   "value": 120,
+   "description": "곰곰이를 쓰다듬으면 기분이 좋아져서 슬쩍 내어 주는 진한 곰꿀. 곰곰이가 겨울잠 동안 아껴 먹는 비상식량이다. 먹으면 체력이 많이 회복된다."
+  },
+  {
+   "id": "honey",
+   "name": "꿀",
+   "type": "Material",
+   "grade": "S",
+   "icon": "Potion",
+   "color": [
+    1.0,
+    0.75,
+    0.2
+   ],
+   "maxStack": 10,
+   "value": 40,
+   "description": "금빛으로 반짝이는 끈적한 꿀. 구래성 노역장 바위 틈에서 가끔 흘러나온다(6%). 땅콩빵과 합치면 꿀바른 땅콩빵."
+  },
+  {
+   "id": "honey_peanut_bread",
+   "name": "꿀바른 땅콩빵",
+   "type": "Key",
+   "icon": "Peanut",
+   "color": [
+    1.0,
+    0.78,
+    0.3
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "땅콩빵에 꿀을 듬뿍 바른 특별한 빵. 성문 지기 맨두가 가장 좋아한다는 소문이 있다맨두."
+  },
+  {
+   "id": "royal_pearl",
+   "name": "임금님의 무지개 진주",
+   "type": "Key",
+   "icon": "Shard",
+   "color": [
+    0.9,
+    0.82,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "용궁의 고래고래 임금님이 '친구가 된 기념'이라며 준 진주. 빛에 비추면 무지개가 일렁인다. 어부 철썩이에게 보여 주자."
+  },
+  {
+   "id": "key_old",
+   "name": "낡은 열쇠",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.75,
+    0.6,
+    0.25
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "어느 문을 여는 열쇠인지는 아무도 기억하지 못한다."
+  },
+  {
+   "id": "sword_spark",
+   "name": "스타 스파크 검",
+   "type": "Weapon",
+   "grade": "B",
+   "icon": "Sword",
+   "color": [
+    0.55,
+    0.6,
+    0.7
+   ],
+   "damageMultiplier": 1.0,
+   "hue": -1.0,
+   "maxStack": 1,
+   "value": 100,
+   "kit": "spark",
+   "description": "무지개빛 날이 흐르는 검. 휘두를 때마다 불꽃이 튄다."
+  },
+  {
+   "id": "sword_frost",
+   "name": "서리 스파크 검",
+   "type": "Weapon",
+   "grade": "A",
+   "icon": "Sword",
+   "color": [
+    0.4,
+    0.85,
+    1.0
+   ],
+   "damageMultiplier": 1.25,
+   "hue": 0.52,
+   "maxStack": 1,
+   "value": 260,
+   "kit": "spark",
+   "description": "차가운 푸른 불꽃이 어린 검. 공격력 +25%."
+  },
+  {
+   "id": "pillow_shield",
+   "name": "베개 방패",
+   "type": "Weapon",
+   "grade": "A",
+   "icon": "Peanut",
+   "color": [
+    0.95,
+    0.92,
+    0.84
+   ],
+   "damageMultiplier": 0.95,
+   "hue": -1.0,
+   "maxStack": 1,
+   "value": 300,
+   "kit": "shield",
+   "stats": {
+    "health": 20
+   },
+   "model": "Weapons/PillowShield@arm.L",
+   "description": "땅콩빵을 꿰매 만든 푹신한 방패. 방어 위력(14+5)이 높아 공격을 잘 막고, 합에서 이기면 포근한 보호막이 생긴다."
+  },
+  {
+   "id": "spin_blades",
+   "name": "회전 쌍검",
+   "type": "Weapon",
+   "grade": "S",
+   "icon": "Sword",
+   "color": [
+    0.6,
+    0.75,
+    1.0
+   ],
+   "damageMultiplier": 1.2,
+   "hue": -1.0,
+   "maxStack": 1,
+   "value": 420,
+   "kit": "dual",
+   "stats": {
+    "damageReduction": 0.06
+   },
+   "model": "Weapons/SpinBlade_R@hand.R|Weapons/SpinBlade_L@arm.L",
+   "description": "손잡이 끝에서 두 날이 바람개비처럼 도는 쌍검. 공격·방어 모두 높고, 싸울수록 결투 고조로 더 빨리 돈다."
+  },
+  {
+   "id": "laser_blader",
+   "name": "레이저 블레이더",
+   "type": "Weapon",
+   "grade": "S",
+   "icon": "Sword",
+   "color": [
+    0.35,
+    0.75,
+    1.0
+   ],
+   "damageMultiplier": 1.3,
+   "hue": -1.0,
+   "maxStack": 1,
+   "value": 680,
+   "kit": "laser",
+   "stats": {
+    "damageReduction": 0.08,
+    "finalPower": 1
+   },
+   "model": "Weapons/LaserBlader@hand.R",
+   "description": "가운데 고리를 양손으로 쥐고 돌리는 푸른 광선검. 회전 쌍검보다 넓게 베고, 지나간 자리에 푸른 광선 잔상과 빛 가루가 남는다."
+  },
+  {
+   "id": "sword_ember",
+   "name": "불씨 스파크 검",
+   "type": "Weapon",
+   "grade": "S",
+   "icon": "Sword",
+   "color": [
+    1.0,
+    0.45,
+    0.1
+   ],
+   "damageMultiplier": 1.5,
+   "hue": 0.05,
+   "maxStack": 1,
+   "value": 520,
+   "description": "꺼지지 않는 불씨가 깃든 검. 공격력 +50%."
+  },
+  {
+   "id": "headband_blue",
+   "name": "파란 머리띠",
+   "type": "Armor",
+   "slot": "Head",
+   "grade": "B",
+   "icon": "Headband",
+   "color": [
+    0.62,
+    0.82,
+    0.95
+   ],
+   "maxStack": 1,
+   "value": 80,
+   "stats": {
+    "finalPower": 1
+   },
+   "model": "Equipment/Headband_Blue",
+   "attachBone": "head",
+   "description": "보송보송한 하늘색 머리띠. 쓰고 있으면 마음이 차분해져 코인을 한 번 더 힘껏 던진다."
+  },
+  {
+   "id": "yi_armor",
+   "name": "이순신의 갑옷",
+   "type": "Armor",
+   "slot": "Chest",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.12,
+    0.2,
+    0.5
+   ],
+   "maxStack": 1,
+   "value": 900,
+   "stats": {
+    "health": 60,
+    "damageReduction": 0.15,
+    "guard": 0.1
+   },
+   "model": "Equipment/YiArmor_Body@hips|Equipment/YiArmor_PadL@arm.L|Equipment/YiArmor_PadR@arm.R",
+   "description": "고순신이 \"원래 주인께 물려받은 것이다 끼룩\" 하며 아끼던 남색 두정갑. 놋쇠 징이 촘촘하고 가슴에 호심경이 빛난다. 입으면 몸이 든든해지고 막기가 단단해진다."
+  },
+  {
+   "id": "go_badge",
+   "name": "고순신 뱃지",
+   "type": "Artifact",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.1,
+    0.35,
+    0.85
+   ],
+   "maxStack": 1,
+   "value": 300,
+   "stats": {
+    "finalPower": 1,
+    "attack": 2.0
+   },
+   "model": "Equipment/GoBadge@hips",
+   "description": "옷 왼쪽 가슴에 콕 붙이는 금테 뱃지. 웃는 파란 고래 얼굴이 새겨져 있다. 고래바다왕국 수군이 용맹한 상대에게 건네는 표식. 코인 위력 +1."
+  },
+  {
+   "id": "whale_mapae",
+   "name": "고래 마패",
+   "type": "Artifact",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.6,
+    0.4,
+    0.18
+   ],
+   "maxStack": 1,
+   "value": 600,
+   "stats": {
+    "evadePower": 2,
+    "moveSpeed": 0.1,
+    "health": 20
+   },
+   "model": "Equipment/WhaleMapae@hips",
+   "description": "고래 무늬가 돋을새김된 둥근 놋쇠 마패. 고래바다왕국 어느 바다에서든 이것만 보이면 길을 비켜 준다고 한다. 허리에 매달면 발걸음이 가벼워진다."
+  },
+  {
+   "id": "queen_letter",
+   "name": "여왕의 친서",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.4,
+    0.6,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "하프물범 여왕 하프리나가 천상국 황제에게 보내는 친서. 하프물범 얼굴이 찍힌 파란 밀랍으로 봉해져 있다. 천상국에 동맹을 청하는 내용이라고."
+  },
+  {
+   "id": "emperor_reply",
+   "name": "황제의 답신",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.7,
+    0.88,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "천상국 황제오리 뇌황이 하프리나 여왕에게 보내는 하늘색 두루마리. 번개 금 봉인이 찍혀 있다. 동맹은 붙잡힌 고래들이 바다로 돌아간 뒤에 논하겠다는 내용. 구래성 알현실의 여왕에게 전하자."
+  },
+  {
+   "id": "thunder_plume",
+   "name": "뇌황의 흰 깃",
+   "type": "Artifact",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.95,
+    0.95,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 700,
+   "stats": {
+    "finalPower": 1,
+    "attack": 3.0,
+    "moveSpeed": 0.05
+   },
+   "description": "「뇌정의 시련」을 견딘 자에게 황제오리가 직접 뽑아 주는 흰 눈썹 깃. 금 고리에 하늘빛 번개 무늬가 어려 있다. 지니면 코인 위력 +1 · 공격력 +3."
+  },
+  {
+   "id": "thunder_crystal",
+   "name": "뇌운 결정",
+   "type": "Material",
+   "grade": "A",
+   "icon": "Shard",
+   "color": [
+    0.55,
+    0.75,
+    1.0
+   ],
+   "maxStack": 30,
+   "value": 120,
+   "description": "황제오리의 먹구름이 걷힐 때 땅에 떨어지는 하늘빛 결정. 손에 쥐면 찌릿찌릿하다. 대장장이에게 가져가면 번개를 담은 무기를 벼릴 수 있다."
+  },
+  {
+   "id": "trident_shard",
+   "name": "금빛 삼지창 조각",
+   "type": "Material",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "maxStack": 5,
+   "value": 450,
+   "description": "황제오리의 삼지창 끝에서 떨어져 나온 금빛 조각. 아직도 번개가 깃들어 있다. 「뇌정 스파크 검」의 심이 된다."
+  },
+  {
+   "id": "thunder_crown",
+   "name": "뇌황의 작은 금관",
+   "type": "Armor",
+   "slot": "Head",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    1.0,
+    0.78,
+    0.3
+   ],
+   "maxStack": 1,
+   "value": 800,
+   "stats": {
+    "finalPower": 1,
+    "health": 20,
+    "guard": 0.05
+   },
+   "model": "Equipment/ThunderCrown",
+   "attachBone": "head",
+   "description": "황제오리가 \"짐의 어린 시절 금관이오리\" 하며 내어 준 작은 금관. 가운데 장식에 작은 번개가 새겨져 있고 하늘빛 보석이 박혀 있다. 코인 위력 +1."
+  },
+  {
+   "id": "minmi_wings",
+   "name": "민미 날개",
+   "type": "Artifact",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "stats": {
+    "moveSpeed": 0.05,
+    "evadePower": 1
+   },
+   "model": "Equipment/MinmiWings@hips",
+   "description": "베타 테스트를 끝까지 마친 민미에게 세 나라가 함께 보낸 선물. 하프의 털실 · 오리의 깃 · 고래의 물방울 빛으로 엮은 하얀 날개. 장신구 칸에 끼우면 V 로 하늘을 날 수 있다(Space 위로 · Ctrl 아래로 · Shift 빨리 · V 내려앉기)."
+  },
+  {
+   "id": "storm_cape",
+   "name": "폭풍 망토",
+   "type": "Armor",
+   "slot": "Chest",
+   "grade": "S",
+   "icon": "Artifact",
+   "color": [
+    0.12,
+    0.18,
+    0.5
+   ],
+   "maxStack": 1,
+   "value": 950,
+   "stats": {
+    "health": 50,
+    "damageReduction": 0.12,
+    "moveSpeed": 0.06
+   },
+   "model": "Equipment/StormCape@hips",
+   "description": "천상국 황실의 짙은 남색 망토. 흰 담비털 깃과 등의 금 번개 자수가 빛난다. 삼국의 맹약을 이룬 자에게 황제오리가 손수 둘러 준다. 바람을 타듯 발걸음이 가볍다."
+  },
+  {
+   "id": "sword_thunder",
+   "name": "뇌정 스파크 검",
+   "type": "Weapon",
+   "grade": "S",
+   "icon": "Sword",
+   "color": [
+    1.0,
+    0.85,
+    0.25
+   ],
+   "damageMultiplier": 1.6,
+   "hue": 0.14,
+   "maxStack": 1,
+   "value": 720,
+   "stats": {
+    "finalPower": 1
+   },
+   "description": "금빛 삼지창 조각을 심으로 뇌운 결정을 녹여 벼린 스파크 검. 노란 번개빛 칼날이 지지직거린다. 공격력 +60% · 코인 위력 +1."
+  },
+  {
+   "id": "legend_book",
+   "name": "전설의 책",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.86,
+    0.62,
+    0.95
+   ],
+   "maxStack": 5,
+   "value": 0,
+   "description": "왕궁 도서관에서 찾은 「레인보우 딸기의 전설」 한 권. 무지개빛 금박 제목이 은은히 빛난다. 다섯 권을 모아 하프물범 사서에게 돌려주자."
+  },
+  {
+   "id": "rainbow_clue",
+   "name": "레인보우 딸기 단서",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    1.0,
+    0.55,
+    0.7
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "전설의 책 다섯 권 사이에 끼워져 있던 낡은 바다 지도. 오리 · 하프 · 고래가 손을 모은 그림 아래에 '세 친구가 처음 만난 바다'라는 글씨와 일곱 빛깔 점 하나가 찍혀 있다."
+  },
+  {
+   "id": "release_order",
+   "name": "고래 석방 명령서",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.45,
+    0.75,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "하프리나 여왕의 옥새가 찍힌 명령서. \"구래성 지하에 붙잡힌 고래족을 모두 바다로 돌려보내라.\" 지하 노역장의 간수에게 전하자."
+  },
+  {
+   "id": "frost_key",
+   "name": "서릿발 열쇠",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    0.7,
+    0.92,
+    1.0
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "서릿발 장군이 목에 걸고 다니던 얼음 열쇠. 노역장 감방의 쇠창살이 모두 이 열쇠 하나로 열린다. 손이 시릴 만큼 차갑다."
+  },
+  {
+   "id": "alliance_pact",
+   "name": "삼국 동맹 서약서",
+   "type": "Key",
+   "icon": "Key",
+   "color": [
+    1.0,
+    0.86,
+    0.45
+   ],
+   "maxStack": 1,
+   "value": 0,
+   "description": "황제오리 콰과광의 번개 봉인과 고래국 임금님의 물방울 도장이 나란히 찍힌 금테 서약서. 하프리나 여왕의 옥새만 찍으면 세 나라가 다시 친구가 된다."
+  },
+  {
+   "id": "frost_shard",
+   "name": "서릿발 조각",
+   "type": "Material",
+   "grade": "A",
+   "icon": "Shard",
+   "color": [
+    0.62,
+    0.9,
+    1.0
+   ],
+   "maxStack": 30,
+   "value": 140,
+   "description": "서릿발 장군의 얼음 창에서 깨져 나온 조각. 한여름에도 녹지 않는다. 대장장이에게 가져가면 얼음을 담은 칼날을 벼릴 수 있다."
+  },
+  {
+   "id": "sword_rime",
+   "name": "서릿발 스파크 검",
+   "type": "Weapon",
+   "grade": "A",
+   "icon": "Sword",
+   "color": [
+    0.55,
+    0.85,
+    1.0
+   ],
+   "damageMultiplier": 1.45,
+   "hue": 0.52,
+   "maxStack": 1,
+   "value": 520,
+   "stats": {
+    "guard": 0.04
+   },
+   "description": "서릿발 조각을 녹여 벼린 스파크 검. 하늘빛 칼날 둘레로 하얀 서리가 피어오른다. 공격력 +45% · 방어 +4%."
+  },
+  {
+   "id": "robe_blanket",
+   "name": "이불 로브",
+   "type": "Armor",
+   "slot": "Chest",
+   "grade": "A",
+   "icon": "Artifact",
+   "color": [
+    0.66,
+    0.6,
+    0.85
+   ],
+   "maxStack": 1,
+   "value": 150,
+   "stats": {
+    "health": 25,
+    "damageReduction": 0.08
+   },
+   "model": "Equipment/Robe_Body@hips|Equipment/Robe_Hood@head",
+   "description": "누빔 이불을 통째로 두른 로브. 두건까지 폭 덮으면 웬만한 공격은 푹신하게 받아낸다."
+  },
+  {
+   "id": "shield_tissue",
+   "name": "각티슈 방패",
+   "type": "Artifact",
+   "grade": "B",
+   "icon": "Artifact",
+   "color": [
+    0.95,
+    0.6,
+    0.68
+   ],
+   "maxStack": 1,
+   "value": 90,
+   "stats": {
+    "guard": 0.15
+   },
+   "model": "Equipment/TissueShield@arm.L",
+   "description": "왼팔에 끼우는 꽃무늬 각티슈 상자. 막을 때 피해를 더 줄여 준다. 급할 땐 한 장 뽑아 쓴다."
+  },
+  {
+   "id": "cap_sleep",
+   "name": "솜털 밀집모자",
+   "type": "Armor",
+   "slot": "Head",
+   "grade": "C",
+   "icon": "Artifact",
+   "color": [
+    0.86,
+    0.72,
+    0.42
+   ],
+   "maxStack": 1,
+   "value": 60,
+   "stats": {
+    "evadePower": 2
+   },
+   "model": "Equipment/StrawHat@head",
+   "description": "꼭지 둘레에 솜털 뭉치를 빙 둘러 단 밀짚모자. 가볍고 바람이 잘 통해 구를 때 몸이 날렵해진다."
+  },
+  {
+   "id": "pants_pajama",
+   "name": "수면 바지",
+   "type": "Armor",
+   "slot": "Legs",
+   "grade": "B",
+   "icon": "Artifact",
+   "color": [
+    0.42,
+    0.62,
+    0.9
+   ],
+   "maxStack": 1,
+   "value": 80,
+   "stats": {
+    "health": 15,
+    "evadePower": 1
+   },
+   "model": "Equipment/PajamaShorts@hips",
+   "description": "하늘색 체크무늬 잠옷 반바지. 허리 고무줄이 넉넉해서 움직이기 편하다."
+  },
+  {
+   "id": "slippers_fuzzy",
+   "name": "토끼 털 슬리퍼",
+   "type": "Armor",
+   "slot": "Feet",
+   "grade": "B",
+   "icon": "Artifact",
+   "color": [
+    0.97,
+    0.96,
+    0.95
+   ],
+   "maxStack": 1,
+   "value": 80,
+   "stats": {
+    "moveSpeed": 0.1,
+    "evadePower": 1
+   },
+   "model": "Equipment/Slipper_L@leg.L|Equipment/Slipper_R@leg.R",
+   "description": "긴 귀가 쫑긋한 하얀 토끼털 실내화. 깡총거리듯 가볍게 빨리 걷게 된다."
+  },
+  {
+   "id": "peanut_piece",
+   "name": "땅콩빵 조각",
+   "type": "Material",
+   "icon": "Peanut",
+   "color": [
+    0.95,
+    0.88,
+    0.66
+   ],
+   "maxStack": 99,
+   "value": 6,
+   "description": "땅콩빵을 부수면 나오는 말랑한 조각. 산꼭대기에 많다. 하프물범이 아주 좋아한다(가까이에서 F 로 건네 길들이기)."
+  }
+ ],
+ "skills": [
+  {
+   "id": "BASIC_1",
+   "name": "베기",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.35,
+   "recovery": 0.25,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.9,
+   "angle": 110,
+   "knockback": 4.0,
+   "attribute": "Yellow",
+   "motif": "Slash",
+   "energyCost": 0,
+   "energyGain": 4,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BASIC_2",
+   "name": "되베기",
+   "basePower": 8,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.35,
+   "recovery": 0.25,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 1.9,
+   "angle": 110,
+   "knockback": 5.0,
+   "attribute": "Green",
+   "motif": "Slash",
+   "energyCost": 0,
+   "energyGain": 4,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BASIC_3",
+   "name": "이어 베기",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.35,
+   "recovery": 0.35,
+   "animations": [
+    "Attack2",
+    "Attack3"
+   ],
+   "range": 2.2,
+   "angle": 140,
+   "knockback": 7.0,
+   "attribute": "Blue",
+   "motif": "Flurry",
+   "energyCost": 0,
+   "energyGain": 4,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "PowerUp",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SKILL_001",
+   "name": "연속 베기",
+   "basePower": 10,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 1.0,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.35,
+   "recovery": 0.35,
+   "animations": [
+    "Attack1",
+    "Attack2",
+    "Attack3"
+   ],
+   "range": 2.1,
+   "angle": 120,
+   "knockback": 5.0,
+   "description": "세 번 연속으로 벤다. 베기마다 코인을 하나씩 던진다.",
+   "attribute": "Red",
+   "motif": "Flurry",
+   "energyCost": 0,
+   "energyGain": 2,
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "PowerUp",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SKILL_002",
+   "name": "불꽃 찌르기",
+   "basePower": 14,
+   "coinPower": 6,
+   "coinCount": 2,
+   "damageMultiplier": 1.2,
+   "cooldown": 8.0,
+   "sanityCost": 8,
+   "attackInterval": 0.55,
+   "hitTime": 0.4,
+   "recovery": 0.4,
+   "animations": [
+    "Attack3",
+    "Attack3"
+   ],
+   "range": 2.8,
+   "angle": 70,
+   "knockback": 10.0,
+   "lunge": 4.0,
+   "coinEffect": "StaggerOnAllHeads",
+   "description": "두 번 깊게 찌른다. 둘 다 앞면이면 적이 크게 휘청인다. 정신력 8 이상일 때 사용, 8 소모.",
+   "attribute": "Orange",
+   "motif": "Thrust",
+   "energyCost": 0,
+   "energyGain": 2,
+   "status": [
+    {
+     "type": "Burn",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "PowerDown",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SKILL_003",
+   "name": "별빛 난무",
+   "basePower": 14,
+   "coinPower": 5,
+   "coinCount": 5,
+   "damageMultiplier": 1.3,
+   "cooldown": 20.0,
+   "sanityCost": 0,
+   "attackInterval": 0.42,
+   "hitTime": 0.33,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack2",
+    "Attack1",
+    "Attack2",
+    "Attack3"
+   ],
+   "range": 3.2,
+   "angle": 360,
+   "knockback": 8.0,
+   "coinEffect": "SanityOnAllHeads",
+   "description": "강화 스킬 — 에너지 60 소비. 주위를 다섯 번 베어 내며 쌓인 진동을 폭발시킨다. 다섯 번 모두 앞면이면 정신력 +10.",
+   "attribute": "Purple",
+   "motif": "Slash",
+   "energyCost": 60,
+   "energyGain": 0,
+   "tremorBurst": "burst: true",
+   "areaRadius": 3.2,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SKILL_004",
+   "name": "충격파",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 1.0,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.35,
+   "recovery": 0.4,
+   "animations": [
+    "Attack1",
+    "Attack2",
+    "Attack3"
+   ],
+   "range": 4.0,
+   "angle": 360,
+   "knockback": 6.0,
+   "description": "주위에 충격파를 세 번 터뜨린다. 코인은 매번 한 번만, 범위 안의 모든 적에게 같은 위력.",
+   "attribute": "Yellow",
+   "motif": "Smash",
+   "areaRadius": 4.0,
+   "isAreaAttack": true
+  },
+  {
+   "id": "SHIELD_1",
+   "name": "베개 밀치기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 0.95,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.3,
+   "recovery": 0.28,
+   "animations": [
+    "ShieldBash"
+   ],
+   "range": 1.8,
+   "angle": 100,
+   "knockback": 6.0,
+   "lunge": 1.5,
+   "description": "푹신한 방패로 앞을 밀어낸다.",
+   "attribute": "Yellow",
+   "motif": "Rush"
+  },
+  {
+   "id": "SHIELD_2",
+   "name": "옆으로 휘두르기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 0.95,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.3,
+   "recovery": 0.28,
+   "animations": [
+    "ShieldSwing"
+   ],
+   "range": 2.0,
+   "angle": 150,
+   "knockback": 5.0,
+   "description": "방패를 옆으로 크게 휘둘러 친다.",
+   "attribute": "Yellow",
+   "motif": "Slash"
+  },
+  {
+   "id": "SHIELD_3",
+   "name": "푹신 내려찍기",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 1.1,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.47,
+   "recovery": 0.35,
+   "animations": [
+    "ShieldSlam"
+   ],
+   "range": 2.2,
+   "angle": 140,
+   "knockback": 7.0,
+   "description": "방패를 머리 위로 들었다가 힘껏 내려찍는다.",
+   "attribute": "Orange",
+   "motif": "Smash",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SHIELD_Q",
+   "name": "솜털 돌진",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.3,
+   "recovery": 0.35,
+   "animations": [
+    "ShieldBash",
+    "ShieldBash"
+   ],
+   "range": 2.2,
+   "angle": 90,
+   "knockback": 8.0,
+   "lunge": 6.0,
+   "description": "방패를 앞세우고 두 번 들이받는다.",
+   "attribute": "Yellow",
+   "motif": "Rush",
+   "energyCost": 0,
+   "energyGain": 2
+  },
+  {
+   "id": "SHIELD_E",
+   "name": "포근한 충격파",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 8.0,
+   "sanityCost": 0,
+   "attackInterval": 0.7,
+   "hitTime": 0.47,
+   "recovery": 0.4,
+   "animations": [
+    "ShieldSlam",
+    "ShieldSlam"
+   ],
+   "range": 3.5,
+   "angle": 360,
+   "knockback": 6.0,
+   "description": "땅을 두 번 내려찍어 주위에 솜털 충격파를 퍼뜨린다. 적중하면 진동.",
+   "attribute": "Orange",
+   "motif": "Smash",
+   "energyCost": 0,
+   "energyGain": 2,
+   "areaRadius": 3.5,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "vfx": "Shockwave"
+  },
+  {
+   "id": "SHIELD_R",
+   "name": "거대 베개 낙하",
+   "basePower": 15,
+   "coinPower": 5,
+   "coinCount": 3,
+   "damageMultiplier": 1.25,
+   "cooldown": 20.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.3,
+   "recovery": 0.6,
+   "animations": [
+    "ShieldBash",
+    "ShieldSwing",
+    "ShieldLeap"
+   ],
+   "range": 2.6,
+   "angle": 150,
+   "knockback": 9.0,
+   "description": "강화 스킬 — 에너지 60 소비. 밀치고 휘두른 뒤 높이 뛰어올라 방패째 떨어진다.",
+   "attribute": "Orange",
+   "motif": "Leap",
+   "energyCost": 60,
+   "energyGain": 0,
+   "hitTimes": [
+    0.3,
+    0.3,
+    0.7
+   ],
+   "vfx": "Shockwave",
+   "vfxLastCoinOnly": true,
+   "lunge": 3.0
+  },
+  {
+   "id": "DUAL_1",
+   "name": "회전 베기",
+   "basePower": 8,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.75,
+   "hitTime": 0.3,
+   "recovery": 0.25,
+   "animations": [
+    "DualSlash1"
+   ],
+   "range": 2.0,
+   "angle": 120,
+   "knockback": 4.0,
+   "description": "오른쪽 회전 날로 가로 벤다.",
+   "attribute": "Blue",
+   "motif": "Slash"
+  },
+  {
+   "id": "DUAL_2",
+   "name": "역회전 베기",
+   "basePower": 8,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.75,
+   "hitTime": 0.3,
+   "recovery": 0.25,
+   "animations": [
+    "DualSlash2"
+   ],
+   "range": 2.0,
+   "angle": 120,
+   "knockback": 4.0,
+   "description": "왼쪽 회전 날로 되받아 벤다.",
+   "attribute": "Blue",
+   "motif": "Slash"
+  },
+  {
+   "id": "DUAL_3",
+   "name": "교차 회전참",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.3,
+   "recovery": 0.35,
+   "animations": [
+    "DualSlash1",
+    "DualCross"
+   ],
+   "range": 2.2,
+   "angle": 140,
+   "knockback": 6.0,
+   "description": "한 번 더 베고 두 날을 엇갈려 X 자로 가른다.",
+   "attribute": "Purple",
+   "motif": "Flurry"
+  },
+  {
+   "id": "DUAL_Q",
+   "name": "회전 돌진",
+   "basePower": 11,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 1.05,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.3,
+   "recovery": 0.35,
+   "animations": [
+    "DualDash",
+    "DualDash"
+   ],
+   "range": 2.4,
+   "angle": 90,
+   "knockback": 6.0,
+   "lunge": 5.0,
+   "description": "돌아가는 두 날을 앞세우고 두 번 파고든다.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "energyCost": 0,
+   "energyGain": 2
+  },
+  {
+   "id": "DUAL_E",
+   "name": "회전 난무",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 4,
+   "damageMultiplier": 0.9,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.4,
+   "hitTime": 0.3,
+   "recovery": 0.45,
+   "animations": [
+    "DualWhirl",
+    "DualWhirl",
+    "DualWhirl",
+    "DualWhirl"
+   ],
+   "range": 3.0,
+   "angle": 360,
+   "knockback": 5.0,
+   "description": "몸째로 빙글빙글 돌며 주위를 네 번 벤다.",
+   "attribute": "Purple",
+   "motif": "Flurry",
+   "energyCost": 0,
+   "energyGain": 2,
+   "areaRadius": 3.0,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DUAL_R",
+   "name": "궁극 - 회절원참격",
+   "basePower": 16,
+   "coinPower": 6,
+   "coinCount": 6,
+   "damageMultiplier": 1.3,
+   "cooldown": 3.0,
+   "sanityCost": 0,
+   "attackInterval": 0.34,
+   "hitTime": 0.3,
+   "recovery": 0.7,
+   "animations": [
+    "DualGrind",
+    "DualGrind",
+    "DualGrind",
+    "DualGrind",
+    "DualGrind",
+    "DualFinale"
+   ],
+   "range": 2.6,
+   "angle": 140,
+   "knockback": 10.0,
+   "lunge": 1.0,
+   "description": "결투 고조 최대에서만. 회전하는 두 날로 상대를 다섯 번 갈아 버리고, 뛰어올라 내려찍는다. 파괴불가 코인 — 합에서 져도 끊기지 않는다.",
+   "attribute": "Red",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "hitTimes": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.83
+   ],
+   "unbreakableCoins": true,
+   "requiresDuelHeat": true,
+   "vfx": "Shockwave",
+   "vfxLastCoinOnly": true
+  },
+  {
+   "id": "LASER_1",
+   "name": "광선 내려베기",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.05,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.75,
+   "hitTime": 0.3,
+   "recovery": 0.25,
+   "animations": [
+    "LaserSlash1"
+   ],
+   "range": 2.9,
+   "angle": 160,
+   "knockback": 5.0,
+   "description": "돌아가는 광선검을 머리 위에서 크게 내려벤다.",
+   "attribute": "Blue",
+   "motif": "Slash"
+  },
+  {
+   "id": "LASER_2",
+   "name": "광선 휩쓸기",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.05,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.75,
+   "hitTime": 0.3,
+   "recovery": 0.25,
+   "animations": [
+    "LaserSlash2"
+   ],
+   "range": 2.9,
+   "angle": 200,
+   "knockback": 5.0,
+   "description": "광선검을 옆으로 크게 휘둘러 넓게 쓸어 낸다.",
+   "attribute": "Blue",
+   "motif": "Slash"
+  },
+  {
+   "id": "LASER_3",
+   "name": "십자 광참",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 1.05,
+   "cooldown": 0.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.3,
+   "recovery": 0.35,
+   "animations": [
+    "LaserSlash2",
+    "LaserCross"
+   ],
+   "range": 3.1,
+   "angle": 200,
+   "knockback": 7.0,
+   "description": "휩쓸고 뛰어올라 내려찍어 십자 광선을 남긴다.",
+   "attribute": "Blue",
+   "motif": "Smash",
+   "vfx": "Shockwave",
+   "vfxLastCoinOnly": true
+  },
+  {
+   "id": "LASER_Q",
+   "name": "광륜 투척",
+   "basePower": 12,
+   "coinPower": 5,
+   "coinCount": 2,
+   "damageMultiplier": 1.1,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.55,
+   "hitTime": 0.3,
+   "recovery": 0.4,
+   "animations": [
+    "LaserSlash2",
+    "LaserSlash2"
+   ],
+   "range": 11.0,
+   "angle": 60,
+   "knockback": 6.0,
+   "description": "도는 광선검에서 푸른 빛의 고리를 두 번 날린다. 원거리 — 다른 원거리 공격하고만 공중에서 합한다.",
+   "attribute": "Blue",
+   "motif": "Throw",
+   "energyCost": 0,
+   "energyGain": 2,
+   "isProjectile": true,
+   "projectileKind": "LaserDisc",
+   "projectileSpeed": 15.0,
+   "projectileRadius": 0.55,
+   "projectileHoming": 40.0
+  },
+  {
+   "id": "LASER_E",
+   "name": "광륜 난무",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 4,
+   "damageMultiplier": 0.95,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.4,
+   "hitTime": 0.3,
+   "recovery": 0.45,
+   "animations": [
+    "LaserWhirl",
+    "LaserWhirl",
+    "LaserWhirl",
+    "LaserWhirl"
+   ],
+   "range": 4.5,
+   "angle": 360,
+   "knockback": 6.0,
+   "description": "몸째로 돌며 빛의 고리를 네 번 그린다(회전 난무보다 1.5배 넓다).",
+   "attribute": "Purple",
+   "motif": "Flurry",
+   "energyCost": 0,
+   "energyGain": 2,
+   "areaRadius": 4.5,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Burn",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LASER_R",
+   "name": "궁극 - 광륜 회절참",
+   "basePower": 18,
+   "coinPower": 6,
+   "coinCount": 6,
+   "damageMultiplier": 1.4,
+   "cooldown": 3.0,
+   "sanityCost": 0,
+   "attackInterval": 0.34,
+   "hitTime": 0.3,
+   "recovery": 0.7,
+   "animations": [
+    "LaserGrind",
+    "LaserGrind",
+    "LaserGrind",
+    "LaserGrind",
+    "LaserGrind",
+    "LaserFinale"
+   ],
+   "range": 3.2,
+   "angle": 180,
+   "knockback": 11.0,
+   "lunge": 1.0,
+   "description": "결투 고조 최대에서만. 광선검을 최고 속도로 돌려 다섯 번 갈아 버리고, 뛰어올라 빛의 고리째 내려찍는다. 파괴불가 코인.",
+   "attribute": "Blue",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Burn",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "hitTimes": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.83
+   ],
+   "unbreakableCoins": true,
+   "requiresDuelHeat": true,
+   "vfx": "Shockwave",
+   "vfxLastCoinOnly": true
+  },
+  {
+   "id": "HUMAN_JAB",
+   "name": "솜주먹 연타",
+   "basePower": 6,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 0.6,
+   "cooldown": 2.5,
+   "sanityCost": 0,
+   "attackInterval": 0.4,
+   "hitTime": 0.35,
+   "recovery": 0.7,
+   "animations": [
+    "Attack1",
+    "Attack2",
+    "Attack1"
+   ],
+   "range": 1.7,
+   "angle": 90,
+   "knockback": 3.0,
+   "windup": 0.45,
+   "lunge": 2.0,
+   "attribute": "Yellow",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "Paralysis",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUMAN_SLAM",
+   "name": "베개 내려찍기",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.8,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.43,
+   "recovery": 1.0,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 2.0,
+   "angle": 140,
+   "knockback": 7.0,
+   "windup": 0.85,
+   "lunge": 1.5,
+   "attribute": "Blue",
+   "motif": "Smash",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HUMAN_RUSH",
+   "name": "졸음 돌진",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 0.8,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.35,
+   "recovery": 1.1,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 5.0,
+   "angle": 60,
+   "knockback": 8.0,
+   "windup": 0.75,
+   "lunge": 10.0,
+   "attribute": "Green",
+   "motif": "Rush",
+   "energyCost": 0,
+   "energyGain": 0,
+   "tremorBurst": "burst: true"
+  },
+  {
+   "id": "WHALE_RAM",
+   "name": "고래박치기",
+   "basePower": 12,
+   "coinPower": 5,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.37,
+   "recovery": 0.8,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 3.4,
+   "angle": 80,
+   "knockback": 10.0,
+   "windup": 0.7,
+   "lunge": 9.0,
+   "description": "머리로 힘껏 들이받는다. 합 가능.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "lungeTime": 0.35
+  },
+  {
+   "id": "WHALE_BEAM",
+   "name": "고래빔",
+   "basePower": 12,
+   "coinPower": 4,
+   "coinCount": 4,
+   "damageMultiplier": 0.9,
+   "cooldown": 11.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.27,
+   "recovery": 0.85,
+   "animations": [
+    "Beam",
+    "BeamHold",
+    "BeamHold",
+    "BeamHold"
+   ],
+   "range": 13.0,
+   "angle": 30,
+   "knockback": 6.0,
+   "windup": 0.9,
+   "description": "기를 모아 입을 크게 벌리고, 앞쪽 일직선을 오래도록 쓸어 버린다(4번 판정). 합 불가 광역.",
+   "attribute": "Blue",
+   "motif": "Beam",
+   "areaRadius": 13.0,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "areaShape": "Line",
+   "areaWidth": 2.4,
+   "canBeClashed": false,
+   "vfx": "WhaleBeam",
+   "windupAnimation": "BeamCharge",
+   "recoveryAnimation": "BeamEnd"
+  },
+  {
+   "id": "WHALE_JUMP",
+   "name": "점프 내려찍기",
+   "basePower": 14,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.2,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.8,
+   "recovery": 1.0,
+   "animations": [
+    "Jump"
+   ],
+   "range": 4.0,
+   "angle": 360,
+   "knockback": 9.0,
+   "windup": 0.6,
+   "lunge": 11.0,
+   "description": "높이 뛰어올라 덮친다. 착지한 자리 주변 모두에게 충격.",
+   "attribute": "Purple",
+   "motif": "Leap",
+   "areaRadius": 4.0,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      3,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "canBeClashed": false,
+   "vfx": "Shockwave",
+   "lungeDelay": 0.27,
+   "lungeTime": 0.5
+  },
+  {
+   "id": "WHALE_FLIPPER",
+   "name": "지느러미 연타",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 0.8,
+   "cooldown": 3.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 3.0,
+   "angle": 110,
+   "knockback": 4.0,
+   "windup": 0.45,
+   "lunge": 2.0,
+   "attribute": "Green",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WHALE_TAIL",
+   "name": "꼬리 휘두르기",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.9,
+   "hitTime": 0.47,
+   "recovery": 0.7,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 3.6,
+   "angle": 360,
+   "knockback": 8.0,
+   "windup": 0.55,
+   "attribute": "Blue",
+   "motif": "Slash",
+   "areaRadius": 3.6,
+   "isAreaAttack": true
+  },
+  {
+   "id": "WHALE_SPOUT",
+   "name": "물기둥",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.8,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.9,
+   "hitTime": 0.53,
+   "recovery": 0.8,
+   "animations": [
+    "Spout"
+   ],
+   "range": 5.0,
+   "angle": 360,
+   "knockback": 5.0,
+   "windup": 0.8,
+   "description": "숨구멍으로 물기둥을 뿜어 주위를 적신다.",
+   "attribute": "Blue",
+   "motif": "Spout",
+   "areaRadius": 5.0,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "canBeClashed": false,
+   "vfx": "WaterSpout"
+  },
+  {
+   "id": "CUBE_BOUNCE",
+   "name": "말랑 박치기",
+   "basePower": 6,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 0.7,
+   "cooldown": 1.6,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.5,
+   "angle": 100,
+   "knockback": 5.0,
+   "windup": 0.5,
+   "lunge": 6.0,
+   "description": "통통 튀어 올라 몸통으로 철퍽 들이받는다.",
+   "attribute": "Red",
+   "motif": "Rush",
+   "lungeDelay": 0.13,
+   "lungeTime": 0.23
+  },
+  {
+   "id": "CUBE_STRETCH",
+   "name": "쭈욱 늘이기",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 0.8,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.7,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 2.4,
+   "angle": 60,
+   "knockback": 6.0,
+   "windup": 0.6,
+   "description": "몸을 길게 쭈욱 늘여 멀리 있는 상대를 찌른다. 맞으면 힘이 빠진다.",
+   "attribute": "Red",
+   "motif": "Thrust",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CUBE_TRIPLE",
+   "name": "통통 연속 박치기",
+   "basePower": 5,
+   "coinPower": 2,
+   "coinCount": 3,
+   "damageMultiplier": 0.5,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.6,
+   "angle": 100,
+   "knockback": 4.0,
+   "windup": 0.6,
+   "lunge": 4.0,
+   "description": "세 번 연달아 통통 튀며 들이받는다.",
+   "attribute": "Orange",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "lungeDelay": 0.13,
+   "lungeTime": 0.23
+  },
+  {
+   "id": "BLOCK_RAM",
+   "name": "블럭 박치기",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 3.5,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.9,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.7,
+   "angle": 90,
+   "knockback": 9.0,
+   "windup": 0.8,
+   "lunge": 5.0,
+   "description": "단단한 몸을 기울여 쿵 들이받는다.",
+   "attribute": "Green",
+   "motif": "Smash",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "lungeDelay": 0.2,
+   "lungeTime": 0.17
+  },
+  {
+   "id": "BLOCK_GEAR",
+   "name": "톱니 던지기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.7,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.37,
+   "recovery": 0.7,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 9.0,
+   "angle": 40,
+   "knockback": 3.0,
+   "windup": 0.6,
+   "description": "톱니바퀴를 상대에게 날린다(원거리). 근접 공격으로는 합할 수 없고, 다른 원거리 공격과만 공중에서 합한다. 맞으면 베여 출혈.",
+   "attribute": "Green",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Gear",
+   "projectileSpeed": 10.0,
+   "projectileRadius": 0.3,
+   "projectileHoming": 25.0
+  },
+  {
+   "id": "SEAL_BUMP",
+   "name": "몽실 박치기",
+   "basePower": 4,
+   "coinPower": 2,
+   "coinCount": 1,
+   "damageMultiplier": 0.6,
+   "cooldown": 2.5,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.5,
+   "angle": 100,
+   "knockback": 3.0,
+   "windup": 0.25,
+   "lunge": 4.0,
+   "description": "통통한 몸으로 들이받는다. 주인을 노리는 공격을 가로막아 대신 합하기도 한다.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "lungeDelay": 0.15,
+   "lungeTime": 0.2
+  },
+  {
+   "id": "SEAL_BUBBLE",
+   "name": "물방울 뿜기",
+   "basePower": 3,
+   "coinPower": 2,
+   "coinCount": 2,
+   "damageMultiplier": 0.5,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 7.0,
+   "angle": 40,
+   "knockback": 1.0,
+   "windup": 0.3,
+   "description": "코에서 물방울을 뿜어 멀리 있는 적을 적신다(원거리). 맞으면 침잠.",
+   "attribute": "Blue",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Bubble",
+   "projectileSpeed": 9.0,
+   "projectileRadius": 0.25,
+   "projectileHoming": 40.0
+  },
+  {
+   "id": "ENEMY_BUMP",
+   "name": "몸통 박치기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.7,
+   "cooldown": 1.2,
+   "sanityCost": 0,
+   "attackInterval": 0.35,
+   "hitTime": 0.12,
+   "recovery": 0.8,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 1.6,
+   "angle": 100,
+   "knockback": 4.0,
+   "windup": 0.65,
+   "lunge": 5.0,
+   "attribute": "Black",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ENEMY_SLAM",
+   "name": "내려찍기",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.8,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.15,
+   "recovery": 1.1,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 2.0,
+   "angle": 360,
+   "knockback": 7.0,
+   "windup": 1.0,
+   "lunge": 1.0,
+   "attribute": "Purple",
+   "motif": "Smash",
+   "areaRadius": 2.0,
+   "isAreaAttack": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BOSS_LUNGE",
+   "name": "돌진",
+   "basePower": 13,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.8,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.15,
+   "recovery": 1.0,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 6.0,
+   "angle": 70,
+   "knockback": 8.0,
+   "windup": 0.8,
+   "lunge": 12.0,
+   "attribute": "Red",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BOSS_FLURRY",
+   "name": "난타",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 4,
+   "damageMultiplier": 0.6,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.3,
+   "hitTime": 0.12,
+   "recovery": 0.9,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 2.4,
+   "angle": 120,
+   "knockback": 3.0,
+   "windup": 0.7,
+   "lunge": 3.0,
+   "attribute": "Orange",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Burn",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "PowerDown",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BOSS_BREAK",
+   "name": "방어 부수기",
+   "basePower": 18,
+   "coinPower": 6,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 8.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.15,
+   "recovery": 1.2,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 3.2,
+   "angle": 120,
+   "knockback": 9.0,
+   "windup": 1.2,
+   "lunge": 3.0,
+   "unblockable": true,
+   "attribute": "Black",
+   "motif": "Smash",
+   "energyCost": 40,
+   "energyGain": 0,
+   "tremorBurst": "burst: true",
+   "status": [
+    {
+     "type": "Paralysis",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MANDU_BEAT",
+   "name": "몽둥이 찜질",
+   "basePower": 11,
+   "coinPower": 5,
+   "coinCount": 3,
+   "damageMultiplier": 1.0,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.62,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Bat1",
+    "Bat2",
+    "Bat3"
+   ],
+   "range": 2.9,
+   "angle": 120,
+   "knockback": 6.0,
+   "windup": 0.5,
+   "lunge": 2.5,
+   "description": "방망이로 찰싹찰싹 세 번 찜질한다. 합에서 이기면 신이 나서 코인을 세 번 더 쓴다(마지막 타격 반복 — 진동이 쌓인다). \"맞아라맨두!\"",
+   "attribute": "Yellow",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MANDU_HOMERUN",
+   "name": "홈런!!",
+   "basePower": 26,
+   "coinPower": 9,
+   "coinCount": 1,
+   "damageMultiplier": 1.35,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.77,
+   "recovery": 0.8,
+   "animations": [
+    "HomeRun"
+   ],
+   "range": 3.2,
+   "angle": 100,
+   "knockback": 16.0,
+   "windup": 0.75,
+   "lunge": 5.0,
+   "description": "크게 뒤로 당겼다가 온 힘을 실어 풀스윙. 쌓인 진동을 터뜨린다. 한 방이 무겁다. \"홈런이다맨두!!\"",
+   "attribute": "Yellow",
+   "motif": "Smash",
+   "energyCost": 0,
+   "energyGain": 6,
+   "tremorBurst": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      5,
+      2
+     ],
+     "tails": [
+      3,
+      1
+     ]
+    }
+   ],
+   "vfx": "Shockwave"
+  },
+  {
+   "id": "MANDU_BUMP",
+   "name": "근위대 배치기",
+   "basePower": 12,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 2.5,
+   "angle": 100,
+   "knockback": 9.0,
+   "windup": 0.3,
+   "lunge": 5.0,
+   "description": "통통한 배로 들이받는다. 맨두맨두로 막아 낸 뒤 바로 되받아치는 반격 기술. \"물러서라맨두!\"",
+   "attribute": "Yellow",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MANDU_CHARGE",
+   "name": "맨두돌진",
+   "basePower": 16,
+   "coinPower": 6,
+   "coinCount": 1,
+   "damageMultiplier": 1.1,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.47,
+   "recovery": 0.7,
+   "animations": [
+    "Charge"
+   ],
+   "range": 3.0,
+   "angle": 80,
+   "knockback": 14.0,
+   "windup": 0.6,
+   "lunge": 13.0,
+   "description": "방망이를 앞세우고 데굴데굴 굴러 돌진한다. 멀리 있어도 단숨에 닿는다.",
+   "attribute": "Yellow",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      2,
+      1
+     ]
+    }
+   ],
+   "lungeDelay": 0.12,
+   "lungeTime": 0.5
+  },
+  {
+   "id": "MANDU_CHOMP",
+   "name": "냠냠쫍쫍",
+   "basePower": 20,
+   "coinPower": 7,
+   "coinCount": 1,
+   "damageMultiplier": 1.2,
+   "cooldown": 16.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.67,
+   "recovery": 1.2,
+   "animations": [
+    "Chomp"
+   ],
+   "range": 2.6,
+   "angle": 160,
+   "knockback": 11.0,
+   "windup": 0.5,
+   "unblockable": true,
+   "description": "갑자기 거대해져서 온몸으로 민미를 폭 감싸 버린다. 한참 오물거리다가 퉤 뱉어내고 원래 크기로 돌아온다. 막을 수 없다.",
+   "attribute": "Yellow",
+   "motif": "Bubbles",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      4,
+      3
+     ],
+     "tails": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MANDU_MILLION",
+   "name": "100만톤 맨두",
+   "basePower": 42,
+   "coinPower": 14,
+   "coinCount": 1,
+   "damageMultiplier": 1.6,
+   "cooldown": 45.0,
+   "sanityCost": 0,
+   "attackInterval": 1.0,
+   "hitTime": 2.07,
+   "recovery": 2.9,
+   "animations": [
+    "MillionTon"
+   ],
+   "range": 7.5,
+   "angle": 360,
+   "knockback": 20.0,
+   "windup": 1.0,
+   "unblockable": true,
+   "description": "필살기 — 체력이 25% 아래로 떨어지면 쓴다. 자기 키의 다섯 배로 뛰어올랐다가 민미의 머리 위로 떨어진다. 바닥이 부서지고 쌓인 진동이 한꺼번에 터진다. 빨간 원 밖으로 피하자.",
+   "attribute": "Yellow",
+   "motif": "Leap",
+   "energyCost": 0,
+   "energyGain": 10,
+   "tremorBurst": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      8,
+      4
+     ],
+     "tails": [
+      6,
+      3
+     ]
+    }
+   ],
+   "windupAnimation": "TonCharge",
+   "isAreaAttack": true,
+   "areaRadius": 7.5,
+   "vfx": "Shockwave",
+   "canBeEvaded": true
+  },
+  {
+   "id": "MANDU_MANDU",
+   "name": "맨두맨두",
+   "basePower": 14,
+   "coinPower": 5,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.3,
+   "recovery": 0.4,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 2.2,
+   "angle": 120,
+   "knockback": 4.0,
+   "description": "합 방어 기술 — 방망이를 가로로 세워 받아낸다. 민미의 공격 위력이 맨두의 방어 위력보다 낮으면 그대로 근위대 배치기로 되받아친다.",
+   "attribute": "Yellow",
+   "motif": "Thrust"
+  },
+  {
+   "id": "KING_RAM",
+   "name": "박치기",
+   "basePower": 14,
+   "coinPower": 5,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.85,
+   "hitTime": 0.37,
+   "recovery": 0.9,
+   "animations": [
+    "Attack1",
+    "Attack1"
+   ],
+   "range": 3.8,
+   "angle": 90,
+   "knockback": 12.0,
+   "windup": 0.65,
+   "lunge": 13.0,
+   "description": "왕관을 앞세워 결투장을 가로질러 두 번 들이받는다. 합 가능.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      3,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "lungeTime": 0.4
+  },
+  {
+   "id": "KING_ORBIT",
+   "name": "회전 탄막",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 0.75,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.47,
+   "recovery": 0.8,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 15.0,
+   "angle": 360,
+   "knockback": 3.0,
+   "windup": 0.9,
+   "description": "몸을 빙글 돌며 빛 구슬 고리를 사방으로 세 번 뿜는다. 고리마다 조금씩 엇갈리니 틈으로 피할 것. 합 불가 광역.",
+   "attribute": "Purple",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Orb",
+   "projectileSpeed": 6.5,
+   "projectileRadius": 0.32,
+   "projectileHoming": 0.0,
+   "projectileCount": 14,
+   "projectileSpread": 360.0,
+   "projectileSpin": 12.857
+  },
+  {
+   "id": "KING_STRAWBERRY",
+   "name": "딸기 폭탄",
+   "basePower": 11,
+   "coinPower": 4,
+   "coinCount": 3,
+   "damageMultiplier": 0.9,
+   "cooldown": 8.0,
+   "sanityCost": 0,
+   "attackInterval": 0.55,
+   "hitTime": 0.53,
+   "recovery": 0.8,
+   "animations": [
+    "Spout"
+   ],
+   "range": 13.0,
+   "angle": 360,
+   "knockback": 6.0,
+   "windup": 0.8,
+   "description": "숨구멍으로 딸기를 퐁퐁 던진다. 떨어질 자리에 분홍 원이 생기니 원 밖으로! 터지면 딸기잼 화상. 합 불가 광역.",
+   "attribute": "Red",
+   "motif": "Bomb",
+   "status": [
+    {
+     "type": "Burn",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Strawberry",
+   "projectileRadius": 0.35,
+   "projectileLob": true,
+   "projectileCount": 3,
+   "lobTime": 1.15,
+   "lobScatter": 3.2,
+   "areaRadius": 2.3
+  },
+  {
+   "id": "KING_BUBBLE",
+   "name": "버블 감옥",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.8,
+   "cooldown": 11.0,
+   "sanityCost": 0,
+   "attackInterval": 0.9,
+   "hitTime": 0.27,
+   "recovery": 0.8,
+   "animations": [
+    "Beam",
+    "Beam"
+   ],
+   "range": 12.0,
+   "angle": 360,
+   "knockback": 2.0,
+   "windup": 0.9,
+   "description": "커다란 물방울 세 개를 부채꼴로 천천히 불어 보낸다. 맞으면 물방울에 갇혀 2초 동안 못 움직인다. 합 불가 광역.",
+   "attribute": "Blue",
+   "motif": "Bubbles",
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Bubble",
+   "projectileSpeed": 5.2,
+   "projectileRadius": 0.75,
+   "projectileHoming": 30.0,
+   "projectileCount": 3,
+   "projectileSpread": 50.0,
+   "trapSeconds": 2.0,
+   "windupAnimation": "BeamCharge"
+  },
+  {
+   "id": "KING_RAINBOW",
+   "name": "고래빔(각성)",
+   "basePower": 14,
+   "coinPower": 5,
+   "coinCount": 5,
+   "damageMultiplier": 1.0,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.45,
+   "hitTime": 0.27,
+   "recovery": 0.9,
+   "animations": [
+    "Beam",
+    "BeamHold",
+    "BeamHold",
+    "BeamHold",
+    "BeamHold"
+   ],
+   "range": 16.0,
+   "angle": 30,
+   "knockback": 7.0,
+   "windup": 1.1,
+   "description": "각성했을 때만: 무지갯빛 고래빔을 길고 굵게 쏘아 휩쓴다(5번 판정). 합 불가 광역.",
+   "attribute": "Purple",
+   "motif": "Beam",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 16.0,
+   "areaShape": "Line",
+   "areaWidth": 3.0,
+   "canBeClashed": false,
+   "vfx": "WhaleBeam",
+   "windupAnimation": "BeamCharge",
+   "recoveryAnimation": "BeamEnd"
+  },
+  {
+   "id": "GOSUN_CRANE",
+   "name": "학익 베기",
+   "basePower": 12,
+   "coinPower": 5,
+   "coinCount": 3,
+   "damageMultiplier": 1.0,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.55,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack2",
+    "Attack1"
+   ],
+   "range": 3.8,
+   "angle": 150,
+   "knockback": 6.0,
+   "windup": 0.45,
+   "lunge": 3.0,
+   "description": "학이 날개를 펴듯 장검을 좌우로 세 번 휘두른다. 긴 칼이라 생각보다 멀리 닿는다. 합 가능. \"끼룩! 물러서라!\"",
+   "attribute": "Blue",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GOSUN_SWEEP",
+   "name": "일휘소탕",
+   "basePower": 16,
+   "coinPower": 6,
+   "coinCount": 2,
+   "damageMultiplier": 1.1,
+   "cooldown": 10.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.7,
+   "animations": [
+    "Attack2",
+    "Attack2"
+   ],
+   "range": 4.8,
+   "angle": 360,
+   "knockback": 9.0,
+   "windup": 0.6,
+   "description": "한 번 휘둘러 쓸어버린다 — 몸을 크게 돌리며 둘레 전체를 두 번 벤다. 합 불가 광역, 원 밖으로 피할 것.",
+   "attribute": "Blue",
+   "motif": "Slash",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 4.8,
+   "canBeClashed": false,
+   "vfx": "Shockwave",
+   "vfxLastCoinOnly": true
+  },
+  {
+   "id": "GOSUN_CLEAVE",
+   "name": "삼척서천",
+   "basePower": 26,
+   "coinPower": 10,
+   "coinCount": 1,
+   "damageMultiplier": 1.4,
+   "cooldown": 14.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.47,
+   "recovery": 1.0,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 4.2,
+   "angle": 90,
+   "knockback": 16.0,
+   "windup": 0.95,
+   "unblockable": true,
+   "description": "석 자 칼로 하늘에 맹세하며 두 손으로 내려찍는다. 갑판이 쩍 갈라진다. 막을 수 없다 — 옆으로 구르자.",
+   "attribute": "Purple",
+   "motif": "Smash",
+   "energyCost": 0,
+   "energyGain": 6,
+   "tremorBurst": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      5,
+      2
+     ],
+     "tails": [
+      3,
+      1
+     ]
+    }
+   ],
+   "vfx": "Shockwave",
+   "canBeClashed": false
+  },
+  {
+   "id": "GOSUN_RUSH",
+   "name": "돌격 앞으로",
+   "basePower": 14,
+   "coinPower": 5,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 8.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack1",
+    "Attack2"
+   ],
+   "range": 3.6,
+   "angle": 120,
+   "knockback": 10.0,
+   "windup": 0.55,
+   "lunge": 14.0,
+   "description": "\"돌격 앞으로 끼룩!\" 격투장을 단숨에 가로질러 베며 들어온다. 합 가능.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "lungeTime": 0.4,
+   "lungeDelay": 0.05
+  },
+  {
+   "id": "GOSUN_ARROW",
+   "name": "편전 세 발",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 3,
+   "damageMultiplier": 0.9,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.67,
+   "recovery": 0.5,
+   "animations": [
+    "Shoot"
+   ],
+   "range": 18.0,
+   "angle": 30,
+   "knockback": 3.0,
+   "windup": 0.4,
+   "description": "각궁을 꺼내 짧고 빠른 화살을 세 갈래로 세 번 쏜다. 살짝 따라오니 옆으로 비껴 달리자. 화살끼리는 공중에서 합.",
+   "attribute": "Green",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Arrow",
+   "projectileSpeed": 20.0,
+   "projectileRadius": 0.3,
+   "projectileHoming": 12.0,
+   "projectileCount": 3,
+   "projectileSpread": 18.0
+  },
+  {
+   "id": "GOSUN_RAIN",
+   "name": "화살비",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 11.0,
+   "sanityCost": 0,
+   "attackInterval": 0.7,
+   "hitTime": 0.67,
+   "recovery": 0.8,
+   "animations": [
+    "Shoot"
+   ],
+   "range": 16.0,
+   "angle": 360,
+   "knockback": 3.0,
+   "windup": 0.7,
+   "description": "하늘 높이 화살을 쏘아 올려 비처럼 쏟아지게 한다. 떨어질 자리에 원이 생기니 원 밖으로! 합 불가 광역.",
+   "attribute": "Green",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Arrow",
+   "projectileRadius": 0.3,
+   "projectileLob": true,
+   "projectileCount": 6,
+   "lobTime": 1.1,
+   "lobScatter": 4.0,
+   "areaRadius": 1.8
+  },
+  {
+   "id": "GOSUN_WING",
+   "name": "학익진",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 0.8,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.67,
+   "recovery": 0.8,
+   "animations": [
+    "Shoot"
+   ],
+   "range": 14.0,
+   "angle": 360,
+   "knockback": 3.0,
+   "windup": 0.9,
+   "description": "2단계 — 학의 날개처럼 둘레 사방으로 화살 고리를 세 번 쏜다. 고리마다 엇갈리니 틈으로 빠져나갈 것. 합 불가 광역.",
+   "attribute": "Purple",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Arrow",
+   "projectileSpeed": 9.0,
+   "projectileRadius": 0.3,
+   "projectileHoming": 0.0,
+   "projectileCount": 16,
+   "projectileSpread": 360.0,
+   "projectileSpin": 11.25
+  },
+  {
+   "id": "GOSUN_WHIRL",
+   "name": "울돌목 소용돌이",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 4,
+   "damageMultiplier": 0.8,
+   "cooldown": 13.0,
+   "sanityCost": 0,
+   "attackInterval": 0.35,
+   "hitTime": 0.37,
+   "recovery": 0.9,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 6.0,
+   "angle": 360,
+   "knockback": 4.0,
+   "windup": 0.8,
+   "description": "2단계 — 장검을 빙글빙글 돌려 바닷물을 끌어올린다. 둘레 6m 에 소용돌이 물기둥이 네 번 솟고, 맞으면 몸이 무거워진다(침잠). 합 불가 광역.",
+   "attribute": "Blue",
+   "motif": "Spout",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 6.0,
+   "canBeClashed": false,
+   "vfx": "WaterSpout"
+  },
+  {
+   "id": "GOSUN_RESOLVE",
+   "name": "필사즉생",
+   "basePower": 34,
+   "coinPower": 12,
+   "coinCount": 1,
+   "damageMultiplier": 1.6,
+   "cooldown": 40.0,
+   "sanityCost": 0,
+   "attackInterval": 1.0,
+   "hitTime": 0.47,
+   "recovery": 1.6,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 5.0,
+   "angle": 360,
+   "knockback": 20.0,
+   "windup": 1.2,
+   "lunge": 16.0,
+   "unblockable": true,
+   "description": "필살기 — 체력이 25% 아래로 떨어지면 한 번. \"반드시 죽고자 하면 살 것이다 끼룩!!\" 쌓인 북소리를 모두 써서(최종 위력 +2×북소리) 몸을 던져 날아들며 내려찍어 둘레 5m 를 부순다. 막을 수 없다, 회피로 피할 수 있다.",
+   "attribute": "Purple",
+   "motif": "Leap",
+   "energyCost": 0,
+   "energyGain": 10,
+   "tremorBurst": true,
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      8,
+      3
+     ],
+     "tails": [
+      5,
+      2
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 5.0,
+   "canBeClashed": false,
+   "vfx": "Shockwave",
+   "canBeEvaded": true,
+   "lungeDelay": 0.1,
+   "lungeTime": 0.35
+  },
+  {
+   "id": "GOSUN_COUNTER",
+   "name": "거북선 반격",
+   "basePower": 15,
+   "coinPower": 6,
+   "coinCount": 1,
+   "damageMultiplier": 1.1,
+   "cooldown": 1.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 3.4,
+   "angle": 120,
+   "knockback": 10.0,
+   "windup": 0.1,
+   "lunge": 6.0,
+   "description": "거북진(막기)으로 민미의 공격을 완벽히 받아내면 곧바로 되받아 찌른다. 막아 낸 순간 북소리 +2. 합 가능.",
+   "attribute": "Blue",
+   "motif": "Thrust",
+   "status": [
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EMP_THRUST",
+   "name": "뇌정 찌르기",
+   "basePower": 13,
+   "coinPower": 5,
+   "coinCount": 3,
+   "damageMultiplier": 1.0,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.55,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack1",
+    "Attack1"
+   ],
+   "range": 4.2,
+   "angle": 70,
+   "knockback": 6.0,
+   "windup": 0.45,
+   "lunge": 3.0,
+   "description": "번개 날 셋 달린 삼지창으로 세 번 깊게 찌른다. 합 가능. \"짐의 창끝에 번개가 깃들었느니라꽥!\"",
+   "attribute": "Yellow",
+   "motif": "Thrust",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EMP_SWEEP",
+   "name": "천둥 후려치기",
+   "basePower": 15,
+   "coinPower": 6,
+   "coinCount": 2,
+   "damageMultiplier": 1.05,
+   "cooldown": 9.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack2",
+    "Attack2"
+   ],
+   "range": 4.6,
+   "angle": 220,
+   "knockback": 9.0,
+   "windup": 0.55,
+   "description": "삼지창을 크게 휘둘러 앞을 넓게 후려친다. 천둥소리와 함께 감전시킨다. 합 가능.",
+   "attribute": "Yellow",
+   "motif": "Slash",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EMP_HAMMER",
+   "name": "벼락 내려찍기",
+   "basePower": 24,
+   "coinPower": 9,
+   "coinCount": 1,
+   "damageMultiplier": 1.3,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.5,
+   "recovery": 1.0,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 4.2,
+   "angle": 360,
+   "knockback": 14.0,
+   "windup": 0.9,
+   "description": "창을 머리 위로 들어 땅에 내려찍는다. 둘레 4m 에 번개 가시가 솟는다. 합 불가.",
+   "attribute": "Yellow",
+   "motif": "Smash",
+   "energyCost": 0,
+   "energyGain": 6,
+   "tremorBurst": false,
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 4.2,
+   "canBeClashed": false,
+   "vfx": "Shockwave"
+  },
+  {
+   "id": "EMP_BOLT",
+   "name": "번개 깃 화살",
+   "basePower": 9,
+   "coinPower": 4,
+   "coinCount": 3,
+   "damageMultiplier": 0.9,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 18.0,
+   "angle": 30,
+   "knockback": 3.0,
+   "windup": 0.45,
+   "description": "창끝에서 번개 세 줄기를 부채꼴로 쏜다. 멀리 있으면 이것부터 쓴다.",
+   "attribute": "Yellow",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Bolt",
+   "projectileSpeed": 19.0,
+   "projectileRadius": 0.32,
+   "projectileHoming": 10.0,
+   "projectileCount": 3,
+   "projectileSpread": 22.0
+  },
+  {
+   "id": "EMP_STORM",
+   "name": "번개 회오리",
+   "basePower": 9,
+   "coinPower": 3,
+   "coinCount": 4,
+   "damageMultiplier": 0.85,
+   "cooldown": 13.0,
+   "sanityCost": 0,
+   "attackInterval": 0.3,
+   "hitTime": 0.3,
+   "recovery": 0.8,
+   "animations": [
+    "Storm",
+    "-",
+    "-",
+    "-"
+   ],
+   "range": 5.2,
+   "angle": 360,
+   "knockback": 6.0,
+   "windup": 0.7,
+   "description": "2단계 — 창을 옆으로 뻗고 한 바퀴 돌며 둘레 5m 를 네 번 감전시킨다. 합 불가.",
+   "attribute": "Yellow",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 5.2,
+   "canBeClashed": false
+  },
+  {
+   "id": "EMP_SMITE",
+   "name": "뇌정 강림",
+   "basePower": 11,
+   "coinPower": 4,
+   "coinCount": 1,
+   "damageMultiplier": 0.9,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.73,
+   "recovery": 0.9,
+   "animations": [
+    "Smite"
+   ],
+   "range": 16.0,
+   "angle": 360,
+   "knockback": 4.0,
+   "windup": 0.8,
+   "description": "2단계 — 창을 하늘로 치켜들어 번개 다섯 줄기를 떨어뜨린다. 떨어질 자리가 미리 보인다. 합 불가.",
+   "attribute": "Yellow",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Bolt",
+   "projectileRadius": 0.35,
+   "projectileLob": true,
+   "projectileCount": 5,
+   "lobTime": 1.0,
+   "lobScatter": 3.5,
+   "areaRadius": 1.9
+  },
+  {
+   "id": "EMP_SCEPTER",
+   "name": "황제의 일갈",
+   "basePower": 15,
+   "coinPower": 6,
+   "coinCount": 1,
+   "damageMultiplier": 1.1,
+   "cooldown": 1.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 3.6,
+   "angle": 120,
+   "knockback": 10.0,
+   "windup": 0.1,
+   "lunge": 6.0,
+   "description": "번개 홀로 공격을 막아 낸 뒤 곧바로 되찌른다(완벽 방어일 때만).",
+   "attribute": "Yellow",
+   "motif": "Thrust",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EMP_JUDGMENT",
+   "name": "천벌 — 뇌황의 심판",
+   "basePower": 30,
+   "coinPower": 11,
+   "coinCount": 1,
+   "damageMultiplier": 1.5,
+   "cooldown": 40.0,
+   "sanityCost": 0,
+   "attackInterval": 1.0,
+   "hitTime": 0.73,
+   "recovery": 1.6,
+   "animations": [
+    "Smite"
+   ],
+   "range": 7.0,
+   "angle": 360,
+   "knockback": 18.0,
+   "windup": 1.4,
+   "unblockable": true,
+   "description": "필살기(체력 25%) — 메인홀 전체에 천벌의 번개를 내린다. 민미가 감전돼 있을수록 강해진다(감전 강도만큼 최종 위력 +, 최대 3). 막을 수 없지만 피할 수는 있다.",
+   "attribute": "Purple",
+   "motif": "Leap",
+   "energyCost": 0,
+   "energyGain": 10,
+   "tremorBurst": false,
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      2,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 7.0,
+   "canBeClashed": false,
+   "vfx": "Shockwave",
+   "canBeEvaded": true
+  },
+  {
+   "id": "EMP_ORIBEON",
+   "name": "\"오\"번\"리\"개\"오\"공\"리\"격",
+   "basePower": 17,
+   "coinPower": 7,
+   "coinCount": 3,
+   "damageMultiplier": 1.3,
+   "cooldown": 22.0,
+   "sanityCost": 0,
+   "attackInterval": 1.5,
+   "hitTime": 0.5,
+   "recovery": 1.2,
+   "animations": [
+    "Attack3",
+    "Attack2",
+    "Smite"
+   ],
+   "range": 9.0,
+   "angle": 360,
+   "knockback": 8.0,
+   "windup": 1.8,
+   "description": "황제오리의 천둥 심판 — 먹구름이 전장을 덮고 삼지창 끝에 금빛 전기가 모인다. 내려찍으면 십자(+), 옆으로 휘두르면 그 방향대로 대각선(×)이 차례로, 높이 들어 크게 내리치면 별(☆) 낙뢰가 한꺼번에 쏟아진다. 줄기가 땅에 닿는 순간 그 위에 있으면 맞는다(단계마다 한 번). 합 불가 · 광역 · 위력 매우 높음 · 감전.",
+   "attribute": "Yellow",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 9.0,
+   "canBeClashed": false,
+   "scriptedHits": true,
+   "hitTimes": [
+    0.5,
+    0.37,
+    0.73
+   ],
+   "windupAnimation": "Thunder"
+  },
+  {
+   "id": "EMP_KIRUK",
+   "name": "끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!",
+   "basePower": 18,
+   "coinPower": 9,
+   "coinCount": 1,
+   "damageMultiplier": 1.0,
+   "cooldown": 30.0,
+   "sanityCost": 0,
+   "attackInterval": 2.2,
+   "hitTime": 0.4,
+   "recovery": 0.6,
+   "animations": [
+    "Thunder"
+   ],
+   "range": 7.0,
+   "angle": 360,
+   "knockback": 0.0,
+   "windup": 1.8,
+   "unblockable": true,
+   "description": "특수 필살기 · 반드시 합(파란 코인 1 · 위력 매우 높음) — 방어도 회피도 안 된다. 합을 치지 않으면 저절로 휘둘러 합이 열리고, 합에서 이겨야만 천벌 전체가 취소된다(비기면 위력 +1 로 황제 승리). 지면 먹구름 · 거대 부리 · 연속 낙뢰 · 햇빛 속 황제 강림 · 번개 삼지창 — 체력이 꼭 1 남고 감전.",
+   "attribute": "Blue",
+   "motif": "Leap",
+   "status": [
+    {
+     "type": "Shock",
+     "heads": [
+      3,
+      2
+     ],
+     "tails": [
+      3,
+      2
+     ]
+    }
+   ],
+   "scriptedHits": true,
+   "mustClash": true,
+   "canBeEvaded": false,
+   "activeWindow": "KirukWindow"
+  },
+  {
+   "id": "FROST_THRUST",
+   "name": "서릿발 찌르기",
+   "basePower": 12,
+   "coinPower": 5,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 5.0,
+   "sanityCost": 0,
+   "attackInterval": 0.55,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack1"
+   ],
+   "range": 4.0,
+   "angle": 60,
+   "knockback": 6.0,
+   "windup": 0.45,
+   "lunge": 2.5,
+   "description": "얼음 창으로 두 번 곧게 찌른다. 합 가능. \"고래는 한 마리도 못 내보낸다!\"",
+   "attribute": "Blue",
+   "motif": "Thrust",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FROST_SWEEP",
+   "name": "빙결 휘두르기",
+   "basePower": 14,
+   "coinPower": 6,
+   "coinCount": 2,
+   "damageMultiplier": 1.05,
+   "cooldown": 8.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack2",
+    "Attack2"
+   ],
+   "range": 4.2,
+   "angle": 220,
+   "knockback": 9.0,
+   "windup": 0.55,
+   "description": "창을 크게 휘둘러 앞을 넓게 얼린다. 맞으면 몸이 무거워진다(침잠). 합 가능.",
+   "attribute": "Blue",
+   "motif": "Slash",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FROST_SLAM",
+   "name": "빙하 내려찍기",
+   "basePower": 22,
+   "coinPower": 8,
+   "coinCount": 1,
+   "damageMultiplier": 1.25,
+   "cooldown": 12.0,
+   "sanityCost": 0,
+   "attackInterval": 0.8,
+   "hitTime": 0.43,
+   "recovery": 1.0,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 4.2,
+   "angle": 360,
+   "knockback": 14.0,
+   "windup": 0.85,
+   "description": "뛰어올라 창끝으로 땅을 내려찍는다. 둘레 4m 에 얼음 가시가 솟는다. 합 불가.",
+   "attribute": "Blue",
+   "motif": "Smash",
+   "energyCost": 0,
+   "energyGain": 6,
+   "tremorBurst": false,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      1
+     ],
+     "tails": [
+      1,
+      1
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 4.2,
+   "canBeClashed": false,
+   "vfx": "Shockwave"
+  },
+  {
+   "id": "FROST_ICICLE",
+   "name": "고드름 투척",
+   "basePower": 8,
+   "coinPower": 4,
+   "coinCount": 3,
+   "damageMultiplier": 0.85,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 16.0,
+   "angle": 30,
+   "knockback": 3.0,
+   "windup": 0.45,
+   "description": "창끝에서 고드름을 부채꼴로 던진다. 얼음 갑옷이 깨질수록 더 많이 던진다(3~6개).",
+   "attribute": "Blue",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Arrow",
+   "projectileSpeed": 16.0,
+   "projectileRadius": 0.3,
+   "projectileHoming": 10.0,
+   "projectileCount": 3,
+   "projectileSpread": 20.0
+  },
+  {
+   "id": "FROST_SHOUT",
+   "name": "한파 호령",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 30.0,
+   "sanityCost": 0,
+   "attackInterval": 0.4,
+   "hitTime": 0.47,
+   "recovery": 0.9,
+   "animations": [
+    "Shout",
+    "-"
+   ],
+   "range": 6.0,
+   "angle": 360,
+   "knockback": 10.0,
+   "windup": 0.5,
+   "description": "2단계 — \"노역장은 내 구역이다!\" 냉기를 터뜨려 둘레 6m 를 얼리고 얼음 갑옷을 3겹으로 되살린다. 합 불가.",
+   "attribute": "Blue",
+   "motif": "Bomb",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      2,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "PowerDown",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 6.0,
+   "canBeClashed": false,
+   "vfx": "Shockwave"
+  },
+  {
+   "id": "FROST_BLIZZARD",
+   "name": "눈보라 휘몰이",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 4,
+   "damageMultiplier": 0.8,
+   "cooldown": 13.0,
+   "sanityCost": 0,
+   "attackInterval": 0.3,
+   "hitTime": 0.37,
+   "recovery": 0.8,
+   "animations": [
+    "Attack2",
+    "-",
+    "-",
+    "-"
+   ],
+   "range": 5.0,
+   "angle": 360,
+   "knockback": 5.0,
+   "windup": 0.6,
+   "description": "2단계 — 창을 옆으로 뻗고 한 바퀴 돌며 눈보라로 둘레 5m 를 네 번 할퀸다. 합 불가.",
+   "attribute": "Blue",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 5.0,
+   "canBeClashed": false
+  },
+  {
+   "id": "FROST_RAIN",
+   "name": "고드름 비",
+   "basePower": 10,
+   "coinPower": 4,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 11.0,
+   "sanityCost": 0,
+   "attackInterval": 0.7,
+   "hitTime": 0.47,
+   "recovery": 0.8,
+   "animations": [
+    "Shout"
+   ],
+   "range": 16.0,
+   "angle": 360,
+   "knockback": 3.0,
+   "windup": 0.7,
+   "description": "2단계 — 창을 치켜들어 천장에서 고드름 여섯 개를 떨어뜨린다. 떨어질 자리가 미리 보인다. 맞으면 냉기 +2. 합 불가.",
+   "attribute": "Blue",
+   "motif": "Barrage",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "canBeClashed": false,
+   "projectileKind": "Arrow",
+   "projectileRadius": 0.3,
+   "projectileLob": true,
+   "projectileCount": 6,
+   "lobTime": 1.1,
+   "lobScatter": 4.0,
+   "areaRadius": 1.8
+  },
+  {
+   "id": "FROST_GLACIER",
+   "name": "만년설 감옥",
+   "basePower": 30,
+   "coinPower": 10,
+   "coinCount": 1,
+   "damageMultiplier": 1.5,
+   "cooldown": 40.0,
+   "sanityCost": 0,
+   "attackInterval": 1.0,
+   "hitTime": 0.43,
+   "recovery": 1.6,
+   "animations": [
+    "Attack3"
+   ],
+   "range": 6.0,
+   "angle": 360,
+   "knockback": 18.0,
+   "windup": 1.3,
+   "unblockable": true,
+   "description": "필살기 — 체력 25% 에서 한 번. 노역장 바닥 전체를 얼려 둘레 6m 를 얼음 감옥에 가둔다. 방어 불가 · 합 불가 · 회피는 가능.",
+   "attribute": "Purple",
+   "motif": "Leap",
+   "energyCost": 0,
+   "energyGain": 10,
+   "tremorBurst": false,
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      6,
+      3
+     ],
+     "tails": [
+      4,
+      2
+     ]
+    }
+   ],
+   "isAreaAttack": true,
+   "areaRadius": 6.0,
+   "canBeClashed": false,
+   "vfx": "Shockwave",
+   "canBeEvaded": true
+  },
+  {
+   "id": "REBEL_THRUST",
+   "name": "반란 창 찌르기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack1"
+   ],
+   "range": 2.8,
+   "angle": 60,
+   "knockback": 5.0,
+   "windup": 0.4,
+   "lunge": 2.0,
+   "description": "\"고래를 놓아주는 여왕은 여왕이 아니다!\" 짧은 얼음 창으로 두 번 찌른다. 합 가능.",
+   "attribute": "Blue",
+   "motif": "Thrust"
+  },
+  {
+   "id": "REBEL_SWEEP",
+   "name": "반란 창 휘두르기",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 1,
+   "damageMultiplier": 0.95,
+   "cooldown": 7.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.6,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 3.0,
+   "angle": 160,
+   "knockback": 7.0,
+   "windup": 0.5,
+   "description": "창을 옆으로 크게 휘둘러 앞을 쓸어낸다. 맞으면 몸이 조금 무거워진다(침잠). 합 가능.",
+   "attribute": "Blue",
+   "motif": "Slash",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "FLYWHALE_RAM",
+   "name": "윙윙 박치기",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 1.0,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.5,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1",
+    "Attack1"
+   ],
+   "range": 2.4,
+   "angle": 100,
+   "knockback": 6.0,
+   "windup": 0.4,
+   "lunge": 7.0,
+   "description": "잠자리 날개를 윙윙 떨며 머리부터 들이받는다. 두 번.",
+   "attribute": "Blue",
+   "motif": "Rush",
+   "status": [
+    {
+     "type": "Tremor",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "lungeTime": 0.3
+  },
+  {
+   "id": "FLYWHALE_SPIT",
+   "name": "물방울 침",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack2",
+    "Attack2"
+   ],
+   "range": 12.0,
+   "angle": 30,
+   "knockback": 2.0,
+   "windup": 0.45,
+   "description": "주둥이로 끈적한 물방울을 퉤퉤 뱉는다. 맞으면 몸이 무거워진다(침잠).",
+   "attribute": "Blue",
+   "motif": "Bubbles",
+   "status": [
+    {
+     "type": "Sinking",
+     "heads": [
+      1,
+      2
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Bubble",
+   "projectileSpeed": 9.0,
+   "projectileRadius": 0.3,
+   "projectileHoming": 15.0
+  },
+  {
+   "id": "MINIDUCK_PECK",
+   "name": "꽥 쪼기",
+   "basePower": 7,
+   "coinPower": 3,
+   "coinCount": 3,
+   "damageMultiplier": 0.9,
+   "cooldown": 4.0,
+   "sanityCost": 0,
+   "attackInterval": 0.35,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack1"
+   ],
+   "range": 2.2,
+   "angle": 100,
+   "knockback": 4.0,
+   "windup": 0.35,
+   "lunge": 4.0,
+   "description": "\"하프프 놈이다꽥!\" 부리로 콕콕콕 세 번 쪼아 댄다.",
+   "attribute": "Yellow",
+   "motif": "Flurry",
+   "status": [
+    {
+     "type": "Bleed",
+     "heads": [
+      1,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MINIDUCK_FEATHER",
+   "name": "번개 깃털",
+   "basePower": 8,
+   "coinPower": 3,
+   "coinCount": 2,
+   "damageMultiplier": 0.9,
+   "cooldown": 6.0,
+   "sanityCost": 0,
+   "attackInterval": 0.6,
+   "hitTime": 0.37,
+   "recovery": 0.5,
+   "animations": [
+    "Attack2"
+   ],
+   "range": 14.0,
+   "angle": 30,
+   "knockback": 2.0,
+   "windup": 0.5,
+   "description": "날개를 털어 번개 깃털을 두 갈래로 날린다. 맞으면 찌릿(마비).",
+   "attribute": "Yellow",
+   "motif": "Throw",
+   "status": [
+    {
+     "type": "Paralysis",
+     "heads": [
+      0,
+      1
+     ],
+     "tails": [
+      0,
+      0
+     ]
+    }
+   ],
+   "isProjectile": true,
+   "projectileKind": "Arrow",
+   "projectileSpeed": 15.0,
+   "projectileRadius": 0.28,
+   "projectileHoming": 10.0,
+   "projectileCount": 2,
+   "projectileSpread": 22.0
+  }
+ ],
+ "quests": [
+  {
+   "id": "peanut_craving",
+   "title": "땅콩빵이 먹고 싶은 조랭이",
+   "giver": "조랭이",
+   "summary": "배고픈 조랭이에게 땅콩빵 조각 두 개를 가져다주자. 땅콩빵은 산 쪽에 있고, 때리면 조각이 떨어진다.",
+   "itemId": "peanut_piece",
+   "itemName": "땅콩빵 조각",
+   "itemCount": 2,
+   "rewardExp": 120,
+   "rewardGold": 50,
+   "rewardItems": [
+    [
+     "potion_red",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "grumpy_king",
+   "title": "삐진 고래고래 임금님",
+   "giver": "철썩이",
+   "summary": "바다 밑 용궁의 고래고래 임금님이 생일 케이크 딸기를 잃어버려 단단히 삐졌다. 용궁 결투장에서 임금님과 겨뤄 기분을 풀어 주고, 친구의 증표를 받아 오자.",
+   "itemId": "royal_pearl",
+   "itemName": "임금님의 무지개 진주",
+   "itemCount": 1,
+   "rewardExp": 1500,
+   "rewardGold": 600,
+   "rewardItems": [
+    [
+     "potion_red",
+     3
+    ],
+    [
+     "potion_blue",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "queen_lamps",
+   "title": "여왕의 등불",
+   "giver": "하프물범 여왕",
+   "summary": "구래성 알현실의 큰 샹들리에가 하나둘 꺼져 간다. 등불을 밝히는 데는 곰곰이가 겨울잠용으로 모아 둔 진한 곰기름이 제일이라고. 보스 웨이브의 곰곰이를 쓰러뜨려 곰기름 두 병을 여왕에게 바치자.",
+   "itemId": "bear_oil",
+   "itemName": "곰기름",
+   "itemCount": 2,
+   "rewardExp": 1800,
+   "rewardGold": 800,
+   "rewardItems": [
+    [
+     "potion_red",
+     3
+    ],
+    [
+     "shard_star",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "fisher_flounder",
+   "title": "철썩이의 넙치 요리",
+   "giver": "철썩이",
+   "summary": "어부 철썩이가 오랜만에 넙치 요리를 하고 싶어 한다. 선착장 다리의 낚시터에서 넙치 세 마리를 낚아 가져다주자. 느낌표가 뜨면 재빨리 클릭, 그다음엔 연타!",
+   "itemId": "fish_flounder",
+   "itemName": "넙치",
+   "itemCount": 3,
+   "rewardExp": 600,
+   "rewardGold": 300,
+   "rewardItems": [
+    [
+     "potion_red",
+     2
+    ],
+    [
+     "fish_salmon",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "queen_letter",
+   "title": "구름 위로 보내는 친서",
+   "giver": "하프물범 여왕",
+   "summary": "여왕 하프리나가 천상국과 동맹을 맺고 싶어 한다. 고래국의 벗인 천상국은 하프프를 원수로 여긴다. 풍선고래 열기구를 타고 올라가, 메인홀의 황제오리 뇌황에게 동맹을 청하는 친서를 전하고 답신을 받아 오자.",
+   "itemId": "emperor_reply",
+   "itemName": "황제의 답신",
+   "itemCount": 1,
+   "rewardExp": 2600,
+   "rewardGold": 1200,
+   "rewardItems": [
+    [
+     "potion_red",
+     3
+    ],
+    [
+     "potion_blue",
+     2
+    ],
+    [
+     "shard_star",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "legend_books",
+   "title": "흩어진 전설의 책",
+   "giver": "하프물범 사서",
+   "summary": "왕궁 도서관의 사서가 「레인보우 딸기의 전설」 다섯 권을 잃어버렸다. 서고 높은 층 · 사다리 위 · 숨은 구석에서 은은히 빛나는 책을 찾아 읽고 사서에게 돌려주자. 순서는 상관없다.",
+   "itemId": "legend_book",
+   "itemName": "전설의 책",
+   "itemCount": 5,
+   "rewardExp": 1800,
+   "rewardGold": 800,
+   "rewardItems": [
+    [
+     "rainbow_clue",
+     1
+    ],
+    [
+     "potion_blue",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "whale_release",
+   "title": "바다로 돌아가는 길",
+   "giver": "간수 하프",
+   "summary": "황제오리는 붙잡힌 고래들이 바다로 돌아가야 동맹을 맺겠다고 했다. 도서관에서 얻은 레인보우 딸기의 단서를 여왕에게 보여 주고 마음을 돌려, 고래 석방 명령서를 지하 노역장의 간수에게 전하자.",
+   "itemId": "release_order",
+   "itemName": "고래 석방 명령서",
+   "itemCount": 1,
+   "rewardExp": 2200,
+   "rewardGold": 900,
+   "rewardItems": [
+    [
+     "potion_red",
+     2
+    ],
+    [
+     "shard_star",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "frost_key",
+   "title": "서릿발의 반란",
+   "giver": "하프물범 여왕",
+   "summary": "여왕의 허락으로 감방이 열리자, 고래 석방에 반대한 서릿발 장군의 반란 하프들이 노역장으로 들이닥쳤다! 탈출한 고래들 편에 서서 반란군을 막고(고래가 3마리 이하로 줄면 실패), 알현실까지 쳐들어온 서릿발 장군을 꺾어 장군의 서릿발 열쇠를 여왕에게 바치자.",
+   "itemId": "frost_key",
+   "itemName": "서릿발 열쇠",
+   "itemCount": 1,
+   "rewardExp": 3400,
+   "rewardGold": 1500,
+   "rewardItems": [
+    [
+     "potion_red",
+     3
+    ],
+    [
+     "potion_blue",
+     2
+    ],
+    [
+     "frost_shard",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "triple_pact",
+   "title": "세 나라의 약속",
+   "giver": "하프물범 여왕",
+   "summary": "고래들이 바다로 돌아갔다. 천상국의 황제오리 콰과광에게 이 소식을 전하고, 고래국 · 천상국 · 하프프 세 나라의 동맹 서약서를 받아 여왕에게 돌아가자.",
+   "itemId": "alliance_pact",
+   "itemName": "삼국 동맹 서약서",
+   "itemCount": 1,
+   "rewardExp": 4200,
+   "rewardGold": 2000,
+   "rewardItems": [
+    [
+     "potion_red",
+     3
+    ],
+    [
+     "potion_blue",
+     3
+    ],
+    [
+     "trident_shard",
+     1
+    ],
+    [
+     "thunder_crystal",
+     4
+    ]
+   ]
+  }
+ ],
+ "quest_ids": {
+  "PeanutCraving": "peanut_craving",
+  "GrumpyKing": "grumpy_king",
+  "QueenLamps": "queen_lamps",
+  "FisherFlounder": "fisher_flounder",
+  "QueenLetter": "queen_letter",
+  "LegendBooks": "legend_books",
+  "WhaleRelease": "whale_release",
+  "FrostKey": "frost_key",
+  "TriplePact": "triple_pact",
+  "WhalesFreed": "whales_freed",
+  "FrostDefeated": "frost_defeated",
+  "QueenMet": "queen_met"
+ },
+ "hunts": [
+  {
+   "id": "hunt_pinkcube",
+   "title": "말랑이가 빨래를 깔고 앉았어요",
+   "giver": "몽글이",
+   "zoneId": "zone_jelly",
+   "zoneName": "말랑말랑 풀밭",
+   "zoneBx": 20.0,
+   "zoneBy": -45.0,
+   "zoneRadius": 10.0,
+   "monsterKind": "PinkCube",
+   "monsterName": "핑크큐브말랑이",
+   "need": 5,
+   "baseExp": 150,
+   "baseGold": 60,
+   "minLevel": 1,
+   "maxAlive": 4,
+   "intro": [
+    "surprised|Surprised|여행자님! 큰일, 큰일이에요! 제 목도리가… 제 목도리가요!",
+    "sad|Sad|어제 말랑말랑 풀밭에 빨래를 널어 놨는데, 핑크큐브말랑이들이 통통 튀어 와서 그 위에 철퍽 앉아 버렸어요.",
+    "troubled|No|비켜 달라고 했더니 더 신나서 통통 튀어요… 이제 목도리에서 딸기젤리 냄새가 나요.",
+    "happy|Talk|말랑이 다섯 마리만 혼내 주시면, 나머지는 놀라서 비켜 줄 거예요! 도와주실 거죠?"
+   ],
+   "accept": [
+    "happy|QuestAccept|와아! 역시 털복숭이 여행자님! 말랑말랑 풀밭은 마을에서 서쪽으로 조금만 가면 있어요.",
+    "normal|Yes|분홍 젤리가 통통 튀는 게 보이면 거기예요! 몸통박치기는 생각보다 아프니까 조심하세요!"
+   ],
+   "decline": "sad|Sad|흑… 오늘은 목도리 없이 지내야겠네요. 마음 바뀌면 꼭 와 주세요!",
+   "waiting": "troubled|No|말랑이들이 아직 빨래 위에서 통통거려요… (지금 {n}/{need}마리)",
+   "hint": "normal|Talk|{zone}은 서쪽이에요. 몸을 쭈욱 늘이는 공격은 옆으로 피하세요!",
+   "ready": "surprised|Surprised|어?! 풀밭이 조용해졌어요! 여행자님이 해내셨군요!",
+   "thanks": "happy|Laugh|목도리가 무사해요! 딸기젤리 냄새는… 음, 이것도 나름 괜찮네요. 헤헤.",
+   "reward": "normal|Yes|이건 빨래 지켜 준 값이에요. 받아 주세요!",
+   "repeats": [
+    "troubled|No|여행자님… 말랑이들이 또 왔어요. 이번엔 이불 빨래 위에서 통통 튀고 있어요!",
+    "surprised|Surprised|큰일이에요! 말랑이들이 빨래집게를 전부 꿀꺽 삼켜 버렸어요!",
+    "sad|Sad|오늘 말린 양말에서도 젤리 냄새가 나요… 말랑이들 좀 다시 쫓아 주세요!"
+   ]
+  },
+  {
+   "id": "hunt_shadow",
+   "title": "꼬물이는 그림자가 무서워",
+   "giver": "꼬물이",
+   "zoneId": "zone_shadow",
+   "zoneName": "어둑어둑 뒷골목",
+   "zoneBx": 58.0,
+   "zoneBy": 0.0,
+   "zoneRadius": 9.0,
+   "monsterKind": "ShadowBlob",
+   "monsterName": "그림자",
+   "need": 6,
+   "baseExp": 130,
+   "baseGold": 50,
+   "minLevel": 2,
+   "maxAlive": 5,
+   "intro": [
+    "sad|Sad|흐엉… 여, 여행자님… 꼬물이 무서워요…",
+    "troubled|No|동쪽 마을 뒷골목에 시커먼 그림자들이 꿈틀꿈틀 돌아다녀요. 밤마다 우리 집 창문을 똑똑 두드려요!",
+    "sad|Sad|엄마는 그냥 나뭇가지 그림자래요. 근데 나뭇가지는 '꾸르륵' 소리를 안 내잖아요…",
+    "normal|Talk|여행자님은 반짝반짝 칼이 있으니까… 그림자 여섯 마리만 쫓아내 주세요. 그럼 꼬물이 오늘 밤 혼자 잘 수 있어요!"
+   ],
+   "accept": [
+    "happy|QuestAccept|진짜요?! 여행자님 최고! 어둑어둑 뒷골목은 동쪽, 동쪽 마을 가는 길이에요!",
+    "normal|Yes|꼬물이는 여기서 이불 뒤집어쓰고 응원할게요. 힘내라, 힘내라!"
+   ],
+   "decline": "sad|Sad|그, 그럼… 오늘 밤도 불 켜고 자야겠다… 히잉.",
+   "waiting": "troubled|No|아직 창문 똑똑 소리가 나요… (지금 {n}/{need}마리)",
+   "hint": "normal|Talk|그림자는 약하지만 몰려다녀요. {zone}은 동쪽이에요!",
+   "ready": "surprised|Surprised|어? 어어? 창문 소리가 안 나요! 여행자님이 다 쫓아낸 거예요?!",
+   "thanks": "happy|Laugh|꼬물이 이제 하나도 안 무서워요! …아니, 쬐끔은 무서워요. 그래도 괜찮아요!",
+   "reward": "normal|Yes|이거 꼬물이 저금통에서 꺼냈어요. 여행자님 주는 거예요!",
+   "repeats": [
+    "sad|Sad|여행자님… 그림자들이 또 왔어요. 이번엔 꼬물이 신발을 숨겼어요!",
+    "troubled|No|그림자들이 꼬물이 그림자랑 바꿔치기하려고 해요! 진짜예요!",
+    "surprised|Surprised|어젯밤에 그림자가 '꾸르륵' 했어요! 두 번이나요!"
+   ]
+  },
+  {
+   "id": "hunt_bear",
+   "title": "낮잠 도둑 잠꾸러기 곰",
+   "giver": "포실이",
+   "zoneId": "zone_nap",
+   "zoneName": "꾸벅꾸벅 숲",
+   "zoneBx": 6.0,
+   "zoneBy": 26.0,
+   "zoneRadius": 10.0,
+   "monsterKind": "SleepyBear",
+   "monsterName": "잠꾸러기 곰",
+   "need": 3,
+   "baseExp": 220,
+   "baseGold": 90,
+   "minLevel": 3,
+   "maxAlive": 3,
+   "intro": [
+    "troubled|No|하아암… 아, 죄송해요 여행자님. 요즘 한숨도 못 자서요…",
+    "normal|Talk|꾸벅꾸벅 숲에 잠꾸러기 곰들이 이사를 왔거든요. 코 고는 소리가 '드르렁 쿠와앙!' 하고 마을까지 들려요.",
+    "sad|Sad|게다가 제 낮잠용 해먹까지 가져가서 자기들끼리 돌아가며 누워 있어요… 제 해먹인데요!",
+    "normal|Talk|곰 세 마리만 혼내서 쫓아 주시면 안 될까요? 다른 곰들도 겁먹고 조용해질 거예요."
+   ],
+   "accept": [
+    "happy|QuestAccept|정말요? 고마워요! 꾸벅꾸벅 숲은 마을 북동쪽, 나무가 많은 곳이에요.",
+    "troubled|No|곰들이 졸린 척하다가 갑자기 앞발을 휘두르니까 꼭 조심하세요! 하아암…"
+   ],
+   "decline": "sad|Sad|괜찮아요… 귀마개 두 겹이면 버틸 수 있을 거예요. 아마도요…",
+   "waiting": "troubled|No|드르렁… 아직도 들려요… (지금 {n}/{need}마리)",
+   "hint": "normal|Talk|{zone}은 북동쪽이에요. 곰은 튼튼하니까 체력을 잘 보면서 싸우세요!",
+   "ready": "surprised|Surprised|어머… 조용해요. 새소리가 들려요! 여행자님이 해내셨군요!",
+   "thanks": "happy|Laugh|해먹도 돌아왔어요! 이제 실컷 낮잠… 아, 보상부터 드려야죠. 헤헤.",
+   "reward": "normal|Yes|푹 잘 수 있게 해 준 고마움이에요. 받아 주세요!",
+   "repeats": [
+    "troubled|No|하아암… 여행자님, 곰들이 또 이사 왔어요. 이번엔 베개까지 챙겨 왔더라고요…",
+    "sad|Sad|곰들이 제 해먹을 또 가져갔어요. 이번엔 꽃무늬 해먹인데…!",
+    "surprised|Surprised|어젯밤 코 고는 소리에 지붕 위 솔방울이 다 떨어졌어요!"
+   ]
+  },
+  {
+   "id": "hunt_green",
+   "title": "톱니가 날아오는 땅콩밭",
+   "giver": "똘똘이",
+   "zoneId": "zone_rocks",
+   "zoneName": "와글와글 돌무더기",
+   "zoneBx": -34.0,
+   "zoneBy": -29.5,
+   "zoneRadius": 10.0,
+   "monsterKind": "GreenBlock",
+   "monsterName": "그린볼런",
+   "need": 4,
+   "baseExp": 260,
+   "baseGold": 110,
+   "minLevel": 4,
+   "maxAlive": 3,
+   "intro": [
+    "surprised|Surprised|피, 피해요! …아, 이번 건 그냥 솔방울이네. 휴우.",
+    "troubled|No|안녕하세요 여행자님. 저는 땅콩 농사를 짓는 똘똘이예요. 그런데 요즘 밭에 톱니가 날아와요.",
+    "sad|Sad|와글와글 돌무더기에 사는 그린볼런들이 톱니를 휙휙 던지거든요. 땅콩 새싹이 벌써 반이나 잘렸어요…",
+    "normal|Talk|그린볼런 네 마리만 혼내 주세요. 그 녀석들은 딱딱해서 우리 지느러미로는 어림도 없어요."
+   ],
+   "accept": [
+    "happy|QuestAccept|고마워요! 와글와글 돌무더기는 북서쪽, 큰 바위들 쪽이에요.",
+    "normal|Yes|날아오는 톱니는 원거리 공격으로 맞받아치거나 옆으로 피하세요. 그냥 맞으면 아파요!"
+   ],
+   "decline": "sad|Sad|그럼 저는 새싹들한테 투구라도 씌워 줘야겠네요… 도토리 껍질로요…",
+   "waiting": "troubled|No|아직도 톱니가 휙휙 날아와요… (지금 {n}/{need}마리)",
+   "hint": "normal|Talk|{zone}는 북서쪽이에요. 그린볼런은 느리니까 옆으로 돌아서 치세요!",
+   "ready": "surprised|Surprised|어? 톱니 소리가 멈췄어요! 여행자님, 혹시…?",
+   "thanks": "happy|Laugh|새싹들이 다시 쑥쑥 자라요! 올가을엔 땅콩빵을 산더미만큼 구울 수 있겠어요!",
+   "reward": "normal|Yes|땅콩 팔아서 모은 금화예요. 땅콩빵 나오면 제일 먼저 드릴게요!",
+   "repeats": [
+    "troubled|No|여행자님… 그린볼런들이 또 와글와글 모였어요. 이번엔 허수아비 모자를 톱니로 잘랐어요!",
+    "surprised|Surprised|톱니가 제 꼬리지느러미 바로 옆에 꽂혔어요! 깜짝이야!",
+    "sad|Sad|그린볼런들이 땅콩 새싹으로 블럭 쌓기 놀이를 해요… 제발 도와주세요!"
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "id": "craft_laser",
+   "result": "laser_blader",
+   "showcase": true,
+   "note": "방망이 조각을 대각선으로, 반대 대각선엔 사골곰뼈, 한가운데 무지개 진주. 푸른 광선검이 깨어난다.",
+   "pattern": [
+    "A.B",
+    ".C.",
+    "B.A"
+   ],
+   "keys": "A=bat_alloy B=bear_bone C=rainbow_pearl"
+  },
+  {
+   "id": "craft_peanut",
+   "result": "peanut_bread",
+   "note": "땅콩빵 조각 9개로 작업대를 꽉 채우면 동그란 땅콩빵이 된다.",
+   "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+   ],
+   "keys": "P=peanut_piece"
+  },
+  {
+   "id": "craft_honey",
+   "result": "honey_peanut_bread",
+   "note": "땅콩빵 + 꿀. 어디에 놓아도 된다. 성문 지기 맨두가 제일 좋아하는 빵.",
+   "shapeless": [
+    "peanut_bread",
+    "honey"
+   ]
+  },
+  {
+   "id": "craft_spin",
+   "result": "spin_blades",
+   "note": "네 귀퉁이에 별 조각, 가운데 줄에 불씨 가루 · 은빛 깃털 · 불씨 가루.",
+   "pattern": [
+    "S.S",
+    "DFD",
+    "S.S"
+   ],
+   "keys": "S=shard_star D=dust_fire F=feather_silver"
+  },
+  {
+   "id": "craft_pillow",
+   "result": "pillow_shield",
+   "note": "별 조각 사이에 은빛 깃털을 세로로 두 줄.",
+   "pattern": [
+    "SFS",
+    "SFS"
+   ],
+   "keys": "S=shard_star F=feather_silver"
+  },
+  {
+   "id": "craft_headband",
+   "result": "headband_blue",
+   "note": "별 조각 · 은빛 깃털 · 별 조각을 한 줄로.",
+   "pattern": [
+    "SFS"
+   ],
+   "keys": "S=shard_star F=feather_silver"
+  },
+  {
+   "id": "craft_pearl_ring",
+   "result": "ring_pearl",
+   "note": "무지개 진주를 별 조각 네 개로 감싼다.",
+   "pattern": [
+    ".S.",
+    "SPS",
+    ".S."
+   ],
+   "keys": "S=shard_star P=rainbow_pearl"
+  },
+  {
+   "id": "craft_core_charm",
+   "result": "charm_tremor",
+   "note": "맨두의 진동 코어 위아래로 불씨 가루.",
+   "pattern": [
+    "D",
+    "M",
+    "D"
+   ],
+   "keys": "D=dust_fire M=mandu_core"
+  },
+  {
+   "id": "craft_thunder_sword",
+   "result": "sword_thunder",
+   "showcase": true,
+   "note": "금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다.",
+   "pattern": [
+    "C.C",
+    ".T.",
+    "C.C"
+   ],
+   "keys": "C=thunder_crystal T=trident_shard"
+  },
+  {
+   "id": "craft_frost_sword",
+   "result": "sword_rime",
+   "note": "서릿발 조각 넷을 십자로, 가운데 철 광석. 칼날에 서리가 앉는다.",
+   "pattern": [
+    ".F.",
+    "FIF",
+    ".F."
+   ],
+   "keys": "F=frost_shard I=ore_iron"
+  }
+ ],
+ "monsters": [
+  {
+   "model": "PinkCube",
+   "displayName": "핑크큐브말랑이",
+   "attribute": "Red",
+   "health": 40.0,
+   "stagger": 70.0,
+   "speed": 2.8,
+   "radius": 0.32,
+   "height": 0.62,
+   "exp": 35,
+   "score": 10,
+   "minWave": 1,
+   "maxPerWave": 0,
+   "skills": [
+    "CUBE_BOUNCE",
+    "CUBE_STRETCH",
+    "CUBE_TRIPLE"
+   ]
+  },
+  {
+   "model": "GreenBlock",
+   "displayName": "그린볼런",
+   "attribute": "Green",
+   "health": 85.0,
+   "stagger": 140.0,
+   "speed": 1.5,
+   "radius": 0.36,
+   "height": 0.66,
+   "exp": 60,
+   "score": 18,
+   "minWave": 2,
+   "maxPerWave": 2,
+   "skills": [
+    "BLOCK_GEAR",
+    "BLOCK_RAM"
+   ]
+  },
+  {
+   "model": "Mandu",
+   "displayName": "맨두",
+   "attribute": "Yellow",
+   "health": 900.0,
+   "stagger": 320.0,
+   "speed": 3.8,
+   "radius": 0.62,
+   "height": 1.3,
+   "exp": 320,
+   "score": 150,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "MANDU_BEAT",
+    "MANDU_HOMERUN",
+    "MANDU_CHARGE",
+    "MANDU_CHOMP"
+   ]
+  },
+  {
+   "model": "FlyWhale",
+   "displayName": "날파리 고래",
+   "attribute": "Blue",
+   "health": 80.0,
+   "stagger": 60.0,
+   "speed": 4.2,
+   "radius": 0.45,
+   "height": 2.0,
+   "exp": 45,
+   "score": 25,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "FLYWHALE_RAM",
+    "FLYWHALE_SPIT"
+   ]
+  },
+  {
+   "model": "MiniDuck",
+   "displayName": "미니 오리 정찰병",
+   "attribute": "Yellow",
+   "health": 65.0,
+   "stagger": 50.0,
+   "speed": 4.6,
+   "radius": 0.4,
+   "height": 1.9,
+   "exp": 40,
+   "score": 25,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "MINIDUCK_PECK",
+    "MINIDUCK_FEATHER"
+   ]
+  },
+  {
+   "model": "GoSunsin",
+   "displayName": "고순신",
+   "attribute": "Blue",
+   "health": 1500.0,
+   "stagger": 460.0,
+   "speed": 3.6,
+   "radius": 0.45,
+   "height": 2.25,
+   "exp": 650,
+   "score": 400,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "GOSUN_CRANE",
+    "GOSUN_SWEEP",
+    "GOSUN_CLEAVE",
+    "GOSUN_RUSH",
+    "GOSUN_ARROW",
+    "GOSUN_RAIN"
+   ]
+  },
+  {
+   "model": "EmperorDuck",
+   "displayName": "황제오리 콰과광",
+   "attribute": "Yellow",
+   "health": 1700.0,
+   "stagger": 480.0,
+   "speed": 3.4,
+   "radius": 0.6,
+   "height": 2.6,
+   "exp": 700,
+   "score": 400,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "EMP_THRUST",
+    "EMP_SWEEP",
+    "EMP_HAMMER",
+    "EMP_BOLT"
+   ]
+  },
+  {
+   "model": "FrostGeneral",
+   "displayName": "서릿발 장군",
+   "attribute": "Blue",
+   "health": 1300.0,
+   "stagger": 420.0,
+   "speed": 3.5,
+   "radius": 0.4,
+   "height": 1.05,
+   "exp": 560,
+   "score": 350,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "FROST_THRUST",
+    "FROST_SWEEP",
+    "FROST_SLAM",
+    "FROST_ICICLE"
+   ]
+  },
+  {
+   "model": "FrostRebel",
+   "displayName": "반란 하프 병사",
+   "attribute": "Blue",
+   "health": 150.0,
+   "stagger": 70.0,
+   "speed": 3.6,
+   "radius": 0.32,
+   "height": 0.8,
+   "exp": 45,
+   "score": 30,
+   "minWave": 999,
+   "maxPerWave": 0,
+   "skills": [
+    "REBEL_THRUST",
+    "REBEL_SWEEP"
+   ]
+  }
+ ],
+ "enemy_prefabs": [
+  "ShadowBlob",
+  "SleepyBear",
+  "Goraegorae",
+  "PinkCube",
+  "GreenBlock",
+  "Mandu",
+  "GoSunsin",
+  "FlyWhale",
+  "MiniDuck",
+  "EmperorDuck",
+  "FrostGeneral",
+  "FrostRebel"
+ ],
+ "constants": {
+  "Crafting/EmperorDuckMath.cs": {
+   "MaxStorm": 6,
+   "OverchargeKeep": 2,
+   "Phase2Floor": 1,
+   "Phase2At": 0.5,
+   "JudgmentAt": 0.25,
+   "StrikeInterval": 7.0,
+   "StrikeDelay": 1.1,
+   "StrikeRadius": 2.2,
+   "StrikeRing": 3.2,
+   "StrikeCount": 3,
+   "GuardRange": 4.0,
+   "GuardCooldown": 9.0,
+   "GuardSeconds": 0.9,
+   "BoltRange": 10.0,
+   "BoltCooldown": 6.0,
+   "JudgmentShockCap": 3,
+   "PatternReach": 8.4,
+   "PatternWidth": 2.2,
+   "PatternStarRadius": 7.2,
+   "PatternBoltSpacing": 1.8,
+   "OriStages": 3,
+   "OriDiagStep": 0.13,
+   "KirukCooldown": 30.0,
+   "KirukFirstAt": 14.0,
+   "KirukRange": 7.0,
+   "KirukWindow": 1.8,
+   "KirukBolts": 7,
+   "KirukBoltShare": 0.55,
+   "KirukForceLead": 0.6,
+   "KirukForceGrace": 1.4,
+   "KJCloud": 0.0,
+   "KJBeak": 0.8,
+   "KJBolts": 1.5,
+   "KJSun": 5.5,
+   "KJDescend": 6.5,
+   "KJStrike": 8.0,
+   "KJEnd": 9.0,
+   "KJStagger": 1.0,
+   "KJBeakImpact": 1.3,
+   "KJStrikeImpact": 8.35,
+   "KirukMinGap": 0.28
+  },
+  "Crafting/FishMath.cs": {
+   "Rod": "fishing_rod",
+   "Whale": "whale",
+   "Best": "squid",
+   "WaitMin": 3.0,
+   "WaitMax": 9.0,
+   "BiteWindow": 0.7,
+   "ReelSeconds": 6.0,
+   "Decay": 0.18,
+   "Table": [
+    [
+     "fish_anchovy",
+     0.28,
+     "C",
+     8
+    ],
+    [
+     "fish_mackerel",
+     0.22,
+     "B",
+     11
+    ],
+    [
+     "fish_flounder",
+     0.16,
+     "B",
+     12
+    ],
+    [
+     "fish_snapper",
+     0.12,
+     "A",
+     15
+    ],
+    [
+     "fish_salmon",
+     0.08,
+     "S",
+     19
+    ],
+    [
+     "squid",
+     0.04,
+     "SS",
+     24
+    ],
+    [
+     "whale",
+     0.1,
+     "?",
+     14
+    ]
+   ]
+  },
+  "Crafting/FlightMath.cs": {
+   "WingsId": "minmi_wings",
+   "Speed": 7.0,
+   "FastSpeed": 12.0,
+   "FastDrain": 6.0,
+   "ClimbSpeed": 5.0,
+   "LandSpeed": 7.0,
+   "TakeoffLift": 2.2,
+   "MaxAboveGround": 60.0,
+   "MinAboveWater": 0.8
+  },
+  "Crafting/ForgeMath.cs": {
+   "MaxLevel": 5,
+   "GridSize": 3,
+   "GridCells": 9,
+   "Recipes": [
+    {
+     "id": "craft_laser",
+     "result": "laser_blader",
+     "showcase": true,
+     "note": "방망이 조각을 대각선으로, 반대 대각선엔 사골곰뼈, 한가운데 무지개 진주. 푸른 광선검이 깨어난다.",
+     "pattern": [
+      "A.B",
+      ".C.",
+      "B.A"
+     ],
+     "keys": "A=bat_alloy B=bear_bone C=rainbow_pearl"
+    },
+    {
+     "id": "craft_peanut",
+     "result": "peanut_bread",
+     "note": "땅콩빵 조각 9개로 작업대를 꽉 채우면 동그란 땅콩빵이 된다.",
+     "pattern": [
+      "PPP",
+      "PPP",
+      "PPP"
+     ],
+     "keys": "P=peanut_piece"
+    },
+    {
+     "id": "craft_honey",
+     "result": "honey_peanut_bread",
+     "note": "땅콩빵 + 꿀. 어디에 놓아도 된다. 성문 지기 맨두가 제일 좋아하는 빵.",
+     "shapeless": [
+      "peanut_bread",
+      "honey"
+     ]
+    },
+    {
+     "id": "craft_spin",
+     "result": "spin_blades",
+     "note": "네 귀퉁이에 별 조각, 가운데 줄에 불씨 가루 · 은빛 깃털 · 불씨 가루.",
+     "pattern": [
+      "S.S",
+      "DFD",
+      "S.S"
+     ],
+     "keys": "S=shard_star D=dust_fire F=feather_silver"
+    },
+    {
+     "id": "craft_pillow",
+     "result": "pillow_shield",
+     "note": "별 조각 사이에 은빛 깃털을 세로로 두 줄.",
+     "pattern": [
+      "SFS",
+      "SFS"
+     ],
+     "keys": "S=shard_star F=feather_silver"
+    },
+    {
+     "id": "craft_headband",
+     "result": "headband_blue",
+     "note": "별 조각 · 은빛 깃털 · 별 조각을 한 줄로.",
+     "pattern": [
+      "SFS"
+     ],
+     "keys": "S=shard_star F=feather_silver"
+    },
+    {
+     "id": "craft_pearl_ring",
+     "result": "ring_pearl",
+     "note": "무지개 진주를 별 조각 네 개로 감싼다.",
+     "pattern": [
+      ".S.",
+      "SPS",
+      ".S."
+     ],
+     "keys": "S=shard_star P=rainbow_pearl"
+    },
+    {
+     "id": "craft_core_charm",
+     "result": "charm_tremor",
+     "note": "맨두의 진동 코어 위아래로 불씨 가루.",
+     "pattern": [
+      "D",
+      "M",
+      "D"
+     ],
+     "keys": "D=dust_fire M=mandu_core"
+    },
+    {
+     "id": "craft_thunder_sword",
+     "result": "sword_thunder",
+     "showcase": true,
+     "note": "금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다.",
+     "pattern": [
+      "C.C",
+      ".T.",
+      "C.C"
+     ],
+     "keys": "C=thunder_crystal T=trident_shard"
+    },
+    {
+     "id": "craft_frost_sword",
+     "result": "sword_rime",
+     "note": "서릿발 조각 넷을 십자로, 가운데 철 광석. 칼날에 서리가 앉는다.",
+     "pattern": [
+      ".F.",
+      "FIF",
+      ".F."
+     ],
+     "keys": "F=frost_shard I=ore_iron"
+    }
+   ]
+  },
+  "Crafting/FrostGeneralMath.cs": {
+   "MaxArmor": 3,
+   "MaxChill": 5,
+   "IcicleRainChill": 2,
+   "ArmorCut": 0.15,
+   "RegenSeconds": 14.0,
+   "RegenSecondsPhase2": 10.0,
+   "Phase2At": 0.5,
+   "GlacierAt": 0.25,
+   "FreezeSeconds": 1.6,
+   "ChillMeltSeconds": 6.0
+  },
+  "Crafting/GoSunsinMath.cs": {
+   "MaxDrum": 5,
+   "Phase2Floor": 2,
+   "VolleyKeep": 2,
+   "CraneClashBonusCoins": 2,
+   "BowRange": 9.0,
+   "CounterRange": 4.0,
+   "CounterCooldown": 8.0,
+   "CounterGuard": 1.0,
+   "BowCooldown": 3.0,
+   "Phase2At": 0.5,
+   "ResolveAt": 0.25
+  },
+  "Crafting/MineMath.cs": {
+   "HitsPerRock": 3,
+   "Quota": 12,
+   "RespawnSeconds": 25.0,
+   "Rubble": "stone_rubble",
+   "Pickaxe": "prison_pickaxe",
+   "Ores": [
+    [
+     "ore_copper",
+     0.56
+    ],
+    [
+     "ore_iron",
+     0.2
+    ],
+    [
+     "ore_silver",
+     0.16
+    ],
+    [
+     "honey",
+     0.06
+    ],
+    [
+     "dolphin_stone",
+     0.02
+    ]
+   ]
+  },
+  "Crafting/RebellionMath.cs": {
+   "WhaleTotal": 20,
+   "LoseAt": 3,
+   "ReinforceAt": 2,
+   "RetryFloor": 12,
+   "GuardCount": 3,
+   "GeneralPlayerBias": 0.35,
+   "AllyAreaTaken": 0.35,
+   "AllyStaggerRatio": 0.4,
+   "ReleaseCount": 60,
+   "FirstWave": [
+    6,
+    5
+   ]
+  },
+  "Core/LevelMath.cs": {
+   "HealthPerLevel": 12.0,
+   "AttackPerLevel": 0.6,
+   "LevelsPerCoin": 3,
+   "MaxCoinBonus": 3,
+   "BossLevelBonus": 3,
+   "EnemyHealthPerLevel": 0.06,
+   "EnemyAttackPerLevel": 0.5,
+   "ExpPerLevelDiff": 0.1
+  },
+  "Core/EquipmentMath.cs": {
+   "ReferencePower": 10.0,
+   "BaseAttack": 10.0
+  },
+  "Core/VitalsMath.cs": {
+   "Base": 100,
+   "Exponent": 1.6
+  },
+  "Core/SaveFormat.cs": {
+   "ManualSlots": 3,
+   "AutoSlot": 3,
+   "SlotCount": 4
+  },
+  "World/OceanMath.cs": {
+   "G": 9.81,
+   "Spec": [
+    [
+     0.0,
+     22.0,
+     0.1
+    ],
+    [
+     28.0,
+     13.0,
+     0.09
+    ],
+    [
+     -35.0,
+     8.5,
+     0.08
+    ],
+    [
+     70.0,
+     5.0,
+     0.06
+    ]
+   ]
+  },
+  "Story/BetaEndingText.cs": {
+   "GameTitle": "민미의 모험",
+   "BetaTitle": "— 베타 테스트 완결 —",
+   "ClearId": "beta_clear",
+   "ShadowName": "??? — 정체를 알 수 없는 그림자",
+   "NextTitle": "다음 이야기 — 세 친구가 처음 만난 바다",
+   "Director": "이선우",
+   "Claude": "클로드 (Claude)",
+   "Thanks": "끝까지 함께해 준 당신",
+   "RewardTitle": "베타 클리어 보상",
+   "RewardItem": "WingsId",
+   "RewardLine": "「민미 날개」 — 장신구 칸에 끼우고 V 로 날아오르기 · Space 위로 · Ctrl 아래로 · V 다시 = 내려앉기",
+   "AfterLine": "베타 테스트는 여기까지지만, 모험은 계속됩니다. 하늘을 날아 세 나라를 마음껏 둘러보세요!",
+   "Story": [
+    "new Page(\"dawn\", \"그 후의 이야기\", false,\n                \"서릿발의 반란이 잠든 밤, 구래성의 감방은 모두 비었다.\",\n                \"예순 마리 고래가 바다로 돌아가던 날, 선착장의 파도는 유난히 높고 따뜻했다.\")",
+    "new Page(\"harpp\", \"하프프 — 땅의 왕국\", false,\n                \"여왕 하프리나는 끼룩 전쟁의 마지막 감옥을 허물고, 그 자리를 꽃이 피는 노역장으로 바꾸었다.\",\n                \"서릿발 장군은 벌로 꽃밭을 가꾼다. 투덜거리면서도, 얼음 대신 물을 주는 손길은 날마다 부드러워졌다.\",\n                \"도서관에는 다섯 권의 책이 다시 꽂혔다. 아이들은 이제 세 친구의 이야기를 전쟁이 아니라 약속으로 배운다.\")",
+    "new Page(\"sky\", \"천상국 — 하늘의 왕국\", false,\n                \"황제오리 콰과광은 정찰대의 창을 거두고, 구름길을 모두에게 열었다오리.\",\n                \"풍선고래 열기구가 하루에도 몇 번씩 하늘과 땅을 오간다.\",\n                \"콰르릉 대공은 손님맞이 축포를 너무 크게 쏘아 올려, 오늘도 형님에게 혼이 났다꽥.\")",
+    "new Page(\"sea\", \"고래바다왕국 — 바다의 왕국\", false,\n                \"돌아온 고래들은 가장 먼저, 반쯤 무너진 산호 도시를 다시 쌓아 올렸다.\",\n                \"고순신의 거북선은 더 이상 바다를 가로막지 않는다. 길 잃은 배를 항구까지 데려다주는 떠다니는 등대가 되었다.\",\n                \"용궁에서는 고래고래 임금님의 생일 파티가 밤새 이어진다. 올해 케이크의 딸기는, 다행히 아무도 먹지 않았다.\")",
+    "new Page(\"mural_1\", \"세 나라의 약속\", false,\n                \"그리고 봄. 남쪽 선착장에서 처음으로 「세 나라 바다 축제」가 열렸다.\",\n                \"하프의 노래, 오리의 번개 불꽃, 고래의 물기둥이 한 하늘 아래 어우러졌다.\",\n                \"아주 먼 옛날, 한 바다에서 함께 웃던 세 친구처럼.\",\n                \"그 한가운데에는 언제나 — 하얀 털복숭이, 민미가 있었다.\")"
+   ],
+   "Staff": [
+    [
+     "게임 디렉터",
+     [
+      "Director"
+     ]
+    ],
+    [
+     "기획 · 시나리오",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "프로그래밍",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "3D 모델링 · 애니메이션",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "UI · 그래픽 · 일러스트",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "사운드",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "레벨 디자인 · 전투 밸런스",
+     [
+      "Claude"
+     ]
+    ],
+    [
+     "테스트 · 디버깅",
+     [
+      "Claude"
+     ]
+    ]
+   ],
+   "Inspirations": [
+    "림버스 컴퍼니",
+    "라이브러리 오브 루이나",
+    "환장 RPG",
+    "준우정우"
+   ],
+   "Fonts": [
+    "빛의 계승자체",
+    "나눔명조"
+   ]
+  }
+ },
+ "controls": [
+  {
+   "key": "W A S D / Shift",
+   "action": "이동 / 달리기"
+  },
+  {
+   "key": "Space",
+   "action": "회피 — 회피 코인으로 판정"
+  },
+  {
+   "key": "좌클릭",
+   "action": "일반 공격 (코인 1~2개, 3연타)"
+  },
+  {
+   "key": "우클릭",
+   "action": "방어 — 피해 감소, 누른 직후는 패링"
+  },
+  {
+   "key": "Q / E / R",
+   "action": "연속 베기 · 불꽃 찌르기 · 별빛 난무"
+  },
+  {
+   "key": "Tab",
+   "action": "타깃 고정 / 해제"
+  },
+  {
+   "key": "I  ·  C  ·  K",
+   "action": "캐릭터 시트(가방 · 장비 · 스킬) · 도감"
+  },
+  {
+   "key": "1~4",
+   "action": "퀵슬롯 사용"
+  },
+  {
+   "key": "F  ·  G",
+   "action": "상호작용(대화 · 물범 길들이기 · 쓰다듬기) · 펫 기다려/따라와"
+  },
+  {
+   "key": "V",
+   "action": "날기 / 내려앉기 (민미 날개 — Space 위 · Ctrl 아래)"
+  },
+  {
+   "key": "M",
+   "action": "지도 펼치기 · 접기"
+  },
+  {
+   "key": "Esc",
+   "action": "휴식 메뉴"
+  }
+ ],
+ "save_fields": [
+  {
+   "type": "int",
+   "field": "version",
+   "default": "1"
+  },
+  {
+   "type": "string",
+   "field": "savedAt",
+   "default": ""
+  },
+  {
+   "type": "string",
+   "field": "scene",
+   "default": "\"Main\""
+  },
+  {
+   "type": "string",
+   "field": "place",
+   "default": "\"\""
+  },
+  {
+   "type": "double",
+   "field": "playSeconds",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "level",
+   "default": "1"
+  },
+  {
+   "type": "long",
+   "field": "exp",
+   "default": ""
+  },
+  {
+   "type": "float",
+   "field": "maxHealth",
+   "default": "100f"
+  },
+  {
+   "type": "float",
+   "field": "health",
+   "default": "100f"
+  },
+  {
+   "type": "int",
+   "field": "sanity",
+   "default": ""
+  },
+  {
+   "type": "float[]",
+   "field": "position",
+   "default": ""
+  },
+  {
+   "type": "float",
+   "field": "yaw",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "wave",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "score",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "kills",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "bossKills",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "clashWins",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "clashLosses",
+   "default": ""
+  },
+  {
+   "type": "int",
+   "field": "bestPower",
+   "default": ""
+  },
+  {
+   "type": "Inventory.State",
+   "field": "inventory",
+   "default": ""
+  },
+  {
+   "type": "PetData",
+   "field": "pet",
+   "default": ""
+  },
+  {
+   "type": "string[]",
+   "field": "quests",
+   "default": ""
+  },
+  {
+   "type": "string[]",
+   "field": "hunts",
+   "default": ""
+  }
+ ],
+ "scripts": [
+  {
+   "file": "Character/CharacterStats.cs",
+   "folder": "Character",
+   "lines": 140,
+   "types": "IDamageable Team SanityState CharacterStats ICombatant",
+   "summary": "모든 캐릭터(플레이어·적)가 공통으로 갖는 체력·정신력·방어 상태(명세 v2 3-1)."
+  },
+  {
+   "file": "Character/StaggerGauge.cs",
+   "folder": "Character",
+   "lines": 27,
+   "types": "StaggerGauge",
+   "summary": "경직 게이지(체력과 별개). 피해가 쌓여 최대치에 닿으면 '깨짐'(true 반환) → 게이지 0 으로 되돌림."
+  },
+  {
+   "file": "Coin/CoinSystem.cs",
+   "folder": "Coin",
+   "lines": 37,
+   "types": "CoinResult CoinMath CoinSystem",
+   "summary": "코인 하나의 판정 결과."
+  },
+  {
+   "file": "Combat/AttackContext.cs",
+   "folder": "Combat",
+   "lines": 30,
+   "types": "AttackContext",
+   "summary": "공격 하나(= 코인 하나)의 결과(명세 v2 4-2). 코인을 던지는 순간 만들어지고, 같은 공격의 피해·클래시 계산은 모두 이 값을 씀."
+  },
+  {
+   "file": "Combat/ClashManager.cs",
+   "folder": "Combat",
+   "lines": 238,
+   "types": "ClashResult ClashMode ClashOutcome ClashManager",
+   "summary": "StageCompare = 명세 v2: 지금 공격(코인 1개)의 위력만 비교. LimbusRounds = 림버스식: 양쪽 남은 코인을 매 라운드 다시 던져 지는 쪽이 코인 1개씩 잃음."
+  },
+  {
+   "file": "Combat/CombatCore.cs",
+   "folder": "Combat",
+   "lines": 33,
+   "types": "CombatState DamageCalculator HitStop Runner",
+   "summary": "캐릭터 행동 상태(설계서 2-2). Idle/Move 는 이동 여부로 자동 결정."
+  },
+  {
+   "file": "Combat/CombatResolver.cs",
+   "folder": "Combat",
+   "lines": 184,
+   "types": "CombatResolver",
+   "summary": "공격 대상 탐색과 피해 처리. <b>코인 판정(SkillExecutor, 공격마다 1번 → AttackContext)과 대상별 피해 판정(여기)을 분리.</b>"
+  },
+  {
+   "file": "Combat/LockOnSystem.cs",
+   "folder": "Combat",
+   "lines": 36,
+   "types": "LockOnSystem",
+   "summary": "Tab 타깃 고정: 화면 가운데에 가까운 적을 조준, 다시 누르면 해제. 대상이 죽거나 멀어지면 다음 적으로 넘어감."
+  },
+  {
+   "file": "Combat/Projectile.cs",
+   "folder": "Combat",
+   "lines": 328,
+   "types": "Projectile",
+   "summary": "원거리 투사체(SkillDefinition.isProjectile). 코인이 판정되면 CombatResolver.ResolveAttack 이 Launch → 이미 정해진 AttackContext(위력·앞뒷면)를 싣고 날아감."
+  },
+  {
+   "file": "Combat/ProjectilePattern.cs",
+   "folder": "Combat",
+   "lines": 25,
+   "types": "ProjectilePattern",
+   "summary": "여러 발 투사체 모양(순수 C# — status_tests). 회전 탄막 · 부채꼴 물방울 · 딸기 포물선."
+  },
+  {
+   "file": "Combat/SkillDefinition.cs",
+   "folder": "Combat",
+   "lines": 134,
+   "types": "CoinEffect SkillAttribute SkillMotif IllustrationSubject AreaShape SkillVfx ProjectileKind SkillAttributes SkillDefinition",
+   "summary": "스킬 속성(색). 스킬 패널·슬롯·이펙트 색에 쓰임."
+  },
+  {
+   "file": "Combat/SkillExecutor.cs",
+   "folder": "Combat",
+   "lines": 177,
+   "types": "SkillPhase SkillExecutor",
+   "summary": "스킬 실행과 공격 순서(명세 v2 5장). <b>코인 하나 = 공격 한 번</b>: 3코인 스킬은 공격 애니메이션 3번, 각 타격 순간에 코인 판정."
+  },
+  {
+   "file": "Combat/SkillLibrary.cs",
+   "folder": "Combat",
+   "lines": 366,
+   "types": "SkillLibrary",
+   "summary": "기본 스킬 값(코드). 메뉴 Moomin ▸ \"스킬 데이터 에셋 만들기\" 가 이 값으로 Assets/Data/Skills/*.asset 을 만들고 플레이어·적에 연결함."
+  },
+  {
+   "file": "Combat/WeaponKit.cs",
+   "folder": "Combat",
+   "lines": 40,
+   "types": "WeaponPassive WeaponKit WeaponKits",
+   "summary": "무기 한 종류의 전투 묶음: 좌클릭 3타 · Q · E · R 스킬 id · 방어 코인(기본·코인 위력, 보통/완벽 감소율) · 방어 자세 애니메이션 · 고유 효과."
+  },
+  {
+   "file": "CombatResources/EnergyManager.cs",
+   "folder": "CombatResources",
+   "lines": 34,
+   "types": "EnergyManager",
+   "summary": "캐릭터별 에너지(플레이어·적 공용, 0~maxEnergy). 실제 전투 사건에서만 증가:"
+  },
+  {
+   "file": "CombatResources/EnergyPool.cs",
+   "folder": "CombatResources",
+   "lines": 15,
+   "types": "EnergyPool",
+   "summary": "에너지 수치(순수 로직): 0 ~ Max 사이로 제한, 부족하면 소비 불가."
+  },
+  {
+   "file": "Core/CombatManager.cs",
+   "folder": "Core",
+   "lines": 110,
+   "types": "CombatManager",
+   "summary": "플레이어의 전투 입력 관리(명세 v2 2-1): 좌클릭 일반 공격(3연타), Q/E/R 스킬, 우클릭 방어(누른 직후 0.2초 패링) → SkillExecutor."
+  },
+  {
+   "file": "Core/EquipmentMath.cs",
+   "folder": "Core",
+   "lines": 87,
+   "types": "EquipSlot EquipStats EquipmentMath",
+   "summary": "장비 칸. 무기 1 · 방어구 4(머리·가슴·다리·발) · 마법 아티팩트 3."
+  },
+  {
+   "file": "Core/GameManager.cs",
+   "folder": "Core",
+   "lines": 153,
+   "types": "GameManager",
+   "summary": "웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함."
+  },
+  {
+   "file": "Core/GameSettings.cs",
+   "folder": "Core",
+   "lines": 29,
+   "types": "GameSettings Data",
+   "summary": "설정값(PlayerPrefs 저장). 설정 메뉴가 바꾸고, 카메라 등이 읽음."
+  },
+  {
+   "file": "Core/InputAdapter.cs",
+   "folder": "Core",
+   "lines": 104,
+   "types": "InputAdapter",
+   "summary": "새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침."
+  },
+  {
+   "file": "Core/LevelMath.cs",
+   "folder": "Core",
+   "lines": 51,
+   "types": "LevelMath",
+   "summary": "레벨 규칙(순수 C# — tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Core/MapPlaces.cs",
+   "folder": "Core",
+   "lines": 106,
+   "types": "MapPlaces Landmark Ground MapData",
+   "summary": "맵의 주요 장소(성·마을 광장·산지·동쪽/서쪽 마을). 월드맵 데이터(Resources/UI/WorldMap/WorldMapData.json)의 Blender 좌표를 게임 좌표와 맞춤."
+  },
+  {
+   "file": "Core/NavMeshBaker.cs",
+   "folder": "Core",
+   "lines": 50,
+   "types": "NavMeshBaker",
+   "summary": "실행 시 NavMesh 를 구움(추가 패키지 없이 UnityEngine.AI 만 사용). 바닥·도시의 콜라이더를 모아 적이 걸어 다닐 길을 만든다."
+  },
+  {
+   "file": "Core/RunStats.cs",
+   "folder": "Core",
+   "lines": 35,
+   "types": "RunStats",
+   "summary": "여정 기록(저장 파일에 함께 저장 — 불러오면 이어서 셈): 처치 수·합 승패·최고 위력. 게임 오버 결과 화면이 보여 줌."
+  },
+  {
+   "file": "Core/SaveFormat.cs",
+   "folder": "Core",
+   "lines": 85,
+   "types": "SaveFormat",
+   "summary": "저장 슬롯 표시용 글자 만들기(순수 C# — UnityEngine 없음, tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Core/SaveSystem.cs",
+   "folder": "Core",
+   "lines": 202,
+   "types": "SaveData PetData SaveSystem",
+   "summary": "저장 파일 하나(JSON). 필드를 더할 때는 기본값을 두고 version 을 올릴 것(예전 파일도 읽힘)."
+  },
+  {
+   "file": "Core/SceneFader.cs",
+   "folder": "Core",
+   "lines": 66,
+   "types": "SceneFader",
+   "summary": "장면 바꾸기 + 검은 화면으로 서서히 어두워졌다 밝아짐(타이틀 ↔ 게임). 처음 부를 때 스스로 만들어지고 장면이 바뀌어도 남음."
+  },
+  {
+   "file": "Core/UIState.cs",
+   "folder": "Core",
+   "lines": 19,
+   "types": "UIState",
+   "summary": "메뉴가 열려 있는지(=게임 일시정지). 플레이어·카메라·전투 입력이 이 값을 확인해 멈춤."
+  },
+  {
+   "file": "Core/VitalsMath.cs",
+   "folder": "Core",
+   "lines": 74,
+   "types": "DamageChunk ExpCurve NumberFormat",
+   "summary": "체력바의 '피해 조각'(순수 로직). 체력이 줄면 줄어든 만큼(이전 값 ~ 현재 값)을 빨갛게 남겨 두었다가"
+  },
+  {
+   "file": "Crafting/EmperorDuckMath.cs",
+   "folder": "Crafting",
+   "lines": 171,
+   "types": "StormEvent EmperorDuckMath OriStageHits",
+   "summary": "뇌운(雷雲) 게이지가 바뀌는 전투 사건."
+  },
+  {
+   "file": "Crafting/FishMath.cs",
+   "folder": "Crafting",
+   "lines": 43,
+   "types": "FishMath",
+   "summary": "선착장 낚시 규칙(순수 C# — tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Crafting/FlightMath.cs",
+   "folder": "Crafting",
+   "lines": 48,
+   "types": "FlightMath",
+   "summary": "「민미 날개」 비행 규칙(Player/WingFlight 가 씀, 순수 C# — status_tests). 베타 클리어 보상."
+  },
+  {
+   "file": "Crafting/ForgeMath.cs",
+   "folder": "Crafting",
+   "lines": 171,
+   "types": "ForgeMath Recipe",
+   "summary": "대장간 계산(순수 C# — UnityEngine 없음, tools/status_tests 로 검증): 강화 수치 + 3 × 3 작업대 제작법 맞추기."
+  },
+  {
+   "file": "Crafting/FrostGeneralMath.cs",
+   "folder": "Crafting",
+   "lines": 32,
+   "types": "FrostEvent FrostGeneralMath",
+   "summary": "서릿발 장군의 얼음 갑옷이 바뀌는 사건."
+  },
+  {
+   "file": "Crafting/GoSunsinMath.cs",
+   "folder": "Crafting",
+   "lines": 36,
+   "types": "DrumEvent GoSunsinMath",
+   "summary": "수군 북소리(기세)가 오르내리는 사건."
+  },
+  {
+   "file": "Crafting/MineMath.cs",
+   "folder": "Crafting",
+   "lines": 34,
+   "types": "MineMath",
+   "summary": "지하 광산 노역장 규칙(순수 C# — tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Crafting/RebellionMath.cs",
+   "folder": "Crafting",
+   "lines": 99,
+   "types": "RebellionMath Ally RebelEvent RebellionFlow",
+   "summary": "서릿발의 반란 — 고래 석방에 반대한 반란 하프와 탈출한 고래들의 난전 규칙(순수 C#, status_tests)."
+  },
+  {
+   "file": "Defense/DefenseController.cs",
+   "folder": "Defense",
+   "lines": 83,
+   "types": "DefenseController",
+   "summary": "가드와 회피(플레이어·적 공용). CombatResolver.ApplyHit 이 공격 코인 하나마다 대상별로 호출:"
+  },
+  {
+   "file": "Defense/DefenseRules.cs",
+   "folder": "Defense",
+   "lines": 46,
+   "types": "EvadeState DefenseRules",
+   "summary": "회피 상태(순수 로직). 회피를 시작할 때 코인을 <b>한 번만</b> 굴려 회피 위력을 정하고,"
+  },
+  {
+   "file": "Effects/ClashFlash.cs",
+   "folder": "Effects",
+   "lines": 22,
+   "types": "ClashFlash",
+   "summary": "순간 섬광(점광원이 짧게 밝았다가 꺼짐). 합 부딪힘·승리 연출용, 프리팹 없음."
+  },
+  {
+   "file": "Effects/ForgeFx.cs",
+   "folder": "Effects",
+   "lines": 38,
+   "types": "ForgeFx",
+   "summary": "대장간 연출: 망치가 내려칠 때 불똥 + 화면 흔들림, 끝났을 때 금빛(성공) / 잿빛(실패) 터짐."
+  },
+  {
+   "file": "Effects/LevelUpFx.cs",
+   "folder": "Effects",
+   "lines": 66,
+   "types": "LevelUpFx",
+   "summary": "레벨업 연출(월드): 발밑에서 솟는 금빛 기둥(카메라를 향하는 세로 빛) + 바닥에 퍼지는 고리 두 겹 + 위로 오르는 금빛 불꽃 + 금빛 점광원."
+  },
+  {
+   "file": "Effects/LightningFx.cs",
+   "folder": "Effects",
+   "lines": 44,
+   "types": "LightningFx",
+   "summary": "낙뢰 한 줄기(황제오리 — 뇌정 강림 · 폭풍의 황제 낙뢰 · 천벌): 하늘에서 땅까지 꺾인 빛줄기(LineRenderer 두 겹: 하늘색 겉 + 흰 심) + 번쩍이는 점광원 + 불티."
+  },
+  {
+   "file": "Effects/SkillVfxPlayer.cs",
+   "folder": "Effects",
+   "lines": 89,
+   "types": "SkillVfxPlayer Kind",
+   "summary": "코인 판정 순간의 특수 연출(프리팹 없이 코드로): 고래빔(입에서 앞으로 뻗는 빛기둥 + 흰 심 + 물보라), 충격파(바닥에 퍼지는 고리), 물기둥(숨구멍에서 솟는 물 + 고리)."
+  },
+  {
+   "file": "Effects/SparkBurst.cs",
+   "folder": "Effects",
+   "lines": 61,
+   "types": "SparkBurst",
+   "summary": "불꽃 파티클(프리팹 없이 코드로). 기본은 노랑→주황→빨강, tint 를 주면 그 색으로(앞면 = 금색 섬광)."
+  },
+  {
+   "file": "Effects/StormCloudFx.cs",
+   "folder": "Effects",
+   "lines": 130,
+   "types": "StormCloudFx SunbeamFx",
+   "summary": "먹구름(황제오리 — \"오\"번\"리\"개\"오\"공\"리\"격 · 끼룩 천벌): 납작한 구 여러 개가 부풀어 오르며 뭉치고(불투명 짙은 보라 먹빛), 안에서 번개가 번쩍임(점광원 + 덩이 밝아짐)."
+  },
+  {
+   "file": "Effects/SwordGlow.cs",
+   "folder": "Effects",
+   "lines": 27,
+   "types": "SwordGlow",
+   "summary": "칼날 가장자리(재질 이름에 \"Sword_Edge\")를 빛나게 함. 기본은 무지개색 순환, 무기마다 고정 색 지정 가능(hueOverride ≥ 0). 공격 중엔 더 밝게."
+  },
+  {
+   "file": "Effects/SynthSfx.cs",
+   "folder": "Effects",
+   "lines": 69,
+   "types": "SynthSfx Kind",
+   "summary": "코드로 만든 효과음(소리 파일 없이 — AudioClip.Create 로 한 번 합성해 캐시). 2D 로 재생(카메라 AudioListener)."
+  },
+  {
+   "file": "Effects/WaterFx.cs",
+   "folder": "Effects",
+   "lines": 100,
+   "types": "WaterFx",
+   "summary": "물 연출(SparkBurst 처럼 장면마다 ParticleSystem 하나씩을 풀로 두고 Emit — 부를 때 새 물체를 만들지 않음)."
+  },
+  {
+   "file": "Effects/WhaleBeamFx.cs",
+   "folder": "Effects",
+   "lines": 185,
+   "types": "WhaleBeamFx WhaleChargeFx",
+   "summary": "고래빔 연출(프리팹 없음). 한 번 쏘면 스킬이 끝날 때까지 <b>계속 유지</b>되고, 코인(판정)마다 한 번씩 불끈 커짐(Pulse)."
+  },
+  {
+   "file": "Enemy/EnemyBrain.cs",
+   "folder": "Enemy",
+   "lines": 68,
+   "types": "EnemyBrain",
+   "summary": "적의 판단(명세 v2 8-4): 0.4초마다 상황을 모아 EnemyDecisionSystem 에 묻고, 고른 행동을 EnemyCombatController 로 실행."
+  },
+  {
+   "file": "Enemy/EnemyCombatController.cs",
+   "folder": "Enemy",
+   "lines": 280,
+   "types": "EnemyArchetype EnemyCombatController HomeGear EnemyLoot",
+   "summary": "AI 가 고른 행동을 실제 이동·공격으로 실행(명세 v2 8-5)."
+  },
+  {
+   "file": "Enemy/EnemyDecisionSystem.cs",
+   "folder": "Enemy",
+   "lines": 78,
+   "types": "EnemyAction EnemySituation EnemyPersonality EnemyDecisionSystem",
+   "summary": "AI 가 매 판단마다 보는 상황(명세 v2 8-1)."
+  },
+  {
+   "file": "Enemy/TelegraphIndicator.cs",
+   "folder": "Enemy",
+   "lines": 56,
+   "types": "TelegraphIndicator",
+   "summary": "적 공격 예고: 바닥에 원형 경고(가장자리 고리 + 안쪽이 시간에 따라 차오름), 빔은 앞으로 뻗은 직사각형(앞쪽으로 차오름). 빨강 = 일반, 파랑 = 합 불가, 보라 = 방어 불가."
+  },
+  {
+   "file": "Enemy/WhaleKing.cs",
+   "folder": "Enemy",
+   "lines": 202,
+   "types": "WhaleKing KingAfterLines",
+   "summary": "용궁의 보스 「고래고래 임금님」(고래고래 프리팹 + 금관 · 망토 — Resources/Boss/KingCrown · KingCape, blender/build_whale_king.py)."
+  },
+  {
+   "file": "Inventory/EquipmentVisuals.cs",
+   "folder": "Inventory",
+   "lines": 103,
+   "types": "EquipmentVisuals BoneAttach NpcAccessory",
+   "summary": "낀 장비의 3D 모양(ItemDef.model, Resources 경로)을 캐릭터 뼈(ItemDef.attachBone)에 붙임 — 머리띠는 머리 뼈를 따라 움직임."
+  },
+  {
+   "file": "Inventory/Inventory.cs",
+   "folder": "Inventory",
+   "lines": 295,
+   "types": "Inventory Slot State Loadout",
+   "summary": "플레이어 인벤토리: 30칸 슬롯, 겹치기(스택), 금화, 퀵슬롯 4칸(1~4 키), 사용/장착/버리기, 저장·불러오기."
+  },
+  {
+   "file": "Inventory/ItemDef.cs",
+   "folder": "Inventory",
+   "lines": 189,
+   "types": "ItemType IconKind ItemDef ItemDatabase",
+   "summary": "아이템 정의(데이터). 새 아이템은 ItemDatabase 목록에 한 줄 추가하면 됨."
+  },
+  {
+   "file": "Inventory/ItemIcons.cs",
+   "folder": "Inventory",
+   "lines": 68,
+   "types": "ItemIcons",
+   "summary": "이미지 파일 없이 아이콘을 코드로 그림(부호 있는 거리 함수 + 부드러운 가장자리). 아이템 id별로 캐시."
+  },
+  {
+   "file": "Inventory/ItemPickup.cs",
+   "folder": "Inventory",
+   "lines": 54,
+   "types": "ItemPickup",
+   "summary": "바닥에 떨어진 아이템(빛나는 구슬). 가까이 가면 끌려와서 자동으로 줍는다. 금화는 id = \"gold\"."
+  },
+  {
+   "file": "Player/Experience.cs",
+   "folder": "Player",
+   "lines": 41,
+   "types": "Experience",
+   "summary": "플레이어 레벨·경험치. 적을 쓰러뜨리면 EnemyCombatController.expReward 만큼 얻음."
+  },
+  {
+   "file": "Player/PlayerController.cs",
+   "folder": "Player",
+   "lines": 87,
+   "types": "PlayerController",
+   "summary": "카메라 기준 이동·달리기, <b>Space 회피</b>(구르기: 스태미나 소모, 무적 0.05~0.40초, 공격 회복 구간에서 취소 가능), 타깃 고정 시 적을 바라봄."
+  },
+  {
+   "file": "Player/PlayerSwim.cs",
+   "folder": "Player",
+   "lines": 168,
+   "types": "PlayerSwim Mode",
+   "summary": "헤엄 · 잠수(바다 = Ocean). PlayerController 는 이 컴포넌트가 Active 인 동안 멈추고, 이동은 여기서."
+  },
+  {
+   "file": "Player/Stamina.cs",
+   "folder": "Player",
+   "lines": 19,
+   "types": "Stamina",
+   "summary": "스태미나: 구르기·공격·달리기가 소모하고, 잠깐 쉬면 빠르게 차오름."
+  },
+  {
+   "file": "Player/ThirdPersonCamera.cs",
+   "folder": "Player",
+   "lines": 63,
+   "types": "ThirdPersonCamera",
+   "summary": "3인칭 궤도 카메라. 마우스/오른쪽 스틱으로 회전(설정의 감도·상하 반전), Tab 조준 중에는 대상이 화면에 들어오도록 자동 회전, 메뉴 중 정지, 벽에 가려지면 당김."
+  },
+  {
+   "file": "Player/WingFlight.cs",
+   "folder": "Player",
+   "lines": 149,
+   "types": "WingFlight FlightDust",
+   "summary": "「민미 날개」 비행(베타 클리어 보상 — 장신구 칸에 끼우면). 규칙·수치 = Crafting/FlightMath."
+  },
+  {
+   "file": "StatusEffects/BleedEffect.cs",
+   "folder": "StatusEffects",
+   "lines": 18,
+   "types": "BleedEffect",
+   "summary": "출혈: 대상이 <b>공격 코인을 실제로 사용할 때</b> 강도만큼 체력 손실, 횟수 -1. 같은 공격 판정(attackId)에서는 한 번만."
+  },
+  {
+   "file": "StatusEffects/BurnEffect.cs",
+   "folder": "StatusEffects",
+   "lines": 25,
+   "types": "BurnEffect",
+   "summary": "화상: <b>발동 간격(기본 2초)마다</b> 강도만큼 체력 손실, 횟수 -1."
+  },
+  {
+   "file": "StatusEffects/CoinModifierEffects.cs",
+   "folder": "StatusEffects",
+   "lines": 31,
+   "types": "CoinModifiers CoinModifierEffect PowerUpEffect PowerDownEffect ParalysisEffect",
+   "summary": "코인 하나에 적용된 위력 보정(AttackContext 에 기록 → 스킬 패널 표시)."
+  },
+  {
+   "file": "StatusEffects/ShockEffect.cs",
+   "folder": "StatusEffects",
+   "lines": 24,
+   "types": "ShockEffect",
+   "summary": "감전(황제오리 기술 — 사용자 지정): 이 캐릭터가 <b>스킬을 쓰려 할 때</b> 강도 × 10%(최대 60%) 확률로 감전 →"
+  },
+  {
+   "file": "StatusEffects/SinkingEffect.cs",
+   "folder": "StatusEffects",
+   "lines": 19,
+   "types": "SinkingEffect",
+   "summary": "침잠: 대상이 <b>공격에 맞을 때</b> 강도만큼 정신력 손실(코인 앞면 확률 하락), 횟수 -1. 같은 공격 판정에서는 한 번만."
+  },
+  {
+   "file": "StatusEffects/StatusEffectData.cs",
+   "folder": "StatusEffects",
+   "lines": 56,
+   "types": "StatusType StatusAmount StatusEffect",
+   "summary": "상태이상 종류."
+  },
+  {
+   "file": "StatusEffects/StatusEffectManager.cs",
+   "folder": "StatusEffects",
+   "lines": 152,
+   "types": "StatusInfo StatusEffectManager",
+   "summary": "상태이상 이름·색·규칙 설명(UI 공용)."
+  },
+  {
+   "file": "StatusEffects/TremorEffect.cs",
+   "folder": "StatusEffects",
+   "lines": 21,
+   "types": "TremorEffect",
+   "summary": "진동: 쌓아 두기만 하고 스스로는 발동하지 않음(일반 공격으로 자동 폭발 없음)."
+  },
+  {
+   "file": "Story/BearStory.cs",
+   "folder": "Story",
+   "lines": 38,
+   "types": "BearStory",
+   "summary": "곰곰이의 동굴 마지막 방 — 잠든 곰곰이(World/BearSleeper). 잠꼬대 → 다시 잠듦 → \"곰을 흔들어 깨운다\" = 전투 · \"곰곰이를 쓰다듬기\" = 곰꿀 + 꿀(싸우기 전·후 한 번씩)."
+  },
+  {
+   "file": "Story/BetaEndingText.cs",
+   "folder": "Story",
+   "lines": 77,
+   "types": "BetaEndingText Page",
+   "summary": "베타 테스트 완결 엔딩의 글(UI/BetaEnding 이 보여 줌, 순수 C# — status_tests). 사용자 요청:"
+  },
+  {
+   "file": "Story/Dialogue.cs",
+   "folder": "Story",
+   "lines": 51,
+   "types": "DialogueLine DialogueChoice Dialogue DialogueExt",
+   "summary": "대사 한 줄: 누가 · 초상화 표정 · NPC 동작 · 글. choices 가 있으면 선택지(대화창 오른쪽 글상자 위 버튼)."
+  },
+  {
+   "file": "Story/DolphinStory.cs",
+   "folder": "Story",
+   "lines": 45,
+   "types": "DolphinStory",
+   "summary": "돌고래 죄수 대사(초상화 dolphin_normal). 말끝에 \"끼룩\". 매번 무작위로 두 갈래:"
+  },
+  {
+   "file": "Story/EmperorDuckStory.cs",
+   "folder": "Story",
+   "lines": 95,
+   "types": "EmperorDuckStory",
+   "summary": "천상국 황제 「황제오리 콰과광」의 대화 — 말투: 짐 · ~느니라 · ~거라 + 말끝 \"오리\"(사용자 지정: \"놀리다오리\", \"증명하오리\"), 크게 화나면 \"콰과광!\". 초상화 emperor_normal/angry/happy."
+  },
+  {
+   "file": "Story/FrostGeneralStory.cs",
+   "folder": "Story",
+   "lines": 62,
+   "types": "FrostGeneralStory",
+   "summary": "서릿발 장군(구래성 광산 감독관 · 고래 석방 반대파 하프물범)의 대사. 초상화 frost_*. 말투: 딱딱한 군인 \"~다!\" + 삐지면 \"흥\"."
+  },
+  {
+   "file": "Story/GoSunsinStory.cs",
+   "folder": "Story",
+   "lines": 30,
+   "types": "GoSunsinStory",
+   "summary": "거북선 격투장 보스 고순신의 대사(사용자 지정: 등장 \"나 고순신이 너를 잡겠다!\" · 패배 \"내 죽음을 알리지 마라 끼룩,,\"). 초상화 gosunsin_normal."
+  },
+  {
+   "file": "Story/HarborStory.cs",
+   "folder": "Story",
+   "lines": 110,
+   "types": "HarborStory",
+   "summary": "남쪽 선착장 어부 철썩이(조랭하프족, 노란 어부 모자 — 초상화 fisher_<표정>)."
+  },
+  {
+   "file": "Story/HuntLog.cs",
+   "folder": "Story",
+   "lines": 260,
+   "types": "HuntDef HuntCatalog HuntLog Entry HuntMath",
+   "summary": "토벌 퀘스트 정의(순수 C# — status_tests 로 검증): 누가 · 어느 구역의 어떤 몬스터를 몇 마리 · 기본 보상 · 이야기 대사."
+  },
+  {
+   "file": "Story/HuntStory.cs",
+   "folder": "Story",
+   "lines": 65,
+   "types": "HuntStory",
+   "summary": "토벌 퀘스트 대화(반복 가능) — 대사는 HuntCatalog 의 각 정의(\"표정|동작|글\")."
+  },
+  {
+   "file": "Story/Hunts.cs",
+   "folder": "Story",
+   "lines": 96,
+   "types": "Hunts",
+   "summary": "토벌 퀘스트(반복 가능) — 정의는 HuntCatalog, 기록은 HuntLog(순수 C#)."
+  },
+  {
+   "file": "Story/JailerStory.cs",
+   "folder": "Story",
+   "lines": 88,
+   "types": "JailerStory",
+   "summary": "지하 노역장 간수 하프(초상화 jailer_*). 무뚝뚝하지만 속은 여린 말투 — \"~다\" · \"흠흠\"."
+  },
+  {
+   "file": "Story/JoraengStory.cs",
+   "folder": "Story",
+   "lines": 66,
+   "types": "JoraengStory",
+   "summary": "이야기 대본 — 조랭하프족 마을."
+  },
+  {
+   "file": "Story/KingStory.cs",
+   "folder": "Story",
+   "lines": 29,
+   "types": "KingStory",
+   "summary": "생일 파티 중인 고래고래 임금님과 대화(퀘스트 「삐진 고래고래 임금님」을 끝낸 뒤, 용궁 결투장 딸기 케이크 옆). 초상화 king_normal."
+  },
+  {
+   "file": "Story/LibrarianStory.cs",
+   "folder": "Story",
+   "lines": 65,
+   "types": "LibrarianStory",
+   "summary": "구래성 왕궁 도서관(알현실 위 2층 — 사용자 지정)의 하프물범 사서 「책갈피」. 초상화 joraeng(조랭하프족). 말투: 조용조용 · ~랍니다 · 쉿."
+  },
+  {
+   "file": "Story/ManduStory.cs",
+   "folder": "Story",
+   "lines": 50,
+   "types": "ManduStory",
+   "summary": "성문 지기 맨두와 대화(초상화 mandu_normal). 말끝마다 \"~맨두\"."
+  },
+  {
+   "file": "Story/QueenStory.cs",
+   "folder": "Story",
+   "lines": 199,
+   "types": "QueenStory",
+   "summary": "하프프 왕국의 하프물범 여왕 하프리나(구래성 알현실, 초상화 queen_* — 금박 메달). 말투: 짐 · ~니라 · ~구나 · ~거라(고풍스럽고 다정하게)."
+  },
+  {
+   "file": "Story/QuestLog.cs",
+   "folder": "Story",
+   "lines": 82,
+   "types": "QuestState QuestLog QuestText",
+   "summary": "퀘스트 진행 기록(순수 C# — UnityEngine 없음, tools/status_tests 로 검증)."
+  },
+  {
+   "file": "Story/Quests.cs",
+   "folder": "Story",
+   "lines": 169,
+   "types": "QuestDef Quests",
+   "summary": "퀘스트 정의: 누가 · 무엇을 몇 개 · 보상."
+  },
+  {
+   "file": "Story/RainbowLegend.cs",
+   "folder": "Story",
+   "lines": 75,
+   "types": "RainbowLegend Line Chapter",
+   "summary": "🌈 레인보우 딸기의 전설 — 바다와 하늘, 그리고 대지에 흩어진 세 친구의 이야기(사용자 지정 원문)."
+  },
+  {
+   "file": "Story/RebellionStory.cs",
+   "folder": "Story",
+   "lines": 68,
+   "types": "RebellionStory",
+   "summary": "「서릿발의 반란」 대사 — 여왕의 승전 대화(열쇠를 바침 → 고래 석방) · 간수의 패배 대화(다시 싸우기 / 물러나기)."
+  },
+  {
+   "file": "Story/SmithStory.cs",
+   "folder": "Story",
+   "lines": 39,
+   "types": "SmithStory",
+   "summary": "풍선고래 대장장이와의 대화(초상화 balloon_normal). 말투는 둥실둥실 느긋하고, 제 실력에 자부심이 가득하다."
+  },
+  {
+   "file": "Story/ThunderDuckStory.cs",
+   "folder": "Story",
+   "lines": 41,
+   "types": "ThunderDuckStory",
+   "summary": "천상국 영주 콰르릉 대공(천둥번개 오리) — 말끝마다 \"꽥\", 화나면 \"콰르릉!\". 초상화 duck_normal."
+  },
+  {
+   "file": "Title/TitleCamera.cs",
+   "folder": "Title",
+   "lines": 48,
+   "types": "TitleCamera",
+   "summary": "타이틀 배경 카메라: 성과 그 뒤 산맥(산지) 사이를 중심으로, 마을 광장 쪽에서 천천히 오가며 돎(±swing° 를 period 초에 한 번 — 맵 가장자리가 보이지 않게)."
+  },
+  {
+   "file": "Title/TitleScreen.cs",
+   "folder": "Title",
+   "lines": 146,
+   "types": "TitleScreen Entry",
+   "summary": "타이틀 화면(Title 씬): 뒤는 실제 맵(TitleCamera 가 성·산맥을 천천히 비춤), 왼쪽에 파랑·갈색·하양의 제목 \"민미의 모험\"과 메뉴."
+  },
+  {
+   "file": "UI/BarArt.cs",
+   "folder": "UI",
+   "lines": 35,
+   "types": "BarArt",
+   "summary": "체력·경험치 바 그림: Resources/UI/Bars/*.png(tools/bar_art.py 로 생성)를 불러 스프라이트로. 없으면 UITheme 기본 스프라이트."
+  },
+  {
+   "file": "UI/BetaEnding.cs",
+   "folder": "UI",
+   "lines": 299,
+   "types": "BetaEnding",
+   "summary": "베타 테스트 완결 엔딩(사용자 요청): 고래들을 바다로 돌려보낸 뒤 배웅 대화가 닫히면 한 번(Quests.Log \"beta_clear\")."
+  },
+  {
+   "file": "UI/BossBar.cs",
+   "folder": "UI",
+   "lines": 115,
+   "types": "BossBar",
+   "summary": "보스바(화면 아래 가운데, 엘든링풍): 왼쪽 보스 문장 메달 · 이름 + 별칭 · 넓은 쇠 틀 체력바(맞으면 빨간 조각) · 금색 경직 게이지 · 상태이상 · % · 오른쪽 물결 장식."
+  },
+  {
+   "file": "UI/BreathMeter.cs",
+   "folder": "UI",
+   "lines": 56,
+   "types": "BreathMeter",
+   "summary": "숨 방울(잠수 중 · 숨이 덜 찼을 때만): 화면 아래 가운데 위에 \"숨\" + 방울 10개(남은 만큼 하늘색, 빈 건 흐린 테두리)."
+  },
+  {
+   "file": "UI/CharacterSheet.cs",
+   "folder": "UI",
+   "lines": 387,
+   "types": "CharacterSheet",
+   "summary": "캐릭터 시트(I 가방 · C 장비 — 같은 화면). 사용자 참고: 양피지 캐릭터 시트 → 밝은 종이 + 먹칠 + 양털처럼 뽀송한 테두리."
+  },
+  {
+   "file": "UI/ClashStage.cs",
+   "folder": "UI",
+   "lines": 110,
+   "types": "ClashStage",
+   "summary": "합 연출 HUD: 화면을 살짝 어둡게 하고 위쪽 가운데에 내 스킬 패널(왼쪽)과 적 스킬 패널(오른쪽)을 나란히 띄움(캐릭터가 싸우는 화면 가운데는 비워 둠)."
+  },
+  {
+   "file": "UI/CodexPage.cs",
+   "folder": "UI",
+   "lines": 170,
+   "types": "CodexPage Entry",
+   "summary": "도감(K · 캐릭터 시트의 \"도감\" 버튼). 사용자 참고: 탭 + 분류 아이콘 + 세로로 긴 카드 격자 | 오른쪽 큰 그림 + 이름 · 종류 · 대표 수치 · 별 · 설명 인용."
+  },
+  {
+   "file": "UI/CoinDisplay.cs",
+   "folder": "UI",
+   "lines": 84,
+   "types": "CoinDisplay Look",
+   "summary": "현재 스킬의 코인 표시(명세 v2 4-2 예시와 같은 정보): 공격마다 코인(대기·앞면·뒷면·중단)과 그 공격의 위력, 합계, 기본 위력·코인 위력·기대값."
+  },
+  {
+   "file": "UI/CombatHUD.cs",
+   "folder": "UI",
+   "lines": 239,
+   "types": "CombatHUD SlotUI",
+   "summary": "전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
+  },
+  {
+   "file": "UI/CraftBench.cs",
+   "folder": "UI",
+   "lines": 278,
+   "types": "CraftBench",
+   "summary": "대장간 작업대(3 × 3) — 대장간 화면(SmithPage)의 \"제작\" 쪽."
+  },
+  {
+   "file": "UI/DialogueBox.cs",
+   "folder": "UI",
+   "lines": 233,
+   "types": "DialogueBox",
+   "summary": "NPC 대화창(사용자 참고 이미지 구성) — 그림: tools/dialogue_art.py → Resources/UI/Dialogue, 미리보기: tools/dialogue_mock.py → previews/dialogue_mock.png"
+  },
+  {
+   "file": "UI/EquipmentPreview.cs",
+   "folder": "UI",
+   "lines": 42,
+   "types": "EquipmentPreview",
+   "summary": "캐릭터 시트의 3D 모습(아치 틀 안): 멈춘 게임 속 실제 민미(장비 모양 포함)를 앞에서 비추는 카메라 → RenderTexture."
+  },
+  {
+   "file": "UI/GameOverScreen.cs",
+   "folder": "UI",
+   "lines": 143,
+   "types": "GameOverScreen Choice",
+   "summary": "쓰러졌을 때: ① 화면이 조금 어두워지며 붉은 \"패배....\" 띠 + 눈이 ×× 인 민미 얼굴(천천히 줄어들며 또렷해짐, 약 3초)"
+  },
+  {
+   "file": "UI/HUD.cs",
+   "folder": "UI",
+   "lines": 116,
+   "types": "HUD Toast",
+   "summary": "전투 화면 HUD: 좌상단 체력(잔상)·스태미나 게이지, 목표 문구, 우하단 다이아몬드 퀵슬롯(1~4), 좌하단 금화·조작 안내,"
+  },
+  {
+   "file": "UI/LegendScroll.cs",
+   "folder": "UI",
+   "lines": 266,
+   "types": "LegendScroll Row",
+   "summary": "「레인보우 딸기의 전설」 두루마리 연출(사용자 추천): 오래된 양피지 위에 금빛 글자가 한 줄씩 나타나고, 바다·대지·하늘의 세 왕국 그림이 차례로 비침."
+  },
+  {
+   "file": "UI/LevelUpPopup.cs",
+   "folder": "UI",
+   "lines": 53,
+   "types": "LevelUpPopup",
+   "summary": "레벨업 화면 알림(HUD 가 만듦): 위쪽 가운데에 금빛으로 빛나는 \"LEVEL UP\" → \"Lv.7 → Lv.8\" → 장식선 → 오른 능력치가 한 줄씩(0.18초 간격)"
+  },
+  {
+   "file": "UI/MenuPage.cs",
+   "folder": "UI",
+   "lines": 30,
+   "types": "IMenuHost MenuPage",
+   "summary": "메뉴를 열고 닫는 쪽(게임 안 = UIRoot, 타이틀 = TitleScreen). 페이지는 이것만 알면 어디서나 쓸 수 있음."
+  },
+  {
+   "file": "UI/PauseMenu.cs",
+   "folder": "UI",
+   "lines": 68,
+   "types": "PauseMenu Entry InfoPage",
+   "summary": "일시정지 메뉴: 대화 선택지처럼 » 표시와 금색 선택 막대. W/S·화살표·마우스, Enter/E 선택, Esc 닫기."
+  },
+  {
+   "file": "UI/PetHUD.cs",
+   "folder": "UI",
+   "lines": 46,
+   "types": "PetHUD",
+   "summary": "펫 HUD: 왼쪽(목표 아래) 펫 카드 — 하프물범 그림 · 이름 Lv · 따라오는 중/기다리는 중/기절 n초 · 체력 막대 · 친밀도 하트 5개 · 경험치 실선."
+  },
+  {
+   "file": "UI/QuestTracker.cs",
+   "folder": "UI",
+   "lines": 50,
+   "types": "QuestTracker",
+   "summary": "퀘스트 추적(왼쪽, 펫 카드 아래 — 펫이 없으면 그 자리로 올라감): ◆ 퀘스트 제목(Heading 글꼴) + 진행(\"땅콩빵 조각 1/2\", 다 모으면 \"조랭이에게 돌아가자\" 금색)."
+  },
+  {
+   "file": "UI/SaveSlotPage.cs",
+   "folder": "UI",
+   "lines": 132,
+   "types": "SaveSlotPage Mode Row",
+   "summary": "저장 슬롯 화면(남기기 / 불러오기). 한 줄 = 화면 사진 · 기록 이름 · \"Lv.12 · 마을 광장 · 웨이브 7\" · 플레이 시간 · 날짜(몇 분 전)."
+  },
+  {
+   "file": "UI/SettingsMenu.cs",
+   "folder": "UI",
+   "lines": 82,
+   "types": "SettingsMenu Row",
+   "summary": "설정창: 음량·마우스 감도(막대), 시점 반전·화면 모드·품질·수직 동기화·인터페이스 표시(선택). ←/→ 또는 ◀▶ 클릭으로 조절, 즉시 적용·저장."
+  },
+  {
+   "file": "UI/SkillIllustration.cs",
+   "folder": "UI",
+   "lines": 672,
+   "types": "SkillIllustration WhalePose CubePose EmpPose",
+   "summary": "스킬 일러스트 v3(흑백 먹선풍): 인물 실루엣 + 마른 붓결 빛 획 + 연기·먹 얼룩 바탕 + 흰 먹 튀김 + 하프톤 + 비네트, 속성색은 아주 조금."
+  },
+  {
+   "file": "UI/SkillInfo.cs",
+   "folder": "UI",
+   "lines": 49,
+   "types": "SkillInfo",
+   "summary": "스킬 설명 글자(캐릭터 시트 스킬 칸 · 상세 창 · 도감 공용)."
+  },
+  {
+   "file": "UI/SkillPanel.cs",
+   "folder": "UI",
+   "lines": 193,
+   "types": "SkillPanel EnemySkillPanels",
+   "summary": "스킬 패널 v3(보내 주신 컨셉 이미지 기준: 거친 금박선 · 어두운 바탕 · 흑백 먹선 일러스트). 적은 머리 위, 플레이어는 화면 왼쪽 아래, 클래시 때는 화면 가운데(ClashStage)."
+  },
+  {
+   "file": "UI/SkillPanelArt.cs",
+   "folder": "UI",
+   "lines": 186,
+   "types": "SkillPanelArt",
+   "summary": "스킬 패널용 붓 질감 스프라이트(흰색 — Image.color 로 속성색을 입힘). 거친 테두리·이름 띠·육각형·팔각 코인·빛 번짐·작은 아이콘."
+  },
+  {
+   "file": "UI/SmithPage.cs",
+   "folder": "UI",
+   "lines": 189,
+   "types": "SmithPage",
+   "summary": "대장간 화면(풍선고래에게 F → 선택지). 두 쪽:"
+  },
+  {
+   "file": "UI/TextFx.cs",
+   "folder": "UI",
+   "lines": 59,
+   "types": "UIGradient TextGlow",
+   "summary": "세로 그라데이션(위 top → 아래 bottom). 정점 색에 곱하므로 Shadow·Outline 의 검은 정점은 그대로 검음(컴포넌트 순서와 무관)."
+  },
+  {
+   "file": "UI/UIFactory.cs",
+   "folder": "UI",
+   "lines": 115,
+   "types": "UIFactory Gauge",
+   "summary": "uGUI 조립 도우미(프리팹 없이 코드로 UI를 만든다)."
+  },
+  {
+   "file": "UI/UIRoot.cs",
+   "folder": "UI",
+   "lines": 105,
+   "types": "UIRoot",
+   "summary": "UI 총괄: 캔버스·EventSystem 생성, HUD와 메뉴(휴식·가방·기록 남기기/불러오기·설정·조작법) 관리, Esc/I/1~4 입력 라우팅."
+  },
+  {
+   "file": "UI/UITheme.cs",
+   "folder": "UI",
+   "lines": 141,
+   "types": "UITheme Palette",
+   "summary": "중세 판타지 + 엘든링풍 UI 테마: 어두운 양피지 바탕, 금박 이중 테두리와 모서리 장식, 크림색 명조체 글씨. 이미지 파일 없이 코드로 스프라이트를 생성."
+  },
+  {
+   "file": "UI/VitalBars.cs",
+   "folder": "UI",
+   "lines": 89,
+   "types": "VitalBars",
+   "summary": "왼쪽 위 체력바 + 경험치바(중세 판타지 틀 · 꼰 끈 장식)."
+  },
+  {
+   "file": "UI/WorldMapView.cs",
+   "folder": "UI",
+   "lines": 189,
+   "types": "WorldMapView Ground Landmark MapData State",
+   "summary": "월드맵(M): 게임 맵을 비스듬히 내려다본 입체 일러스트 지도(tools/world_map_art.py → Resources/UI/WorldMap)."
+  },
+  {
+   "file": "Weapons/SaberTrail.cs",
+   "folder": "Weapons",
+   "lines": 70,
+   "types": "SaberTrail",
+   "summary": "레이저 블레이더의 푸른 광선 잔상 + 빛 파티클."
+  },
+  {
+   "file": "Weapons/WeaponPassives.cs",
+   "folder": "Weapons",
+   "lines": 131,
+   "types": "ShieldBarrier DuelHeat WeaponSpin",
+   "summary": "베개 방패 고유 효과 '포근한 보호막': 내가 합에서 이기면 최대 체력의 8% 보호막(최대 25%, 8초 — 다시 얻으면 갱신)."
+  },
+  {
+   "file": "World/AirDome.cs",
+   "folder": "World",
+   "lines": 69,
+   "types": "AirDome BubbleTrap",
+   "summary": "바다 밑 공기방울 돔(용궁): 공 모양 안은 물이 없음 — 헤엄이 끝나 걷고 싸우고, 숨이 다시 참, 물속 안개가 꺼짐."
+  },
+  {
+   "file": "World/BalloonSmith.cs",
+   "folder": "World",
+   "lines": 61,
+   "types": "BalloonSmith",
+   "summary": "풍선고래 대장장이(blender/build_balloon_whale.py → Models/BalloonWhale.fbx)."
+  },
+  {
+   "file": "World/BearCave.cs",
+   "folder": "World",
+   "lines": 256,
+   "types": "BearCave EscapePortal SpikeTrap",
+   "summary": "곰곰이의 동굴(거대한 곰의 동지 — 사용자 그림: 숲속 만화풍 동굴 입구 + 단면 설계도). blender/build_bear_cave.py →"
+  },
+  {
+   "file": "World/BearSleeper.cs",
+   "folder": "World",
+   "lines": 145,
+   "types": "BearSleeper",
+   "summary": "곰곰이의 동굴 마지막 방의 곰곰이(SleepyBear + EnemyCombatController.ConfigureBearBoss — 중간 보스)."
+  },
+  {
+   "file": "World/Boat.cs",
+   "folder": "World",
+   "lines": 155,
+   "types": "Boat",
+   "summary": "통통배(blender/build_boat.py → Resources/World/Boat). 선착장 끝 오른쪽에 매여 있음(Seaside 가 만듦)."
+  },
+  {
+   "file": "World/CastleGuard.cs",
+   "folder": "World",
+   "lines": 266,
+   "types": "CastleGate ManduGuard",
+   "summary": "성문 지기 「맨두」(왕실근위대 엘리트 하프물범, blender/build_mandu.py → Models/Mandu.fbx, 프리팹 Mandu — GameManager.enemyPrefabs, 웨이브엔 안 나옴)."
+  },
+  {
+   "file": "World/CastleInterior.cs",
+   "folder": "World",
+   "lines": 405,
+   "types": "CastleInterior",
+   "summary": "하프물범 여왕의 성 — 성 안(blender/build_castle_hall.py → Resources/World/CastleHall.fbx, 맵 좌표 그대로)."
+  },
+  {
+   "file": "World/DolphinPrisoner.cs",
+   "folder": "World",
+   "lines": 101,
+   "types": "DolphinPrisoner Mode",
+   "summary": "구래성 노역장의 돌고래 죄수(억울하게 잡혀 온 돌고래들). 고래고래 모델 × 0.4(GameManager.dolphinPrefab — MoominSetup) + 곡괭이 + 흑백 죄수 띠."
+  },
+  {
+   "file": "World/EmperorDuck.cs",
+   "folder": "World",
+   "lines": 390,
+   "types": "EmperorDuck",
+   "summary": "천상국 황제 「황제오리 콰과광」(뇌황 — 콰르릉 대공의 형, blender/build_emperor_duck.py → Models/EmperorDuck.fbx, 프리팹 EmperorDuck = enemyPrefabs 이름으로)."
+  },
+  {
+   "file": "World/EmperorJudgment.cs",
+   "folder": "World",
+   "lines": 356,
+   "types": "EmperorJudgment Halo Overlay",
+   "summary": "황제오리 필살기 「끼룩으로 얼룩진 주둥이, 응당 마땅한 천벌을 내리노니라!」(EMP_KIRUK — 반드시 합 · 파란 코인 1) 컷신. 사용자 명세(타임라인 = EmperorDuckMath.KJ*):"
+  },
+  {
+   "file": "World/Fishing.cs",
+   "folder": "World",
+   "lines": 248,
+   "types": "FishingSpot Fishing S WhaleSplash",
+   "summary": "남쪽 선착장 낚시터 자리(다리 왼쪽 난간 3곳 + 다리 끝 넓은 판 1곳). Seaside.Start 가 Build."
+  },
+  {
+   "file": "World/FrostGeneral.cs",
+   "folder": "World",
+   "lines": 199,
+   "types": "FrostGeneral",
+   "summary": "구래성 광산 감독관 「서릿발 장군」 — 고래 석방을 막아서는 하프물범 강경파 보스(조랭하프 몸 × 1.5 + 얼음 투구·흉갑·남색 망토·얼음 창, Models/FrostGeneral.fbx · 프리팹 FrostGeneral)."
+  },
+  {
+   "file": "World/GoSunsinBoss.cs",
+   "folder": "World",
+   "lines": 194,
+   "types": "GoSunsinBoss",
+   "summary": "거북선 격투장 보스 「고순신」(고래바다왕국 수군 대장 — 파란 고래 얼굴 · 남색 두정갑 · 파란 장검 · 각궁, Models/GoSunsin.fbx, 프리팹 GoSunsin)."
+  },
+  {
+   "file": "World/HuntZone.cs",
+   "folder": "World",
+   "lines": 89,
+   "types": "HuntZone",
+   "summary": "토벌 구역: 한 종류의 일반 몬스터가 저절로 생기는 곳(HuntCatalog 의 구역마다 하나, HuntZoneSpawner 가 만듦)."
+  },
+  {
+   "file": "World/HuntZoneSpawner.cs",
+   "folder": "World",
+   "lines": 37,
+   "types": "HuntZoneSpawner",
+   "summary": "HuntCatalog 의 구역마다 HuntZone 을 만듦(GameManager 가 NavMesh 를 구운 뒤 붙임). 자리 = Blender 좌표 → 게임 좌표 → 걸을 수 있는 곳(없으면 시작 위치 둘레)."
+  },
+  {
+   "file": "World/Interaction.cs",
+   "folder": "World",
+   "lines": 45,
+   "types": "Interaction InteractionRunner",
+   "summary": "F 상호작용 공용 창구(펫·NPC·앞으로의 상자·문 등). 대상은 매 프레임 Update 에서 Offer(거리, 안내 글자, 누르면 할 일)를 내고,"
+  },
+  {
+   "file": "World/LegendBook.cs",
+   "folder": "World",
+   "lines": 86,
+   "types": "LegendBook",
+   "summary": "왕궁 도서관에 흩어진 「레인보우 딸기의 전설」 한 권(사용자 지정: 사서 퀘스트를 받으면 5권이 높은 층 · 사다리 위 · 숨은 구석에서 은은히 빛남, 순서 상관없음)."
+  },
+  {
+   "file": "World/MineRock.cs",
+   "folder": "World",
+   "lines": 78,
+   "types": "MineRock",
+   "summary": "지하 광산 노역장의 캘 수 있는 바위(CastleDungeon.fbx 의 MineRock_Template 을 Mark_Rock_* 자리마다 복제)."
+  },
+  {
+   "file": "World/NatureSpawner.cs",
+   "folder": "World",
+   "lines": 99,
+   "types": "NatureSpawner",
+   "summary": "자원·야생 펫 생성(GameManager 가 붙임). 자리 = Resources/World/SpawnPoints.json(blender/build_spawn_points.py, Blender 좌표 → MapPlaces 로 변환 + 걸을 수 있는 곳으로 맞춤)."
+  },
+  {
+   "file": "World/Npc.cs",
+   "folder": "World",
+   "lines": 160,
+   "types": "Npc",
+   "summary": "마을 NPC — 조랭하프족(blender/build_joraeng.py). 가까이 가면 \"F 조랭이와 대화\" → 대화창(UI/DialogueBox)."
+  },
+  {
+   "file": "World/Ocean.cs",
+   "folder": "World",
+   "lines": 228,
+   "types": "Ocean",
+   "summary": "바다(장면에 하나 — Seaside 가 붙이고 Setup). 물결 계산은 OceanMath(셰이더와 같은 식)."
+  },
+  {
+   "file": "World/OceanMath.cs",
+   "folder": "World",
+   "lines": 71,
+   "types": "OceanWave OceanMath",
+   "summary": "파도 하나(게르스트너): 진행 방향(dirX, dirZ 단위벡터) · 파수 k = 2π/파장 · 각속도 ω = √(g·k) · 진폭(m) = 가파름 / k."
+  },
+  {
+   "file": "World/OreNodeSpawner.cs",
+   "folder": "World",
+   "lines": 53,
+   "types": "OreNodeSpawner",
+   "summary": "산·숲의 광석 바위(Resources/World/OreRock.fbx — 곰곰이 동굴과 같은 모양, MineRock 노역장 아님 · 맨손 4번 · 광석 1개 · 캐면 사라짐)."
+  },
+  {
+   "file": "World/OribeonStorm.cs",
+   "folder": "World",
+   "lines": 196,
+   "types": "OribeonStorm",
+   "summary": "「\"오\"번\"리\"개\"오\"공\"리\"격」 — 황제오리의 천둥 심판 연출 + 판정 한 판(EmperorDuck 이 시전 때 Begin, 코인마다 Strike, 스킬이 끝나면 End)."
+  },
+  {
+   "file": "World/Palace.cs",
+   "folder": "World",
+   "lines": 212,
+   "types": "Palace",
+   "summary": "바다 밑 용궁(blender/build_palace.py → Resources/World/Palace.fbx, 맵 좌표 그대로). 선착장 끝에서 바다 쪽 165m, 바다 밑 분지(-42m)에 있음."
+  },
+  {
+   "file": "World/PartyGuest.cs",
+   "folder": "World",
+   "lines": 18,
+   "types": "PartyGuest",
+   "summary": "생일 파티 손님(조랭하프족 Npc 에 붙음): 몇 초마다 웃기 · 손 흔들기 · 끄덕이기(대화 중이 아닐 때)."
+  },
+  {
+   "file": "World/PetSeal.cs",
+   "folder": "World",
+   "lines": 269,
+   "types": "PetCommand PetSeal",
+   "summary": "펫 하프물범(blender/build_seal.py). 자연(초록 구역)에 야생으로 나타나고, 땅콩빵 조각을 3번 건네면(F) 길들여짐(한 마리만)."
+  },
+  {
+   "file": "World/RebellionBattle.cs",
+   "folder": "World",
+   "lines": 389,
+   "types": "RebellionBattle",
+   "summary": "「서릿발의 반란」 난전 — 여왕의 허락으로 감방이 열리자 고래 석방에 반대한 반란 하프들이 들이닥침. 탈출한 고래들 · 간수 · 여왕 근위병 ↔ 반란 하프 · 서릿발 장군."
+  },
+  {
+   "file": "World/ResourceNode.cs",
+   "folder": "World",
+   "lines": 83,
+   "types": "ResourceNode",
+   "summary": "자원 오브젝트 — 땅콩빵(blender/build_peanut.py). 공격으로 부숴 자원(땅콩빵 조각)을 얻음."
+  },
+  {
+   "file": "World/SeaGate.cs",
+   "folder": "World",
+   "lines": 75,
+   "types": "SeaGate Toast",
+   "summary": "바닷길 문(마을 남쪽 성벽 안쪽 ↔ 선착장). 문 앞에서 \"F …\" → 화면이 어두워졌다 밝아지며 건너편 문 앞으로(펫도 함께, 카메라는 뒤에서)."
+  },
+  {
+   "file": "World/Seaside.cs",
+   "folder": "World",
+   "lines": 134,
+   "types": "Seaside",
+   "summary": "남쪽 바다 · 선착장(blender/build_seaside.py → Resources/World/Seaside.fbx, 맵과 같은 좌표라 원점에 그대로 놓으면 맞음)."
+  },
+  {
+   "file": "World/SkirmishAlly.cs",
+   "folder": "World",
+   "lines": 184,
+   "types": "SkirmishAlly",
+   "summary": "서릿발의 반란 난전의 아군(World/RebellionBattle 이 만듦): 탈출한 돌고래 · 간수 하프 · 여왕 근위병."
+  },
+  {
+   "file": "World/SkyKingdom.cs",
+   "folder": "World",
+   "lines": 136,
+   "types": "SkyKingdom",
+   "summary": "천상국(구름 위에 뜬 섬 + 금빛 아르데코/바로크 성 — 사용자 참고 그림 docs/refs/sky_kingdom, 영주 = 천둥번개 오리 콰르릉 대공)."
+  },
+  {
+   "file": "World/SkyMural.cs",
+   "folder": "World",
+   "lines": 78,
+   "types": "SkyMural",
+   "summary": "천상국 메인홀 벽화 4점(사용자 그림 Resources/World/Murals/mural_N — 레인보우 딸기 전설). 정문과 대계단 사이 양쪽 벽에 둘씩(사용자 지정)."
+  },
+  {
+   "file": "World/Smithy.cs",
+   "folder": "World",
+   "lines": 105,
+   "types": "Smithy",
+   "summary": "마을 대장간(blender/build_smithy.py → Resources/World/Smithy.fbx, 맵 좌표 그대로)."
+  },
+  {
+   "file": "World/StunFx.cs",
+   "folder": "World",
+   "lines": 74,
+   "types": "StunFx",
+   "summary": "경직(경직 게이지가 가득 차 깨짐) 효과 — 적이든 민미든 몸 위에 주황 폭발 + 둥근 굵은 \"기절\" 글자(사용자 참고 이미지, '흐트러짐' 대신 '기절')."
+  },
+  {
+   "file": "World/ThunderDuckLord.cs",
+   "folder": "World",
+   "lines": 56,
+   "types": "ThunderDuckLord",
+   "summary": "천상국 영주 「콰르릉 대공」(천둥번개 오리 — blender/build_thunder_duck.py → Models/ThunderDuck.fbx, 프리팹 Resources/Npc/ThunderDuck)."
+  },
+  {
+   "file": "World/TurtleShipEncounter.cs",
+   "folder": "World",
+   "lines": 226,
+   "types": "TurtleShipEncounter Phase",
+   "summary": "먼바다 경계 — 고래바다왕국 전투 함선 거북선(Resources/World/TurtleShip.fbx, blender/build_turtle_ship.py)."
+  },
+  {
+   "file": "World/VillageSpawner.cs",
+   "folder": "World",
+   "lines": 66,
+   "types": "VillageSpawner",
+   "summary": "조랭하프족 마을 사람들(GameManager 가 NavMesh 를 구운 뒤 붙임)."
+  },
+  {
+   "file": "World/WhaleBalloonRide.cs",
+   "folder": "World",
+   "lines": 206,
+   "types": "WhaleBalloonRide",
+   "summary": "풍선고래 열기구(Resources/World/WhaleBalloon.fbx — blender/build_whale_balloon.py)로 마을 ↔ 천상국 오가기(사용자 지정)."
+  },
+  {
+   "file": "World/WhaleSeaRelease.cs",
+   "folder": "World",
+   "lines": 259,
+   "types": "WhaleSeaRelease",
+   "summary": "「서릿발의 반란」을 끝내고 여왕이 석방을 선포한 뒤 — 감방에서 풀려난 고래족이 남쪽 선착장 다리를 따라 통통 뛰어가 다리 끝에서 바다로 첨벙첨벙."
+  }
+ ]
+}

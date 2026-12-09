@@ -1,0 +1,65 @@
+﻿id,name,type,slot,grade,damageMultiplier,kit,stats,model,attachBone,maxStack,value,description
+potion_red,붉은 약병,Consumable,,,,,,,,20,30,따뜻한 열매즙을 졸여 만든 약. 마시면 체력이 크게 회복된다.
+potion_blue,푸른 바람병,Consumable,,,,,,,,20,25,마시면 숨이 트이고 몸이 가벼워져 스태미나가 가득 찬다.
+bread,달콤한 빵,Consumable,,,,,,,,30,8,갓 구운 빵. 폭신하고 달콤해서 기운이 조금 난다.
+dust_fire,불꽃 가루,Material,,,,,,,,,12,스파크 검에서 튀어 나온 불꽃이 굳은 가루. 대장장이가 좋아한다.
+shard_star,별조각,Material,,,,,,,,,40,밤하늘에서 떨어진 작은 조각. 검을 담금질하는 데 쓰인다.
+feather_silver,은빛 깃털,Material,,,,,,,,,55,달빛 아래서만 보이는 희귀한 깃털.
+rainbow_pearl,무지개 진주,Material,,S,,,,,,5,400,고래고래 임금님을 이기면 받는 진주. 빛을 비추면 일곱 빛깔로 일렁인다. 레이저 블레이더의 한가운데에 박힌다.
+bear_bone,사골곰뼈,Material,,A,,,,,,10,150,곰곰이 보스가 아끼던 커다란 뼈. 오래 우려도 단단하다. 레이저 블레이더의 손잡이 심으로 쓴다.
+bear_oil,곰기름,Material,,B,,,,,,20,80,곰곰이가 겨울잠을 위해 모아 둔 진한 기름. 노랗게 반짝이고 고소한 냄새가 난다. 누군가 꼭 필요로 할 것 같다(퀘스트 재료).
+prison_pickaxe,노역용 곡괭이,Key,,,,,,,,1,0,간수 하프가 빌려준 낡은 곡괭이. 손잡이에 '노역장 비품 — 꼭 돌려줄 것'이라고 새겨져 있다.
+stone_rubble,돌덩이,Material,,D,,,,,,99,1,바위를 캐면 나오는 돌덩이. 노역 할당량은 이걸로 센다. 간수 하프에게 12개를 내면 풀려난다.
+ore_copper,구리 광석,Material,,C,,,,,,99,12,붉은 구릿빛 광석. 노역장 바위에서 흔히 나온다.
+ore_iron,철 광석,Material,,B,,,,,,99,30,묵직한 잿빛 광석. 대장장이들이 좋아한다.
+dolphin_stone,돌고래스톤,Material,,SS,,,,,,20,600,돌고래 모양으로 굳은 푸른 보석. 구래성 노역장 깊은 곳에서 아주 드물게 나온다. 귀에 대면 끼룩끼룩 바닷소리가 난다는 소문.
+ore_silver,은 광석,Material,,A,,,,,,99,80,달빛처럼 하얗게 빛나는 광석.
+ring_pearl,용궁 진주 반지,Artifact,,A,,,"{""finalPower"": 1, ""health"": 20.0}",,,1,300,용궁의 진주를 박은 반지. 끼고 있으면 마음이 가라앉아 코인이 야무지게 떨어진다.
+charm_tremor,진동 부적,Artifact,,A,,,"{""attack"": 2.5, ""evadePower"": 1}",,,1,280,"맨두의 진동 코어를 깎아 만든 부적. 쥐고 있으면 손끝이 찌릿찌릿, 때릴 때마다 울림이 더 멀리 간다."
+mandu_core,맨두의 진동 코어,Material,,S,,,,,,5,500,맨두를 쓰러뜨리면 모자 속에서 데구루루 굴러 나오는 노란 결정. 쥐고 있으면 손이 찌릿찌릿 떨린다. 레이저 블레이더의 심장이 된다.
+bat_alloy,파란 방망이 조각,Material,,A,,,,,,20,90,맨두의 파란 야구방망이에서 떨어져 나온 조각. 가볍고 단단해서 광선검의 자루로 쓰기 좋다. 레이저 블레이더 제작 재료.
+peanut_bread,땅콩빵,Material,,,,,,,,10,60,땅콩빵 조각 9개를 꾹꾹 뭉쳐 구운 동그란 땅콩빵. 고소한 냄새가 솔솔.
+fishing_rod,철썩이의 낚싯대,Key,,,,,,,,1,0,"어부 철썩이가 빌려준 대나무 낚싯대. 선착장 다리의 낚시터에서 F 로 던진다. 찌가 쏙 들어가며 느낌표가 뜨면 재빨리 클릭, 그다음엔 마구 연타!"
+fish_anchovy,멸치,Material,,C,,,,,,50,5,은빛으로 반짝이는 작은 멸치. 한 마리로는 배가 안 차지만 국물 맛을 내는 데는 최고다(재료).
+fish_mackerel,고등어,Consumable,,B,,,,,,20,18,등이 푸른 고등어. 구워 먹으면 고소하다. 먹으면 체력이 조금 회복된다.
+fish_flounder,넙치,Material,,B,,,,,,20,25,납작한 넙치. 두 눈이 한쪽에 몰려 있다. 어부 철썩이가 넙치 요리를 하고 싶어 한다(퀘스트 재료).
+fish_snapper,도미,Consumable,,A,,,,,,20,45,분홍빛 도미. 잔칫상에 오르는 귀한 생선이다. 먹으면 체력이 많이 회복된다.
+fish_salmon,연어,Consumable,,S,,,,,,10,90,통통하게 살 오른 연어. 곰곰이가 잠꼬대로 찾던 바로 그것. 먹으면 체력이 아주 많이 회복된다.
+squid,오징어,Material,,SS,,,,,,10,300,선착장 낚시의 최고 등급(4%). 열 개의 다리를 꿈틀대는 커다란 오징어. 먹물이 반짝인다 — 귀한 재료.
+bear_honey,곰꿀,Consumable,,A,,,,,,10,120,곰곰이를 쓰다듬으면 기분이 좋아져서 슬쩍 내어 주는 진한 곰꿀. 곰곰이가 겨울잠 동안 아껴 먹는 비상식량이다. 먹으면 체력이 많이 회복된다.
+honey,꿀,Material,,S,,,,,,10,40,금빛으로 반짝이는 끈적한 꿀. 구래성 노역장 바위 틈에서 가끔 흘러나온다(6%). 땅콩빵과 합치면 꿀바른 땅콩빵.
+honey_peanut_bread,꿀바른 땅콩빵,Key,,,,,,,,1,0,땅콩빵에 꿀을 듬뿍 바른 특별한 빵. 성문 지기 맨두가 가장 좋아한다는 소문이 있다맨두.
+royal_pearl,임금님의 무지개 진주,Key,,,,,,,,1,0,용궁의 고래고래 임금님이 '친구가 된 기념'이라며 준 진주. 빛에 비추면 무지개가 일렁인다. 어부 철썩이에게 보여 주자.
+key_old,낡은 열쇠,Key,,,,,,,,1,0,어느 문을 여는 열쇠인지는 아무도 기억하지 못한다.
+sword_spark,스타 스파크 검,Weapon,,B,1.0,spark,,,,1,100,무지개빛 날이 흐르는 검. 휘두를 때마다 불꽃이 튄다.
+sword_frost,서리 스파크 검,Weapon,,A,1.25,spark,,,,1,260,차가운 푸른 불꽃이 어린 검. 공격력 +25%.
+pillow_shield,베개 방패,Weapon,,A,0.95,shield,"{""health"": 20}",Weapons/PillowShield@arm.L,,1,300,"땅콩빵을 꿰매 만든 푹신한 방패. 방어 위력(14+5)이 높아 공격을 잘 막고, 합에서 이기면 포근한 보호막이 생긴다."
+spin_blades,회전 쌍검,Weapon,,S,1.2,dual,"{""damageReduction"": 0.06}",Weapons/SpinBlade_R@hand.R|Weapons/SpinBlade_L@arm.L,,1,420,"손잡이 끝에서 두 날이 바람개비처럼 도는 쌍검. 공격·방어 모두 높고, 싸울수록 결투 고조로 더 빨리 돈다."
+laser_blader,레이저 블레이더,Weapon,,S,1.3,laser,"{""damageReduction"": 0.08, ""finalPower"": 1}",Weapons/LaserBlader@hand.R,,1,680,"가운데 고리를 양손으로 쥐고 돌리는 푸른 광선검. 회전 쌍검보다 넓게 베고, 지나간 자리에 푸른 광선 잔상과 빛 가루가 남는다."
+sword_ember,불씨 스파크 검,Weapon,,S,1.5,,,,,1,520,꺼지지 않는 불씨가 깃든 검. 공격력 +50%.
+headband_blue,파란 머리띠,Armor,Head,B,,,"{""finalPower"": 1}",Equipment/Headband_Blue,head,1,80,보송보송한 하늘색 머리띠. 쓰고 있으면 마음이 차분해져 코인을 한 번 더 힘껏 던진다.
+yi_armor,이순신의 갑옷,Armor,Chest,S,,,"{""health"": 60, ""damageReduction"": 0.15, ""guard"": 0.1}",Equipment/YiArmor_Body@hips|Equipment/YiArmor_PadL@arm.L|Equipment/YiArmor_PadR@arm.R,,1,900,"고순신이 ""원래 주인께 물려받은 것이다 끼룩"" 하며 아끼던 남색 두정갑. 놋쇠 징이 촘촘하고 가슴에 호심경이 빛난다. 입으면 몸이 든든해지고 막기가 단단해진다."
+go_badge,고순신 뱃지,Artifact,,A,,,"{""finalPower"": 1, ""attack"": 2.0}",Equipment/GoBadge@hips,,1,300,옷 왼쪽 가슴에 콕 붙이는 금테 뱃지. 웃는 파란 고래 얼굴이 새겨져 있다. 고래바다왕국 수군이 용맹한 상대에게 건네는 표식. 코인 위력 +1.
+whale_mapae,고래 마패,Artifact,,S,,,"{""evadePower"": 2, ""moveSpeed"": 0.1, ""health"": 20}",Equipment/WhaleMapae@hips,,1,600,고래 무늬가 돋을새김된 둥근 놋쇠 마패. 고래바다왕국 어느 바다에서든 이것만 보이면 길을 비켜 준다고 한다. 허리에 매달면 발걸음이 가벼워진다.
+queen_letter,여왕의 친서,Key,,,,,,,,1,0,하프물범 여왕 하프리나가 천상국 황제에게 보내는 친서. 하프물범 얼굴이 찍힌 파란 밀랍으로 봉해져 있다. 천상국에 동맹을 청하는 내용이라고.
+emperor_reply,황제의 답신,Key,,,,,,,,1,0,천상국 황제오리 뇌황이 하프리나 여왕에게 보내는 하늘색 두루마리. 번개 금 봉인이 찍혀 있다. 동맹은 붙잡힌 고래들이 바다로 돌아간 뒤에 논하겠다는 내용. 구래성 알현실의 여왕에게 전하자.
+thunder_plume,뇌황의 흰 깃,Artifact,,S,,,"{""finalPower"": 1, ""attack"": 3.0, ""moveSpeed"": 0.05}",,,1,700,「뇌정의 시련」을 견딘 자에게 황제오리가 직접 뽑아 주는 흰 눈썹 깃. 금 고리에 하늘빛 번개 무늬가 어려 있다. 지니면 코인 위력 +1 · 공격력 +3.
+thunder_crystal,뇌운 결정,Material,,A,,,,,,30,120,황제오리의 먹구름이 걷힐 때 땅에 떨어지는 하늘빛 결정. 손에 쥐면 찌릿찌릿하다. 대장장이에게 가져가면 번개를 담은 무기를 벼릴 수 있다.
+trident_shard,금빛 삼지창 조각,Material,,S,,,,,,5,450,황제오리의 삼지창 끝에서 떨어져 나온 금빛 조각. 아직도 번개가 깃들어 있다. 「뇌정 스파크 검」의 심이 된다.
+thunder_crown,뇌황의 작은 금관,Armor,Head,S,,,"{""finalPower"": 1, ""health"": 20, ""guard"": 0.05}",Equipment/ThunderCrown,head,1,800,"황제오리가 ""짐의 어린 시절 금관이오리"" 하며 내어 준 작은 금관. 가운데 장식에 작은 번개가 새겨져 있고 하늘빛 보석이 박혀 있다. 코인 위력 +1."
+minmi_wings,민미 날개,Artifact,,S,,,"{""moveSpeed"": 0.05, ""evadePower"": 1}",Equipment/MinmiWings@hips,,1,0,베타 테스트를 끝까지 마친 민미에게 세 나라가 함께 보낸 선물. 하프의 털실 · 오리의 깃 · 고래의 물방울 빛으로 엮은 하얀 날개. 장신구 칸에 끼우면 V 로 하늘을 날 수 있다(Space 위로 · Ctrl 아래로 · Shift 빨리 · V 내려앉기).
+storm_cape,폭풍 망토,Armor,Chest,S,,,"{""health"": 50, ""damageReduction"": 0.12, ""moveSpeed"": 0.06}",Equipment/StormCape@hips,,1,950,천상국 황실의 짙은 남색 망토. 흰 담비털 깃과 등의 금 번개 자수가 빛난다. 삼국의 맹약을 이룬 자에게 황제오리가 손수 둘러 준다. 바람을 타듯 발걸음이 가볍다.
+sword_thunder,뇌정 스파크 검,Weapon,,S,1.6,,"{""finalPower"": 1}",,,1,720,금빛 삼지창 조각을 심으로 뇌운 결정을 녹여 벼린 스파크 검. 노란 번개빛 칼날이 지지직거린다. 공격력 +60% · 코인 위력 +1.
+legend_book,전설의 책,Key,,,,,,,,5,0,왕궁 도서관에서 찾은 「레인보우 딸기의 전설」 한 권. 무지개빛 금박 제목이 은은히 빛난다. 다섯 권을 모아 하프물범 사서에게 돌려주자.
+rainbow_clue,레인보우 딸기 단서,Key,,,,,,,,1,0,전설의 책 다섯 권 사이에 끼워져 있던 낡은 바다 지도. 오리 · 하프 · 고래가 손을 모은 그림 아래에 '세 친구가 처음 만난 바다'라는 글씨와 일곱 빛깔 점 하나가 찍혀 있다.
+release_order,고래 석방 명령서,Key,,,,,,,,1,0,"하프리나 여왕의 옥새가 찍힌 명령서. ""구래성 지하에 붙잡힌 고래족을 모두 바다로 돌려보내라."" 지하 노역장의 간수에게 전하자."
+frost_key,서릿발 열쇠,Key,,,,,,,,1,0,서릿발 장군이 목에 걸고 다니던 얼음 열쇠. 노역장 감방의 쇠창살이 모두 이 열쇠 하나로 열린다. 손이 시릴 만큼 차갑다.
+alliance_pact,삼국 동맹 서약서,Key,,,,,,,,1,0,황제오리 콰과광의 번개 봉인과 고래국 임금님의 물방울 도장이 나란히 찍힌 금테 서약서. 하프리나 여왕의 옥새만 찍으면 세 나라가 다시 친구가 된다.
+frost_shard,서릿발 조각,Material,,A,,,,,,30,140,서릿발 장군의 얼음 창에서 깨져 나온 조각. 한여름에도 녹지 않는다. 대장장이에게 가져가면 얼음을 담은 칼날을 벼릴 수 있다.
+sword_rime,서릿발 스파크 검,Weapon,,A,1.45,,"{""guard"": 0.04}",,,1,520,서릿발 조각을 녹여 벼린 스파크 검. 하늘빛 칼날 둘레로 하얀 서리가 피어오른다. 공격력 +45% · 방어 +4%.
+robe_blanket,이불 로브,Armor,Chest,A,,,"{""health"": 25, ""damageReduction"": 0.08}",Equipment/Robe_Body@hips|Equipment/Robe_Hood@head,,1,150,누빔 이불을 통째로 두른 로브. 두건까지 폭 덮으면 웬만한 공격은 푹신하게 받아낸다.
+shield_tissue,각티슈 방패,Artifact,,B,,,"{""guard"": 0.15}",Equipment/TissueShield@arm.L,,1,90,왼팔에 끼우는 꽃무늬 각티슈 상자. 막을 때 피해를 더 줄여 준다. 급할 땐 한 장 뽑아 쓴다.
+cap_sleep,솜털 밀집모자,Armor,Head,C,,,"{""evadePower"": 2}",Equipment/StrawHat@head,,1,60,꼭지 둘레에 솜털 뭉치를 빙 둘러 단 밀짚모자. 가볍고 바람이 잘 통해 구를 때 몸이 날렵해진다.
+pants_pajama,수면 바지,Armor,Legs,B,,,"{""health"": 15, ""evadePower"": 1}",Equipment/PajamaShorts@hips,,1,80,하늘색 체크무늬 잠옷 반바지. 허리 고무줄이 넉넉해서 움직이기 편하다.
+slippers_fuzzy,토끼 털 슬리퍼,Armor,Feet,B,,,"{""moveSpeed"": 0.1, ""evadePower"": 1}",Equipment/Slipper_L@leg.L|Equipment/Slipper_R@leg.R,,1,80,긴 귀가 쫑긋한 하얀 토끼털 실내화. 깡총거리듯 가볍게 빨리 걷게 된다.
+peanut_piece,땅콩빵 조각,Material,,,,,,,,99,6,땅콩빵을 부수면 나오는 말랑한 조각. 산꼭대기에 많다. 하프물범이 아주 좋아한다(가까이에서 F 로 건네 길들이기).
