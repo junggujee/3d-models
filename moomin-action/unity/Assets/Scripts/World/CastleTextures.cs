@@ -44,6 +44,14 @@ namespace MoominAction
             { "Palace_Shell", new Rule("Pearl", false, 0.8f) },
         };
 
+        // 천상국(tools/sky_texture_art.py → Resources/World/Sky): 솜구름 · 금빛 번개 장식 · 구름결 대리석(금 번개 상감)
+        public static readonly Dictionary<string, Rule> Sky = new Dictionary<string, Rule>
+        {
+            { "Sky_Cloud", new Rule("Cotton", false, 0.0f) },
+            { "Sky_Gold", new Rule("GoldBolt", false, 0.7f) }, { "Sky_GoldDeep", new Rule("GoldBolt", false, 0.6f) },
+            { "Sky_Marble", new Rule("CloudMarble", false, 0.6f) }, { "Sky_White", new Rule("CloudMarble", false, 0.55f) }, { "Sky_Statue", new Rule("CloudMarble", false, 0.4f) },
+        };
+
         /// <summary>root 아래 모든 렌더러에서 규칙 표에 있는 재질을 그림 붙은 복사본으로 바꿈(재질 이름 앞부분 일치 — "Hall_Marble (Instance)" 도 잡음).</summary>
         public static void Apply(GameObject root, Dictionary<string, Rule> rules, string folder = "World/Castle/")
         {

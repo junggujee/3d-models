@@ -341,6 +341,9 @@ for k in range(8): a = 2 * math.pi * k / 8; mark(f"Mark_WPSpawn_{k + 1}", FW, (m
 island = b.done("SkyIsland"); island_col = c.done("SkyIsland_Collision"); inner = bi.done("SkyCastle"); inner_col = ci.done("SkyCastle_Collision")
 os.makedirs(OUT, exist_ok=True)
 way = bw.done("SkyWaypoint"); way_col = cw.done("SkyWaypoint_Collision")
+# 질감용 UV(솜구름 · 금빛 번개 장식 · 구름결 대리석) — tools/sky_texture_art.py 의 TILE_M 과 같게
+SKY_TILES = {"Sky_Cloud": 3.0, "Sky_Gold": 1.0, "Sky_GoldDeep": 1.0, "Sky_Marble": 3.0, "Sky_White": 3.0, "Sky_Statue": 3.0}
+for o in (island, inner, way): box_uv_mats(o, SKY_TILES)
 ALL = [island, island_col, inner, inner_col, way, way_col] + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in ALL: o.select_set(True)

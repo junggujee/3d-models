@@ -31,6 +31,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/SkyKingdom");
             if (prefab == null) { Debug.Log("[천상국] Resources/World/SkyKingdom.fbx 없음 — blender/build_sky_kingdom.py"); return null; }
             var go = Instantiate(prefab); go.name = "SkyKingdom";
+            CastleTextures.Apply(go, CastleTextures.Sky, "World/Sky/");                                // 솜구름 · 금빛 번개 장식(tools/sky_texture_art.py)
             var world = GameObject.Find("World"); if (world != null) go.transform.SetParent(world.transform, false);
             var k = go.AddComponent<SkyKingdom>(); k.Init(); return k;
         }

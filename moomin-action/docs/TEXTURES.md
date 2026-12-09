@@ -55,3 +55,12 @@
 - 그림 `tools/sea_texture_art.py` → `Resources/World/Sea/*.png`, 미리보기 `previews/texture_sea.png`. UV 는 `box_uv_mats`(build_seaside.py · build_palace.py), 적용은 `CastleTextures.Seaside/Palace`(폴더 인자 "World/Sea/").
 - **바다 물 자체는 셰이더**(`MoominOcean.shader`)라 이번엔 건드리지 않음 — 물을 수채화풍으로 바꾸려면 셰이더 수정이 필요(다음에 정할 일).
 - 확인할 것(유니티): 진주빛 세기(약하면 `pearl()` 의 amt 올림) · 모래 수채화 번짐 크기.
+
+### 천상국 (솜구름 + 금빛 번개 장식) — 적용됨
+| 곳 | 질감 | 재질 이름 |
+|---|---|---|
+| 구름 덩어리(섬 밑·둘레·쉼터 둔덕) | 솜구름(몽글한 솜뭉치 + 잔 솜털 + 틈은 옅은 하늘빛, 3m) | Sky_Cloud |
+| 금 장식(기둥 머리·난간·테·액자) | 엇갈린 ⚡ 무늬 새김(볼록한 광택 금 + 음각 테두리 + 망치 자국, 1m) | Sky_Gold · Sky_GoldDeep |
+| 흰 대리석 벽·석상 | 구름결 대리석 + 가는 금빛 번개 상감(3m) | Sky_Marble · Sky_White · Sky_Statue |
+- 그림 `tools/sky_texture_art.py` → `Resources/World/Sky/*.png`, 미리보기 `previews/texture_sky.png`. UV `box_uv_mats`(build_sky_kingdom.py), 적용 `CastleTextures.Sky`(SkyKingdom.Ensure).
+- 확인할 것(유니티): 번개 무늬 크기(1m 에 3×3개 — 작은 장식엔 촘촘할 수 있음 → `TILE_M["GoldBolt"]` 키움) · 솜구름 그늘 세기.
