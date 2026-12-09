@@ -81,6 +81,7 @@ namespace MoominAction
                 d.Say("happy", "Wave", "어이, 털복숭이 친구! 이 바닷바람 냄새, 처음 맡아 보는 얼굴인데?");
                 d.Say("normal", "Talk", "나는 이 선착장을 지키는 조랭하프족 어부 철썩이야. 파도 소리가 철썩철썩해서 철썩이지. 헤헤.");
             }
+            else if (Quests.Log.IsDone(Quests.WhalesFreed)) d.Say("happy", "Laugh", "또 왔구나! 아직도 눈앞에 선해 — 고래들이 다리 끝에서 통통통 바다로 뛰어드는 거! 요즘 바다에서 끼룩 소리가 들리면 손을 흔들어 준다니까.");
             else d.Say("happy", "Wave", "또 왔구나! 오늘 바다는 잔잔해서 놀기 딱 좋아.");
             KingQuest(d);
             d.Say("normal", "Talk", "무엇이 궁금하니?").Label("menu")

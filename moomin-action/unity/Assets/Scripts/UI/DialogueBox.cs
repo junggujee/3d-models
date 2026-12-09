@@ -119,7 +119,8 @@ namespace MoominAction.UI
 
         void SetFace(string face)
         {
-            var sp = Face(dlg.portrait, string.IsNullOrEmpty(face) ? "normal" : face); if (sp == null) sp = Face(dlg.portrait, "normal");
+            string who = line != null && !string.IsNullOrEmpty(line.portrait) ? line.portrait : dlg.portrait;   // 줄마다 다른 초상화(여럿이 말하는 장면)
+            var sp = Face(who, string.IsNullOrEmpty(face) ? "normal" : face); if (sp == null) sp = Face(who, "normal");
             if (portrait.sprite != sp) popT = 0.18f;
             portrait.sprite = sp; portrait.enabled = sp != null;
         }

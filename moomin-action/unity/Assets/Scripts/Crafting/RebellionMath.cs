@@ -47,6 +47,13 @@ namespace MoominAction
         /// <summary>아군이 이 상대를 노리는가: 장군은 노리지 않음(병사만 · 병사가 없으면 물러서서 응원).</summary>
         public static bool AllyTargets(bool isGeneral) => !isGeneral;
         /// <summary>HUD 줄: "고래 14/20 · 반란군 5".</summary>
+        // ── 승리 뒤 바다로 돌려보내기(World/WhaleSeaRelease) — 선착장 다리 끝에서 고래 떼가 통통 뛰어 바다로
+        /// <summary>바다로 뛰어드는 고래 수(감방에 갇혀 있던 고래족 전부 — 노역장 20 은 그 일부).</summary>
+        public const int ReleaseCount = 60;
+        /// <summary>다리 끝에서 바다로 뛰는 높이: t 0→1 동안 from → to 직선 + 가운데에서 peak 만큼 더 높은 포물선.</summary>
+        public static float LeapHeight(float t, float from, float to, float peak) { t = Math.Clamp(t, 0f, 1f); return from + (to - from) * t + 4f * peak * t * (1f - t); }
+        /// <summary>LeapHeight 의 기울기(t 당 높이 변화) — 몸을 날아가는 방향으로 숙이는 데 씀.</summary>
+        public static float LeapSlope(float t, float from, float to, float peak) { t = Math.Clamp(t, 0f, 1f); return (to - from) + 4f * peak * (1f - 2f * t); }
         public static string Tracker(int whales, int rebels) => $"고래 {whales}/{WhaleTotal} · 반란군 {rebels}";
         static int Clamp(int act) => act <= 0 ? 0 : 1;
     }

@@ -7,6 +7,8 @@ namespace MoominAction
     public class DialogueLine
     {
         public string label, speaker, face = "normal", anim = "Talk", text;
+        /// <summary>이 줄만 다른 초상화(null = Dialogue.portrait) — 여럿이 번갈아 말할 때 speaker 와 같이.</summary>
+        public string portrait;
         public DialogueChoice[] choices;
         /// <summary>이 줄이 뜰 때 할 일(퀘스트 수락 등).</summary>
         public Action onShow;
@@ -41,6 +43,8 @@ namespace MoominAction
         public static DialogueLine Then(this DialogueLine l, string next) { l.next = next; return l; }
         public static DialogueLine End(this DialogueLine l) { l.end = true; return l; }
         public static DialogueLine OnShow(this DialogueLine l, Action a) { l.onShow = a; return l; }
+        /// <summary>이 줄의 말하는 이 · 초상화를 바꿈.</summary>
+        public static DialogueLine By(this DialogueLine l, string speaker, string portrait) { l.speaker = speaker; l.portrait = portrait; return l; }
         public static DialogueLine Choose(this DialogueLine l, params DialogueChoice[] c) { l.choices = c; return l; }
     }
 }

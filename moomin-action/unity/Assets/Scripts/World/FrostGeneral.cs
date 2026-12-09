@@ -35,6 +35,12 @@ namespace MoominAction
             "서릿발 장군: 고래는 한 마리도 못 내보낸다!", "서릿발 장군: 이 노역장은 내 구역이다!", "서릿발 장군: 끼룩 전쟁을 벌써 잊었나!",
             "서릿발 장군: 여왕님은 마음이 너무 여리시다…!", "서릿발 장군: 흥, 털 하나 안 얼었군. 제법이다.",
         };
+        /// <summary>난전 2막(알현실) 외침.</summary>
+        static readonly string[] BattleLines =
+        {
+            "서릿발 장군: 여왕님, 눈을 뜨십시오! 고래는 친구가 아닙니다!", "서릿발 장군: 알현실을 고래 비린내로 채울 셈이냐!", "서릿발 장군: 반란군이여, 물러서지 마라!",
+            "서릿발 장군: 꼬마 하나에 고래 떼라니… 흥, 다 얼려 주마!", "서릿발 장군: 끼룩 전쟁을 벌써 잊었나!",
+        };
 
         /// <summary>sulk = 이미 꺾인 뒤 — 싸우지 않고 노역장 구석에서 삐져 있음(F 대화 · 재대결).</summary>
         public void Setup(Transform homeT, bool sulk)
@@ -147,10 +153,10 @@ namespace MoominAction
             var glacier = SkillLibrary.Get("FROST_GLACIER");
             if (!usedGlacier && glacier != null && FrostGeneralMath.GlacierReady(stats.currentHealth, stats.maxHealth))
             {
-                if (glacierAt < 0f) { glacierAt = Time.time + 1.4f; Toast.Show("서릿발 장군: 이 노역장을 통째로 얼려 주마…!"); ThirdPersonCamera.Shake(0.25f, 1.3f); Play("Shout"); }
+                if (glacierAt < 0f) { glacierAt = Time.time + 1.4f; Toast.Show(BattleMode ? "서릿발 장군: 이 알현실을 통째로 얼려 주마…!" : "서릿발 장군: 이 노역장을 통째로 얼려 주마…!"); ThirdPersonCamera.Shake(0.25f, 1.3f); Play("Shout"); }
                 else if (Time.time >= glacierAt && !ec.Busy && !stats.InClash) { ec.Attack(glacier, player); usedGlacier = true; }
             }
-            if (Time.time >= nextLine) { nextLine = Time.time + Random.Range(11f, 16f); Toast.Show(Lines[Random.Range(0, Lines.Length)]); }
+            if (Time.time >= nextLine) { nextLine = Time.time + Random.Range(11f, 16f); var pool = BattleMode ? BattleLines : Lines; Toast.Show(pool[Random.Range(0, pool.Length)]); }
         }
         void Intro()
         {

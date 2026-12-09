@@ -53,6 +53,7 @@ namespace MoominAction
                 if (Quests.Log.IsDone(Quests.WhalesFreed))
                 {
                     d.Say("happy", "Laugh", "흠흠. 노역장이 이렇게 넓었던가. 돌덩이 대신 꽃이라도 심어 볼까 한다.");
+                    d.Say("normal", "Wave", "선착장에서 고래들이 첨벙첨벙 뛰어드는 걸 보니… 이상하게 코끝이 찡하더군. 흠흠, 바닷바람 탓이다.");
                     d.Say("normal", "Talk", "…장군은 요즘 구석에서 얼음만 얼리고 있다. 가끔 말이라도 걸어 줘라.").End();
                     return d;
                 }

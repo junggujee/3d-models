@@ -306,6 +306,9 @@ static class Tests
         Eq(RebellionMath.GeneralArrives(1, true, false), true, "2막 증원 뒤 장군"); Eq(RebellionMath.GeneralArrives(0, true, false), false, "1막엔 장군 없음"); Eq(RebellionMath.GeneralArrives(1, false, false), false, "증원 전엔 없음");
         Eq(RebellionMath.ActWon(0, true, 0, false), true, "1막 = 증원까지 전멸"); Eq(RebellionMath.ActWon(0, false, 0, false), false, "증원 전 전멸은 아직");
         Eq(RebellionMath.ActWon(1, true, 4, true), true, "2막 = 장군 격파(병사 항복)"); Eq(RebellionMath.ActWon(1, true, 0, false), false, "장군이 남으면 아직");
+        Eq(RebellionMath.LeapHeight(0f, 0.45f, -0.8f, 2.5f), 0.45f, "도약 시작 = 다리 높이", 0.001f); Eq(RebellionMath.LeapHeight(1f, 0.45f, -0.8f, 2.5f), -0.8f, "도약 끝 = 바다", 0.001f);
+        Eq(RebellionMath.LeapHeight(0.5f, 0.45f, -0.8f, 2.5f), (0.45f - 0.8f) / 2f + 2.5f, "도약 가운데 = 평균 + peak", 0.001f);
+        Eq(RebellionMath.LeapSlope(0f, 0.45f, -0.8f, 2.5f) > 0f, true, "도약 처음엔 위로"); Eq(RebellionMath.LeapSlope(1f, 0.45f, -0.8f, 2.5f) < 0f, true, "도약 끝엔 아래로");
         Eq(RebellionMath.RetryWhales(0, 9), 20, "1막 재도전 = 20"); Eq(RebellionMath.RetryWhales(1, 15), 15, "2막 재도전 = 시작 때 수"); Eq(RebellionMath.RetryWhales(1, 6), 12, "2막 재도전 최소 12");
         Eq(RebellionMath.TargetScore(10f, true) < RebellionMath.TargetScore(9f, false), true, "민미를 조금 더 노림");
         Eq(RebellionMath.Tracker(14, 5), "고래 14/20 · 반란군 5", "추적 줄");
