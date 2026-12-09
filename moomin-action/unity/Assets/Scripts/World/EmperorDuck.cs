@@ -355,16 +355,34 @@ namespace MoominAction
             var d = ItemDatabase.Get(id); Toast.Show($"얻음 — {(d != null ? d.name : id)}");
         }
         public static bool Take(string id) { var b = Bag; return b != null && b.Remove(id, 1); }
-        /// <summary>승리 대화 끝: 처음이면 답신(퀘스트 중일 때) + 뇌황의 흰 깃, 그 뒤엔 흰 깃 25%.</summary>
+        /// <summary>
+        /// 승리 대화 끝 보상(드랍표 — docs/EMPEROR_DUCK.md):
+        /// 처음 = 답신(퀘스트 중일 때) + 뇌황의 흰 깃 + 뇌황의 작은 금관 + 금빛 삼지창 조각 + 뇌운 결정 3.
+        /// 재대결 = 뇌운 결정 2~3 + 삼지창 조각 35% + 흰 깃 15% + 맹약 뒤에는 폭풍 망토 10%(없을 때) · 아니면 푸른 바람병.
+        /// </summary>
         public static void GrantVictory(bool first)
         {
             if (first)
             {
                 if (Quests.Log.IsActive(Quests.QueenLetter) && !HasItem("emperor_reply")) Give("emperor_reply");
-                Give("thunder_plume"); Mark("emperor_first_reward");
+                Give("thunder_plume"); Give("thunder_crown"); Give("trident_shard"); Give("thunder_crystal", 3); Mark("emperor_first_reward");
+                return;
             }
-            else if (Random.value < 0.25f) Give("thunder_plume");
-            else Give("potion_blue", 1);
+            Give("thunder_crystal", Random.Range(2, 4));
+            bool any = false;
+            if (Random.value < 0.35f) { Give("trident_shard"); any = true; }
+            if (Random.value < 0.15f) { Give("thunder_plume"); any = true; }
+            if (Quests.Log.IsDone(Quests.TriplePact) && !Owns("storm_cape") && Random.value < 0.1f) { Give("storm_cape"); any = true; }
+            if (!any) Give("potion_blue", 1);
+        }
+        /// <summary>가방 + 장착 중인 것까지.</summary>
+        public static bool Owns(string id)
+        {
+            var b = Bag; if (b == null) return false;
+            if (b.Count(id) > 0 || b.equippedWeapon == id) return true;
+            foreach (var a in b.armor) if (a == id) return true;
+            foreach (var a in b.artifacts) if (a == id) return true;
+            return false;
         }
         public static bool FirstRewardGiven => Quests.Log.IsDone("emperor_first_reward");
     }

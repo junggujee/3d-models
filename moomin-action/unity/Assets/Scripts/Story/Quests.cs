@@ -35,6 +35,16 @@ namespace MoominAction
         public const string QueenLetter = "queen_letter";
         /// <summary>왕궁 도서관 하프물범 사서의 부탁 — 서고 곳곳에 흩어진 「레인보우 딸기의 전설」 책 5권(World/LegendBook · Story/LibrarianStory). 보상 = 레인보우 딸기 단서.</summary>
         public const string LegendBooks = "legend_books";
+        /// <summary>여왕의 세 번째 부탁(친서 다음) — 레인보우 딸기 단서로 여왕을 설득해 「고래 석방 명령서」를 받아 간수에게 전하기. 아이템 release_order.</summary>
+        public const string WhaleRelease = "whale_release";
+        /// <summary>간수의 부탁 — 석방을 막아선 광산 감독관 서릿발 장군을 꺾고 「서릿발 열쇠」로 감방을 열기. 아이템 frost_key.</summary>
+        public const string FrostKey = "frost_key";
+        /// <summary>고래들이 바다로 돌아간 뒤 — 황제오리의 「삼국 동맹 서약서」를 여왕에게 전하기. 아이템 alliance_pact.</summary>
+        public const string TriplePact = "triple_pact";
+        /// <summary>돌고래 죄수들이 풀려났는가(퀘스트와 별개 기록 — 노역장에 돌고래를 다시 세우지 않음).</summary>
+        public const string WhalesFreed = "whales_freed";
+        /// <summary>서릿발 장군을 처음 꺾었는가.</summary>
+        public const string FrostDefeated = "frost_defeated";
         /// <summary>여왕과 처음 인사를 나눴는가(퀘스트와 별개 기록).</summary>
         public const string QueenMet = "queen_met";
         public static readonly QuestLog Log = new QuestLog();
@@ -80,6 +90,24 @@ namespace MoominAction
                 id = LegendBooks, title = "흩어진 전설의 책", giver = "하프물범 사서",
                 summary = "왕궁 도서관의 사서가 「레인보우 딸기의 전설」 다섯 권을 잃어버렸다. 서고 높은 층 · 사다리 위 · 숨은 구석에서 은은히 빛나는 책을 찾아 읽고 사서에게 돌려주자. 순서는 상관없다.",
                 itemId = "legend_book", itemName = "전설의 책", itemCount = 5, rewardExp = 1800, rewardGold = 800, rewardItems = new[] { ("rainbow_clue", 1), ("potion_blue", 2) },
+            });
+            Add(new QuestDef
+            {
+                id = WhaleRelease, title = "바다로 돌아가는 길", giver = "하프물범 여왕",
+                summary = "황제오리는 붙잡힌 고래들이 바다로 돌아가야 동맹을 맺겠다고 했다. 도서관에서 얻은 레인보우 딸기의 단서를 여왕에게 보여 주고 마음을 돌려, 고래 석방 명령서를 지하 노역장의 간수에게 전하자.",
+                itemId = "release_order", itemName = "고래 석방 명령서", itemCount = 1, rewardExp = 2200, rewardGold = 900, rewardItems = new[] { ("potion_red", 2), ("shard_star", 3) },
+            });
+            Add(new QuestDef
+            {
+                id = FrostKey, title = "서릿발 장군의 열쇠", giver = "간수 하프",
+                summary = "석방 명령서를 보자마자 광산 감독관 서릿발 장군이 막아섰다. \"고래는 한 마리도 못 내보낸다!\" 노역장 안쪽 얼음 단상에서 장군을 꺾고, 감방을 여는 서릿발 열쇠를 간수에게 가져가자.",
+                itemId = "frost_key", itemName = "서릿발 열쇠", itemCount = 1, rewardExp = 3400, rewardGold = 1500, rewardItems = new[] { ("potion_red", 3), ("potion_blue", 2), ("frost_shard", 2) },
+            });
+            Add(new QuestDef
+            {
+                id = TriplePact, title = "세 나라의 약속", giver = "하프물범 여왕",
+                summary = "고래들이 바다로 돌아갔다. 천상국의 황제오리 콰과광에게 이 소식을 전하고, 고래국 · 천상국 · 하프프 세 나라의 동맹 서약서를 받아 여왕에게 돌아가자.",
+                itemId = "alliance_pact", itemName = "삼국 동맹 서약서", itemCount = 1, rewardExp = 4200, rewardGold = 2000, rewardItems = new[] { ("potion_red", 3), ("potion_blue", 3), ("trident_shard", 1), ("thunder_crystal", 4) },
             });
             Log.Changed += (_, __) => Updated?.Invoke();
         }

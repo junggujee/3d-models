@@ -160,6 +160,10 @@ namespace MoominAction
                          pattern = new[] { ".S.", "SPS", ".S." }, keys = "S=shard_star P=rainbow_pearl" },
             new Recipe { id = "craft_core_charm", result = "charm_tremor", note = "맨두의 진동 코어 위아래로 불씨 가루.",
                          pattern = new[] { "D", "M", "D" }, keys = "D=dust_fire M=mandu_core" },
+            new Recipe { id = "craft_thunder_sword", result = "sword_thunder", showcase = true, note = "금빛 삼지창 조각을 가운데, 네 귀퉁이에 뇌운 결정. 노란 번개 칼날이 깨어난다.",
+                         pattern = new[] { "C.C", ".T.", "C.C" }, keys = "C=thunder_crystal T=trident_shard" },
+            new Recipe { id = "craft_frost_sword", result = "sword_rime", note = "서릿발 조각 넷을 십자로, 가운데 철 광석. 칼날에 서리가 앉는다.",
+                         pattern = new[] { ".F.", "FIF", ".F." }, keys = "F=frost_shard I=ore_iron" },
         };
         public static Recipe GetRecipe(string id) { foreach (var r in Recipes) if (r.id == id) return r; return null; }
     }

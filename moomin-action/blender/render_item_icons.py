@@ -90,8 +90,9 @@ def star(c, R, r, depth, m, rot=(0, 0, 0), pts=5):
     bmesh.ops.transform(bm, matrix=Matrix.Translation(Vector(c)) @ Euler(rot).to_matrix().to_4x4(), verts=bm.verts[:])
     return _fin(_new(bm, cur + "_st"), m, False)
 def gem(c, r, m, rot=(0, 0, 0), sub=1):
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
-    bmesh.ops.transform(bm, matrix=Matrix.Translation(Vector(c)) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((1, 1, 1.35, 1)), verts=bm.verts[:])
+    sx, sy, sz = (r, r, r * 1.35) if not isinstance(r, tuple) else r                # r 이 (x, y, z) 면 그대로 늘임
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+    bmesh.ops.transform(bm, matrix=Matrix.Translation(Vector(c)) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Diagonal((sx, sy, sz, 1)), verts=bm.verts[:])
     return _fin(_new(bm, cur + "_g"), m, False)
 
 # ── 재질 ────────────────────────────────────────────────
@@ -255,7 +256,46 @@ for k in range(9):
 cyl((0, 0, -0.2), (0.03, 0, 1.5), 0.025, 0.012, M("PlumeShaft", (0.9, 0.85, 0.7), rough=0.6))
 torus((0, 0, 0.05), 0.07, 0.025, M("PlumeGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0), seg=20, sides=8)
 for (z0, dx) in ((0.45, 0.05), (0.68, -0.05), (0.91, 0.05)): box((dx, -0.16, z0), (0.07, 0.03, 0.3), M("PlumeBolt", (0.3, 0.75, 1.0), rough=0.3, emit=1.5), rot=(0, 0.6 * (1 if dx > 0 else -1), 0))
-TILT = {"sword_spark": (0, 0.7, 0), "sword_frost": (0, 0.7, 0), "sword_ember": (0, 0.7, 0), "bat_alloy": (0, 0.5, 0), "key_old": (0, 0, 0.4), "feather_silver": (0, 0.2, 0), "prison_pickaxe": (0, 0.7, 0), "thunder_plume": (0, 0.5, 0)}
+# ── 황제오리 드랍 · 고래 석방 사슬(뇌운 결정 · 삼지창 조각 · 뇌정 검 · 서릿발 · 명령서 · 열쇠 · 서약서)
+start("thunder_crystal")   # 하늘빛 결정 무더기 + 안쪽 번개 빛
+TC = M("ThunderCrystal", (0.18, 0.45, 1.0), rough=0.08, emit=0.3)
+gem((0, 0, 0.55), (0.26, 0.26, 0.62), TC, rot=(0.1, 0.15, 0), sub=0); gem((0.32, 0.05, 0.35), (0.16, 0.16, 0.4), TC, rot=(0.2, -0.5, 0.3), sub=0); gem((-0.3, 0.02, 0.32), (0.15, 0.15, 0.34), TC, rot=(-0.1, 0.55, 0.2), sub=0)
+box((0, -0.27, 0.6), (0.08, 0.02, 0.38), M("CrystalBolt", (1.0, 0.95, 0.5), emit=4.0), rot=(0, 0.5, 0))
+start("trident_shard")     # 금빛 삼지창 끝(가운데 긴 날 + 양쪽 휜 날) 부러진 자리
+TG = M("TridentGold", (1.0, 0.78, 0.25), rough=0.2, metal=1.0, emit=0.15)
+star((0, 0, 1.2), 0.12, 0.12, 0.05, TG, pts=2, rot=(math.pi / 2, 0, 0)); box((0, 0, 0.75), (0.13, 0.06, 0.85), TG, bevel=0.02)
+for sx in (-1, 1):
+    o = box((sx * 0.32, 0, 0.75), (0.1, 0.05, 0.6), TG, bevel=0.015, rot=(0, -sx * 0.18, 0)); star((sx * 0.38, 0, 1.08), 0.09, 0.09, 0.04, TG, pts=2, rot=(math.pi / 2, 0, 0))
+box((0, 0, 0.36), (0.8, 0.1, 0.12), TG, bevel=0.03); gem((0, 0.0, 0.18), (0.2, 0.08, 0.16), M("Break", (0.75, 0.55, 0.2), rough=0.6, metal=0.6), sub=0)
+sph((0, -0.08, 0.36), 0.07, M("TridentGem", (0.3, 0.6, 1.0), rough=0.05, emit=1.0))
+start("sword_thunder"); sword(M("EdgeThunder", (1.0, 0.8, 0.05), emit=0.8))
+box((0.0, -0.06, 1.15), (0.06, 0.02, 0.5), M("SwordBolt", (0.6, 0.85, 1.0), emit=4.0), rot=(0, 0.4, 0))
+start("frost_shard")       # 서리 낀 얼음 조각들
+FS = M("FrostShard", (0.42, 0.78, 1.0), rough=0.05, emit=0.15)
+gem((0, 0, 0.55), (0.2, 0.18, 0.7), FS, rot=(0.05, -0.2, 0.3), sub=0); gem((0.3, 0.02, 0.3), (0.14, 0.13, 0.42), FS, rot=(0.3, 0.6, 0), sub=0); gem((-0.28, 0.0, 0.28), (0.13, 0.12, 0.36), FS, rot=(-0.2, -0.7, 0.4), sub=0)
+for k in range(6): sph((0.45 * math.cos(k), -0.2, 0.08 + 0.05 * (k % 3)), 0.05, M("Frost", (0.97, 0.99, 1.0), rough=0.9))
+start("sword_rime"); sword(M("EdgeRime", (0.3, 0.75, 1.0), emit=0.6))
+for k in range(5): sph((0.11 * (1 if k % 2 else -1), -0.04, 0.6 + 0.25 * k), 0.045, M("Rime", (0.97, 0.99, 1.0), rough=0.9))
+start("release_order")     # 펼친 두루마리 + 여왕 옥새(파란 하프물범 얼굴) + 고래 그림
+RP = M("OrderPaper", (0.96, 0.92, 0.8), rough=0.7); box((0, 0, 0.6), (1.1, 0.03, 1.2), RP)
+for zz in (0.0, 1.2): cyl((-0.65, 0, zz), (0.65, 0, zz), 0.09, 0.09, M("OrderRod", (0.5, 0.3, 0.15), rough=0.6)); [sph((sx * 0.68, 0, zz), 0.1, M("OrderGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0)) for sx in (-1, 1)]
+sph((-0.12, -0.03, 0.8), (0.32, 0.02, 0.14), M("OrderWhale", (0.3, 0.55, 0.9), rough=0.5)); sph((0.22, -0.03, 0.86), (0.08, 0.02, 0.12), M("OrderWhale", (0.3, 0.55, 0.9)), rot=(0, 0.6, 0))
+for k in range(4): box((0, -0.025, 0.55 - k * 0.1), (0.8 - 0.12 * (k % 2), 0.005, 0.025), M("Ink", (0.15, 0.12, 0.1), rough=0.9))
+cyl((0.3, -0.03, 0.2), (0.3, -0.08, 0.2), 0.16, 0.15, M("SealRed", (0.8, 0.15, 0.15), rough=0.3))
+start("frost_key")         # 얼음 열쇠 + 서리 고리 끈
+FK = M("FrostKey", (0.38, 0.72, 1.0), rough=0.08, emit=0.2)
+torus((-0.55, 0, 0.3), 0.28, 0.08, FK, rot=(math.pi / 2, 0, 0)); cyl((-0.27, 0, 0.3), (0.72, 0, 0.3), 0.07, 0.07, FK)
+for x in (0.42, 0.6): gem((x, 0, 0.1), (0.07, 0.07, 0.2), FK, sub=0)
+star((-0.55, -0.02, 0.3), 0.14, 0.06, 0.04, M("Snow", (0.97, 0.99, 1.0), rough=0.6, emit=0.4), rot=(math.pi / 2, 0, 0), pts=6)
+start("alliance_pact")     # 금테 서약서 + 도장 세 개(번개 금 · 물방울 파랑 · 하프 흰색)
+AP = M("PactPaper", (0.98, 0.95, 0.86), rough=0.7); box((0, 0, 0.6), (1.2, 0.04, 1.3), AP, bevel=0.02)
+AG = M("PactGold", (0.95, 0.75, 0.3), rough=0.25, metal=1.0)
+for zz in (0.0, 1.2): box((0, -0.03, zz + 0.03), (1.14, 0.01, 0.05), AG)
+for xx in (-0.57, 0.57): box((xx, -0.03, 0.6), (0.05, 0.01, 1.18), AG)
+for k, (col, xx) in enumerate((((1.0, 0.8, 0.2), -0.36), ((0.25, 0.5, 0.95), 0.0), ((0.94, 0.95, 1.0), 0.36))):
+    cyl((xx, -0.03, 0.3), (xx, -0.1, 0.3), 0.15, 0.14, M("PactSeal%d" % k, col, rough=0.3, emit=0.2))
+for k in range(4): box((0, -0.025, 1.0 - k * 0.12), (0.85, 0.005, 0.025), M("Ink", (0.15, 0.12, 0.1)))
+TILT = {"sword_spark": (0, 0.7, 0), "sword_frost": (0, 0.7, 0), "sword_ember": (0, 0.7, 0), "bat_alloy": (0, 0.5, 0), "key_old": (0, 0, 0.4), "feather_silver": (0, 0.2, 0), "prison_pickaxe": (0, 0.7, 0), "thunder_plume": (0, 0.5, 0), "sword_thunder": (0, 0.7, 0), "sword_rime": (0, 0.7, 0), "frost_key": (0, 0, 0.4)}
 
 # ── 렌더 ────────────────────────────────────────────────
 done = []

@@ -130,11 +130,37 @@ namespace MoominAction
             Add(new ItemDef { id = "thunder_plume", name = "뇌황의 흰 깃", type = ItemType.Artifact, grade = "S", icon = IconKind.Artifact, color = new Color(0.95f, 0.95f, 1f), maxStack = 1, value = 700,
                 stats = new EquipStats { finalPower = 1, attack = 3f, moveSpeed = 0.05f },
                 description = "「뇌정의 시련」을 견딘 자에게 황제오리가 직접 뽑아 주는 흰 눈썹 깃. 금 고리에 하늘빛 번개 무늬가 어려 있다. 지니면 코인 위력 +1 · 공격력 +3." });
+            // ── 황제오리 보상·드랍(blender/build_emperor_rewards.py — 금관·망토 3D 모양 · 아이콘, 재료 아이콘은 render_item_icons.py)
+            Add(new ItemDef { id = "thunder_crystal", name = "뇌운 결정", type = ItemType.Material, grade = "A", icon = IconKind.Shard, color = new Color(0.55f, 0.75f, 1f), maxStack = 30, value = 120,
+                description = "황제오리의 먹구름이 걷힐 때 땅에 떨어지는 하늘빛 결정. 손에 쥐면 찌릿찌릿하다. 대장장이에게 가져가면 번개를 담은 무기를 벼릴 수 있다." });
+            Add(new ItemDef { id = "trident_shard", name = "금빛 삼지창 조각", type = ItemType.Material, grade = "S", icon = IconKind.Artifact, color = new Color(1f, 0.8f, 0.3f), maxStack = 5, value = 450,
+                description = "황제오리의 삼지창 끝에서 떨어져 나온 금빛 조각. 아직도 번개가 깃들어 있다. 「뇌정 스파크 검」의 심이 된다." });
+            Add(new ItemDef { id = "thunder_crown", name = "뇌황의 작은 금관", type = ItemType.Armor, slot = EquipSlot.Head, grade = "S", icon = IconKind.Artifact, color = new Color(1f, 0.78f, 0.3f), maxStack = 1, value = 800,
+                              stats = new EquipStats { finalPower = 1, health = 20, guard = 0.05f }, model = "Equipment/ThunderCrown", attachBone = "head",
+                              description = "황제오리가 \"짐의 어린 시절 금관이오리\" 하며 내어 준 작은 금관. 가운데 장식에 작은 번개가 새겨져 있고 하늘빛 보석이 박혀 있다. 코인 위력 +1." });
+            Add(new ItemDef { id = "storm_cape", name = "폭풍 망토", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "S", icon = IconKind.Artifact, color = new Color(0.12f, 0.18f, 0.5f), maxStack = 1, value = 950,
+                              stats = new EquipStats { health = 50, damageReduction = 0.12f, moveSpeed = 0.06f }, model = "Equipment/StormCape@hips",
+                              description = "천상국 황실의 짙은 남색 망토. 흰 담비털 깃과 등의 금 번개 자수가 빛난다. 삼국의 맹약을 이룬 자에게 황제오리가 손수 둘러 준다. 바람을 타듯 발걸음이 가볍다." });
+            Add(new ItemDef { id = "sword_thunder", name = "뇌정 스파크 검", type = ItemType.Weapon, grade = "S", icon = IconKind.Sword, color = new Color(1f, 0.85f, 0.25f), damageMultiplier = 1.6f, hue = 0.14f, maxStack = 1, value = 720,
+                              stats = new EquipStats { finalPower = 1 },
+                              description = "금빛 삼지창 조각을 심으로 뇌운 결정을 녹여 벼린 스파크 검. 노란 번개빛 칼날이 지지직거린다. 공격력 +60% · 코인 위력 +1." });
             // ── 레인보우 딸기 전설(왕궁 도서관 — Story/LibrarianStory · World/LegendBook · Story/RainbowLegend)
             Add(new ItemDef { id = "legend_book", name = "전설의 책", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.86f, 0.62f, 0.95f), maxStack = 5, value = 0,
                 description = "왕궁 도서관에서 찾은 「레인보우 딸기의 전설」 한 권. 무지개빛 금박 제목이 은은히 빛난다. 다섯 권을 모아 하프물범 사서에게 돌려주자." });
             Add(new ItemDef { id = "rainbow_clue", name = "레인보우 딸기 단서", type = ItemType.Key, icon = IconKind.Key, color = new Color(1f, 0.55f, 0.7f), maxStack = 1, value = 0,
                 description = "전설의 책 다섯 권 사이에 끼워져 있던 낡은 바다 지도. 오리 · 하프 · 고래가 손을 모은 그림 아래에 '세 친구가 처음 만난 바다'라는 글씨와 일곱 빛깔 점 하나가 찍혀 있다." });
+            // ── 고래 석방 · 서릿발 장군 · 삼국 동맹(Story/QueenStory · JailerStory · FrostGeneralStory · EmperorDuckStory)
+            Add(new ItemDef { id = "release_order", name = "고래 석방 명령서", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.45f, 0.75f, 1f), maxStack = 1, value = 0,
+                description = "하프리나 여왕의 옥새가 찍힌 명령서. \"구래성 지하에 붙잡힌 고래족을 모두 바다로 돌려보내라.\" 지하 노역장의 간수에게 전하자." });
+            Add(new ItemDef { id = "frost_key", name = "서릿발 열쇠", type = ItemType.Key, icon = IconKind.Key, color = new Color(0.7f, 0.92f, 1f), maxStack = 1, value = 0,
+                description = "서릿발 장군이 목에 걸고 다니던 얼음 열쇠. 노역장 감방의 쇠창살이 모두 이 열쇠 하나로 열린다. 손이 시릴 만큼 차갑다." });
+            Add(new ItemDef { id = "alliance_pact", name = "삼국 동맹 서약서", type = ItemType.Key, icon = IconKind.Key, color = new Color(1f, 0.86f, 0.45f), maxStack = 1, value = 0,
+                description = "황제오리 콰과광의 번개 봉인과 고래국 임금님의 물방울 도장이 나란히 찍힌 금테 서약서. 하프리나 여왕의 옥새만 찍으면 세 나라가 다시 친구가 된다." });
+            Add(new ItemDef { id = "frost_shard", name = "서릿발 조각", type = ItemType.Material, grade = "A", icon = IconKind.Shard, color = new Color(0.62f, 0.9f, 1f), maxStack = 30, value = 140,
+                description = "서릿발 장군의 얼음 창에서 깨져 나온 조각. 한여름에도 녹지 않는다. 대장장이에게 가져가면 얼음을 담은 칼날을 벼릴 수 있다." });
+            Add(new ItemDef { id = "sword_rime", name = "서릿발 스파크 검", type = ItemType.Weapon, grade = "A", icon = IconKind.Sword, color = new Color(0.55f, 0.85f, 1f), damageMultiplier = 1.45f, hue = 0.52f, maxStack = 1, value = 520,
+                              stats = new EquipStats { guard = 0.04f },
+                              description = "서릿발 조각을 녹여 벼린 스파크 검. 하늘빛 칼날 둘레로 하얀 서리가 피어오른다. 공격력 +45% · 방어 +4%." });
             // ── 집에서 찾은 장비(blender/build_home_gear.py — 3D 모양·아이콘)
             Add(new ItemDef { id = "robe_blanket", name = "이불 로브", type = ItemType.Armor, slot = EquipSlot.Chest, grade = "A", icon = IconKind.Artifact, color = new Color(0.66f, 0.6f, 0.85f), maxStack = 1, value = 150,
                               stats = new EquipStats { health = 25, damageReduction = 0.08f }, model = "Equipment/Robe_Body@hips|Equipment/Robe_Hood@head",

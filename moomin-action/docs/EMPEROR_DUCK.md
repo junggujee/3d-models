@@ -88,3 +88,14 @@
 
 - 낙뢰 연출: `Effects/LightningFx.Strike(지면, 높이, 굵기)`(지그재그 LineRenderer 2개 · 섬광 · 불꽃 · 흔들림).
 - 기술 일러스트: `IllustrationSubject.Emperor` → `SkillIllustration.EmperorScene/EmperorFigure` ↔ Python `illustration_preview.emp_scene/emperor`(두 곳을 같이 고칠 것). 미리보기는 `previews/emperor_skill_illustrations.png`.
+
+## 보상 · 드랍 (`EmperorDuck.GrantVictory` · 모델 `blender/build_emperor_rewards.py`)
+| 언제 | 받는 것 |
+|---|---|
+| 처음 이기면 | 답신(친서 퀘스트 중) · 뇌황의 흰 깃 · **뇌황의 작은 금관**(머리 S: 코인 위력 +1 · 체력 +20 · 방어 5%) · 금빛 삼지창 조각 1 · 뇌운 결정 3 |
+| 재대결 승리 | 뇌운 결정 2~3 · 삼지창 조각 35% · 흰 깃 15% · 폭풍 망토 10%(「세 나라의 약속」을 끝낸 뒤, 아직 없으면) · 아무것도 없으면 파란 물약 |
+| 고래 석방 소식을 전하면 | 삼국 동맹 서약서 + **폭풍 망토**(가슴 S: 체력 +50 · 피해 감소 12% · 이동 +6%) |
+
+- 뇌운 결정 4 + 삼지창 조각 1 → 대장장이 「뇌정 스파크 검」(S · 공격력 +60% · 코인 위력 +1) — docs/SMITHY.md
+- 금관 = head 뼈 · 망토 = hips 뼈(민미 모델 공간에서 만들어 EquipmentVisuals 가 붙임). 미리보기 previews/emperor_rewards_front/back.png
+
