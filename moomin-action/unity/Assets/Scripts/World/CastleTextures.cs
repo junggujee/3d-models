@@ -29,8 +29,23 @@ namespace MoominAction
             { "Dun_Iron", new Rule("RustIron", true, 0.35f) }, { "Dun_Wood", new Rule("DarkWood", false, 0.25f) }, { "Dun_WoodDark", new Rule("DarkWood", false, 0.25f) },
         };
 
+        // 바다 · 선착장 · 용궁(tools/sea_texture_art.py → Resources/World/Sea). 모래 바닥·바다 밑은 맑은 수채화 모래, 선착장 나무는 따뜻한 나뭇결, 용궁은 진주빛.
+        public static readonly Dictionary<string, Rule> Seaside = new Dictionary<string, Rule>
+        {
+            { "Sea_Sand", new Rule("SandWash", false, 0.05f) }, { "Sea_WetSand", new Rule("SandWash", false, 0.3f) }, { "Sea_Bed", new Rule("SandWash", false, 0.1f) },
+            { "Pier_Wood", new Rule("PierWood", false, 0.15f) }, { "Pier_WoodLight", new Rule("PierWood", false, 0.15f) }, { "Pier_DarkWood", new Rule("PierWood", false, 0.15f) },
+            { "Harbor_Red", new Rule("Wash", false, 0.05f) }, { "Harbor_White", new Rule("Wash", false, 0.05f) }, { "Harbor_Blue", new Rule("Wash", false, 0.05f) },
+            { "Harbor_Roof", new Rule("Wash", false, 0.05f) }, { "Sea_Rock", new Rule("Wash", false, 0.1f) },
+        };
+        public static readonly Dictionary<string, Rule> Palace = new Dictionary<string, Rule>
+        {
+            { "Palace_StoneA", new Rule("Pearl", false, 0.65f) }, { "Palace_StoneB", new Rule("Pearl", false, 0.65f) }, { "Palace_StoneDark", new Rule("Pearl", false, 0.6f) },
+            { "Palace_Statue", new Rule("Pearl", false, 0.7f) }, { "Palace_White", new Rule("Pearl", false, 0.7f) }, { "Palace_Roof", new Rule("Pearl", false, 0.7f) },
+            { "Palace_Shell", new Rule("Pearl", false, 0.8f) },
+        };
+
         /// <summary>root 아래 모든 렌더러에서 규칙 표에 있는 재질을 그림 붙은 복사본으로 바꿈(재질 이름 앞부분 일치 — "Hall_Marble (Instance)" 도 잡음).</summary>
-        public static void Apply(GameObject root, Dictionary<string, Rule> rules)
+        public static void Apply(GameObject root, Dictionary<string, Rule> rules, string folder = "World/Castle/")
         {
             var made = new Dictionary<string, Material>(); var texs = new Dictionary<string, Texture2D>();
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
@@ -43,7 +58,7 @@ namespace MoominAction
                     if (!rules.TryGetValue(key, out var rule)) continue;
                     if (!made.TryGetValue(key, out var m))
                     {
-                        if (!texs.TryGetValue(rule.tex, out var tex)) { tex = Resources.Load<Texture2D>("World/Castle/" + rule.tex); texs[rule.tex] = tex; }
+                        if (!texs.TryGetValue(rule.tex, out var tex)) { tex = Resources.Load<Texture2D>(folder + rule.tex); texs[rule.tex] = tex; }
                         if (tex == null) { made[key] = null; continue; }                                   // 그림이 없으면 원래 재질 그대로
                         tex.wrapMode = TextureWrapMode.Repeat; tex.anisoLevel = 4;
                         m = new Material(ms[i]) { name = key + "_Tex", mainTexture = tex };

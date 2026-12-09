@@ -44,3 +44,14 @@
 - UV: `blender/lib.py box_uv_mats`(재질별 타일 길이 m)를 세 build_castle_*.py 가 부름 → FBX 3개 다시 내보냄. 타일 길이는 `castle_texture_art.py TILE_M` 과 같게.
 - Unity: `World/CastleTextures.cs`가 재질 이름으로 복사본에 그림을 붙임(그림 파일이 없으면 원래 재질 그대로). 카펫·쇠는 색이 그림에 들어 있어 재질 색을 흰색으로.
 - 확인할 것(유니티): 대리석 결 크기(3m) · 금박 양 · 젖은 돌 반짝임 정도 → 안 맞으면 `TILE_M`·`CastleTextures` 의 gloss 조절. 노멀 맵은 쓰지 않음(구운 명암만).
+
+### 바다 · 선착장 · 용궁 — 적용됨
+| 곳 | 질감 | 재질 이름 |
+|---|---|---|
+| 모래·젖은 모래·바다 밑 | 맑은 수채화 모래(물감 번짐 + 잔 알갱이, 4m) | Sea_Sand/WetSand/Bed |
+| 선착장 나무 | 따뜻한 나뭇결(널빤지 이음 + 옹이, 1.6m) | Pier_Wood/WoodLight/DarkWood |
+| 항구 건물·바위 | 맑은 수채화(투명 물감 + 가장자리 고임, 2.5m) | Harbor_Red/White/Blue/Roof · Sea_Rock |
+| 용궁 돌·석상·지붕·조개 | 진주빛 수채화(분홍·청록·보라로 번지는 광택 + 반짝 점, 3m) | Palace_StoneA/B/Dark/Statue/White/Roof/Shell |
+- 그림 `tools/sea_texture_art.py` → `Resources/World/Sea/*.png`, 미리보기 `previews/texture_sea.png`. UV 는 `box_uv_mats`(build_seaside.py · build_palace.py), 적용은 `CastleTextures.Seaside/Palace`(폴더 인자 "World/Sea/").
+- **바다 물 자체는 셰이더**(`MoominOcean.shader`)라 이번엔 건드리지 않음 — 물을 수채화풍으로 바꾸려면 셰이더 수정이 필요(다음에 정할 일).
+- 확인할 것(유니티): 진주빛 세기(약하면 `pearl()` 의 amt 올림) · 모래 수채화 번짐 크기.

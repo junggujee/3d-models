@@ -40,6 +40,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/Palace");
             if (prefab == null) { Debug.Log("[용궁] Resources/World/Palace.fbx 없음 — blender/build_palace.py"); return null; }
             var go = Instantiate(prefab); go.name = "Palace";
+            CastleTextures.Apply(go, CastleTextures.Palace, "World/Sea/");                             // 진주빛 수채화 돌(tools/sea_texture_art.py)
             var world = GameObject.Find("World"); if (world != null) go.transform.SetParent(world.transform, false);
             var p = go.AddComponent<Palace>(); p.Init(); return p;
         }

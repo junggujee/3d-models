@@ -12,7 +12,7 @@ import sys, os, math, random
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy, bmesh
 from mathutils import Vector, Matrix
-from lib import mat, reset_scene, to_object
+from lib import mat, reset_scene, to_object, box_uv_mats
 from meshkit import Frame, Builder
 import whale_king_parts as WK
 
@@ -300,6 +300,9 @@ mark("Mark_Patrol_9", 8.5, 0, HZ + 0.05); mark("Mark_Patrol_10", HC, 0, HZ + 0.0
 mark("Mark_Throne", 23.3, 0, HZ + 0.95); mark("Mark_Entrance", -31.0, 0, 0.1); mark("Mark_DomeTop", 0, 0, DOME_R); mark("Mark_HallLight", HC, 0, HZ + 6.5)
 mark("Mark_KingBuoy", -14, 6, SURF)
 
+# 질감용 UV(진주빛 수채화 돌) — tools/sea_texture_art.py 의 TILE_M 과 같게
+PAL_TILES = {k: 3.0 for k in ("Palace_StoneA", "Palace_StoneB", "Palace_StoneDark", "Palace_Statue", "Palace_White", "Palace_Roof", "Palace_Shell")}
+for o in (arena, building, hall, decor): box_uv_mats(o, PAL_TILES)
 allobj = [arena, building, hall, decor, dome, coll, king_buoy] + jellies + schools + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in allobj: o.select_set(True)

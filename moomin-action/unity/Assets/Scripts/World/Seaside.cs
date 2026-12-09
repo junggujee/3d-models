@@ -37,6 +37,7 @@ namespace MoominAction
             var prefab = Resources.Load<GameObject>("World/Seaside");
             if (prefab == null) { Debug.Log("[바다] Resources/World/Seaside.fbx 없음 — blender/build_seaside.py"); return null; }
             var go = Instantiate(prefab); go.name = "Seaside";
+            CastleTextures.Apply(go, CastleTextures.Seaside, "World/Sea/");                           // 수채화 모래 · 선착장 나뭇결(tools/sea_texture_art.py)
             var world = GameObject.Find("World"); if (world != null) go.transform.SetParent(world.transform, false);   // 맵(City_*)과 같은 부모·같은 변환
             var s = go.AddComponent<Seaside>(); s.Init(); return s;
         }

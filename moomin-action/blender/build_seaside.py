@@ -312,6 +312,9 @@ mark("Mark_GateTown", Vector((TOWN_POS.x, TOWN_POS.y, 0.05)) + Vector((TOWN_FACE
 mark("Mark_Fisher", H(-3.0, -3.6, 0.05)); mark("Mark_Boat", H(36.5, W / 2 + 1.55, SEA)); mark("Mark_BoatBow", H(41.5, W / 2 + 1.55, SEA)); mark("Mark_Dock", H(36.5, W / 2 - 0.6, DECK + 0.05))
 
 # ── 내보내기(City 와 같은 설정) ────────────────────────────────────
+# 질감용 UV(선착장 나무 · 수채화 항구 · 바위) — 모래 바닥은 위에서 이미 4m 단위 UV 가 있음. tools/sea_texture_art.py 의 TILE_M 과 같게
+SEA_TILES = {"Pier_Wood": 1.6, "Pier_WoodLight": 1.6, "Pier_DarkWood": 1.6, "Harbor_Red": 2.5, "Harbor_White": 2.5, "Harbor_Blue": 2.5, "Harbor_Roof": 2.5, "Sea_Rock": 2.5}
+for o in [pier, hut, decor] + floats: box_uv_mats(o, SEA_TILES)
 allobj = [floor, pier, hut, decor, gate_town, gate_harbor, coll, coll2] + floats + marks
 bpy.ops.object.select_all(action="DESELECT")
 for o in allobj: o.select_set(True)
