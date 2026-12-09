@@ -57,6 +57,7 @@ namespace MoominAction.UI
             if (hud == null) return;
             hud.Update();
             if (SceneFader.Busy) return;   // 장면을 바꾸는 중에는 입력 무시
+            if (DebugPanel.Blocking) return;   // 테스트 도구(에디터·개발 빌드)가 열렸거나 방금 Esc 로 닫힘
             if (LegendScroll.Showing || BetaEnding.Showing) return;   // 전설 두루마리 연출 중엔 메뉴 입력 막음(두루마리가 직접 받음)
             var gm = GameManager.Instance; if (gm != null && gm.IsOver) { if (Current != null) CloseAll(); if (worldMap.IsOpen) worldMap.Close(); worldMap.Update(); return; }
             worldMap.Update();

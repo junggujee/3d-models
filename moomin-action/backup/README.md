@@ -7,7 +7,7 @@
 | `data/game_data.json` | 데이터본(전체) | 아래 CSV 전부 + 수치 상수 + 생성 시각 |
 | `data/items.csv` · `skills.csv` · `quests.csv` · `hunts.csv` · `recipes.csv` · `monsters.csv` | 데이터본 | 엑셀로 열 수 있음(UTF-8 BOM) |
 | `data/constants.csv` | 데이터본 | `Crafting/*Math.cs` 등 규칙 파일의 상수 |
-| `data/controls.csv` · `save_fields.csv` · `scripts.csv` | 데이터본 | 조작키 · 저장 항목 · 스크립트 176개 지도 |
+| `data/controls.csv` · `save_fields.csv` · `scripts.csv` | 데이터본 | 조작키 · 저장 항목 · 스크립트 지도 |
 | `data/integrity_report.md` | 점검 결과 | 아이디 상호 참조 점검(현재 문제 0) |
 
 ## 다시 만들기

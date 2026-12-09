@@ -257,6 +257,12 @@ used_skill_ids = set(re.findall(r'SkillLibrary\.Get\("(\w+)"\)', all_src))
 for sid in sorted(used_skill_ids): chk(sid in skills, f"코드가 부르는 스킬 {sid} 이 SkillLibrary 에 없음")
 given = set(re.findall(r'(?:Give|HasItem|Owns|Take|ItemPickup\.Spawn)\("(\w+)"', all_src))
 for iid in sorted(given - {"gold"}): chk(iid in item_ids, f"코드가 주고받는 아이템 {iid} 이 ItemDef 에 없음")
+# 테스트 도구 이야기 단계(Crafting/DebugStageMath): 아이템 · 기록 아이디가 실제 코드에 있는지
+dbg = read(os.path.join("Crafting", "DebugStageMath.cs"))
+for iid in re.findall(r'\("(\w+)",\s*\d+\)', dbg): chk(iid in item_ids, f"테스트 단계: 아이템 {iid} 이 ItemDef 에 없음")
+other_src = all_src.replace(dbg, "")
+for blk in re.findall(r'(?:done|active)\s*=\s*new\[\]\s*\{([^}]*)\}', dbg):
+    for fid in re.findall(r'"(\w+)"', blk): chk(f'"{fid}"' in other_src, f"테스트 단계: 기록 {fid} 를 쓰는 코드가 없음(아이디 오타?)")
 for i in items:
     if i.get("type") in ("Armor", "Artifact", "Weapon") and not i.get("description"): problems.append(f"장비 {i.get('id')}: 설명 없음")
 dup = [x for x in item_ids if [i.get("id") for i in items].count(x) > 1]; chk(not dup, f"아이템 아이디 중복: {dup}")

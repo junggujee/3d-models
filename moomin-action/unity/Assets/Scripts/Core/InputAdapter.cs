@@ -49,6 +49,10 @@ namespace MoominAction
         static bool FlyTogglePressed_Raw() => K(Key.V) || (Gamepad.current != null && Gamepad.current.dpad.left.wasPressedThisFrame);
         static bool SwimUpHeld_Raw() => KH(Key.Space) || (Gamepad.current != null && Gamepad.current.dpad.up.isPressed);
         static bool SwimDownHeld_Raw() => KH(Key.LeftCtrl) || (Gamepad.current != null && Gamepad.current.dpad.down.isPressed);
+        /// <summary>테스트 도구(에디터·개발 빌드에서만 UI/DebugPanel 이 읽음): F12 또는 ` = 패널 · F9 = 무적 · F10 = 한 방.</summary>
+        public static bool DebugPanelPressed() => K(Key.F12) || K(Key.Backquote);
+        public static bool DebugGodPressed() => K(Key.F9);
+        public static bool DebugOneHitPressed() => K(Key.F10);
 #else
         static bool K(KeyCode k) => Input.GetKeyDown(k);
         static Vector2 Move_Raw() => Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
@@ -78,6 +82,9 @@ namespace MoominAction
         static bool FlyTogglePressed_Raw() => K(KeyCode.V);
         static bool SwimUpHeld_Raw() => Input.GetKey(KeyCode.Space);
         static bool SwimDownHeld_Raw() => Input.GetKey(KeyCode.LeftControl);
+        public static bool DebugPanelPressed() => K(KeyCode.F12) || K(KeyCode.BackQuote);
+        public static bool DebugGodPressed() => K(KeyCode.F9);
+        public static bool DebugOneHitPressed() => K(KeyCode.F10);
 #endif
         /// <summary>연출 중(거북선 등장 등) 게임플레이 입력 잠금 — 이동·시점·공격·회피·스킬·상호작용·헤엄이 모두 멈춤(메뉴 입력은 그대로).</summary>
         public static bool Locked;

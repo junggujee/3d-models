@@ -316,6 +316,22 @@ static class Tests
         Eq(BetaEndingText.Staff[0].role, "게임 디렉터", "크레딧 맨 위 = 게임 디렉터"); Eq(BetaEndingText.Staff[0].names[0], "이선우", "게임 디렉터 이선우");
         bool allClaude = true; for (int i = 1; i < BetaEndingText.Staff.Length; i++) foreach (var nm in BetaEndingText.Staff[i].names) if (nm != BetaEndingText.Claude) allClaude = false;
         Eq(allClaude, true, "디렉터 밖 모든 역할 = 클로드"); Eq(BetaEndingText.Inspirations.Length, 4, "영감을 준 게임 4");
+        // 테스트 도구: 이야기 단계 건너뛰기 · 치트(Crafting/DebugStageMath · Core/DebugCheats)
+        var dlog = new QuestLog(); var dgive = new System.Collections.Generic.List<(string id, int n)>();
+        Eq(DebugStageMath.Reached(dlog), -1, "빈 기록 = 처음");
+        int dch = DebugStageMath.Apply(dlog, 4, dgive);
+        Eq(dch > 10, true, "⑤ 반란 직전: 앞 단계 기록이 한꺼번에"); Eq(dlog.IsDone("castle_gate") && dlog.IsDone("legend_books") && dlog.IsDone("emperor_trial_won"), true, "앞 단계 완료");
+        Eq(dlog.IsActive("whale_release"), true, "이번 단계 퀘스트 = 진행 중"); Eq(dlog.IsActive("queen_lamps") || dlog.IsActive("queen_letter"), false, "앞 단계 진행 중 퀘스트는 완료로 바뀜");
+        Eq(dgive.Count == 1 && dgive[0].id == "release_order", true, "이번 단계 아이템만"); Eq(DebugStageMath.Reached(dlog), 4, "지금 단계 = ⑤");
+        Eq(DebugStageMath.Apply(dlog, 4), 0, "같은 단계 두 번 = 바뀜 없음");
+        Eq(DebugStageMath.Apply(dlog, 1), 0, "뒤 단계로는 되돌리지 않음"); Eq(dlog.IsActive("whale_release") && dlog.IsDone("queen_lamps"), true, "되돌리기 시도 뒤에도 그대로");
+        var dlast = DebugStageMath.Stages[DebugStageMath.Stages.Length - 1];
+        Eq(System.Array.IndexOf(dlast.done, BetaEndingText.ClearId) >= 0, true, "마지막 단계 = 엔딩 본 뒤(엔딩 다시 안 나옴)"); Eq(dlast.give[0].id, FlightMath.WingsId, "마지막 단계 = 민미 날개");
+        Eq(DebugStageMath.Apply(dlog, 99), 0, "없는 단계 무시"); Eq(DebugStageMath.Apply(null, 0), 0, "기록 없음 무시");
+        var dimport = new QuestLog(); dimport.Import(dlog.Export()); Eq(DebugStageMath.Reached(dimport), 4, "건너뛴 기록도 저장 → 불러오기 그대로");
+        DebugCheats.God = true; Eq(DebugCheats.Adjust(50f, true, false), 0f, "무적 = 민미 피해 0", 0.001f); Eq(DebugCheats.Adjust(50f, false, true), 50f, "무적은 적에게 영향 없음", 0.001f);
+        DebugCheats.OneHit = true; Eq(DebugCheats.Adjust(5f, false, true), 5f * DebugStageMath.OneHitMultiplier, "한 방 = 적 피해 ×배율", 0.001f); Eq(DebugCheats.Adjust(5f, false, false), 5f, "아군·펫은 그대로", 0.001f);
+        DebugCheats.God = DebugCheats.OneHit = false; Eq(DebugCheats.Adjust(7f, true, false), 7f, "끄면 원래대로", 0.001f);
         Eq(BetaEndingText.RewardItem, "minmi_wings", "베타 클리어 보상 = 민미 날개");
         Eq(RebellionMath.LeapHeight(0f, 0.45f, -0.8f, 2.5f), 0.45f, "도약 시작 = 다리 높이", 0.001f); Eq(RebellionMath.LeapHeight(1f, 0.45f, -0.8f, 2.5f), -0.8f, "도약 끝 = 바다", 0.001f);
         Eq(RebellionMath.LeapHeight(0.5f, 0.45f, -0.8f, 2.5f), (0.45f - 0.8f) / 2f + 2.5f, "도약 가운데 = 평균 + peak", 0.001f);

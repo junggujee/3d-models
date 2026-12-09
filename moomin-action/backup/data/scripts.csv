@@ -1,5 +1,5 @@
 ﻿file,folder,lines,types,summary
-Character/CharacterStats.cs,Character,140,IDamageable Team SanityState CharacterStats ICombatant,모든 캐릭터(플레이어·적)가 공통으로 갖는 체력·정신력·방어 상태(명세 v2 3-1).
+Character/CharacterStats.cs,Character,144,IDamageable Team SanityState CharacterStats ICombatant,모든 캐릭터(플레이어·적)가 공통으로 갖는 체력·정신력·방어 상태(명세 v2 3-1).
 Character/StaggerGauge.cs,Character,27,StaggerGauge,경직 게이지(체력과 별개). 피해가 쌓여 최대치에 닿으면 '깨짐'(true 반환) → 게이지 0 으로 되돌림.
 Coin/CoinSystem.cs,Coin,37,CoinResult CoinMath CoinSystem,코인 하나의 판정 결과.
 Combat/AttackContext.cs,Combat,30,AttackContext,"공격 하나(= 코인 하나)의 결과(명세 v2 4-2). 코인을 던지는 순간 만들어지고, 같은 공격의 피해·클래시 계산은 모두 이 값을 씀."
@@ -16,10 +16,11 @@ Combat/WeaponKit.cs,Combat,40,WeaponPassive WeaponKit WeaponKits,"무기 한 종
 CombatResources/EnergyManager.cs,CombatResources,34,EnergyManager,"캐릭터별 에너지(플레이어·적 공용, 0~maxEnergy). 실제 전투 사건에서만 증가:"
 CombatResources/EnergyPool.cs,CombatResources,15,EnergyPool,"에너지 수치(순수 로직): 0 ~ Max 사이로 제한, 부족하면 소비 불가."
 Core/CombatManager.cs,Core,110,CombatManager,"플레이어의 전투 입력 관리(명세 v2 2-1): 좌클릭 일반 공격(3연타), Q/E/R 스킬, 우클릭 방어(누른 직후 0.2초 패링) → SkillExecutor."
+Core/DebugCheats.cs,Core,23,DebugCheats,테스트용 치트 켜짐 상태(저장 안 됨 — 게임을 다시 켜면 모두 꺼짐). 켜는 곳은 UI/DebugPanel 하나(에디터·개발 빌드만).
 Core/EquipmentMath.cs,Core,87,EquipSlot EquipStats EquipmentMath,장비 칸. 무기 1 · 방어구 4(머리·가슴·다리·발) · 마법 아티팩트 3.
-Core/GameManager.cs,Core,153,GameManager,웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함.
+Core/GameManager.cs,Core,154,GameManager,웨이브 스폰·점수·게임오버 상태. UI(HUD/메뉴)는 UIRoot 가 담당하고 이 컴포넌트가 자동 생성함.
 Core/GameSettings.cs,Core,29,GameSettings Data,"설정값(PlayerPrefs 저장). 설정 메뉴가 바꾸고, 카메라 등이 읽음."
-Core/InputAdapter.cs,Core,104,InputAdapter,새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침.
+Core/InputAdapter.cs,Core,111,InputAdapter,새 Input System / 기존 Input Manager 어느 쪽 프로젝트든 동작하는 입력 도우미. 게임 입력은 전부 여기를 거침.
 Core/LevelMath.cs,Core,51,LevelMath,레벨 규칙(순수 C# — tools/status_tests 로 검증).
 Core/MapPlaces.cs,Core,106,MapPlaces Landmark Ground MapData,맵의 주요 장소(성·마을 광장·산지·동쪽/서쪽 마을). 월드맵 데이터(Resources/UI/WorldMap/WorldMapData.json)의 Blender 좌표를 게임 좌표와 맞춤.
 Core/NavMeshBaker.cs,Core,50,NavMeshBaker,실행 시 NavMesh 를 구움(추가 패키지 없이 UnityEngine.AI 만 사용). 바닥·도시의 콜라이더를 모아 적이 걸어 다닐 길을 만든다.
@@ -29,6 +30,7 @@ Core/SaveSystem.cs,Core,202,SaveData PetData SaveSystem,저장 파일 하나(JSO
 Core/SceneFader.cs,Core,66,SceneFader,장면 바꾸기 + 검은 화면으로 서서히 어두워졌다 밝아짐(타이틀 ↔ 게임). 처음 부를 때 스스로 만들어지고 장면이 바뀌어도 남음.
 Core/UIState.cs,Core,19,UIState,메뉴가 열려 있는지(=게임 일시정지). 플레이어·카메라·전투 입력이 이 값을 확인해 멈춤.
 Core/VitalsMath.cs,Core,74,DamageChunk ExpCurve NumberFormat,체력바의 '피해 조각'(순수 로직). 체력이 줄면 줄어든 만큼(이전 값 ~ 현재 값)을 빨갛게 남겨 두었다가
+Crafting/DebugStageMath.cs,Crafting,77,DebugStageMath Stage,"테스트용 이야기 단계 건너뛰기(순수 C# — UnityEngine 없음, status_tests). UI/DebugPanel 이 씀(에디터·개발 빌드만)."
 Crafting/EmperorDuckMath.cs,Crafting,171,StormEvent EmperorDuckMath OriStageHits,뇌운(雷雲) 게이지가 바뀌는 전투 사건.
 Crafting/FishMath.cs,Crafting,43,FishMath,선착장 낚시 규칙(순수 C# — tools/status_tests 로 검증).
 Crafting/FlightMath.cs,Crafting,48,FlightMath,"「민미 날개」 비행 규칙(Player/WingFlight 가 씀, 순수 C# — status_tests). 베타 클리어 보상."
@@ -109,6 +111,7 @@ UI/CodexPage.cs,UI,170,CodexPage Entry,"도감(K · 캐릭터 시트의 ""도감
 UI/CoinDisplay.cs,UI,84,CoinDisplay Look,"현재 스킬의 코인 표시(명세 v2 4-2 예시와 같은 정보): 공격마다 코인(대기·앞면·뒷면·중단)과 그 공격의 위력, 합계, 기본 위력·코인 위력·기대값."
 UI/CombatHUD.cs,UI,239,CombatHUD SlotUI,"전투 HUD(명세 v2): 정신력 게이지(-45~+45)·상태·앞면 확률, 하단 스킬 슬롯(좌클릭/Q/E/R: 코인 수·쿨타임·필요 정신력),"
 UI/CraftBench.cs,UI,278,CraftBench,"대장간 작업대(3 × 3) — 대장간 화면(SmithPage)의 ""제작"" 쪽."
+UI/DebugPanel.cs,UI,244,DebugPanel,테스트 도구(사용자 요청 — backup/TEST_GUIDE.md §7). **에디터 · 개발 빌드에서만** GameManager 가 만듦(정식 빌드엔 없음).
 UI/DialogueBox.cs,UI,233,DialogueBox,"NPC 대화창(사용자 참고 이미지 구성) — 그림: tools/dialogue_art.py → Resources/UI/Dialogue, 미리보기: tools/dialogue_mock.py → previews/dialogue_mock.png"
 UI/EquipmentPreview.cs,UI,42,EquipmentPreview,캐릭터 시트의 3D 모습(아치 틀 안): 멈춘 게임 속 실제 민미(장비 모양 포함)를 앞에서 비추는 카메라 → RenderTexture.
 UI/GameOverScreen.cs,UI,143,GameOverScreen Choice,"쓰러졌을 때: ① 화면이 조금 어두워지며 붉은 ""패배...."" 띠 + 눈이 ×× 인 민미 얼굴(천천히 줄어들며 또렷해짐, 약 3초)"
@@ -128,7 +131,7 @@ UI/SkillPanelArt.cs,UI,186,SkillPanelArt,스킬 패널용 붓 질감 스프라�
 UI/SmithPage.cs,UI,189,SmithPage,대장간 화면(풍선고래에게 F → 선택지). 두 쪽:
 UI/TextFx.cs,UI,59,UIGradient TextGlow,세로 그라데이션(위 top → 아래 bottom). 정점 색에 곱하므로 Shadow·Outline 의 검은 정점은 그대로 검음(컴포넌트 순서와 무관).
 UI/UIFactory.cs,UI,115,UIFactory Gauge,uGUI 조립 도우미(프리팹 없이 코드로 UI를 만든다).
-UI/UIRoot.cs,UI,105,UIRoot,"UI 총괄: 캔버스·EventSystem 생성, HUD와 메뉴(휴식·가방·기록 남기기/불러오기·설정·조작법) 관리, Esc/I/1~4 입력 라우팅."
+UI/UIRoot.cs,UI,106,UIRoot,"UI 총괄: 캔버스·EventSystem 생성, HUD와 메뉴(휴식·가방·기록 남기기/불러오기·설정·조작법) 관리, Esc/I/1~4 입력 라우팅."
 UI/UITheme.cs,UI,141,UITheme Palette,"중세 판타지 + 엘든링풍 UI 테마: 어두운 양피지 바탕, 금박 이중 테두리와 모서리 장식, 크림색 명조체 글씨. 이미지 파일 없이 코드로 스프라이트를 생성."
 UI/VitalBars.cs,UI,89,VitalBars,왼쪽 위 체력바 + 경험치바(중세 판타지 틀 · 꼰 끈 장식).
 UI/WorldMapView.cs,UI,189,WorldMapView Ground Landmark MapData State,월드맵(M): 게임 맵을 비스듬히 내려다본 입체 일러스트 지도(tools/world_map_art.py → Resources/UI/WorldMap).

@@ -69,6 +69,7 @@ namespace MoominAction
             if (enemyPrefabs.Count > 0 && !TryGetComponent<HuntZoneSpawner>(out _)) gameObject.AddComponent<HuntZoneSpawner>().prefabs = enemyPrefabs;   // 토벌 구역(NavMesh 를 구운 뒤)
             if (!TryGetComponent<InteractionRunner>(out _)) gameObject.AddComponent<InteractionRunner>();   // F 상호작용(펫·NPC) 정리
             if (SaveSystem.StartedNew && !Quests.Log.IsDone(PrologueId)) StartCoroutine(Prologue());
+            UI.DebugPanel.Ensure();   // 테스트 도구 F12(에디터·개발 빌드에서만 생김)
             if (Quests.Log.IsDone(Quests.WhalesFreed) && !UI.BetaEnding.Cleared && !WhaleSeaRelease.Playing) UI.BetaEnding.Play();   // 엔딩 전에 저장한 파일: 불러오면 베타 완결 엔딩 · 날개
         }
 

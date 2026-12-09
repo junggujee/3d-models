@@ -44,6 +44,8 @@ namespace MoominAction
         [NonSerialized] public bool inCombat = true;
         /// <summary>합 연출 중: 이동·입력·AI 정지(ClashManager 가 직접 움직임).</summary>
         [NonSerialized] public bool InClash;
+        /// <summary>조작 중인 민미인가(GameManager.player) — 테스트 무적은 민미에게만.</summary>
+        bool IsPlayerSelf => team == Team.Player && GameManager.Instance != null && GameManager.Instance.player == this;
         public bool IsAlive => currentHealth > 0; public bool IsDead => !IsAlive;
         public float HealthRatio => maxHealth > 0 ? currentHealth / maxHealth : 0f;
         public bool IsParryWindow => Guarding && Time.time - GuardStartTime <= parryWindow;
@@ -74,6 +76,7 @@ namespace MoominAction
         {
             if (!IsAlive) return;
             if (Invulnerable) return;   // 연출 등 특수 무적(회피는 DefenseController 의 코인 비교로 처리)
+            damage = DebugCheats.Adjust(damage, IsPlayerSelf, team == Team.Enemy); if (damage <= 0f) return;   // 테스트 치트(평소엔 그대로)
             if (Time.time - lastHit < invulnerableTime) return;
             lastHit = Time.time;
             if (barrier > 0f) { float used = Mathf.Min(barrier, damage); barrier -= used; damage -= used; BarrierChanged?.Invoke(barrier); }   // 보호막이 먼저 막음(베개 방패)
@@ -87,6 +90,7 @@ namespace MoominAction
         /// <summary>상태이상 등으로 체력 손실: 회피·무적 시간·경직과 무관(Damaged 이벤트 없이 HealthLost).</summary>
         public void LoseHealth(float amount, string reason = "")
         {
+            amount = DebugCheats.Adjust(amount, IsPlayerSelf, team == Team.Enemy);
             if (!IsAlive || amount <= 0) return; currentHealth = Mathf.Max(0, currentHealth - amount); HealthLost?.Invoke(amount, reason);
             if (!IsAlive) Died?.Invoke();
         }
