@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -64,7 +65,7 @@ namespace MoominAction.EditorTools
                 foreach (var c in mc) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 mi.clipAnimations = mc; mi.SaveAndReimport();
             }
-            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal", "Wool_Normal", "Felt_Normal", "SealFur_Normal", "Knit_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결 · 민미 양털 · 펠트
+            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal", "Wool_Normal", "Felt_Normal", "SealFur_Normal", "Knit_Normal", "RoughFur_Normal", "Rubber_Normal", "Dough_Normal", "Feather_Normal", "FrostMetal_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결 · 민미 양털 · 펠트
                 if (AssetImporter.GetAtPath(Models + "Textures/" + t + ".png") is TextureImporter pn) { pn.textureType = TextureImporterType.NormalMap; pn.wrapMode = TextureWrapMode.Repeat; pn.SaveAndReimport(); }
             // 펫 하프물범(루프 = Idle·Walk·Run·Guard·Sleep)
             if (AssetImporter.GetAtPath(Models + "Seal.fbx") is ModelImporter si)
@@ -548,6 +549,7 @@ namespace MoominAction.EditorTools
                 PrefabUtility.SaveAsPrefabAsset(ng, Prefabs + "Joraeng.prefab"); Object.DestroyImmediate(ng);
             }
             AssetDatabase.SaveAssets();
+            TextureCreatures();                                                                         // 보스 · 몬스터 종류별 질감(docs/TEXTURES.md)
             void Save(GameObject g, string n) { SetLayer(g, enemyLayer); PrefabUtility.SaveAsPrefabAsset(g, Prefabs + n + ".prefab"); Object.DestroyImmediate(g); }
         }
 
@@ -573,6 +575,53 @@ namespace MoominAction.EditorTools
         }
 
         /// <summary>이름이 key 인 재질 칸을 바꿈(FBX 가 만든 재질 대신 손질한 재질).</summary>
+        /// <summary>보스 · 몬스터 질감(docs/TEXTURES.md): 곰 = 거친 털 · 고래/물범 = 매끈한 고무·가죽 · 맨두 = 찐빵 반죽 · 오리 = 깃털 · 서릿발 장군 = 서리 낀 금속.
+        /// 이미 만든 프리팹을 열어 재질 이름(FBX 재질 = blender lib.CREATURE_TILES 키)으로 바꿈 — 색은 원래 재질 색 그대로, UV 는 미터 단위 상자 투영이라 타일 1.
+        /// 그림 = tools/texture_art.py. 핑크큐브 · 그린볼런은 그대로.</summary>
+        static readonly Dictionary<string, (string tex, float gloss, float bump)> CreatureTex = new Dictionary<string, (string, float, float)>
+        {
+            { "Bear_Fur", ("RoughFur", 0.05f, 1.3f) }, { "Bear_Dark", ("RoughFur", 0.05f, 1.3f) }, { "Bear_Cream", ("RoughFur", 0.05f, 1.1f) }, { "Bear_Stripe", ("RoughFur", 0.05f, 1.2f) },
+            { "Whale_Blue", ("Rubber", 0.55f, 0.6f) }, { "Whale_White", ("Rubber", 0.5f, 0.5f) }, { "Whale_Dark", ("Rubber", 0.55f, 0.6f) }, { "Whale_Pink", ("Rubber", 0.5f, 0.5f) },
+            { "Fly_Blue", ("Rubber", 0.55f, 0.6f) }, { "Fly_Belly", ("Rubber", 0.5f, 0.5f) },
+            { "Seal_Fur", ("Rubber", 0.45f, 0.6f) }, { "Seal_Nose", ("Rubber", 0.5f, 0.5f) },
+            { "Mandu_Fur", ("Dough", 0.08f, 0.8f) }, { "Mandu_Seam", ("Dough", 0.06f, 0.8f) }, { "Mandu_Flipper", ("Dough", 0.08f, 0.8f) },
+            { "Duck_Feather", ("Feather", 0.2f, 0.9f) }, { "Duck_Belly", ("Feather", 0.18f, 0.8f) }, { "Emp_Feather", ("Feather", 0.2f, 0.9f) }, { "Mini_Feather", ("Feather", 0.2f, 0.9f) },
+            { "Frost_Steel", ("FrostMetal", 0.72f, 0.9f) },
+        };
+        static readonly string[] CreaturePrefabs = { Prefabs + "SleepyBear.prefab", Prefabs + "Goraegorae.prefab", Prefabs + "Seal.prefab", Prefabs + "Mandu.prefab",
+            Prefabs + "FlyWhale.prefab", Prefabs + "MiniDuck.prefab", Prefabs + "EmperorDuck.prefab", Prefabs + "FrostGeneral.prefab", Prefabs + "FrostRebel.prefab",
+            "Assets/Resources/Npc/ThunderDuck.prefab", "Assets/Resources/Npc/DolphinPrisoner.prefab" };
+        static void TextureCreatures()
+        {
+            var made = new Dictionary<string, Material>();
+            foreach (var path in CreaturePrefabs)
+            {
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null) continue;
+                var root = PrefabUtility.LoadPrefabContents(path); bool any = false;
+                foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                {
+                    var ms = r.sharedMaterials; bool changed = false;
+                    for (int i = 0; i < ms.Length; i++)
+                    {
+                        if (ms[i] == null) continue;
+                        string key = ms[i].name.Replace(" (Instance)", ""); if (key.EndsWith("_Tex")) continue;
+                        if (!CreatureTex.TryGetValue(key, out var t)) continue;
+                        if (!made.TryGetValue(key, out var m))
+                        {
+                            Color c = ms[i].HasProperty("_Color") ? ms[i].color : Color.white;
+                            if (ms[i].HasProperty("_BaseColor")) c = ms[i].GetColor("_BaseColor");
+                            m = Textured(key + "_Tex", c, t.tex, 1f, t.gloss, t.bump);
+                            if (key == "Frost_Steel") m.SetFloat("_Metallic", 0.8f);
+                            made[key] = m;
+                        }
+                        ms[i] = m; changed = true;
+                    }
+                    if (changed) { r.sharedMaterials = ms; any = true; }
+                }
+                if (any) PrefabUtility.SaveAsPrefabAsset(root, path);
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
         static void ApplyMaterial(GameObject g, string key, Material mat)
         {
             foreach (var r in g.GetComponentsInChildren<Renderer>(true))

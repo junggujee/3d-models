@@ -186,8 +186,20 @@ def finish_action(arm_ob, act, loop=True):
 
 
 # ── 내보내기·미리보기 ────────────────────────────────
+# 보스 · 몬스터 질감 타일 길이(미터) — tools/texture_art.py(roughfur · rubber · dough · feather · frostmetal) · MoominSetup.TextureCreatures 와 같게.
+# export_all 이 내보내기 직전에 이 재질의 면에만 상자 투영 UV 를 넣음(목록에 없는 재질 · 다른 모델은 그대로).
+CREATURE_TILES = {**{k: 0.35 for k in ("Bear_Fur", "Bear_Dark", "Bear_Cream", "Bear_Stripe")},                    # 곰: 거친 털
+                  **{k: 0.8 for k in ("Whale_Blue", "Whale_White", "Whale_Dark", "Whale_Pink", "Fly_Blue", "Fly_Belly")},   # 고래: 매끈한 고무
+                  **{k: 0.6 for k in ("Seal_Fur", "Seal_Nose")},                                                    # 물범: 매끈한 가죽
+                  **{k: 0.4 for k in ("Mandu_Fur", "Mandu_Seam", "Mandu_Flipper")},                                 # 맨두: 찐빵 반죽
+                  **{k: 0.25 for k in ("Duck_Feather", "Duck_Belly", "Emp_Feather", "Mini_Feather")},              # 오리: 깃털
+                  "Frost_Steel": 0.5}                                                                               # 서릿발 장군: 서리 낀 금속
+
+
 def export_all(basename, outdir, objects):
     import os; os.makedirs(outdir, exist_ok=True)
+    for o in objects:
+        if o.type == "MESH": box_uv_mats(o, CREATURE_TILES)
     bpy.ops.object.select_all(action="DESELECT")
     for o in objects: o.select_set(True)
     glb = os.path.join(outdir, basename + ".glb"); fbx = os.path.join(outdir, basename + ".fbx")

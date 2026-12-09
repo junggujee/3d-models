@@ -136,6 +136,101 @@ def knit():
     return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 3.2), h
 
 
+def strands(rng, count, lmin, lmax, spread, weight, curl=0.06):
+    """아래(+y)로 흐르는 털 가닥 높이 + 끝 위치 마스크."""
+    h = np.zeros((N, N), np.float32); tip = np.zeros((N, N), np.float32)
+    for _ in range(count):
+        x0, y0 = rng.random(2) * N; a = np.pi / 2 + (rng.random() - .5) * spread; ln = int(rng.integers(lmin, lmax)); cur = (rng.random() - .5) * curl
+        t = np.arange(ln); xs = x0 + np.cumsum(np.cos(a + cur * t)); ys = y0 + np.cumsum(np.sin(a + cur * t))
+        np.add.at(h, (ys.astype(int) % N, xs.astype(int) % N), weight * np.linspace(1.0, 0.4, ln).astype(np.float32))
+        np.add.at(tip, (ys[-5:].astype(int) % N, xs[-5:].astype(int) % N), 0.3)
+    return h, tip
+
+
+def rough_fur():
+    """곰: 거칠고 굵은 털 — 길고 엉킨 가닥 + 뭉친 다발 + 뿌리 어둡고 끝 밝은 큰 명암 차이."""
+    rng = np.random.default_rng(41)
+    clump = 1 - smooth(worley(rng, 8), 0.05, 0.9)
+    h, tip = strands(rng, 6500, 24, 60, 1.1, 0.22, curl=0.12)
+    h = blur(np.clip(h, 0, 1.6), 1) * 0.7 + clump * 0.3; h = (h - h.min()) / (h.max() - h.min())
+    tip = np.clip(blur(tip, 1), 0, 1)
+    v = 0.7 + 0.3 * h + 0.08 * tip + (vnoise(rng, 14) - .5) * 0.1
+    alb = np.dstack([v * 1.02, v, v * 0.95])
+    return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 6.0), h
+
+
+def rubber():
+    """고래 · 물범: 매끈한 고무/가죽 — 아주 잔 모공 + 부드러운 주름 결 + 은은한 얼룩. 범프는 약하게."""
+    rng = np.random.default_rng(43)
+    pores = 1 - smooth(worley(rng, 90), 0.0, 0.25)
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    wr = (vnoise(rng, 5) - .5) * 0.6
+    wrinkle = np.sin((y * 10 + wr) * np.pi * 2) * 0.5 + 0.5; wrinkle = smooth(wrinkle, 0.75, 1.0) * smooth(vnoise(rng, 6), 0.4, 0.7)
+    h = 0.6 + 0.15 * (vnoise(rng, 30) - .5) - 0.12 * pores - 0.25 * wrinkle
+    h = (h - h.min()) / (h.max() - h.min())
+    mott = vnoise(rng, 8) * 0.6 + vnoise(rng, 20) * 0.4
+    v = 0.9 + 0.08 * (mott - .5) + 0.06 * h
+    return Image.fromarray((np.clip(np.dstack([v, v, v]), 0, 1) * 255).astype(np.uint8)), to_normal(h, 1.6), h
+
+
+def dough():
+    """맨두: 찐빵 반죽 — 보드라운 표면 + 잔 공기 구멍 + 살짝 갈라진 결 + 밀가루 가루(밝은 반점)."""
+    rng = np.random.default_rng(47)
+    holes = smooth(worley(rng, 60), 0.0, 0.18); holes = 1 - holes
+    holes *= smooth(vnoise(rng, 40), 0.45, 0.7)
+    puff = vnoise(rng, 6) * 0.6 + vnoise(rng, 16) * 0.4
+    fold = 1 - smooth(np.abs(vnoise(rng, 5) - 0.5), 0.0, 0.03)
+    h = 0.7 * puff - 0.25 * holes - 0.12 * fold + (vnoise(rng, 120) - .5) * 0.04
+    h = (h - h.min()) / (h.max() - h.min())
+    flour = smooth(vnoise(rng, 150), 0.82, 0.95) * 0.08
+    v = 0.92 + 0.06 * h - 0.06 * holes + flour
+    alb = np.dstack([v * 1.0, v * 0.99, v * 0.95])
+    return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 2.2), h
+
+
+def feather():
+    """오리: 겹친 깃털 — 비늘처럼 엇갈린 둥근 깃(아래가 위를 덮음) + 깃대 + 깃가지 결. 타일 한 장 = 6 × 8 깃."""
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
+    cw, ch = N / 6.0, N / 8.0
+    h = np.zeros((N, N), np.float32)
+    for r in range(-1, 9):
+        off = (r % 2) * cw / 2
+        for c in range(-1, 7):
+            cx, cy = c * cw + off, r * ch
+            dx = ((x - cx + N / 2) % N) - N / 2; dy = ((y - cy + N / 2) % N) - N / 2
+            inside = (dx / (cw * 0.62)) ** 2 + (np.maximum(dy, 0) / (ch * 1.25)) ** 2 + (np.minimum(dy, 0) / (ch * 0.4)) ** 2
+            m = np.clip(1 - inside, 0, 1)
+            barb = (np.sin(np.abs(dx) * 0.9 - dy * 0.7) * 0.5 + 0.5) * 0.25                # 깃가지 결(깃대에서 비스듬히)
+            shaft = np.clip(1 - np.abs(dx) / 1.6, 0, 1) * 0.35 * (dy > 0)
+            val = m ** 0.5 * (0.75 + barb) + shaft * m
+            h = np.where(val > 0.02, np.maximum(h * (1 - (val > 0.05)), val), h)          # 나중에 그린(아래 줄) 깃이 위를 덮음
+    h = (h - h.min()) / (h.max() - h.min())
+    edge = smooth(h, 0.0, 0.15)
+    v = 0.82 + 0.18 * h - 0.1 * (1 - edge)
+    return Image.fromarray((np.clip(np.dstack([v, v, v]), 0, 1) * 255).astype(np.uint8)), to_normal(h, 2.6), h
+
+
+def frost_metal():
+    """서릿발 장군: 서리 낀 금속 — 결 따라 긁힌 쇠 + 가장자리에 하얗게 번지는 성에 결정(나뭇가지 모양)."""
+    rng = np.random.default_rng(53)
+    brush = sum(np.roll(vnoise(rng, 200), k, 1) for k in range(0, 40, 2)) / 20
+    frost_mask = smooth(vnoise(rng, 6) * 0.6 + vnoise(rng, 14) * 0.4, 0.5, 0.75)
+    cr = np.zeros((N, N), np.float32)
+    for _ in range(70):                                                                      # 성에 결정: 가지를 치며 뻗는 선
+        x, y = rng.random(2) * N; a = rng.random() * 6.283
+        for k in range(int(rng.integers(12, 28))):
+            x2, y2 = x + np.cos(a) * 5, y + np.sin(a) * 5
+            for t in np.linspace(0, 1, 6): cr[int(y + (y2 - y) * t) % N, int(x + (x2 - x) * t) % N] = 1
+            for side in (-1, 1):
+                for j in range(1, 5): cr[int(y + np.sin(a + side * 1.0) * j) % N, int(x + np.cos(a + side * 1.0) * j) % N] = 0.7
+            x, y = x2, y2; a += rng.uniform(-0.25, 0.25)
+    cr = np.clip(blur(cr, 1) * 1.8, 0, 1) * frost_mask
+    h = 0.5 + 0.2 * brush + 0.35 * cr
+    v = 0.82 + 0.1 * brush + 0.3 * cr + 0.08 * frost_mask
+    alb = np.dstack([v * 0.97, v * 1.0, v * 1.04])
+    return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 2.0), h
+
+
 def sheet(name, alb, nrm, h):
     """미리보기: 알베도 · 노멀 · 높이 + 3×3 반복(이음매 확인)."""
     os.makedirs(PRE, exist_ok=True)
@@ -152,7 +247,7 @@ def sheet(name, alb, nrm, h):
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("wool", wool), ("felt", felt), ("sealfur", seal_fur), ("knit", knit)):
+    for name, fn in (("wool", wool), ("felt", felt), ("sealfur", seal_fur), ("knit", knit), ("roughfur", rough_fur), ("rubber", rubber), ("dough", dough), ("feather", feather), ("frostmetal", frost_metal)):
         if which not in (name, "all"): continue
-        a, n, h = fn(); nm_ = {"sealfur": "SealFur"}.get(name, name.capitalize()); a.save(os.path.join(OUT, nm_ + "_Albedo.png")); n.save(os.path.join(OUT, nm_ + "_Normal.png"))
+        a, n, h = fn(); nm_ = {"sealfur": "SealFur", "roughfur": "RoughFur", "frostmetal": "FrostMetal"}.get(name, name.capitalize()); a.save(os.path.join(OUT, nm_ + "_Albedo.png")); n.save(os.path.join(OUT, nm_ + "_Normal.png"))
         sheet(name, a, n, h); print("✔", nm_ + "_Albedo/_Normal")

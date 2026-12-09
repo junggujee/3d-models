@@ -83,3 +83,19 @@
 - 모델 다시 내보내기: `build_joraeng.py [--frost|--rebel] --no-portrait`(새 옵션 — 초상화 원본 렌더를 건너뜀).
 - 확인할 것(유니티): 메뉴 「3. 프리팹 만들기」 다시 실행 → 털 결 크기(타일 9) · 니트 코 크기(0.12m) · 털 범프(1.1).
 - 남은 것: 여왕 장신구(망토 안감·흰 담비 털) · 사서 베레모 · 간수 가죽 같은 장신구 FBX 는 UV 가 없어 아직 민무늬.
+
+### 보스 · 몬스터 (종류별) — 적용됨
+| 대상 | 질감 | 재질(FBX) | 타일 |
+|---|---|---|---|
+| 곰곰이(SleepyBear) | 거친 털 RoughFur(길고 엉킨 가닥 · 뭉친 다발 · 뿌리 어둡게) | Bear_Fur/Dark/Cream/Stripe | 0.35m |
+| 고래고래 · 임금님 · 돌고래 죄수 · 날파리 고래 | 매끈한 고무 Rubber(잔 모공 · 부드러운 주름 · 은은한 얼룩) | Whale_Blue/White/Dark/Pink · Fly_Blue/Belly | 0.8m |
+| 물범 펫(Seal) | 매끈한 가죽 Rubber | Seal_Fur/Nose | 0.6m |
+| 맨두 | 찐빵 반죽 Dough(보드라운 면 · 공기 구멍 · 밀가루 가루) | Mandu_Fur/Seam/Flipper | 0.4m |
+| 콰르릉 대공 · 황제오리 · 미니 오리 | 깃털 Feather(엇갈려 겹친 깃 · 깃대 · 깃가지 결) | Duck_Feather/Belly · Emp_Feather · Mini_Feather | 0.25m |
+| 서릿발 장군(+ 반란군 쇠) | 서리 낀 금속 FrostMetal(결 따라 긁힌 쇠 + 성에 결정) | Frost_Steel | 0.5m |
+- 그림 `tools/texture_art.py roughfur|rubber|dough|feather|frostmetal` → `Models/Textures/*_Albedo/_Normal.png`.
+- UV: `blender/lib.py CREATURE_TILES` — `export_all` 이 내보내기 직전 그 재질의 면에만 상자 투영 UV(다른 재질·다른 모델은 그대로). 모델 8개 다시 내보냄(애니메이션 수 그대로 확인).
+- Unity: `MoominSetup.TextureCreatures`(프리팹 만들기 끝에서) — 프리팹을 열어 재질 이름으로 바꿈, 색은 원래 재질 색. 핑크큐브 · 그린볼런은 그대로.
+- 얼음 갑옷(Frost_IceGlow)은 발광 재질이라 그대로. 임금님 금관·망토(Resources/Boss) · 고순신은 목록 밖.
+- **주의**: `build_seal.py` 를 돌리면 펫 아이콘 `ItemIcons/pet_seal.png` 도 다시 그려짐(이번엔 원래 것으로 되돌림).
+- 확인할 것(유니티): 메뉴 「3. 프리팹 만들기」 → 곰 털 굵기 · 깃털 크기(0.25m) · 고래 광택.
