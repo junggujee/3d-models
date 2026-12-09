@@ -22,13 +22,13 @@ INK = np.array([0.30, 0.22, 0.20], np.float32)      # 연필·갈색 잉크
 # 종류별 손맛: median = 뭉개는 정도(1.0 = 기본) · lines = 윤곽선 세기 · edge = 가장자리 고임 · blot = 농도 얼룩 · light = 밝게(종이 쪽) · lo/hi = 윤곽선 민감도
 STYLE = {
     "wall":  dict(median=3.0, lines=0.10, edge=0.30, blot=0.20, light=0.34, lift=0.10, quant=10, lo=0.45, hi=0.9, grain=0.07, flow=0.5),
-    "roof":  dict(median=2.2, lines=0.75, edge=0.40, blot=0.16, light=0.34, lift=0.30, quant=7,  lo=0.16, hi=0.55, grain=0.06, flow=0.7),
-    "stone": dict(median=2.0, lines=0.80, edge=0.35, blot=0.17, light=0.34, lift=0.14, quant=8,  lo=0.14, hi=0.50, grain=0.06, flow=0.6),
+    "roof": dict(median=4.0, lines=0.55, edge=0.40, blot=0.24, light=0.42, lift=0.55, quant=5, lo=0.25, hi=0.7, grain=0.06, flow=0.7),
+    "stone": dict(median=3.2, lines=0.6, edge=0.35, blot=0.22, light=0.4, lift=0.3, quant=6, lo=0.14, hi=0.50, grain=0.06, flow=0.6),
     "rock":  dict(median=2.6, lines=0.55, edge=0.40, blot=0.24, light=0.30, lift=0.14, quant=8,  lo=0.18, hi=0.60, grain=0.06, flow=0.8),
     "grass": dict(median=3.2, lines=0.00, edge=0.00, blot=0.28, light=0.30, lift=0.08, quant=9,  lo=0.9, hi=1.0, grain=0.08, dabs=True, flow=0.9),
     "snow":  dict(median=2.0, lines=0.00, edge=0.00, blot=0.16, light=0.40, lift=0.04, quant=0,  lo=0.9, hi=1.0, grain=0.07, flow=0.6),
-    "wood":  dict(median=2.4, lines=0.45, edge=0.25, blot=0.18, light=0.30, lift=0.24, quant=8,  lo=0.26, hi=0.7, grain=0.06, flow=0.6),
-    "paving": dict(median=2.0, lines=0.70, edge=0.25, blot=0.18, light=0.34, lift=0.10, quant=8, lo=0.16, hi=0.5, grain=0.06, flow=0.6),
+    "wood": dict(median=5.0, lines=0.55, edge=0.30, blot=0.34, light=0.42, lift=0.40, quant=4, lo=0.3, hi=0.8, grain=0.06, flow=1.0),
+    "paving": dict(median=3.2, lines=0.5, edge=0.25, blot=0.22, light=0.4, lift=0.3, quant=6, lo=0.16, hi=0.5, grain=0.06, flow=0.6),
     "dirt":  dict(median=3.0, lines=0.25, edge=0.25, blot=0.26, light=0.28, lift=0.10, quant=9,  lo=0.4, hi=0.9, grain=0.07, flow=0.8),
     "water": dict(median=3.0, lines=0.10, edge=0.15, blot=0.14, light=0.20, lift=0.06, quant=0,  lo=0.4, hi=0.9, grain=0.05, flow=0.5),
     "straw": dict(median=2.8, lines=0.15, edge=0.15, blot=0.20, light=0.28, lift=0.08, quant=9,  lo=0.5, hi=0.95, grain=0.06, flow=0.6),
