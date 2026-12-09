@@ -27,7 +27,8 @@ public static class CloudTest
     static void Check(string what, bool ok, string detail = "") => log.Add($"[check] {(ok ? "○" : "×")} {what} {detail}");
 
     // 시나리오: (시각, 이름, 동작). 이름이 있으면 그 순간 촬영. -mode hud 면 HUD 촬영만(해상도 비교용).
-    static (float t, string shot, System.Action act)[] Steps => SessionState.GetString("CloudTest.mode", "verify") == "hud" ? HudSteps : VerifySteps;
+    static (float t, string shot, System.Action act)[] Steps { get { var m = SessionState.GetString("CloudTest.mode", "verify"); return m == "hud" ? HudSteps : m == "title" ? TitleSteps : VerifySteps; } }
+    static readonly (float t, string shot, System.Action act)[] TitleSteps = { (1.0f, null, () => Time.captureDeltaTime = 1f / 30f), (4.0f, "title", null) };
     static readonly (float t, string shot, System.Action act)[] HudSteps =
     {
         (1.0f, null, () => { Time.captureDeltaTime = 1f / 30f; MoominAction.DebugCheats.God = true; }),
@@ -106,7 +107,7 @@ public static class CloudTest
     public static void Play()
     {
         Directory.CreateDirectory(Out);
-        if (Arg("-mode", "verify") != "hud") foreach (var f in Directory.GetFiles(Out, "*.png")) File.Delete(f);
+        if (Arg("-mode", "verify") == "verify") foreach (var f in Directory.GetFiles(Out, "*.png")) File.Delete(f);
         var scene = Arg("-scene", "Assets/Scenes/Main.unity");
         quitAt = float.Parse(Arg("-seconds", "25"));
         var res = Arg("-res", "1280x720").Split('x'); resW = int.Parse(res[0]); resH = int.Parse(res[1]); SessionState.SetString("CloudTest.mode", Arg("-mode", "verify"));
@@ -132,14 +133,14 @@ public static class CloudTest
         while (step < Steps.Length && t >= Steps[step].t)
         {
             var s = Steps[step++];
-            try { s.act?.Invoke(); if (s.shot != null) Capture(Out + (s.shot == "hud" ? $"hud_{resW}x{resH}" : s.shot) + ".png"); }
+            try { s.act?.Invoke(); if (s.shot != null) Capture(Out + (s.shot == "hud" ? $"hud_{resW}x{resH}" : s.shot == "title" ? $"title_{resW}x{resH}" : s.shot) + ".png"); }
             catch (System.Exception e) { log.Add("[cloud] 단계 실패 " + s.shot + ": " + e.Message); }
         }
         if (t >= quitAt || real >= quitAt * 3 + 60)
         {
             double sec = EditorApplication.timeSinceStartup - real0; int fr = Time.frameCount - frames0;
             log.Add($"[cloud] 프레임 {fr} / {sec:0.0}초 = 평균 {sec * 1000.0 / Mathf.Max(1, fr):0.0}ms (소프트웨어 렌더라 실제 PC 보다 훨씬 느림)");
-            File.WriteAllLines(Out + (SessionState.GetString("CloudTest.mode", "verify") == "hud" ? $"play_log_{resW}x{resH}.txt" : "play_log.txt"), log); SessionState.SetBool("CloudTest.on", false);
+            File.WriteAllLines(Out + (SessionState.GetString("CloudTest.mode", "verify") != "verify" ? $"play_log_{SessionState.GetString("CloudTest.mode", "")}_{resW}x{resH}.txt" : "play_log.txt"), log); SessionState.SetBool("CloudTest.on", false);
             EditorApplication.update -= Tick;
             EditorApplication.Exit(0);
         }

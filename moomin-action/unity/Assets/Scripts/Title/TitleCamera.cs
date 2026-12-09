@@ -42,7 +42,9 @@ namespace MoominAction
         {
             float a = baseAngle + swing * Mathf.Deg2Rad * Mathf.Sin(t * 2f * Mathf.PI / Mathf.Max(1f, period));
             var pos = center + new Vector3(Mathf.Cos(a) * radius, height + bob * Mathf.Sin(t * 0.37f), Mathf.Sin(a) * radius);
-            transform.position = pos; transform.rotation = Quaternion.LookRotation(center + Vector3.up * lookUp - pos, Vector3.up);
+            var look = center + Vector3.up * lookUp;
+            if (Physics.Linecast(look, pos, out var hit, ~0, QueryTriggerInteraction.Ignore)) pos = hit.point + (look - pos).normalized * 6f;   // 오가다 산에 들어가면 산 앞으로(2026-12 클라우드 확인)
+            transform.position = pos; transform.rotation = Quaternion.LookRotation(look - pos, Vector3.up);
         }
     }
 }
