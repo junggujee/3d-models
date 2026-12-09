@@ -92,7 +92,8 @@ namespace MoominAction
             {
                 var c = buf[i].GetComponentInParent<CharacterStats>(); if (c == null || c == self || c.team == self.team || !c.IsAlive) continue;
                 Vector3 local = Quaternion.Inverse(rot) * (c.transform.position - center);
-                if (!EmperorDuckMath.InSegment(stage, seg, local.x, local.z) || !hits.TryHit(stage, c.GetInstanceID())) continue;
+                // 같은 대상 구분용 키 — GetInstanceID 는 Unity 6.5+ 에서 오류라 해시로 대체
+                if (!EmperorDuckMath.InSegment(stage, seg, local.x, local.z) || !hits.TryHit(stage, c.GetHashCode())) continue;
                 resolver.ApplyHit(ctx, c);
                 SparkBurst.Spawn(c.transform.position + Vector3.up, Vector3.up, 30, 7f, BoltWhite);
             }

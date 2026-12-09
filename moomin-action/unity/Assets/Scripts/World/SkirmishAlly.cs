@@ -112,7 +112,7 @@ namespace MoominAction
             Vector3 dir = at - transform.position; dir.y = 0; if (dir.sqrMagnitude < 0.0001f) return; dir.Normalize();
             Vector3 chest = transform.position + Vector3.up * 0.5f;
             if (Physics.Raycast(chest, dir, out var wall, 0.7f, groundMask, QueryTriggerInteraction.Ignore) && Vector3.Angle(wall.normal, Vector3.up) > 50f)
-                dir = Quaternion.Euler(0, (GetInstanceID() & 1) == 0 ? 70f : -70f, 0) * dir;
+                dir = Quaternion.Euler(0, (GetHashCode() & 1) == 0 ? 70f : -70f, 0) * dir;
             Face(transform.position + dir);
             if (hopper)
             {

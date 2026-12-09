@@ -32,7 +32,7 @@ namespace MoominAction
 
         static void Calibrate()
         {
-            int scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle;
+            int scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetHashCode();   // Scene.handle → int 변환은 Unity 6.5+ 에서 오류라 해시로(장면 구분용)
             if (calibratedScene == scene) return; calibratedScene = scene;
             var sp = GameObject.Find("PlayerSpawn"); var d = Data;
             w2b = Matrix4x4.identity; w2b.SetRow(1, new Vector4(0, 0, 1, 0)); w2b.SetRow(2, new Vector4(0, 1, 0, 0));
