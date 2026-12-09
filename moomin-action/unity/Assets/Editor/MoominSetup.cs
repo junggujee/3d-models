@@ -90,6 +90,14 @@ namespace MoominAction.EditorTools
                 foreach (var c in gclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 gsi.clipAnimations = gclips; gsi.SaveAndReimport();
             }
+            // 서릿발 장군(조랭하프 몸 + 얼음 갑옷 · 창, 루프 = Idle·Walk·Run·Talk·Guard)
+            if (AssetImporter.GetAtPath(Models + "FrostGeneral.fbx") is ModelImporter fgi)
+            {
+                fgi.animationType = ModelImporterAnimationType.Generic; fgi.importAnimation = true; fgi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+                var fclips = fgi.defaultClipAnimations;
+                foreach (var c in fclips) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Talk" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
+                fgi.clipAnimations = fclips; fgi.SaveAndReimport();
+            }
             // 천상국 황제오리 콰과광(루프 = Idle·Walk·Talk·Guard)
             if (AssetImporter.GetAtPath(Models + "EmperorDuck.fbx") is ModelImporter emi)
             {
@@ -254,6 +262,10 @@ namespace MoominAction.EditorTools
                 MakeController("EmperorDuck.fbx", Anims + "EmperorDuck.controller",
                                new[] { "Windup", "Attack1", "Attack2", "Attack3", "Smite", "Storm", "Guard", "Dodge", "Hit", "Death", "Talk", "Yes", "No", "Laugh", "Thunder", "Bow" },
                                new[] { "Attack1", "Attack2", "Attack3", "Smite", "Storm", "Dodge", "Hit", "Yes", "No", "Laugh", "Thunder", "Bow" });
+            if (AssetImporter.GetAtPath(Models + "FrostGeneral.fbx") != null)   // 서릿발 장군: 얼음 창 전투 + 호령 + 대화 몸짓(쓰러진 뒤 삐진 NPC)
+                MakeController("FrostGeneral.fbx", Anims + "FrostGeneral.controller",
+                               new[] { "Windup", "Attack1", "Attack2", "Attack3", "Shout", "Guard", "Dodge", "Hit", "Death", "Talk", "Yes", "No", "Sad", "Surprised", "Laugh" },
+                               new[] { "Attack1", "Attack2", "Attack3", "Shout", "Dodge", "Hit", "Yes", "No", "Sad", "Surprised", "Laugh" });
             if (AssetImporter.GetAtPath(Models + "Seal.fbx") != null)   // 펫: 전투 상태 + 먹기·기뻐하기·자기(Death = 기절)
                 MakeController("Seal.fbx", Anims + "Seal.controller", new[] { "Windup", "Attack1", "Attack2", "Guard", "Dodge", "Hit", "Death", "Happy", "Eat", "Sleep" }, new[] { "Attack1", "Attack2", "Dodge", "Hit", "Happy", "Eat" });
         }
@@ -450,6 +462,19 @@ namespace MoominAction.EditorTools
             var emp = BuildMonster("EmperorDuck", "황제오리 콰과광", SkillAttribute.Yellow, 1700f, 480f, 3.4f, 0.6f, 2.6f, 700, 400, 999, 0, playerMask,
                                    new[] { "EMP_THRUST", "EMP_SWEEP", "EMP_HAMMER", "EMP_BOLT" });
             if (emp != null) { emp.GetComponent<EnemyBrain>().personality = EnemyPersonality.Boss; Save(emp, "EmperorDuck"); }
+            // ── 서릿발 장군(구래성 광산 감독관 · 고래 석방 반대파) — 웨이브·토벌엔 안 나옴. CastleInterior 가 노역장에 세움(World/FrostGeneral). 모델 키 0.95m → ×1.5
+            var frost = BuildMonster("FrostGeneral", "서릿발 장군", SkillAttribute.Blue, 1300f, 420f, 3.5f, 0.4f, 1.05f, 560, 350, 999, 0, playerMask,
+                                     new[] { "FROST_THRUST", "FROST_SWEEP", "FROST_SLAM", "FROST_ICICLE" });
+            if (frost != null)
+            {
+                frost.transform.localScale = Vector3.one * 1.5f; frost.GetComponent<EnemyBrain>().personality = EnemyPersonality.Boss;
+                ApplyMaterial(frost, "Joraeng_Fur", NormalMapped("Joraeng_Fur", new Color(0.97f, 0.95f, 0.9f), "Fur_Normal", 9f, 0.12f, 1.0f));
+                ApplyMaterial(frost, "Joraeng_Scarf", NormalMapped("Frost_Scarf", new Color(0.12f, 0.2f, 0.42f), "Fur_Normal", 6f, 0.1f, 0.7f));
+                var fe = new Material(Shader.Find("Standard")) { name = "Frost_IceGlow", color = new Color(0.62f, 0.9f, 1f) }; fe.SetFloat("_Glossiness", 0.95f);
+                fe.SetColor("_EmissionColor", new Color(0.25f, 0.55f, 0.8f)); fe.EnableKeyword("_EMISSION"); ApplyMaterial(frost, "Frost_IceGlow", SaveMat(fe, "Frost_IceGlow"));
+                var fs = new Material(Shader.Find("Standard")) { name = "Frost_Steel", color = new Color(0.7f, 0.78f, 0.88f) }; fs.SetFloat("_Metallic", 0.85f); fs.SetFloat("_Glossiness", 0.72f); ApplyMaterial(frost, "Frost_Steel", SaveMat(fs, "Frost_Steel"));
+                Save(frost, "FrostGeneral");
+            }
             // ── 자원: 땅콩빵(부수면 땅콩빵 조각) — 적 레이어 · 팀 Enemy 라 플레이어 공격이 맞음, 조준·웨이브에는 안 들어감
             var peanutModel = AssetDatabase.LoadAssetAtPath<GameObject>(Models + "PeanutBread.fbx");
             if (peanutModel != null)
@@ -636,7 +661,7 @@ namespace MoominAction.EditorTools
             gm.thunderDuckPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/ThunderDuck.prefab");   // 천상국 영주
             gm.dolphinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Npc/DolphinPrisoner.prefab");   // 구래성 노역장 돌고래 죄수   // 마을 대장간의 풍선고래
             gm.npcPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "Joraeng.prefab");   // 마을: 조랭이(퀘스트) · 몽글이 · 포실이
-            foreach (var n in new[] { "ShadowBlob", "SleepyBear", "Goraegorae", "PinkCube", "GreenBlock", "Mandu", "GoSunsin", "FlyWhale", "MiniDuck", "EmperorDuck" }) { var e = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + n + ".prefab"); if (e != null) gm.enemyPrefabs.Add(e); }
+            foreach (var n in new[] { "ShadowBlob", "SleepyBear", "Goraegorae", "PinkCube", "GreenBlock", "Mandu", "GoSunsin", "FlyWhale", "MiniDuck", "EmperorDuck", "FrostGeneral" }) { var e = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + n + ".prefab"); if (e != null) gm.enemyPrefabs.Add(e); }
             EditorSceneManager.SaveScene(scene, Scenes + "Main.unity");
             RegisterScenes();
         }

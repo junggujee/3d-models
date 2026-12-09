@@ -70,6 +70,9 @@
 - 노역 중엔 출구가 막힘(`CastleInterior.Imprisoned`). 장소 이름 "하프물범 여왕의 성 · 지하감옥", 웨이브 멈춤
 - 아이템 아이콘 7개(돌덩이·광석 5·곡괭이) = `render_item_icons.py`
 
+## 고래 석방 · 서릿발 장군 (상세: docs/FROST_GENERAL.md)
+- 여왕 「바다로 돌아가는 길」(레인보우 딸기 단서로 설득 → 고래 석방 명령서) → 노역장 방문 `VisitDungeon` → 간수 → 서릿발 장군 보스전(`SpawnFrostGeneral`) → 서릿발 열쇠 → `FreeWhales`(돌고래들이 출구로 사라짐, 이후 `SpawnDolphins` 안 함) → 황제 → 「세 나라의 약속」
+
 ## 다음
 - 대현관 · 연회장 · 침실 · 전망대(각각 만들기 전에 사용자에게 확인) — 도서관은 완성
 

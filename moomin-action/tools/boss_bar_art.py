@@ -141,6 +141,29 @@ def emperor(l, X, Y):
     zz = np.minimum(np.maximum(np.abs((X - 128) + (Y - 34) * 0.55) - 3, np.maximum(Y - 34, 14 - Y)), np.maximum(np.abs((X - 126) + (Y - 50) * 0.55) - 3, np.maximum(Y - 62, 30 - Y)))
     l.put(cov(zz + 1.5), hexc('#0A2A4A')); l.put(cov(zz), hexc('#BFF2FF'))
 
+def frost(l, X, Y):
+    """서릿발 장군: 비스듬한 얼음 창(뒤) + 하얀 하프물범 얼굴(까만 단추 눈 · 찌푸린 눈썹 · 갈색 코 · ω 입) + 은청 투구 + 고드름 볏 셋."""
+    shaft = np.maximum(np.abs((X - 128) * 0.7071 + (Y - 128) * 0.7071) - 4, np.abs(-(X - 128) * 0.7071 + (Y - 128) * 0.7071) - 104)
+    l.put(cov(shaft + 1.5), hexc('#0A1A2A')); l.put(cov(shaft), hexc('#5A6E86'))
+    tip = np.hypot(((X - 198) * 0.7071 - (Y - 58) * 0.7071) / 9, ((X - 198) * 0.7071 + (Y - 58) * 0.7071) / 24) - 1
+    l.put(cov(tip * 12 + 1.5), hexc('#0A2A4A')); l.put(cov(tip * 12), hexc('#BFF2FF'))
+    head = np.hypot((X - 128) / 70, (Y - 150) / 62) - 1
+    l.put(cov(head * 40 + 2), hexc('#2A2018')); l.put(cov(head * 40), hexc('#F6F2E8')[None, None] * np.clip(1.15 - ((Y - 100) / 140)[..., None] * .3, .8, 1.15))
+    helm = np.maximum(np.hypot((X - 128) / 76, (Y - 120) / 52) - 1, Y - 112)
+    l.put(cov(helm * 40 + 2), hexc('#1A2230')); l.put(cov(helm * 40), hexc('#AFC2D8')[None, None] * np.clip(1.3 - ((Y - 70) / 50)[..., None] * .4, .8, 1.3))
+    band = np.maximum(np.abs(Y - 110) - 6, np.abs(X - 128) - 74); l.put(cov(band + 1.5), hexc('#1A2230')); l.put(cov(band), hexc('#7FD6FF'))
+    l.put(cov(np.hypot(X - 128, Y - 110) - 6), hexc('#E8FBFF'))
+    for ax, h in ((128, 66), (98, 44), (158, 44)):
+        sp = np.maximum(np.abs(X - ax) - (76 - Y) * (10 / h), np.maximum(Y - 76, 76 - h - Y)); l.put(cov(sp + 1.5), hexc('#0A2A4A')); l.put(cov(sp), hexc('#CFF4FF'))
+    for ex in (104, 152):
+        l.put(cov(np.hypot(X - ex, Y - 146) - 8.5), hexc('#0A0A10')); l.put(cov(np.hypot(X - ex + 2.5, Y - 143) - 2.4), hexc('#FFFFFF'))
+        d = 1 if ex > 128 else -1
+        brow = np.maximum(np.abs((Y - 132) + (X - ex) * 0.38 * d) - 3, np.abs(X - ex) - 12); l.put(cov(brow), hexc('#5A3418'))
+    l.put(cov(np.hypot((X - 128) / 9, (Y - 162) / 7) - 1), hexc('#5A3418'))
+    for sx in (-1, 1): l.put(cov(np.maximum(np.abs(np.hypot(X - 128 - sx * 8, Y - 170) - 8) - 1.8, 170 - Y)), hexc('#5A3418'))
+    for sx in (-1, 1):
+        for k in range(2): l.put(cov(np.maximum(np.abs((Y - 166 - k * 7) - (X - 128) * 0.08 * sx) - 1.2, np.abs(X - 128 - sx * 46) - 14)), hexc('#7A4A28'))
+
 def bear(l, X, Y):
     """곰곰이: 졸린 갈색 곰 얼굴(둥근 귀 · 감긴 눈 · 밝은 주둥이 · 코) + 머리 위 Zzz + 사골곰뼈."""
     head = np.hypot((X - 128) / 64, (Y - 140) / 58) - 1
@@ -169,4 +192,4 @@ def default(l, X, Y):
     for ex in (108, 148): l.put(cov(np.hypot((X - ex) / 12, (Y - 132) / 7) - 1), hexc('#4A0E0E'))
 
 if __name__ == "__main__":
-    frame(); cap(); emblem("Whale", whale); emblem("WhaleKing", whale_king); emblem("Mandu", mandu); emblem("Bear", bear); emblem("GoSunsin", gosunsin); emblem("EmperorDuck", emperor); emblem("Default", default)
+    frame(); cap(); emblem("Whale", whale); emblem("WhaleKing", whale_king); emblem("Mandu", mandu); emblem("Bear", bear); emblem("GoSunsin", gosunsin); emblem("EmperorDuck", emperor); emblem("FrostGeneral", frost); emblem("Default", default)

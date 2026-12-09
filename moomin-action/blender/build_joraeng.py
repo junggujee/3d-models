@@ -209,6 +209,37 @@ A["QuestComplete"] = anim("QuestComplete", 50, {"yaw": [(1, 0), (24, 2 * math.pi
                                                 "fl": [(1, 0), (6, 1.4)] + beats([24, 30, 34, 38, 42], 1.4, 2.2) + [(50, 0)], "fr": [(1, 0), (6, 1.4)] + beats([24, 30, 34, 38, 42], 1.4, 2.2) + [(50, 0)],
                                                 "eye": [(1, 1), (5, 0.12), (45, 0.12), (50, 1)], "hp": [(1, 0), (30, -0.15), (45, -0.1), (50, 0)], "sq": osc(50, 0.06, 4), "fin": osc(50, 0.5, 3)}, loop=False)
 
+if "--frost" in sys.argv:
+    # 전투 클립(서릿발 장군 — 오른 지느러미 flip.R 에 얼음 창을 세워 쥠: frs + = 창끝이 앞으로 눕힘, fr + = 옆으로 들기).
+    # 타격 프레임: Attack1(찌르기)·Attack2(휘두르기) 11 = 0.35초 · Attack3(뛰어 내려찍기) 13 = 0.43초 · Shout(호령) 14 — SkillLibrary FROST_* hitTime 과 같게.
+    A["Run"] = anim("Run", 17, {"z": [(1, 0), (5, 0.05), (9, 0), (13, 0.05), (17, 0)], "roll": osc(17, 0.14), "lean": [(1, 0.16), (17, 0.16)],
+                                "fl": osc(17, 0.3, 1, 0, 0.2), "frs": [(1, 0.35), (17, 0.35)], "fr": [(1, 0.1), (17, 0.1)], "fin": osc(17, 0.5, 2), "sq": osc(17, 0.05, 2, 1.6)})
+    A["Windup"] = anim("Windup", 20, {"lean": [(1, 0), (10, -0.16), (20, -0.16)], "fr": [(1, 0.1), (10, 0.5), (20, 0.5)], "frs": [(1, 0), (10, -0.8), (20, -0.8)],
+                                      "fl": [(1, 0), (10, 0.7), (20, 0.7)], "sq": [(1, 0), (10, 0.06), (20, 0.06)], "eye": [(1, 1), (8, 0.5), (20, 0.5)], "hp": [(1, 0), (10, 0.1), (20, 0.1)]}, loop=False)
+    A["Attack1"] = anim("Attack1", 24, {"frs": [(1, -0.6), (7, -0.95), (11, 1.55), (16, 1.45), (24, 0)], "lean": [(1, 0), (7, -0.12), (11, 0.28), (18, 0.2), (24, 0)],
+                                        "z": [(1, 0), (9, 0.04), (11, 0), (24, 0)], "fl": [(1, 0.3), (11, 0.9), (18, 0.8), (24, 0)], "sq": [(1, 0), (7, 0.07), (11, -0.06), (16, 0), (24, 0)],
+                                        "eye": [(1, 0.6), (11, 0.45), (24, 1)], "fin": [(1, 0), (11, 0.4), (24, 0)]}, loop=False)
+    A["Attack2"] = anim("Attack2", 24, {"fr": [(1, 0.3), (6, 1.5), (11, 1.62), (18, 1.2), (24, 0.1)], "frs": [(1, 0), (6, -0.5), (11, 0.6), (18, 0.4), (24, 0)],
+                                        "yaw": [(1, 0), (6, 0.7), (11, -0.95), (16, -1.05), (24, 0)], "roll": [(1, 0), (6, -0.12), (11, 0.14), (24, 0)],
+                                        "fl": [(1, 0), (6, 0.9), (11, 0.4), (24, 0)], "eye": [(1, 0.6), (11, 0.45), (24, 1)], "sq": osc(24, 0.04, 2)}, loop=False)
+    A["Attack3"] = anim("Attack3", 30, {"z": [(1, 0), (5, 0), (9, 0.34), (13, 0), (30, 0)], "sq": [(1, 0), (4, 0.13), (7, -0.12), (13, 0.18), (18, 0), (30, 0)],
+                                        "frs": [(1, 0), (5, -0.85), (9, -1.45), (13, 1.75), (21, 1.6), (30, 0)], "fr": [(1, 0.1), (9, 0.35), (13, 0.15), (30, 0.1)],
+                                        "lean": [(1, 0), (9, -0.16), (13, 0.32), (22, 0.26), (30, 0)], "fl": [(1, 0), (9, 1.6), (13, 0.6), (30, 0)],
+                                        "eye": [(1, 1), (9, 1.25), (13, 0.4), (30, 1)], "fin": [(1, 0), (9, 0.6), (13, -0.2), (30, 0)]}, loop=False)
+    A["Shout"] = anim("Shout", 34, {"lean": [(1, 0), (10, -0.22), (14, -0.26), (28, -0.2), (34, 0)], "hp": [(1, 0), (10, -0.2), (28, -0.18), (34, 0)],
+                                    "fr": [(1, 0.1), (10, 0.45), (28, 0.45), (34, 0.1)], "frs": [(1, 0), (10, -0.15), (28, -0.15), (34, 0)], "fl": [(1, 0), (10, 2.2), (28, 2.2), (34, 0)],
+                                    "z": [(1, 0), (12, 0.06), (14, 0), (34, 0)], "sq": [(1, 0), (12, -0.1), (14, 0.1), (18, 0), (34, 0)], "eye": [(1, 1), (10, 1.3), (28, 1.3), (34, 1)]}, loop=False,
+                       extra=lambda f, g: g.__setitem__("roll", 0.035 * math.sin(f * 2.6) if 14 < f < 28 else 0.0))
+    A["Guard"] = anim("Guard", 12, {"fr": [(1, 0.55), (12, 0.55)], "frs": [(1, 0.95), (12, 0.95)], "fl": [(1, 1.0), (12, 1.0)], "fls": [(1, 0.5), (12, 0.5)],
+                                    "lean": [(1, -0.06), (12, -0.06)], "sq": osc(12, 0.02), "eye": [(1, 0.6), (12, 0.6)]})
+    A["Dodge"] = anim("Dodge", 20, {"z": [(1, 0), (6, 0.2), (12, 0), (20, 0)], "yaw": [(1, 0), (12, 2 * math.pi), (20, 2 * math.pi)], "sq": [(1, 0), (3, 0.1), (6, -0.1), (12, 0.1), (16, 0), (20, 0)],
+                                    "fl": [(1, 0), (6, 1.2), (14, 0.3), (20, 0)], "eye": [(1, 1), (6, 0.3), (16, 0.3), (20, 1)]}, loop=False)
+    A["Hit"] = anim("Hit", 18, {"lean": [(1, 0), (4, -0.32), (10, -0.08), (18, 0)], "hp": [(1, 0), (4, -0.2), (12, 0), (18, 0)], "sq": [(1, 0), (4, 0.1), (9, -0.04), (18, 0)],
+                                "eye": [(1, 1), (3, 0.15), (10, 0.15), (18, 1)], "fl": [(1, 0), (4, 0.8), (14, 0.2), (18, 0)], "fr": [(1, 0.1), (4, 0.6), (18, 0.1)]}, loop=False)
+    A["Death"] = anim("Death", 40, {"lean": [(1, 0), (8, -0.3), (20, -1.45), (40, -1.45)], "z": [(1, 0), (8, 0.06), (20, 0), (40, 0)], "sq": [(1, 0), (20, 0.16), (26, 0), (40, 0)],
+                                    "fl": [(1, 0), (20, 1.8), (40, 1.7)], "fr": [(1, 0), (20, 1.8), (40, 1.7)], "frs": [(1, 0), (20, -1.0), (40, -1.0)],
+                                    "eye": [(1, 1), (8, 1.3), (14, 0.12), (40, 0.12)], "fin": [(1, 0), (20, 0.6), (40, 0.5)], "hr": [(1, 0), (20, 0.2), (40, 0.2)]}, loop=False)
+
 if "--preview" in sys.argv:
     os.makedirs(PRE, exist_ok=True); c = Vector((0, 0, 0.5))
     preview(os.path.join(PRE, "joraeng_front.png"), Vector((0.5, -2.6, 0.8)), c, arm_ob=arm, action=A["Idle"], frame=1)
@@ -219,8 +250,9 @@ if "--preview" in sys.argv:
 FISHER = "--fisher" in sys.argv   # 항구 어부(노란 어부 모자) — 모자 FBX + fisher_<표정> 초상화만 만듦(Joraeng.fbx 는 그대로)
 QUEEN = "--queen" in sys.argv     # 하프물범 여왕(왕관 · 망토 · 보석 지팡이) — 장신구 FBX 3개 + queen_<표정> 초상화 원본만 만듦
 JAILER = "--jailer" in sys.argv   # 지하 노역장 간수 하프(쇠 투구 · 열쇠 꾸러미 · 가죽 띠) — JailerHelmet/JailerKeys FBX + jailer_<표정> 초상화 원본
+FROST = "--frost" in sys.argv     # 광산 감독관 서릿발 장군(보스) — 전투 클립 + 얼음 투구·흉갑·망토·얼음 창을 붙인 Models/FrostGeneral.fbx + frost_<표정> 초상화 원본
 LIBRARIAN = "--librarian" in sys.argv   # 왕궁 도서관 사서 책갈피(둥근 금테 안경 · 안경줄 · 초록 베레모 + 깃펜 · 품에 안은 가죽 책 + 초록 리본 책갈피) — LibrarianSpecs/LibrarianBook FBX + librarian_<표정> 초상화 원본
-if not FISHER and not QUEEN and not JAILER and not LIBRARIAN:
+if not FISHER and not QUEEN and not JAILER and not LIBRARIAN and not FROST:
     glb, fbx = export_all("Joraeng", OUT, [arm, npc, scarf])
     os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "Joraeng.fbx"))
 elif FISHER:
@@ -472,7 +504,85 @@ if LIBRARIAN:
         os.makedirs(PRE, exist_ok=True)
         preview(os.path.join(PRE, "librarian_front.png"), Vector((0.7, -2.3, 1.0)), Vector((0, 0, 0.58)), arm_ob=arm, action=A["Idle"], frame=1, size=560)
         preview(os.path.join(PRE, "librarian_side.png"), Vector((2.2, -0.9, 1.05)), Vector((0, 0, 0.6)), arm_ob=arm, action=A["Idle"], frame=1, size=480)
-if not FISHER and not QUEEN and not JAILER and not LIBRARIAN: print("EXPORTED", fbx, "verts:", len(npc.data.vertices), len(scarf.data.vertices))
+if FROST:
+    # 서릿발 장군 — 장비를 몸에 직접 묶어 Models/FrostGeneral.fbx 한 벌로(전투 클립 포함). 모델 공간 키 0.95m → Unity 에서 ×1.5.
+    # 투구(head): 서리 낀 은청 강철 둥근 투구 + 놋 대신 얼음빛 띠 + 정수리 고드름 볏 셋 + 양옆 얼음 날개 + 이마 보석
+    # 갑옷(body): 가슴판(눈꽃 문장) · 어깨 판 둘(고드름 가시) · 허리띠 · 등 뒤로 퍼지는 짙은 남색 망토(흰 털 깃)
+    # 얼음 창(flip.R): 오른 지느러미 끝에 세워 쥔 긴 자루 + 얼음 창날 + 고드름 날개 + 끝 마개
+    FS = M_("Frost_Steel", (0.6, 0.68, 0.78), rough=0.3, metal=0.9); FI = mat("Frost_IceGlow", (0.55, 0.88, 1.0), rough=0.05, emit=(0.4, 0.8, 1.0), emit_strength=1.2)
+    FN = M_("Frost_Navy", (0.08, 0.12, 0.28), rough=0.85, sheen=0.6); FW = M_("Frost_Fur", (0.95, 0.97, 1.0), rough=1.0, sheen=1.0)
+    FL = M_("Frost_Leather", (0.2, 0.16, 0.2), rough=0.7); FD = M_("Frost_Dark", (0.18, 0.22, 0.3), rough=0.4, metal=0.8)
+    FM = [FS, FI, FN, FW, FL, FD]; S_, I_, N_, W_, L_, D_ = range(6)
+    def put(bm_, other):
+        me_ = bpy.data.meshes.new("t"); other.to_mesh(me_); other.free(); bm_.from_mesh(me_); bpy.data.meshes.remove(me_)
+    def spike(bm_, a, b, r0, mi):
+        put(bm_, tube([a, a.lerp(b, 0.5), b], lambda t: max(0.001, r0 * (1 - t) ** 1.2), sides=6, mat_idx=mi)[0])
+    # 투구
+    hb = bmesh.new(); bmesh.ops.create_uvsphere(hb, u_segments=32, v_segments=14, radius=1.0)
+    for v in hb.verts: v.co = Vector((v.co.x * 0.315, v.co.y * 0.285, 0.85 + max(v.co.z, -0.25) * 0.2))
+    for f in hb.faces: f.smooth = True; f.material_index = S_
+    put(hb, tube([Vector((0.318 * math.cos(2 * math.pi * k / 40), 0.288 * math.sin(2 * math.pi * k / 40), 0.81)) for k in range(41)], lambda t: 0.02, sides=6, mat_idx=D_)[0])     # 아래 테
+    put(hb, tube([Vector((0.316 * math.cos(2 * math.pi * k / 40), 0.286 * math.sin(2 * math.pi * k / 40), 0.86)) for k in range(41)], lambda t: 0.01, sides=6, mat_idx=I_)[0])     # 얼음빛 띠
+    put(hb, tube([Vector((0, -0.29, 0.82)), Vector((0, -0.22, 0.98)), Vector((0, 0.0, 1.055)), Vector((0, 0.22, 0.98)), Vector((0, 0.29, 0.82))], lambda t: 0.016, sides=6, mat_idx=D_)[0])   # 능선
+    for x_, h_ in ((0.0, 0.3), (-0.09, 0.19), (0.09, 0.19)): spike(hb, Vector((x_, -0.04, 1.03)), Vector((x_ * 1.6, -0.02, 1.03 + h_)), 0.042 if x_ == 0 else 0.032, I_)   # 고드름 볏
+    for s in (1, -1):                                                                                   # 얼음 날개(뒤로 젖힌 고드름 셋)
+        for k, (dz, ln) in enumerate(((0.0, 0.2), (0.05, 0.16), (-0.045, 0.13))):
+            a = Vector((0.3 * s, 0.02, 0.88 + dz)); spike(hb, a, a + Vector((0.12 * s, 0.09 + 0.03 * k, 0.12 + dz)) * (ln / 0.2), 0.026, I_)
+    put(hb, ell(Vector((0, -0.296, 0.865)), (0.03, 0.014, 0.036), None, I_, 12, 8))                    # 이마 보석
+    bmesh.ops.recalc_face_normals(hb, faces=hb.faces[:]); helm = to_object("FrostHelmet", hb, FM, "head")
+    # 갑옷
+    ab = bmesh.new(); NX, NZp = 12, 10; grid = []
+    for j in range(NZp + 1):
+        z_ = 0.2 + 0.31 * j / NZp; xr = r_at(z_) * 0.78
+        grid.append([ab.verts.new(surf(-xr + 2 * xr * i / NX, z_, 0.022)[0]) for i in range(NX + 1)])
+    for j in range(NZp):
+        for i in range(NX): f = ab.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])); f.material_index = S_; f.smooth = True
+    bmesh.ops.solidify(ab, geom=ab.faces[:], thickness=0.014)
+    ec, en = surf(0, 0.355, 0.04); Re = facing(en)                                                     # 눈꽃 문장(가지 6 + 가운데)
+    for k in range(3):
+        rr = Re @ Matrix.Rotation(math.pi * k / 3, 3, "Y")
+        put(ab, tube([ec + rr @ Vector((0, 0, -0.07)), ec + rr @ Vector((0, 0, 0.07))], lambda t: 0.009, sides=6, mat_idx=I_)[0])
+        for sg in (1, -1):
+            for bx in (1, -1): put(ab, tube([ec + rr @ Vector((0, 0, sg * 0.045)), ec + rr @ Vector((bx * 0.022, 0, sg * 0.068))], lambda t: 0.006, sides=5, mat_idx=I_)[0])
+    put(ab, ell(ec, (0.02, 0.012, 0.02), Re, I_, 10, 8))
+    for s in (1, -1):                                                                                   # 어깨 판 + 가시
+        c_ = Vector((0.27 * s, 0.0, 0.535)); rot_ = Matrix.Rotation(-0.55 * s, 3, "Y")
+        put(ab, ell(c_, (0.115, 0.135, 0.06), rot_, S_, 20, 10)); put(ab, ell(c_ + rot_ @ Vector((0, 0, -0.03)), (0.125, 0.145, 0.03), rot_, D_, 20, 8))
+        spike(ab, c_ + rot_ @ Vector((0.02 * s, 0, 0.04)), c_ + rot_ @ Vector((0.05 * s, 0, 0.17)), 0.028, I_)
+    put(ab, tube([Vector(((r_at(0.2) + 0.022) * math.cos(2 * math.pi * k / 48), (r_at(0.2) + 0.022) * DEPTH * math.sin(2 * math.pi * k / 48), 0.2)) for k in range(49)], lambda t: 0.026, sides=8, mat_idx=L_)[0])   # 허리띠
+    bc, bn_ = surf(0, 0.2, 0.05); put(ab, ell(bc, (0.05, 0.015, 0.04), facing(bn_), D_, 12, 8))
+    # 망토(등 뒤 반원통이 아래로 퍼짐) + 흰 털 깃
+    NA_, NZc = 16, 12; rows_ = []
+    for j in range(NZc + 1):
+        z_ = 0.57 - 0.55 * j / NZc; rr_ = r_at(min(z_, 0.56)) + 0.035 + (0.57 - z_) * 0.2
+        rows_.append([ab.verts.new(Vector((rr_ * math.cos(a_), rr_ * DEPTH * math.sin(a_) + 0.02 * j / NZc, z_))) for a_ in [math.pi * (-0.06 + 1.12 * i / NA_) for i in range(NA_ + 1)]])
+    cape_f = []
+    for j in range(NZc):
+        for i in range(NA_): f = ab.faces.new((rows_[j][i], rows_[j + 1][i], rows_[j + 1][i + 1], rows_[j][i + 1])); f.material_index = N_; f.smooth = True; cape_f.append(f)
+    bmesh.ops.solidify(ab, geom=cape_f, thickness=0.012)
+    put(ab, tube([Vector(((r_at(0.56) + 0.04) * math.cos(a_), (r_at(0.56) + 0.04) * DEPTH * math.sin(a_), 0.57)) for a_ in [math.pi * (-0.08 + 1.16 * i / 24) for i in range(25)]], lambda t: 0.04, sides=10, mat_idx=W_)[0])
+    bmesh.ops.recalc_face_normals(ab, faces=ab.faces[:]); armor = to_object("FrostArmor", ab, FM, "body")
+    # 얼음 창
+    sb = bmesh.new(); tip = FLIPJ["R"][1]; g_ = tip + Vector((-0.015, -0.03, 0.02))
+    put(sb, tube([Vector((g_.x, g_.y, 0.03)), Vector((g_.x, g_.y, 1.24))], lambda t: 0.017, sides=8, mat_idx=D_)[0])
+    for zz in (g_.z - 0.03, g_.z + 0.07): put(sb, tube([Vector((g_.x, g_.y, zz)), Vector((g_.x, g_.y, zz + 0.05))], lambda t: 0.021, sides=8, mat_idx=L_)[0])   # 손잡이 감개
+    put(sb, ell(Vector((g_.x, g_.y, 0.03)), (0.026, 0.026, 0.03), None, S_, 10, 8))
+    put(sb, tube([Vector((g_.x, g_.y, 1.22)), Vector((g_.x, g_.y, 1.27))], lambda t: 0.03, sides=8, mat_idx=S_)[0])
+    put(sb, ell(Vector((g_.x, g_.y, 1.42)), (0.05, 0.022, 0.17), None, I_, 14, 10))                      # 얼음 창날
+    spike(sb, Vector((g_.x, g_.y, 1.5)), Vector((g_.x, g_.y, 1.66)), 0.03, I_)
+    for s in (1, -1): spike(sb, Vector((g_.x, g_.y, 1.27)), Vector((g_.x + 0.13 * s, g_.y, 1.38)), 0.022, I_)
+    bmesh.ops.recalc_face_normals(sb, faces=sb.faces[:]); spear = to_object("FrostSpear", sb, FM, "flip.R")
+    for o_ in (helm, armor, spear): bind(o_, arm)
+    SCARF.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.1, 0.16, 0.36, 1); SCARF.diffuse_color = (0.1, 0.16, 0.36, 1)
+    glb, fbx = export_all("FrostGeneral", OUT, [arm, npc, scarf, helm, armor, spear])
+    os.makedirs(UNITY, exist_ok=True); shutil.copy(fbx, os.path.join(UNITY, "FrostGeneral.fbx")); print("EXPORTED", fbx)
+    if "--preview" in sys.argv:
+        os.makedirs(PRE, exist_ok=True); c_ = Vector((0, 0, 0.7))
+        preview(os.path.join(PRE, "frost_general_front.png"), Vector((0.9, -3.0, 1.1)), c_, arm_ob=arm, action=A["Idle"], frame=1, size=640)
+        preview(os.path.join(PRE, "frost_general_back.png"), Vector((-1.6, 2.6, 1.2)), c_, arm_ob=arm, action=A["Idle"], frame=1, size=480)
+        for nm, fr in (("Windup", 18), ("Attack1", 12), ("Attack2", 11), ("Attack3", 9), ("Attack3", 14), ("Guard", 6), ("Shout", 16), ("Death", 36)):
+            preview(os.path.join(PRE, f"frost_general_{nm.lower()}_{fr}.png"), Vector((2.4, -2.4, 1.2)), c_, arm_ob=arm, action=A[nm], frame=fr, size=360)
+if not FISHER and not QUEEN and not JAILER and not LIBRARIAN and not FROST: print("EXPORTED", fbx, "verts:", len(npc.data.vertices), len(scarf.data.vertices))
 
 # ── 대화창 초상화 원본: Workbench(평면 채색 + 외곽선 + 굴곡 음영) → tools/portrait_art.py 가 일러스트풍으로 마무리
 sc = bpy.context.scene
@@ -526,7 +636,8 @@ def mode(flat):
 os.makedirs(RAW, exist_ok=True)
 EXPR = {"normal": ("Idle", 1, []), "happy": ("Laugh", 20, ["blushL", "blushR"]), "sad": ("Sad", 30, ["tear"]),
         "surprised": ("Surprised", 10, ["sweat"]), "troubled": ("No", 10, ["sweat", "blushL", "blushR"])}
-if QUEEN: EXPR["surprised"] = ("Surprised", 3, ["sweat"]); EXPR["troubled"] = ("Sad", 14, ["sweat"])   # 여왕: 지팡이가 얼굴을 가리지 않는 자세
+if QUEEN: EXPR["surprised"] = ("Surprised", 3, ["sweat"]); EXPR["troubled"] = ("Sad", 14, ["sweat"])
+if FROST: EXPR["troubled"] = ("Windup", 20, [])   # 장군: 찌푸림 = 창을 치켜든 노려보기   # 여왕: 지팡이가 얼굴을 가리지 않는 자세
 arm.animation_data_create()
 only = [a_ for a_ in sys.argv if a_.startswith("--only=")]
 for key_, (act_name, fr, show) in EXPR.items():
@@ -534,5 +645,5 @@ for key_, (act_name, fr, show) in EXPR.items():
     arm.animation_data.action = A[act_name]; sc.frame_set(fr)
     for nm, o in extras.items(): o.hide_render = not ((nm.startswith("shine") and key_ != "happy") or nm in show)
     for flat, tag in ((True, "flat"), (False, "shade")):
-        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'librarian' if LIBRARIAN else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
+        mode(flat); sc.render.filepath = os.path.join(RAW, f"{'fisher' if FISHER else 'queen' if QUEEN else 'jailer' if JAILER else 'librarian' if LIBRARIAN else 'frost' if FROST else 'joraeng'}_{key_}_{tag}.png"); bpy.ops.render.render(write_still=True)
     print("✔ portrait raw", key_)

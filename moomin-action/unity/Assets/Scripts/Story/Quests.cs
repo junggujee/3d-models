@@ -93,7 +93,7 @@ namespace MoominAction
             });
             Add(new QuestDef
             {
-                id = WhaleRelease, title = "바다로 돌아가는 길", giver = "하프물범 여왕",
+                id = WhaleRelease, title = "바다로 돌아가는 길", giver = "간수 하프",
                 summary = "황제오리는 붙잡힌 고래들이 바다로 돌아가야 동맹을 맺겠다고 했다. 도서관에서 얻은 레인보우 딸기의 단서를 여왕에게 보여 주고 마음을 돌려, 고래 석방 명령서를 지하 노역장의 간수에게 전하자.",
                 itemId = "release_order", itemName = "고래 석방 명령서", itemCount = 1, rewardExp = 2200, rewardGold = 900, rewardItems = new[] { ("potion_red", 2), ("shard_star", 3) },
             });

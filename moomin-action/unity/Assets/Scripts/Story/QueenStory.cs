@@ -9,6 +9,7 @@ namespace MoominAction
     /// 그 뒤: 선택지 ① 이 왕국에 대해 자세히 소개해줘 민미 ② 장비에 축복을 부탁해 민미(퀘스트 끝내기 전엔 잠김)
     ///             ③ 끼루룩 끼룩끼룩 민미민미 → "? 뭐야 하프 너 고래족이었나." → "어쩔 수 없군." → "넌 지하감옥으로 가라" → 지하감옥
     ///         (+ 곰기름을 다 모았으면 바치기 · 물러나기)
+///         ⑥ 친서 뒤: 「바다로 돌아가는 길」(레인보우 딸기 단서로 설득 → release_order · 노역장 방문 VisitDungeon) → 서릿발 장군 → 「세 나라의 약속」(alliance_pact → 삼국 동맹, 다음 이야기 예고)
 ///         ④ 등불을 밝힌 뒤: 「구름 위로 보내는 친서」 — 천상국 황제오리 콰과광에게 친서(queen_letter) → 뇌정의 시련 → 답신(emperor_reply: 동맹 보류 + 조건 — 붙잡은 고래들을 바다로)을 가져오면 완료
     /// </summary>
     public static class QueenStory
@@ -52,6 +53,11 @@ namespace MoominAction
             var lq0 = Quests.Get(Quests.QueenLetter);
             if (lq0 != null && Quests.CanTurnIn(lq0)) hello = "그 하늘빛 두루마리… 번개 금 봉인! 설마 천상국 황제의 답신이냐?";
             else if (lq0 != null && Quests.Log.IsActive(lq0.id)) hello = "친서는 황제에게 닿았느냐? 천상국 메인홀의 그 시끄러운 오리 말이다.";
+            var wr0 = Quests.Get(Quests.WhaleRelease); var tp0 = Quests.Get(Quests.TriplePact);
+            if (tp0 != null && Quests.CanTurnIn(tp0)) hello = "그 금테 두루마리… 번개 봉인과 물방울 도장이 나란히?! 민미, 설마…!";
+            else if (tp0 != null && Quests.Log.IsActive(tp0.id)) hello = "고래들이 바다로 돌아갔다고 들었다. 황제에게 소식은 전했느냐?";
+            else if (Quests.Log.IsActive(Quests.FrostKey)) hello = "서릿발 장군이 명령서를 막아섰다고…? 그 고집쟁이. 짐의 대신 중 가장 오래된 이니라.";
+            else if (wr0 != null && Quests.Log.IsActive(wr0.id)) hello = "명령서는 간수에게 전했느냐? 노역장으로 내려가려면 짐에게 말하거라.";
             d.Say(ready ? "surprised" : "normal", ready ? "Surprised" : "Talk", hello);
             var choices = new List<DialogueChoice>
             {
@@ -67,8 +73,16 @@ namespace MoominAction
             if (lq != null && lstate == QuestState.Active && Quests.CanTurnIn(lq)) choices.Insert(0, new DialogueChoice { text = "황제오리의 답신을 전한다", next = "reply", primary = true });
             else if (lq != null && lstate == QuestState.Active && !EmperorDuck.LetterRead && !EmperorDuck.HasItem("queen_letter"))
                 choices.Insert(1, new DialogueChoice { text = "친서를… 잃어버렸어요 민미", next = "relost" });
+            // 고래 석방 → 삼국 동맹(「바다로 돌아가는 길」 · 「세 나라의 약속」)
+            var wr = Quests.Get(Quests.WhaleRelease); var tp = Quests.Get(Quests.TriplePact); var wstate = wr != null ? Quests.Log.State(wr.id) : QuestState.NotStarted;
+            if (wr != null && lstate == QuestState.Completed && wstate == QuestState.NotStarted) choices.Insert(0, new DialogueChoice { text = "붙잡힌 고래들을 바다로 돌려보내 주세요 민미", next = "free", primary = !ready });
+            if (wr != null && wstate == QuestState.Active && !EmperorDuck.HasItem("release_order")) choices.Insert(0, new DialogueChoice { text = "명령서를… 잃어버렸어요 민미", next = "orderlost" });
+            if (wstate == QuestState.Active || Quests.Log.IsActive(Quests.FrostKey)) choices.Insert(0, new DialogueChoice { text = "지하 노역장으로 보내 주세요 민미", next = "visit", primary = true });
+            if (tp != null && Quests.CanTurnIn(tp)) choices.Insert(0, new DialogueChoice { text = "삼국 동맹 서약서를 바친다", next = "pact", primary = true });
             choices.Add(new DialogueChoice { text = "물러날게요 민미", next = "bye" });
             d.Say("normal", "Idle", "무슨 일로 왔느냐, 민미?").Label("menu").Choose(choices.ToArray());
+            if (wr != null) Release(d, wr);
+            if (tp != null) Pact(d, tp);
 
             // ① 왕국 소개
             d.Say("normal", "Talk", "하프프 왕국은 아주 먼 옛날, 얼음 바다에서 올라온 하프물범들이 세운 나라란다.").Label("lore");
@@ -119,6 +133,40 @@ namespace MoominAction
             d.Say("happy", "Yes", "약속대로 이제부터 짐의 축복을 청할 수 있느니라. '장비에 축복을 부탁해'라고 말하거라.").Then("menu");
             d.Say("happy", "Laugh", "고맙구나! 곰곰이는 보스 웨이브에 나타난다. 곰기름 두 병, 기다리마.").Label("accept").Then("menu");
             d.Say("normal", "Yes", "그래, 조심히 가거라. 구래성의 문은 언제나 열려 있단다.").Label("bye").End();
+        }
+
+        /// <summary>「바다로 돌아가는 길」 — 레인보우 딸기 단서(도서관)로 여왕을 설득 → 고래 석방 명령서. 단서가 없으면 도서관 사서를 알려 줌.</summary>
+        static void Release(Dialogue d, QuestDef wr)
+        {
+            bool clue = EmperorDuck.HasItem("rainbow_clue");
+            d.Say("troubled", "Sad", "…고래들 말이로구나. 짐도 밤마다 지하에서 올라오는 끼룩 소리를 듣는단다.").Label("free");
+            if (!clue)
+            {
+                d.Say("troubled", "No", "허나 대신들은 '고래는 하프프의 원수'라고만 하는구나. 그들의 마음을 돌릴 무언가가 없으면 짐의 옥새도 무겁기만 하니라.");
+                d.Say("normal", "Talk", "위층 왕궁 도서관의 사서가 아주 오래된 전설을 모은다더구나. 하프와 고래가 원수가 아니었던 시절의 이야기 말이다… 그것이라면 혹시.").Then("menu");
+                return;
+            }
+            d.Say("surprised", "Surprised", "그 낡은 지도는…? 오리 · 하프 · 고래가 손을 모은 그림… '세 친구가 처음 만난 바다'…!");
+            d.Say("sad", "Sad", "레인보우 딸기의 전설. 어릴 적 유모가 들려주던 옛이야기니라. 우리는 원래 한 바다의 친구였다고…");
+            d.Say("normal", "Talk", "딸기 하나를 두고 다투다 고래는 바다로, 하프는 땅으로, 오리는 하늘로 갈라섰다지. 그 다툼을 짐의 대에서도 이어 가야 하겠느냐.");
+            d.Say("normal", "QuestAccept", $"…좋다. 대신들에게는 이 지도를 보이마. 짐의 옥새를 찍은 고래 석방 명령서니라. 지하 노역장의 간수에게 전하거라.\n<color=#8A5A1E>퀘스트 — {wr.title}</color>")
+             .Choose(new DialogueChoice { text = "꼭 전할게요 민미!", next = "freeyes", primary = true, act = () => { if (!Quests.Accept(wr)) return false; EmperorDuck.Give("release_order"); return true; } },
+                     new DialogueChoice { text = "조금 생각해 볼게요 민미", next = "menu" });
+            d.Say("troubled", "Idle", "다만… 광산 감독관 서릿발 장군이 걸리는구나. 끼룩 전쟁 때 부하들을 많이 잃어 고래라면 이를 가는 고집쟁이니라.").Label("freeyes");
+            d.Say("normal", "Yes", "노역장으로 내려가려거든 짐에게 말하거라. 이번엔 죄수가 아니라 짐의 사신으로 보내 주마.").Then("menu");
+            d.Say("surprised", "Surprised", "또 잃어버렸느냐? …후후, 옥새는 짐의 손에 있으니 걱정 말거라. 다시 찍어 주마.").Label("orderlost").OnShow(() => EmperorDuck.Give("release_order")).Then("menu");
+            d.Say("normal", "Yes", "그래. 근위병들이 노역장 계단까지 데려다줄 게다. 조심하거라, 민미.").Label("visit")
+             .OnShow(() => { var ci = CastleInterior.Instance; if (ci != null) ci.pendingVisit = true; }).End();
+        }
+        /// <summary>「세 나라의 약속」 완료 — 옥새를 찍어 삼국 동맹 → 다음 이야기(세 친구가 처음 만난 바다) 예고.</summary>
+        static void Pact(Dialogue d, QuestDef tp)
+        {
+            d.Say("surprised", "Surprised", $"…『고래국 · 천상국 · 하프프, 세 나라는 오늘부터 다시 한 바다의 친구가 되기를 약속한다.』 고래 임금님의 물방울 도장까지…!\n<color=#8A5A1E>보상 — {tp.RewardLine}</color>").Label("pact")
+             .OnShow(() => Quests.TurnIn(tp));
+            d.Say("happy", "QuestComplete", "쿵! …짐의 옥새도 찍었느니라. 백 년 넘게 이어진 끼룩 전쟁이, 털 동글한 사신 하나 덕분에 끝났구나.");
+            d.Say("happy", "Laugh", "서릿발 장군에게도 짐이 직접 말하마. 그 고집쟁이도 속으로는 지쳐 있었을 게다.");
+            d.Say("normal", "Talk", "그런데 민미… 그 낡은 지도의 일곱 빛깔 점 말이다. 세 친구가 처음 만난 바다… 그곳에 아직도 레인보우 딸기가 남아 있을까?");
+            d.Say("normal", "Yes", "언젠가 세 나라가 함께 그 바다를 찾아 나서는 날이 오겠지. 그날 앞장설 이는… 후후, 말하지 않아도 알겠지?").Then("menu");
         }
 
         static List<string> lastBlessed = new();

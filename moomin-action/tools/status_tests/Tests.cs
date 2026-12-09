@@ -288,6 +288,17 @@ static class Tests
         Eq(GoSunsinMath.MinPower(12, 1), 13, "뒷면 위력 = 기본 + 보너스"); Eq(GoSunsinMath.MaxPower(12, 5, 1), 18, "앞면 위력 = 기본 + 코인 + 보너스");
         Eq(GoSunsinMath.PreferBow(12f, true), true, "멀면 활"); Eq(GoSunsinMath.PreferBow(5f, true), false, "가까우면 칼"); Eq(GoSunsinMath.PreferBow(12f, false), false, "활이 쿨타임이면 칼");
 
+        // ── 서릿발 장군 얼음 갑옷 · 냉기
+        Eq(FrostGeneralMath.Armor(3, FrostEvent.ClashLose), 2, "합 패배 → 갑옷 -1"); Eq(FrostGeneralMath.Armor(0, FrostEvent.ClashLose), 0, "갑옷 0 아래 없음");
+        Eq(FrostGeneralMath.Armor(2, FrostEvent.Staggered), 0, "경직 → 갑옷 모두 깨짐"); Eq(FrostGeneralMath.Armor(3, FrostEvent.Regen), 3, "갑옷 최대 3");
+        Eq(FrostGeneralMath.Armor(0, FrostEvent.Shout), 3, "한파 호령 → 3겹"); Eq(FrostGeneralMath.DamageFactor(3), 0.55f, "3겹 = 55% 피해", 1e-4f);
+        Eq(FrostGeneralMath.DamageFactor(0), 1f, "갑옷 없음 = 그대로", 1e-4f); Eq(FrostGeneralMath.DamageFactor(9), 0.55f, "겹 수는 3까지만", 1e-4f);
+        Eq(FrostGeneralMath.Chill(4, 2), 5, "냉기 최대 5"); Eq(FrostGeneralMath.Frozen(5), true, "냉기 5 = 얼어붙음"); Eq(FrostGeneralMath.Frozen(4), false, "4 는 아직");
+        Eq(FrostGeneralMath.Melt(0), 0, "냉기 0 아래 없음"); Eq(FrostGeneralMath.IcicleCount(3), 3, "갑옷 3겹 → 고드름 3"); Eq(FrostGeneralMath.IcicleCount(0), 6, "갑옷 0 → 고드름 6");
+        Eq(FrostGeneralMath.RegenInterval(true) < FrostGeneralMath.RegenInterval(false), true, "2단계는 갑옷이 빨리 자람");
+        Eq(FrostGeneralMath.Phase2(50f, 100f), true, "50% → 2단계"); Eq(FrostGeneralMath.GlacierReady(30f, 100f), false, "30% 는 필살기 아직");
+        Eq(FrostGeneralMath.ArmorGauge(2), "◆◆◇", "갑옷 게이지"); Eq(FrostGeneralMath.ChillGauge(1), "❄····", "냉기 게이지");
+
         // ── 황제오리 뇌운
         Eq(EmperorDuckMath.Storm(0, StormEvent.PlayerShocked, false), 2, "감전 실패 +2"); Eq(EmperorDuckMath.Storm(5, StormEvent.Hit, false), 6, "적중 +1");
         Eq(EmperorDuckMath.Storm(6, StormEvent.ClashWin, false), 6, "최대 6"); Eq(EmperorDuckMath.Storm(0, StormEvent.ClashLose, false), 0, "0 아래 없음");

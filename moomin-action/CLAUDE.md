@@ -222,3 +222,10 @@ Blender(bpy 5.3, headless) → FBX/GLB → Unity(C#) 파이프라인. 민미로 
 - 연출 `UI/LegendScroll.cs`(PlayAll/PlayChapter/PlayMural — 2단: 왼쪽 큰 그림 · 오른쪽 양피지 금빛 글자 한 줄씩 · 그림 교차 · 마지막 질문 뒤 암전, UIState.Paused + 실제 시간, `InputAdapter.AdvancePressed`) ↔ `tools/legend_art.py`·`legend_mock.py`(배치 숫자 같이)
 - 천상국 메인홀 벽화 4점 `World/SkyMural.cs`(양쪽 벽 둘씩, 마크로 좌표 맞춤) · 확인 렌더 `blender/render_sky_murals.py`(회랑 기둥은 벽화 앞을 피해 y 1·10·22·34) · 프롤로그 = 새 게임 때 한 번(`GameManager.Prologue`, SaveSystem.StartedNew)
 - 왕궁 도서관(알현실 위 2층, 사용자 참고 그림 구조): 모델 `blender/build_castle_library.py`(z 300 · 본당 + 가로 홀 + 열람실 3 · 바깥 다각형 V 를 GD 만큼 민 2층 회랑 · 계단 3) + 질감 `tools/library_art.py`(먼저) → 런타임 `CastleInterior.BuildLibrary`(질감은 재질 이름 Lib_* · 알현실 입구 벽 옆 계단 문 ↔ 초록 양문 · `InLibrary`) · 사서 책갈피 `Story/LibrarianStory.cs`(가로 홀 책상 뒤 발판 위 · 모습 `build_joraeng.py --librarian` = 안경·베레모·깃펜 LibrarianSpecs + 책 LibrarianBook · 초상화 librarian_*) · 책 `World/LegendBook.cs`(Mark_Book_1..5) · 퀘스트 `Quests.LegendBooks`(legend_book ×5 → rainbow_clue)
+
+## 서릿발 장군 · 고래 석방 → 삼국 동맹 (상세: docs/FROST_GENERAL.md)
+- 사슬: 여왕 「바다로 돌아가는 길」(rainbow_clue 로 설득 → release_order, 노역장 방문 `CastleInterior.VisitDungeon`) → 간수 → 「서릿발 장군의 열쇠」(보스 → frost_key) → 간수 `FreeWhales`(whales_freed — 돌고래 퇴장, 이후 안 세움) → 「세 나라의 약속」(황제 alliance_pact + 폭풍 망토 → 여왕 옥새, 다음 이야기 "세 친구가 처음 만난 바다" 예고)
+- 장군 모델 `build_joraeng.py --frost`(조랭하프 몸 + 장비 직접 묶음 + 전투 클립 → Models/FrostGeneral.fbx · 초상화 frost_*) · 프리팹 FrostGeneral(×1.5, minWave 999) · `World/FrostGeneral.cs`(싸움 ↔ 삐진 NPC) · 대사 `Story/FrostGeneralStory.cs` · 기술 FROST_* 8개 · 문장 BossEmblem_FrostGeneral
+- 규칙 `Crafting/FrostGeneralMath.cs`(얼음 갑옷 0~3겹 피해 -15%/겹 · 민미 냉기 0~5 → 얼어붙음 · 고드름 수 = 3 + 깨진 겹, status_tests)
+- 황제오리 보상(docs/EMPEROR_DUCK.md): 첫 승리 작은 금관(head)·삼지창 조각·뇌운 결정 · 재대결 확률 드랍 · 제작 「뇌정 스파크 검」 · 서릿발 조각 → 「서릿발 스파크 검」(sword_rime — sword_frost 는 기존 서리 검)
+

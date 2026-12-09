@@ -278,6 +278,36 @@ namespace MoominAction
             St("EMP_THRUST", StatusType.Shock, 1, 1); St("EMP_SWEEP", StatusType.Shock, 1, 1); St("EMP_HAMMER", StatusType.Shock, 2, 1, 1, 1); St("EMP_BOLT", StatusType.Shock, 1, 1);
             St("EMP_STORM", StatusType.Shock, 1, 1); St("EMP_SMITE", StatusType.Shock, 2, 1, 1, 1); St("EMP_SCEPTER", StatusType.Shock, 2, 1); St("EMP_JUDGMENT", StatusType.Shock, 3, 2, 2, 1); St("EMP_ORIBEON", StatusType.Shock, 2, 1, 1, 1); St("EMP_KIRUK", StatusType.Shock, 3, 2, 3, 2);
             Energy("EMP_HAMMER", 0, 6, false); Energy("EMP_JUDGMENT", 0, 10, false);
+            // ── 서릿발 장군(구래성 광산 감독관 · 얼음 창 · 파랑/침잠, World/FrostGeneral). 클립 타격 프레임: Attack1·2 11(0.37초) · Attack3 13(0.43초) · Shout 14(0.47초)
+            Add(S("FROST_THRUST", "서릿발 찌르기", 12, 5, 2, 1.0f, 5f, 0, 0.55f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 4.0f, 60, 6f, windup: 0.45f, lunge: 2.5f,
+                  desc: "얼음 창으로 두 번 곧게 찌른다. 합 가능. \"고래는 한 마리도 못 내보낸다!\""));
+            Add(S("FROST_SWEEP", "빙결 휘두르기", 14, 6, 2, 1.05f, 8f, 0, 0.6f, 0.37f, 0.6f, new[] { "Attack2", "Attack2" }, 4.2f, 220, 9f, windup: 0.55f,
+                  desc: "창을 크게 휘둘러 앞을 넓게 얼린다. 맞으면 몸이 무거워진다(침잠). 합 가능."));
+            Add(S("FROST_SLAM", "빙하 내려찍기", 22, 8, 1, 1.25f, 12f, 0, 0.8f, 0.43f, 1.0f, new[] { "Attack3" }, 4.2f, 360, 14f, windup: 0.85f,
+                  desc: "뛰어올라 창끝으로 땅을 내려찍는다. 둘레 4m 에 얼음 가시가 솟는다. 합 불가."));
+            Add(S("FROST_ICICLE", "고드름 투척", 8, 4, 3, 0.85f, 7f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1" }, 16f, 30, 3f, windup: 0.45f,
+                  desc: "창끝에서 고드름을 부채꼴로 던진다. 얼음 갑옷이 깨질수록 더 많이 던진다(3~6개)."));
+            Add(S("FROST_SHOUT", "한파 호령", 10, 4, 2, 0.9f, 30f, 0, 0.4f, 0.47f, 0.9f, new[] { "Shout", "-" }, 6f, 360, 10f, windup: 0.5f,
+                  desc: "2단계 — \"노역장은 내 구역이다!\" 냉기를 터뜨려 둘레 6m 를 얼리고 얼음 갑옷을 3겹으로 되살린다. 합 불가."));
+            Add(S("FROST_BLIZZARD", "눈보라 휘몰이", 8, 3, 4, 0.8f, 13f, 0, 0.3f, 0.37f, 0.8f, new[] { "Attack2", "-", "-", "-" }, 5f, 360, 5f, windup: 0.6f,
+                  desc: "2단계 — 창을 옆으로 뻗고 한 바퀴 돌며 눈보라로 둘레 5m 를 네 번 할퀸다. 합 불가."));
+            Add(S("FROST_RAIN", "고드름 비", 10, 4, 2, 0.9f, 11f, 0, 0.7f, 0.47f, 0.8f, new[] { "Shout" }, 16f, 360, 3f, windup: 0.7f,
+                  desc: "2단계 — 창을 치켜들어 천장에서 고드름 여섯 개를 떨어뜨린다. 떨어질 자리가 미리 보인다. 맞으면 냉기 +2. 합 불가."));
+            Add(S("FROST_GLACIER", "만년설 감옥", 30, 10, 1, 1.5f, 40f, 0, 1f, 0.43f, 1.6f, new[] { "Attack3" }, 6f, 360, 18f, windup: 1.3f, unblockable: true,
+                  desc: "필살기 — 체력 25% 에서 한 번. 노역장 바닥 전체를 얼려 둘레 6m 를 얼음 감옥에 가둔다. 방어 불가 · 합 불가 · 회피는 가능."));
+            if (map.TryGetValue("FROST_SLAM", out var fsl)) { fsl.isAreaAttack = true; fsl.areaRadius = 4.2f; fsl.canBeClashed = false; fsl.vfx = SkillVfx.Shockwave; }
+            if (map.TryGetValue("FROST_ICICLE", out var fic)) { fic.isProjectile = true; fic.projectileKind = ProjectileKind.Arrow; fic.projectileSpeed = 16f; fic.projectileRadius = 0.3f; fic.projectileHoming = 10f; fic.projectileCount = 3; fic.projectileSpread = 20f; }
+            if (map.TryGetValue("FROST_SHOUT", out var fsh)) { fsh.isAreaAttack = true; fsh.areaRadius = 6f; fsh.canBeClashed = false; fsh.vfx = SkillVfx.Shockwave; }
+            if (map.TryGetValue("FROST_BLIZZARD", out var fbz)) { fbz.isAreaAttack = true; fbz.areaRadius = 5f; fbz.canBeClashed = false; }
+            if (map.TryGetValue("FROST_RAIN", out var frn)) { frn.isProjectile = true; frn.canBeClashed = false; frn.projectileKind = ProjectileKind.Arrow; frn.projectileRadius = 0.3f; frn.projectileLob = true; frn.projectileCount = 6; frn.lobTime = 1.1f; frn.lobScatter = 4f; frn.areaRadius = 1.8f; }
+            if (map.TryGetValue("FROST_GLACIER", out var fgl)) { fgl.isAreaAttack = true; fgl.areaRadius = 6f; fgl.canBeClashed = false; fgl.vfx = SkillVfx.Shockwave; fgl.canBeEvaded = true; }
+            Look("FROST_THRUST", SkillAttribute.Blue, SkillMotif.Thrust); Look("FROST_SWEEP", SkillAttribute.Blue, SkillMotif.Slash); Look("FROST_SLAM", SkillAttribute.Blue, SkillMotif.Smash);
+            Look("FROST_ICICLE", SkillAttribute.Blue, SkillMotif.Throw); Look("FROST_SHOUT", SkillAttribute.Blue, SkillMotif.Bomb); Look("FROST_BLIZZARD", SkillAttribute.Blue, SkillMotif.Flurry);
+            Look("FROST_RAIN", SkillAttribute.Blue, SkillMotif.Barrage); Look("FROST_GLACIER", SkillAttribute.Purple, SkillMotif.Leap);
+            St("FROST_THRUST", StatusType.Sinking, 1, 1); St("FROST_SWEEP", StatusType.Sinking, 1, 1, 1, 1); St("FROST_SLAM", StatusType.Sinking, 2, 1, 1, 1); St("FROST_ICICLE", StatusType.Sinking, 1, 1);
+            St("FROST_SHOUT", StatusType.Sinking, 2, 2); St("FROST_SHOUT", StatusType.PowerDown, 1, 1); St("FROST_BLIZZARD", StatusType.Sinking, 1, 1); St("FROST_RAIN", StatusType.Sinking, 1, 2);
+            St("FROST_GLACIER", StatusType.Sinking, 6, 3, 4, 2);
+            Energy("FROST_SLAM", 0, 6, false); Energy("FROST_GLACIER", 0, 10, false);
             Add(S("FLYWHALE_RAM", "윙윙 박치기", 8, 3, 2, 1.0f, 4f, 0, 0.5f, 0.37f, 0.5f, new[] { "Attack1", "Attack1" }, 2.4f, 100, 6f, windup: 0.4f, lunge: 7f,
                   desc: "잠자리 날개를 윙윙 떨며 머리부터 들이받는다. 두 번."));
             Add(S("FLYWHALE_SPIT", "물방울 침", 7, 3, 2, 0.9f, 6f, 0, 0.6f, 0.37f, 0.5f, new[] { "Attack2", "Attack2" }, 12f, 30, 2f, windup: 0.45f,

@@ -66,7 +66,7 @@ namespace MoominAction
             BuildLibrary();
         }
 
-        void Start() { SpawnQueen(); SpawnJailer(); SpawnDolphins(); SpawnLibrarian(); }
+        void Start() { SpawnQueen(); SpawnJailer(); if (!Quests.Log.IsDone(Quests.WhalesFreed)) SpawnDolphins(); SpawnLibrarian(); SpawnFrostGeneral(); }
 
         // ── 왕궁 도서관(알현실 위 2층 — blender/build_castle_library.py, 사용자 참고 그림 구조): 본당 + 가로 홀 + 열람실 3 · 2층 회랑 · 계단 3
         //    알현실 입구 벽 옆 계단 문(LibraryHallDoor) ↔ 도서관 초록 양문 · 사서 책갈피(책상 뒤) · 전설의 책 자리 Mark_Book_1..5
@@ -157,6 +157,8 @@ namespace MoominAction
         public const float QueenScale = 1.8f;
         /// <summary>여왕이 "지하감옥으로 가라" 한 뒤 — 대화창이 닫히면 끌려감.</summary>
         [System.NonSerialized] public bool pendingDungeon;
+        /// <summary>여왕이 "노역장으로 보내 주마" 한 뒤 — 대화창이 닫히면 손님으로 내려감(VisitDungeon).</summary>
+        [System.NonSerialized] public bool pendingVisit;
         public Npc Queen { get; private set; }
         void SpawnQueen()
         {
@@ -241,6 +243,58 @@ namespace MoominAction
             NpcAccessory.Attach(go, "Npc/JailerHelmet", "head"); NpcAccessory.Attach(go, "Npc/JailerKeys", "body");
             jailer = npc;
         }
+        // ── 서릿발 장군(고래 석방 반대파 보스) · 노역장 방문 · 고래 석방
+        /// <summary>「서릿발 장군의 열쇠」 진행 중이면 싸울 장군, 이미 꺾었으면 삐진 장군을 노역장 가운데(간수 반대쪽)에 세움. 둘 다 아니면 아무것도 안 함.</summary>
+        public void SpawnFrostGeneral()
+        {
+            var gm = GameManager.Instance; if (dungeon == null || gm == null || FrostGeneral.Current != null) return;
+            bool active = Quests.Log.IsActive(Quests.FrostKey), beaten = FrostGeneral.EverDefeated; if (!active && !beaten) return;
+            GameObject pf = null; foreach (var e in gm.enemyPrefabs) if (e != null && e.name == "FrostGeneral") { pf = e; break; }
+            if (pf == null) { Debug.Log("[성 안] 서릿발 장군 프리팹 없음 — blender/build_joraeng.py --frost + Moomin 메뉴"); return; }
+            Vector3 dc = Mark("Mark_DungeonCenter", dungeon.transform.position), jl = Mark("Mark_Jailer", dc + Vector3.left * 6f);
+            Vector3 away = dc - jl; away.y = 0; if (away.sqrMagnitude < 0.01f) away = Vector3.right; Vector3 at = dc + away.normalized * 5f;
+            if (UnityEngine.AI.NavMesh.SamplePosition(at, out var h, 3f, UnityEngine.AI.NavMesh.AllAreas)) at = h.position;
+            if (frostHome == null) { frostHome = new GameObject("FrostArena").transform; frostHome.SetParent(dungeon.transform, true); }
+            frostHome.position = at;
+            var go = Instantiate(pf, at, Quaternion.LookRotation(-away.normalized), dungeon.transform); go.name = "서릿발 장군";
+            go.AddComponent<FrostGeneral>().Setup(frostHome, sulk: beaten && !active || beaten && EmperorDuck.HasItem("frost_key"));
+            if (!beaten) SparkBurst.Spawn(at + Vector3.up * 1.2f, Vector3.up, 50, 6f, new Color(0.7f, 0.92f, 1f));
+        }
+        Transform frostHome;
+        /// <summary>여왕의 허락으로 노역장에 "손님으로" 내려감 — 갇히지 않음(출구 쇠창살도 열려 있음).</summary>
+        public void VisitDungeon()
+        {
+            if (dungeon == null) return; var p = GameObject.FindGameObjectWithTag("Player"); if (p == null) return; var t = p.transform;
+            Imprisoned = false; gateTarget = 1f;
+            SceneFader.Cover(() =>
+            {
+                var cc = t.GetComponent<CharacterController>(); if (cc != null) cc.enabled = false;
+                Vector3 dc = Mark("Mark_DungeonCenter", dungeon.transform.position), gate = Mark("Mark_ExitGate", dc), to = dc - gate; to.y = 0;
+                Vector3 at = gate + (to.sqrMagnitude > 0.01f ? to.normalized : Vector3.forward) * 3f;
+                if (UnityEngine.AI.NavMesh.SamplePosition(at, out var h, 3f, UnityEngine.AI.NavMesh.AllAreas)) at = h.position;
+                t.SetPositionAndRotation(at + Vector3.up * 0.05f, to.sqrMagnitude > 0.01f ? Quaternion.LookRotation(to) : t.rotation);
+                if (cc != null) cc.enabled = true; Physics.SyncTransforms();
+                if (t.TryGetComponent<PlayerController>(out var pc)) pc.ResetFall();
+                var cam = Camera.main; if (cam != null && cam.TryGetComponent<ThirdPersonCamera>(out var tpc)) tpc.SnapBehind();
+                Quests.AnnounceNow("지하 광산 노역장", "이번엔 손님으로 내려왔다 — 간수 하프를 찾자");
+            });
+        }
+        /// <summary>서릿발 열쇠로 감방을 모두 엶 → 돌고래들이 기뻐 콩콩 뛰다가 출구 계단 쪽으로 사라짐(기록 whales_freed — 다시 세우지 않음).</summary>
+        public void FreeWhales()
+        {
+            EmperorDuck.Mark(Quests.WhalesFreed); doorTarget = 1f; gateTarget = 1f; ThirdPersonCamera.Shake(0.2f, 0.8f);
+            Quests.AnnounceNow("고래들이 풀려났다!", "끼룩끼룩! 돌고래들이 바다로 돌아간다");
+            if (dungeon != null) StartCoroutine(DolphinsLeave());
+        }
+        System.Collections.IEnumerator DolphinsLeave()
+        {
+            var list = new List<DolphinPrisoner>(dungeon.GetComponentsInChildren<DolphinPrisoner>(true)); Vector3 exit = Mark("Mark_ExitGate", dungeon.transform.position);
+            foreach (var dp in list) if (dp != null) dp.Celebrate(exit);
+            float t = 0f; while (t < 9f) { if (!UIState.Paused) t += Time.deltaTime; yield return null; }
+            foreach (var dp in list) if (dp != null) { SparkBurst.Spawn(dp.transform.position + Vector3.up * 0.4f, Vector3.up, 8, 2.5f, new Color(0.5f, 0.8f, 1f)); Destroy(dp.gameObject); }
+            Toast.Show("노역장이 조용해졌다… 멀리서 파도 소리와 끼룩 소리가 들려온다");
+        }
+
         /// <summary>노을 빛줄기: 창살 틈에서 비스듬히 내려오는 반투명 주황 판 6장(카메라 쪽으로 돌아섬).</summary>
         readonly List<Transform> shafts = new();
         void BuildSunsetShafts(Vector3 dc)
@@ -295,6 +349,7 @@ namespace MoominAction
         {
             if (UIState.Paused) return;
             if (pendingDungeon) { pendingDungeon = false; SendToDungeon(); }
+            if (pendingVisit) { pendingVisit = false; VisitDungeon(); }
             var cam = Camera.main;
             if (cam != null) foreach (var sh in shafts) if (sh != null) { Vector3 f = sh.position - cam.transform.position; f.y = 0; if (f.sqrMagnitude > 0.01f) sh.rotation = Quaternion.LookRotation(f) * Quaternion.Euler(0, 0, 18f); }
             float t = Time.time;

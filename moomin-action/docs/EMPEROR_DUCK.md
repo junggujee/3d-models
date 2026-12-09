@@ -98,4 +98,4 @@
 
 - 뇌운 결정 4 + 삼지창 조각 1 → 대장장이 「뇌정 스파크 검」(S · 공격력 +60% · 코인 위력 +1) — docs/SMITHY.md
 - 금관 = head 뼈 · 망토 = hips 뼈(민미 모델 공간에서 만들어 EquipmentVisuals 가 붙임). 미리보기 previews/emperor_rewards_front/back.png
-
+- 「세 나라의 약속」 진행 중이면 선택지 "붙잡혔던 고래들이 바다로 돌아갔어요" → 삼국 동맹 서약서 + 폭풍 망토(docs/FROST_GENERAL.md)

@@ -28,6 +28,8 @@ namespace MoominAction
             var choices = new System.Collections.Generic.List<DialogueChoice>();
             if (active && !EmperorDuck.LetterRead && hasLetter) choices.Add(new DialogueChoice { text = "하프리나 여왕님의 친서를 바친다 민미", next = "letter", primary = true });
             if (EmperorDuck.LetterRead && !EmperorDuck.TrialWon) choices.Add(new DialogueChoice { text = "「뇌정의 시련」을 다시 받겠습니다 민미!", next = "trial", primary = true });
+            bool pactNews = Quests.Log.IsActive(Quests.TriplePact) && !EmperorDuck.HasItem("alliance_pact");
+            if (pactNews) choices.Insert(0, new DialogueChoice { text = "붙잡혔던 고래들이 바다로 돌아갔어요 민미!", next = "freed", primary = true });
             choices.Add(new DialogueChoice { text = "천상국과 하프국은 왜 원수인가요?", next = "war", primary = choices.Count == 0 });
             choices.Add(new DialogueChoice { text = "메인홀 벽화에는 무슨 이야기가 있나요?", next = "legend" });
             choices.Add(new DialogueChoice { text = "번개 보여 주세요!", next = "show" });
@@ -61,6 +63,13 @@ namespace MoominAction
             d.Say("angry", "Thunder", "콰과광!! 번개로 증명하오리!").OnShow(e.RequestFight).End();
             d.Say("happy", "Laugh", "콰하하! 짐도 몸이 근질근질하던 참이다오리. 덤벼라!").Label("rematch").OnShow(e.RequestFight).End();
             d.Say("normal", "Bow", "물러가거라. 천상국의 하늘이 그대를 지켜보느니라오리.").Label("bye").End();
+            // 「세 나라의 약속」 — 고래 석방 소식 → 삼국 동맹 서약서 + 폭풍 망토
+            d.Say("surprised", "Surprised", "…정말이냐오리?! 하프국 광산의 고래들이… 모두?").Label("freed");
+            d.Say("happy", "Laugh", "콰하하하! 실은 짐의 정찰대가 오늘 아침 선착장 바다에서 끼룩끼룩 헤엄치는 돌고래 떼를 보았다고 아뢰었느니라오리!");
+            d.Say("normal", "Talk", "고래국 임금에게 번개 전령을 보냈더니, 벌써 물방울 도장이 찍혀 돌아왔다오리. 그 고래도 생일 케이크 일로 그대에게 신세를 졌다더군.");
+            d.Say("happy", "Thunder", "자, 짐의 번개 봉인도 찍었다오리 — 콰과광! 삼국 동맹 서약서니라. 하프리나에게 전하거라.")
+             .OnShow(() => { EmperorDuck.Give("alliance_pact"); if (!EmperorDuck.Owns("storm_cape")) EmperorDuck.Give("storm_cape"); LightningFx.Strike(e.transform.position + e.transform.forward * 2.5f, 14f, 0.4f); });
+            d.Say("happy", "Bow", "그리고 이것은 짐이 아끼던 폭풍 망토다오리. 하늘과 땅과 바다를 잇는 사신에게 어울리지. 고맙다, 털 동그란 친구여.").Then("menu");
             return d;
         }
 

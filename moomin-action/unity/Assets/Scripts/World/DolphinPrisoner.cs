@@ -23,6 +23,13 @@ namespace MoominAction
             anim = GetComponentInChildren<Animator>(); wait = Random.Range(0.2f, 2f);
             NpcAccessory.Attach(gameObject, "Npc/DolphinPickaxe", "flipper.R"); NpcAccessory.Attach(gameObject, "Npc/DolphinStripes", "body");
         }
+        /// <summary>석방! — 제자리에서 신나게 콩콩 뛰다가 출구 계단 쪽으로 통통 몰려감(CastleInterior.FreeWhales).</summary>
+        public void Celebrate(Vector3 exit)
+        {
+            mode = Mode.Busy; rock = null; home = exit; roam = 2f; hopsLeft = 0; wait = Random.Range(0.1f, 1.2f); freed = true;
+            SparkBurst.Spawn(transform.position + Vector3.up * 0.5f, Vector3.up, 6, 2f, new Color(0.6f, 0.85f, 1f));
+        }
+        bool freed;
         void Play(string s) { if (anim != null && anim.runtimeAnimatorController != null && anim.HasState(0, Animator.StringToHash(s))) anim.CrossFadeInFixedTime(s, 0.1f); }
 
         void Update()
@@ -33,7 +40,7 @@ namespace MoominAction
             if (player != null)
             {
                 Vector3 d = player.position - transform.position; d.y = 0;
-                if (d.magnitude < 2.4f && Mathf.Abs(player.position.y - transform.position.y) < 2f) Interaction.Offer(this, d.magnitude, $"F   돌고래 죄수 {number}번과 이야기", Talk);
+                if (d.magnitude < 2.4f && Mathf.Abs(player.position.y - transform.position.y) < 2f) { if (!freed) Interaction.Offer(this, d.magnitude, $"F   돌고래 죄수 {number}번과 이야기", Talk); }
             }
             transform.localScale = Vector3.Lerp(transform.localScale, baseScale, 10f * Time.deltaTime);
             if (hopT >= 0f) { HopTick(); return; }
