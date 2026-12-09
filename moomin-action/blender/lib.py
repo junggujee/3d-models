@@ -88,6 +88,21 @@ def to_object(name, bm, materials, bone=None, collection=None):
     return ob
 
 
+def box_uv(ob, tile_m, name="UVMap"):
+    """몸 좌표(미터) 상자 투영 UV — 면의 법선이 가장 센 축으로 나머지 두 축 좌표 ÷ tile_m. 조각 크기와 상관없이 질감 밀도가 같음(털 · 천 질감용).
+    이음매(축이 바뀌는 곳)는 눈에 띄지 않는 거친 질감에만 쓸 것. 타일 한 장이 덮는 길이는 tools/texture_art.py 의 *_TILE 과 같게."""
+    me = ob.data
+    if name in me.uv_layers: me.uv_layers.remove(me.uv_layers[name])
+    uv = me.uv_layers.new(name=name)
+    for poly in me.polygons:
+        n = poly.normal; ax = max(range(3), key=lambda i: abs(n[i]))
+        i, j = [(1, 2), (0, 2), (0, 1)][ax]
+        for li in poly.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = (c[i] / tile_m, c[j] / tile_m)
+    me.uv_layers.active = uv
+
+
 def join(objs, name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objs: o.select_set(True)

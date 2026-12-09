@@ -64,7 +64,7 @@ namespace MoominAction.EditorTools
                 foreach (var c in mc) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 mi.clipAnimations = mc; mi.SaveAndReimport();
             }
-            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결
+            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal", "Wool_Normal", "Felt_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결 · 민미 양털 · 펠트
                 if (AssetImporter.GetAtPath(Models + "Textures/" + t + ".png") is TextureImporter pn) { pn.textureType = TextureImporterType.NormalMap; pn.wrapMode = TextureWrapMode.Repeat; pn.SaveAndReimport(); }
             // 펫 하프물범(루프 = Idle·Walk·Run·Guard·Sleep)
             if (AssetImporter.GetAtPath(Models + "Seal.fbx") is ModelImporter si)
@@ -329,6 +329,11 @@ namespace MoominAction.EditorTools
 
             // ── 플레이어: CharacterController · PlayerController · CharacterStats · CoinSystem · SkillExecutor · CombatResolver · CombatManager ...
             var player = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Models + "Moomin.fbx")); player.name = "Player"; player.tag = "Player";
+            // 민미 질감(사용자 결정 — 보송한 양털 · 펠트): 몸 = 양털, 눈 · 눈썹 = 눌린 펠트 천. 타일 = 몸 0.6m(Blender box_uv) · 눈 천은 0.25m 마다 반복
+            ApplyMaterial(player, "Moomin_Fur", Textured("Moomin_Wool", new Color(0.96f, 0.95f, 0.92f), "Wool", 1f, 0.05f, 1.0f));
+            ApplyMaterial(player, "Moomin_EyeRing", Textured("Moomin_FeltRing", new Color(0.96f, 0.94f, 0.9f), "Felt", 2.4f, 0.03f, 0.8f));
+            ApplyMaterial(player, "Moomin_EyeBlue", Textured("Moomin_FeltBlue", new Color(0.10f, 0.34f, 0.70f), "Felt", 2.4f, 0.03f, 0.8f));
+            ApplyMaterial(player, "Moomin_Brow", Textured("Moomin_FeltBrow", new Color(0.35f, 0.15f, 0.11f), "Felt", 2.4f, 0.03f, 0.8f));
             var cc = player.AddComponent<CharacterController>(); cc.height = 1.3f; cc.radius = 0.35f; cc.center = new Vector3(0, 0.65f, 0); cc.stepOffset = 0.3f;
             var anim = player.GetComponentInChildren<Animator>(); anim.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Anims + "Moomin.controller"); anim.applyRootMotion = false;
             var stats = player.AddComponent<CharacterStats>(); stats.displayName = "민미"; stats.team = Team.Player; stats.attribute = SkillAttribute.Black; stats.maxHealth = stats.currentHealth = 100f;
@@ -595,6 +600,18 @@ namespace MoominAction.EditorTools
             var m = new Material(Shader.Find("Standard")) { name = name, color = c }; m.SetFloat("_Glossiness", gloss); m.SetFloat("_Metallic", 0f);
             var nm = AssetDatabase.LoadAssetAtPath<Texture2D>(Models + "Textures/" + normal + ".png");
             if (nm != null) { m.SetTexture("_BumpMap", nm); m.SetFloat("_BumpScale", bump); m.SetTextureScale("_MainTex", new Vector2(tile, tile)); m.EnableKeyword("_NORMALMAP"); }
+            return SaveMat(m, name);
+        }
+        /// <summary>알베도 + 노멀 질감 재질(tools/texture_art.py, docs/TEXTURES.md). 알베도는 평균이 거의 1 인 밝은 무늬라 색(Color)과 곱해도 색 톤이 유지됨.
+        /// UV 가 이미 미터 기준(blender/lib.py box_uv)이면 tile = 1 — 몸 좌표 상자 투영.</summary>
+        static Material Textured(string name, Color c, string tex, float tile, float gloss, float bump)
+        {
+            var m = new Material(Shader.Find("Standard")) { name = name, color = c }; m.SetFloat("_Glossiness", gloss); m.SetFloat("_Metallic", 0f);
+            var al = AssetDatabase.LoadAssetAtPath<Texture2D>(Models + "Textures/" + tex + "_Albedo.png");
+            var nm = AssetDatabase.LoadAssetAtPath<Texture2D>(Models + "Textures/" + tex + "_Normal.png");
+            if (al != null) m.SetTexture("_MainTex", al);
+            if (nm != null) { m.SetTexture("_BumpMap", nm); m.SetFloat("_BumpScale", bump); m.EnableKeyword("_NORMALMAP"); }
+            m.SetTextureScale("_MainTex", new Vector2(tile, tile)); m.SetTextureScale("_BumpMap", new Vector2(tile, tile));
             return SaveMat(m, name);
         }
         /// <summary>그린볼런: 단단하고 매끈한 플라스틱(높은 광택).</summary>

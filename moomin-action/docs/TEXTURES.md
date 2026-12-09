@@ -20,3 +20,9 @@
 2. `MoominSetup` — 재질 이름 → 텍스처 매핑 표 한 곳(`TextureMap`), 단색 재질은 그대로 두고 알베도에 곱해 색 톤 유지
 3. 파트 하나씩: 생성 → 미리보기 이미지(previews/) → 사용자 확인 → 다음 파트
 4. 월드 건물은 UV 가 박스 투영이라 타일 크기(tile)만 맞추면 됨. 캐릭터는 UV 없는 곳은 박스 투영 UV 를 Blender 에서 추가
+
+## 진행
+- ✔ 민미(2026-12): `tools/texture_art.py` → Wool_/Felt_ Albedo·Normal(512, 이음매 없음) · `blender/lib.py box_uv`(몸 좌표 상자 투영 UV, 타일 0.6m — **Moomin.fbx 에 UV 가 새로 생김**) · `MoominSetup.Textured`(알베도+노멀 재질)로 프리팹 적용(몸 = Moomin_Wool, 눈·눈썹 = 펠트).
+  미리보기 `previews/minmi_wool_front|back|close.png`(`blender/build_moomin.py --texture-preview` — 렌더만 하고 내보내지 않음, FBX 는 옵션 없이 다시 실행).
+  Unity 에서 확인할 것: ① 메뉴 `3. 프리팹 만들기`(또는 한 번에 설정) 다시 실행 ② 털결이 너무 굵거나 가늘면 `WOOL_TILE`(texture_art.py)·`box_uv(body, 0.6)`·`Textured` 의 bump 값 ③ 몸통에서 투영 축이 바뀌는 곳의 이음매가 거슬리면 알려 주세요.
+- ☐ 마을 건물 → 성 안 → 바다·용궁 → 천상국 → 대장간·동굴·거북선 → NPC → 보스·몬스터

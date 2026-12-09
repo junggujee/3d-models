@@ -83,6 +83,7 @@ parts.append(tail_ob)
 add("tailtip", ellipsoid((0, 0.97, -0.58), (0.035, 0.045, 0.035), seg=16, rings=10, fuzz=0.005), "tail2")
 
 body = join(parts, "Moomin")
+box_uv(body, 0.6)   # 양털 질감(Wool_*) 밀도: 타일 한 장 = 0.6m — 눈 · 눈썹 천(Felt)은 Unity 쪽에서 타일링 값으로 맞춤(docs/TEXTURES.md)
 bind(body, arm)
 
 # ── 애니메이션 ───────────────────────────────────────
@@ -191,6 +192,27 @@ if "--swim-preview" in sys.argv:                                                
     os.makedirs(PRE, exist_ok=True); c = T(0, 0.75, 0)
     for nm, fr in (("Swim", 8), ("SwimIdle", 10), ("Dive", 20), ("DiveIdle", 12), ("BoatSit", 1)):
         preview(os.path.join(PRE, f"moomin_{nm.lower()}.png"), T(6.5, 1.0, 2.2), c, size=420, arm_ob=arm, action=ACTS[nm], frame=fr)
+
+if "--texture-preview" in sys.argv:   # 질감 입힌 모습(재질 노드를 바꾸므로 렌더만 하고 내보내지 않고 끝냄(FBX 는 --texture-preview 없이 다시 실행))
+    TEX = os.path.join(os.path.dirname(__file__), "..", "unity", "Assets", "Models", "Textures")
+    def textured(m, alb, nrm, tile_scale):
+        nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(os.path.join(TEX, alb + "_Albedo.png")); ti.image.colorspace_settings.name = "sRGB"
+        tn = nt.nodes.new("ShaderNodeTexImage"); tn.image = bpy.data.images.load(os.path.join(TEX, alb + "_Normal.png")); tn.image.colorspace_settings.name = "Non-Color"
+        mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (tile_scale, tile_scale, 1); tc = nt.nodes.new("ShaderNodeTexCoord")
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = 1.0
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx.inputs[6].default_value = (*m.diffuse_color[:3], 1)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], ti.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], tn.inputs["Vector"])
+        mx.inputs[6].default_value = tuple(b.inputs["Base Color"].default_value)
+        nt.links.new(ti.outputs["Color"], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    textured(FUR, "Wool", "Wool", 1.0)
+    for mm in (RING, BLUE, BROW): textured(mm, "Felt", "Felt", 0.6 / 0.25)
+    os.makedirs(PRE, exist_ok=True); c = T(0, 1.05, 0)
+    preview(os.path.join(PRE, "minmi_wool_front.png"), T(1.2, 1.2, 5.6), c, arm_ob=arm, action=ACTS["Idle"], frame=1)
+    preview(os.path.join(PRE, "minmi_wool_back.png"), T(-2.6, 2.2, -5.0), c, arm_ob=arm, action=ACTS["Idle"], frame=1)
+    preview(os.path.join(PRE, "minmi_wool_close.png"), T(0.6, 1.7, 2.4), T(0, 1.55, 0), size=900, arm_ob=arm, action=ACTS["Idle"], frame=1)
+    sys.exit(0)
 
 glb, fbx = export_all("Moomin", OUT, [arm, body])
 print("EXPORTED", glb, fbx, "tris:", sum(len(p.vertices) for p in [body.data]))
