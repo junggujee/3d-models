@@ -124,6 +124,7 @@ tb, _ = tube(ring, lambda t: 0.034, sides=10, mat_idx=I_SCARF); sc1 = to_object(
 tail = [surf(0.13 + 0.02 * t, RZ - 0.03 - 0.17 * t, 0.03)[0] for t in [j / 7 for j in range(8)]]
 tb2, _ = tube(tail, lambda t: 0.03 * (1 - 0.25 * t), sides=8, mat_idx=I_SCARF)
 sc2 = to_object("ScarfTail", tb2, MATS, "SKIN"); scarf = join([sc1, sc2], "Scarf")
+box_uv(scarf, 0.12)                                       # 니트 질감용 UV(한 장 = 12cm · 8코 × 12단 — tools/texture_art.py knit)
 for o in (npc, scarf):
     for p in o.data.polygons: p.use_smooth = True
 
@@ -596,6 +597,7 @@ if FROST:
             preview(os.path.join(PRE, f"frost_general_{nm.lower()}_{fr}.png"), Vector((2.4, -2.4, 1.2)), c_, arm_ob=arm, action=A[nm], frame=fr, size=360)
 if not FISHER and not QUEEN and not JAILER and not LIBRARIAN and not FROST: print("EXPORTED", fbx, "verts:", len(npc.data.vertices), len(scarf.data.vertices))
 
+if "--no-portrait" in sys.argv: sys.exit(0)            # 모델만 다시 내보낼 때(질감 UV 등) — 초상화 원본은 그대로 둠
 # ── 대화창 초상화 원본: Workbench(평면 채색 + 외곽선 + 굴곡 음영) → tools/portrait_art.py 가 일러스트풍으로 마무리
 sc = bpy.context.scene
 for o in list(sc.objects):

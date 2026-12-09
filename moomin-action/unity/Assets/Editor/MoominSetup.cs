@@ -64,7 +64,7 @@ namespace MoominAction.EditorTools
                 foreach (var c in mc) { c.name = c.name.Contains("|") ? c.name.Split('|').Last() : c.name; c.loopTime = c.name is "Idle" or "Walk" or "Run" or "Guard"; c.lockRootRotation = c.lockRootHeightY = c.lockRootPositionXZ = true; c.events = new AnimationEvent[0]; }
                 mi.clipAnimations = mc; mi.SaveAndReimport();
             }
-            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal", "Wool_Normal", "Felt_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결 · 민미 양털 · 펠트
+            foreach (var t in new[] { "Pebble_Normal", "Weave_Normal", "Fur_Normal", "Wool_Normal", "Felt_Normal", "SealFur_Normal", "Knit_Normal" })   // 핑크큐브 오돌도돌 · 땅콩빵 짜임 · 물범 털결 · 민미 양털 · 펠트
                 if (AssetImporter.GetAtPath(Models + "Textures/" + t + ".png") is TextureImporter pn) { pn.textureType = TextureImporterType.NormalMap; pn.wrapMode = TextureWrapMode.Repeat; pn.SaveAndReimport(); }
             // 펫 하프물범(루프 = Idle·Walk·Run·Guard·Sleep)
             if (AssetImporter.GetAtPath(Models + "Seal.fbx") is ModelImporter si)
@@ -485,8 +485,8 @@ namespace MoominAction.EditorTools
             if (frost != null)
             {
                 frost.transform.localScale = Vector3.one * 1.5f; frost.GetComponent<EnemyBrain>().personality = EnemyPersonality.Boss;
-                ApplyMaterial(frost, "Joraeng_Fur", NormalMapped("Joraeng_Fur", new Color(0.97f, 0.95f, 0.9f), "Fur_Normal", 9f, 0.12f, 1.0f));
-                ApplyMaterial(frost, "Joraeng_Scarf", NormalMapped("Frost_Scarf", new Color(0.12f, 0.2f, 0.42f), "Fur_Normal", 6f, 0.1f, 0.7f));
+                ApplyMaterial(frost, "Joraeng_Fur", Textured("Joraeng_SealFur", new Color(0.97f, 0.95f, 0.9f), "SealFur", 9f, 0.1f, 1.1f));
+                ApplyMaterial(frost, "Joraeng_Scarf", Textured("Frost_Knit", new Color(0.12f, 0.2f, 0.42f), "Knit", 1f, 0.06f, 0.9f));
                 var fe = new Material(Shader.Find("Standard")) { name = "Frost_IceGlow", color = new Color(0.62f, 0.9f, 1f) }; fe.SetFloat("_Glossiness", 0.95f);
                 fe.SetColor("_EmissionColor", new Color(0.25f, 0.55f, 0.8f)); fe.EnableKeyword("_EMISSION"); ApplyMaterial(frost, "Frost_IceGlow", SaveMat(fe, "Frost_IceGlow"));
                 var fs = new Material(Shader.Find("Standard")) { name = "Frost_Steel", color = new Color(0.7f, 0.78f, 0.88f) }; fs.SetFloat("_Metallic", 0.85f); fs.SetFloat("_Glossiness", 0.72f); ApplyMaterial(frost, "Frost_Steel", SaveMat(fs, "Frost_Steel"));
@@ -498,8 +498,8 @@ namespace MoominAction.EditorTools
             if (rebel != null)
             {
                 rebel.transform.localScale = Vector3.one * 1.1f; rebel.GetComponent<EnemyBrain>().personality = EnemyPersonality.Grunt;
-                ApplyMaterial(rebel, "Joraeng_Fur", NormalMapped("Joraeng_Fur", new Color(0.97f, 0.95f, 0.9f), "Fur_Normal", 9f, 0.12f, 1.0f));
-                ApplyMaterial(rebel, "Joraeng_Scarf", NormalMapped("Rebel_Scarf", new Color(0.55f, 0.08f, 0.08f), "Fur_Normal", 6f, 0.1f, 0.7f));
+                ApplyMaterial(rebel, "Joraeng_Fur", Textured("Joraeng_SealFur", new Color(0.97f, 0.95f, 0.9f), "SealFur", 9f, 0.1f, 1.1f));
+                ApplyMaterial(rebel, "Joraeng_Scarf", Textured("Rebel_Knit", new Color(0.55f, 0.08f, 0.08f), "Knit", 1f, 0.06f, 0.9f));
                 var re = AssetDatabase.LoadAssetAtPath<Material>(Mats + "Frost_IceGlow.mat"); if (re != null) ApplyMaterial(rebel, "Frost_IceGlow", re);
                 var rs = AssetDatabase.LoadAssetAtPath<Material>(Mats + "Frost_Steel.mat"); if (rs != null) ApplyMaterial(rebel, "Frost_Steel", rs);
                 Save(rebel, "FrostRebel");
@@ -540,8 +540,8 @@ namespace MoominAction.EditorTools
                 var ncol = ng.AddComponent<CapsuleCollider>(); ncol.center = new Vector3(0, 0.48f, 0); ncol.radius = 0.34f; ncol.height = 0.96f;
                 var nag = ng.AddComponent<UnityEngine.AI.NavMeshAgent>(); nag.radius = 0.32f; nag.height = 0.95f; nag.speed = 0.9f; nag.stoppingDistance = 0.1f; nag.avoidancePriority = 70;
                 ng.AddComponent<Npc>();
-                ApplyMaterial(ng, "Joraeng_Fur", NormalMapped("Joraeng_Fur", new Color(0.97f, 0.95f, 0.9f), "Fur_Normal", 9f, 0.12f, 1.0f));
-                ApplyMaterial(ng, "Joraeng_Scarf", NormalMapped("Joraeng_Scarf", Color.white, "Fur_Normal", 6f, 0.1f, 0.7f));   // 색은 Npc 가 주민마다
+                ApplyMaterial(ng, "Joraeng_Fur", Textured("Joraeng_SealFur", new Color(0.97f, 0.95f, 0.9f), "SealFur", 9f, 0.1f, 1.1f));
+                ApplyMaterial(ng, "Joraeng_Scarf", Textured("Joraeng_Knit", Color.white, "Knit", 1f, 0.06f, 0.9f));   // 색은 Npc 가 주민마다
                 var eye = new Material(Shader.Find("Standard")) { name = "Joraeng_Eye", color = new Color(0.03f, 0.03f, 0.04f) }; eye.SetFloat("_Glossiness", 0.92f); ApplyMaterial(ng, "Joraeng_Eye", SaveMat(eye, "Joraeng_Eye"));
                 var brown = new Material(Shader.Find("Standard")) { name = "Joraeng_Brown", color = new Color(0.45f, 0.27f, 0.13f) }; brown.SetFloat("_Glossiness", 0.2f); ApplyMaterial(ng, "Joraeng_Brown", SaveMat(brown, "Joraeng_Brown"));
                 var seam = new Material(Shader.Find("Standard")) { name = "Joraeng_Seam", color = new Color(0.86f, 0.82f, 0.74f) }; seam.SetFloat("_Glossiness", 0.05f); ApplyMaterial(ng, "Joraeng_Seam", SaveMat(seam, "Joraeng_Seam"));

@@ -75,3 +75,11 @@
 - 알베도 평균 0.8(대비를 키워 사실적인 음영) → 원래 재질 색보다 약 20% 어두움. 너무 어두우면 `norm1` 의 target 을 올림.
 - 타일 길이는 `blender/lib.py REAL_TILES` = `real_texture_art.py TILE_M` = `CastleTextures.Real`(세 곳 같게). 고래 인형 머리(Whale_*)는 매끈하게 그대로.
 - `CastleTextures` 는 이제 재질 복사본을 정적 캐시로 공유(광석 바위·거북선을 여러 번 만들어도 재질이 늘지 않음).
+
+### NPC (조랭하프족 · 여왕 · 서릿발 장군 · 반란군) — 적용됨
+- 몸: **보송한 물범 털** `SealFur_Albedo/Normal`(아래로 쓸린 털 1만 1천 올 + 세로 털 다발 + 끝은 밝게) — `tools/texture_art.py sealfur`. 몸 UV 는 원래 있던 회전체 UV(둘레 4 × 높이 2.4), Unity 타일 9.
+- 목도리: **니트 천** `Knit_Albedo/Normal`(V 코 8 × 12단) — `texture_art.py knit`. 목도리에 UV 가 없어서 `box_uv(scarf, 0.12)` 추가(한 장 = 12cm), Unity 타일 1. 주민별 목도리 색은 그대로(Npc 의 MaterialPropertyBlock).
+- 재질: MoominSetup 의 Joraeng · FrostGeneral · FrostRebel 프리팹(`Textured`). 여왕은 Joraeng 프리팹을 키운 것이라 같이 바뀜. **여왕 망토 무늬(사용자 사진)는 손대지 않음.**
+- 모델 다시 내보내기: `build_joraeng.py [--frost|--rebel] --no-portrait`(새 옵션 — 초상화 원본 렌더를 건너뜀).
+- 확인할 것(유니티): 메뉴 「3. 프리팹 만들기」 다시 실행 → 털 결 크기(타일 9) · 니트 코 크기(0.12m) · 털 범프(1.1).
+- 남은 것: 여왕 장신구(망토 안감·흰 담비 털) · 사서 베레모 · 간수 가죽 같은 장신구 FBX 는 UV 가 없어 아직 민무늬.

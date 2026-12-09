@@ -97,6 +97,45 @@ def felt():
     return Image.fromarray((alb * 255).astype(np.uint8)), to_normal(h, 2.2), h
 
 
+def seal_fur():
+    """보송한 하프물범 털(조랭하프족 · 여왕 · 장군 · 반란군): 아래로 쓸린 부드러운 털 다발 + 뿌리는 살짝 회색, 끝은 밝게.
+    몸 UV 는 v = 위쪽이라 털은 이미지 아래(+y)로 흐름. Unity 타일 9(몸 둘레 36번) 기준."""
+    rng = np.random.default_rng(31)
+    cl = worley(rng, 10); cl = np.asarray(Image.fromarray((cl * 255).astype(np.uint8)).resize((N // 2, N * 2), Image.BICUBIC), np.float32)[N // 2:N // 2 + N, :] / 255   # 세로로 늘인 다발
+    cl = np.asarray(Image.fromarray((cl * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC), np.float32) / 255 if cl.shape != (N, N) else cl
+    clump = 1 - smooth(cl, 0.1, 0.9)                                      # 털 다발(세로로 긴 뭉텅이)
+    h = np.zeros((N, N), np.float32); tip = np.zeros((N, N), np.float32)
+    for _ in range(11000):                                                # 털 한 올: 아래로 흐르며 살짝 휘는 짧은 곡선
+        x0, y0 = rng.random(2) * N; a = np.pi / 2 + (rng.random() - .5) * 0.7; ln = int(rng.integers(14, 34)); cur = (rng.random() - .5) * 0.06
+        t = np.arange(ln); xs = x0 + np.cumsum(np.cos(a + cur * t)); ys = y0 + np.cumsum(np.sin(a + cur * t))
+        w = np.linspace(1.0, 0.35, ln).astype(np.float32)                 # 뿌리 쪽이 두껍고 끝으로 갈수록 가늘게
+        np.add.at(h, (ys.astype(int) % N, xs.astype(int) % N), 0.16 * w)
+        np.add.at(tip, (ys[-4:].astype(int) % N, xs[-4:].astype(int) % N), 0.25)
+    h = blur(np.clip(h, 0, 1.4), 1) * 0.85 + clump * 0.15
+    h = (h - h.min()) / (h.max() - h.min())
+    tip = np.clip(blur(tip, 1), 0, 1)
+    v = 0.84 + 0.14 * h + 0.06 * tip + (vnoise(rng, 20) - .5) * 0.04
+    alb = np.dstack([v * 1.0, v * 0.995, v * 0.975])                       # 뿌리 쪽 = 살짝 따뜻한 회색
+    return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 4.0), h
+
+
+def knit():
+    """목도리 니트(메리야스 뜨기): V 모양 코가 세로 줄로 이어짐 + 실 꼬임 결. 타일 한 장 = 가로 8코 × 세로 12단."""
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32)
+    cw, ch = N / 8.0, N / 12.0
+    u = (x % cw) / cw; v = (y % ch) / ch
+    side = np.where(u < 0.5, u * 2, (1 - u) * 2)                           # 코 한 개 = 왼쪽·오른쪽 다리가 비스듬히 만나는 V
+    leg = np.clip(1 - np.abs((side - (1 - v) * 0.7 - 0.05)) * 2.2, 0, 1)        # 다리 하나의 볼록함(V: 위가 벌어지고 아래에서 만남)
+    lobe = 0.55 + 0.45 * np.sin(np.pi * np.clip(v, 0, 1)) ** 0.6
+    twist = (np.sin((x * 0.9 + y * 1.6) * 0.35) * 0.5 + 0.5) * 0.15       # 실 꼬임
+    h = leg ** 0.7 * lobe * (0.85 + twist)
+    rng = np.random.default_rng(37); h = h + (vnoise(rng, 120) - .5) * 0.05
+    h = (h - h.min()) / (h.max() - h.min())
+    v_ = 0.78 + 0.22 * h
+    alb = np.dstack([v_, v_, v_])
+    return Image.fromarray((np.clip(alb, 0, 1) * 255).astype(np.uint8)), to_normal(h, 3.2), h
+
+
 def sheet(name, alb, nrm, h):
     """미리보기: 알베도 · 노멀 · 높이 + 3×3 반복(이음매 확인)."""
     os.makedirs(PRE, exist_ok=True)
@@ -113,7 +152,7 @@ def sheet(name, alb, nrm, h):
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("wool", wool), ("felt", felt)):
+    for name, fn in (("wool", wool), ("felt", felt), ("sealfur", seal_fur), ("knit", knit)):
         if which not in (name, "all"): continue
-        a, n, h = fn(); a.save(os.path.join(OUT, name.capitalize() + "_Albedo.png")); n.save(os.path.join(OUT, name.capitalize() + "_Normal.png"))
-        sheet(name, a, n, h); print("✔", name.capitalize() + "_Albedo/_Normal")
+        a, n, h = fn(); nm_ = {"sealfur": "SealFur"}.get(name, name.capitalize()); a.save(os.path.join(OUT, nm_ + "_Albedo.png")); n.save(os.path.join(OUT, nm_ + "_Normal.png"))
+        sheet(name, a, n, h); print("✔", nm_ + "_Albedo/_Normal")
