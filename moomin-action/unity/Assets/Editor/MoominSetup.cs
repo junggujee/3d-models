@@ -336,7 +336,7 @@ namespace MoominAction.EditorTools
             ApplyMaterial(player, "Moomin_EyeBlue", Textured("Moomin_FeltBlue", new Color(0.10f, 0.34f, 0.70f), "Felt", 2.4f, 0.03f, 0.8f));
             ApplyMaterial(player, "Moomin_Brow", Textured("Moomin_FeltBrow", new Color(0.35f, 0.15f, 0.11f), "Felt", 2.4f, 0.03f, 0.8f));
             var cc = player.AddComponent<CharacterController>(); cc.height = 1.3f; cc.radius = 0.35f; cc.center = new Vector3(0, 0.65f, 0); cc.stepOffset = 0.3f;
-            var anim = player.GetComponentInChildren<Animator>(); anim.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Anims + "Moomin.controller"); anim.applyRootMotion = false;
+            var anim = player.GetComponentInChildren<Animator>(); if (anim == null) anim = player.AddComponent<Animator>(); anim.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Anims + "Moomin.controller"); anim.applyRootMotion = false;
             var stats = player.AddComponent<CharacterStats>(); stats.displayName = "민미"; stats.team = Team.Player; stats.attribute = SkillAttribute.Black; stats.maxHealth = stats.currentHealth = 100f;
             player.AddComponent<Stamina>(); player.AddComponent<CoinSystem>(); player.AddComponent<StatusEffectManager>(); player.AddComponent<Experience>(); player.AddComponent<DefenseController>(); player.AddComponent<EnergyManager>(); var res = player.AddComponent<CombatResolver>(); res.targetMask = enemyMask;
             var ex = player.AddComponent<SkillExecutor>(); ex.useAnimationEvents = true; ex.animator = anim;
